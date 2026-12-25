@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В локальной таблице имён после буквы é съезжает следующая запись. Проверь, считает ли двухбайтовый префикс байты или символы, не захватывая хвост файла.",
+    "should_trigger": true
+  },
+  {
+    "query": "My exported section has big-endian lengths and three records, one empty. Test whether each size includes its own prefix and show the exact start and end of every record.",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух выгрузках таблицы с одинаковыми по размеру строками по общему размеру и числу строк найди фиксированный шаг и смещение количества.",
+    "should_trigger": false
+  }
+]

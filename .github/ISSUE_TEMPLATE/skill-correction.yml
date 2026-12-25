@@ -65,6 +65,7 @@ body:
         - serialization-format-analysis
         - schema-evolution-analysis
         - savegame-migration-validation
+        - variable-length-records
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
