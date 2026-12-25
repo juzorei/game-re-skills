@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В таблице рефлексии моих Vulkan-шейдеров у tint на location 1 выход vec3, а вход vec4. Есть ли ещё несовпадения между стадиями?",
+    "should_trigger": true
+  },
+  {
+    "query": "Here are the published reflection rows for my Vulkan material. Do renamed varyings still match, and which vertex outputs have no fragment consumer?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь, верно ли указан байтовый offset позиции в экспортированном вершинном буфере со stride 32.",
+    "should_trigger": false
+  }
+]
