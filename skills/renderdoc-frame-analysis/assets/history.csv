@@ -1,0 +1,4 @@
+capture,target,mip,slice,sample,x,y,event,pre,post,status
+frame07,ColorA,0,0,0,16,9,20,000000ff,ff0000ff,passed
+frame07,ColorA,0,0,0,16,9,25,ff0000ff,ff0000ff,failed
+frame07,ColorA,0,0,0,16,9,33,ff0000ff,ff0000ff,passed

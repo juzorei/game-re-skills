@@ -1,0 +1,4 @@
+capture,target,mip,slice,event,depth_compare,blend,write_mask
+frame07,ColorA,0,0,20,disabled,off,RGBA
+frame07,ColorA,0,0,25,LESS,off,RGBA
+frame07,ColorA,0,0,33,disabled,off,none

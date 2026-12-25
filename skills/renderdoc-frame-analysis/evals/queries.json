@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В сохранённом кадре моего рендерера фрагмент на EID 33 прошёл тесты, а цвет остался прежним. Сопоставь историю пикселя и экспорт состояния конвейера.",
+    "should_trigger": true
+  },
+  {
+    "query": "I transcribed the RenderDoc observations for one pixel of my own test app. Which event last changed the color, and where is the pipeline state missing?",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть CSV с временем каждого кадра до и после патча. Проверь, стали ли чаще задержки длиннее 16 мс.",
+    "should_trigger": false
+  }
+]
