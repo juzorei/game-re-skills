@@ -1,0 +1,14 @@
+[
+  {
+    "query": "После обновления моего офлайн-проекта старые проверки перестали сходиться. Как разделить результаты для старой и новой сборки?",
+    "should_trigger": true
+  },
+  {
+    "query": "Review a post-update failure report for my local mod. Which previous assumptions still have evidence for the new build?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the frame-time distribution before and after a patch.",
+    "should_trigger": false
+  }
+]
