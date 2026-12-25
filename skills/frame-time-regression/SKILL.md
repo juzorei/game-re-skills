@@ -1,6 +1,6 @@
 ---
 name: frame-time-regression
-description: Compare two local frame-time CSV exports for the same scene and profile. Report median, p95, p99 and the fraction of frames over budget, distinguishing typical slowdowns from a worse tail. Use when the user says "FPS looks fine but it stutters", "did this mod hurt frame pacing?", "compare these before and after frame_ms captures" or "did p99 regress after the patch?". Not for live profiling or a single FPS average.
+description: Compare two local frame-time CSV exports for the same scene and profile. Report median, p95, p99 and the fraction over budget. Locate peak frames and bursts of misses even when p99 is unchanged. Use when the user says "FPS looks fine but it stutters", "did this mod hurt frame pacing?", "compare these before and after frame_ms captures" or "did p99 regress after the patch?". Not for live profiling or a single FPS average.
 ---
 
 # Frame Time Regression
@@ -48,6 +48,22 @@ For each run, check `frames` and read these metrics:
 
 Read `delta` in milliseconds except `over_budget_pp`, which is **100 times the difference in fractions**, in percentage points. Positive values are worse. Compare fractions rather than raw counts when sample sizes differ.
 
+### Locate spikes and bursts
+
+When a hitch is hard to see in the percentiles, check that the rows are in capture order and add `--details`:
+
+```bash
+python -I scripts/frame_time_regression.py assets/baseline.csv assets/candidate.csv --budget-ms 16 --details
+```
+
+This adds a top-level `details` object without changing the default summaries or deltas. Read `details.baseline` and `details.candidate` separately:
+
+- `max_ms` is the slowest frame. `max_frame` is its **first** occurrence, counting data rows from 1 before sorting, not counting the header.
+- `total_excess_ms` sums only the time above budget. Faster frames do not cancel misses. Compare totals only over comparable capture lengths.
+- `over_budget_runs` lists consecutive misses in input order. Each run has inclusive `start_frame` and `end_frame`, the full `duration_ms` of those frames and only their `excess_ms` above budget. A frame at or below budget ends a run. No misses means `[]` and zero total excess.
+
+For the bundled candidate, expect two isolated misses: frame 7 at 24 ms and frame 17 at 42 ms. Their excess is 8 + 26 = 34 ms. If an aggregate overflows, the detailed command exits `2` without JSON. Check units and extreme samples rather than discarding them.
+
 ## 3. Interpret the tail and verify
 
 1. If the median rises along with the tail, describe a typical slowdown. If the median stays near baseline but p95 or p99 increases, describe slower outliers and check whether budget misses also became more frequent. Report mixed directions separately rather than forcing a pass/fail label.
@@ -71,6 +87,10 @@ maximum here. Check longer matched repeats before attributing it to the patch.
 
 Verify that rank 19 gives p95 and the baseline frame of exactly 16 ms is not a miss.
 
+### When p99 hides the worst frame
+
+Compare 99 frames at 12 ms followed by one at 20 ms against 99 at 12 ms followed by one at 250 ms. At a 16 ms budget both captures have median, p95 and p99 of 12 ms and one miss in 100. The default deltas are all zero. With `--details`, both peaks are at frame 100, but `max_ms` rises from 20 to 250 and `total_excess_ms` from 4 to 234. Report the longer isolated hitch, not a higher miss rate. The [CLI test](tests/test_frame_time_details.py) reproduces this pair.
+
 ## Deliverable
 
-Return the JSON report and a baseline/candidate/delta table with sample counts, budget, median, p95, p99 and over-budget counts and shares. State the scene, profile, tested change, comparability checks, tail interpretation, uncertainty and next check. If the pair is invalid or mismatched, identify the blocking condition and the replacement data needed instead of giving a regression verdict.
+Return the JSON report and a baseline/candidate/delta table with sample counts, budget, median, p95, p99 and over-budget counts and shares. When using `--details`, identify the peak frame, total excess and relevant runs in each capture. State the scene, profile, tested change, comparability checks, tail interpretation, uncertainty and next check. If the pair is invalid or mismatched, identify the blocking condition and the replacement data needed instead of giving a regression verdict.

@@ -70,18 +70,59 @@ def summarize(frames: list[float], budget: float) -> dict[str, float]:
     }
 
 
-def compare(baseline: Path, candidate: Path, budget: float) -> dict[str, object]:
+def frame_details(frames: list[float], budget: float) -> dict[str, object]:
+    """Locate the first peak and consecutive misses in capture order."""
+    peak = max(frames)
+    runs = []
+    start = 0
+    while start < len(frames):
+        if frames[start] <= budget:
+            start += 1
+            continue
+        stop = start + 1
+        while stop < len(frames) and frames[stop] > budget:
+            stop += 1
+        # The exclusive slice stop is also the inclusive one-based end frame.
+        samples = frames[start:stop]
+        runs.append(
+            {
+                "start_frame": start + 1,
+                "end_frame": stop,
+                "duration_ms": math.fsum(samples),
+                "excess_ms": math.fsum(ms - budget for ms in samples),
+            }
+        )
+        start = stop
+    return {
+        "max_ms": peak,
+        "max_frame": frames.index(peak) + 1,
+        "total_excess_ms": math.fsum(run["excess_ms"] for run in runs),
+        "over_budget_runs": runs,
+    }
+
+
+def compare(
+    baseline: Path, candidate: Path, budget: float, *, details: bool = False
+) -> dict[str, object]:
     """Report candidate minus baseline only for matching capture contexts."""
     context, before = read_capture(baseline)
     other, after = read_capture(candidate)
     if context != other:
         raise ValueError(f"scene/profile mismatch: {context} vs {other}")
+    # summarize sorts in place, so collect chronological evidence first.
+    timing = {}
+    if details:
+        for name, frames in (("baseline", before), ("candidate", after)):
+            try:
+                timing[name] = frame_details(frames, budget)
+            except OverflowError as exc:
+                raise ValueError(f"{name}: frame duration or excess overflow") from exc
     a, b = summarize(before, budget), summarize(after, budget)
     delta = {key: b[key] - a[key] for key in ("median_ms", "p95_ms", "p99_ms")}
     delta["over_budget_pp"] = 100 * (
         b["over_budget_fraction"] - a["over_budget_fraction"]
     )
-    return {
+    report: dict[str, object] = {
         "scene": context[0],
         "profile": context[1],
         "budget_ms": budget,
@@ -89,6 +130,9 @@ def compare(baseline: Path, candidate: Path, budget: float) -> dict[str, object]
         "candidate": b,
         "delta": delta,
     }
+    if details:
+        report["details"] = timing
+    return report
 
 
 def main() -> None:
@@ -99,10 +143,15 @@ def main() -> None:
     parser.add_argument(
         "--budget-ms", default=str(1000 / 60), help="default: 1000/60 ms"
     )
+    parser.add_argument(
+        "--details",
+        action="store_true",
+        help="include peak frames, budget excess and consecutive over-budget runs",
+    )
     args = parser.parse_args()
     try:
         budget = milliseconds(args.budget_ms, "--budget-ms")
-        report = compare(args.baseline, args.candidate, budget)
+        report = compare(args.baseline, args.candidate, budget, details=args.details)
     except ValueError as exc:
         parser.error(str(exc))
     print(json.dumps(report, indent=2, allow_nan=False))
