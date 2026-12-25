@@ -1,6 +1,6 @@
 ---
 name: re-evidence-report
-description: Audit a reverse-engineering report against local observations. Use for “is this layout actually confirmed?”, “what is still a guess?” or handing verified findings to a maintainer. If no observations exist and you need to design controls, use re-experiment-design first.
+description: Audit the citations, confidence labels and independent checks in a findings file, or prepare an evidence ledger for handoff. Use when the user asks which sources support each claim or whether a validation sample was reused. For a technical diagnosis of a broken mod, a pattern's stability or a specific file format, use the relevant subject skill first, even if the input is called a report. For experiment planning use re-experiment-design.
 ---
 
 # Make a claim traceable to evidence
