@@ -55,6 +55,7 @@ body:
         - godot-resource-lifetime
         - renderdoc-frame-analysis
         - shader-interface-analysis
+        - mesh-format-analysis
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

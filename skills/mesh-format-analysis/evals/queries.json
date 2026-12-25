@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Выгрузил vertices.dat и indices.dat из своего редактора. Проверь позиции float3 со stride 24 и offset 8 и найди индексы uint16 за пределами буфера.",
+    "should_trigger": true
+  },
+  {
+    "query": "My exported triangle list only references part of the mesh. Can you compare its local bounds with the full vertex buffer and check the u32 indices?",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть CSV-таблица с точками в двух системах координат. Определи перестановку осей и масштаб между ними.",
+    "should_trigger": false
+  }
+]

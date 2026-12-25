@@ -62,6 +62,7 @@
         "./skills/godot-resource-lifetime",
         "./skills/renderdoc-frame-analysis",
         "./skills/shader-interface-analysis",
+        "./skills/mesh-format-analysis",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",
