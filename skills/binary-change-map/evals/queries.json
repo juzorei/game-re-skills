@@ -1,0 +1,14 @@
+[
+  {
+    "query": "После смены цвета в офлайн-редакторе получил before.dat и red.dat, а idle.dat сохранил без действий. Покажи диапазоны изменившихся байтов и отметь, где поменялся и контроль.",
+    "should_trigger": true
+  },
+  {
+    "query": "My second level export is 16 bytes longer. Compare v1.dat and v2.dat at the same offsets and list the extra tail separately from the changed ranges.",
+    "should_trigger": true
+  },
+  {
+    "query": "Два сохранения экспортированы в JSON. Покажи по путям, у каких предметов изменилось количество, не учитывая порядок ключей.",
+    "should_trigger": false
+  }
+]
