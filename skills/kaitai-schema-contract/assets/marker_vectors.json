@@ -1,0 +1,53 @@
+[
+  {
+    "id": "two-widths",
+    "hex": "4d 4b 01 07 00  10 02 2a 00  f3 01 80  45 4e 44",
+    "expect": "accept",
+    "footer_offset": 12,
+    "records": [{"tag": 16, "payload_hex": "2a00"}, {"tag": 243, "payload_hex": "80"}]
+  },
+  {
+    "id": "empty-section",
+    "hex": "4d 4b 01 00 00  45 4e 44",
+    "expect": "accept",
+    "footer_offset": 5,
+    "records": []
+  },
+  {
+    "id": "held-out-embedded-footer",
+    "hex": "4d 4b 01 07 00  33 00  fe 03 45 4e 44  45 4e 44",
+    "expect": "accept",
+    "footer_offset": 12,
+    "records": [{"tag": 51, "payload_hex": ""}, {"tag": 254, "payload_hex": "454e44"}]
+  },
+  {
+    "id": "would-borrow-footer",
+    "hex": "4d 4b 01 07 00  10 02 2a 00  f3 02 80  45 4e 44",
+    "expect": "reject-parser",
+    "reason": "payload exceeds section"
+  },
+  {
+    "id": "partial-record-header",
+    "hex": "4d 4b 01 01 00  fe  45 4e 44",
+    "expect": "reject-parser",
+    "reason": "missing payload length in section"
+  },
+  {
+    "id": "wrong-version",
+    "hex": "4d 4b 02 00 00  45 4e 44",
+    "expect": "reject-parser",
+    "reason": "unsupported version"
+  },
+  {
+    "id": "wrong-footer",
+    "hex": "4d 4b 01 00 00  45 4e 45",
+    "expect": "reject-parser",
+    "reason": "footer mismatch"
+  },
+  {
+    "id": "extra-byte",
+    "hex": "4d 4b 01 00 00  45 4e 44 00",
+    "expect": "reject-envelope",
+    "reason": "trailing data after footer"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Известно, что в экспорте маркеров после u16 идёт ровно столько байт записей tag/len/data, затем END. Составь .ksy и покажи, что повреждённая последняя запись не съест хвост.",
+    "should_trigger": true
+  },
+  {
+    "query": "My Kaitai parser repeats entries into the next section. Review where size belongs and give me a valid empty section and a truncated-record counterexample.",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть три выгрузки с разным числом предметов. Помоги вычислить шаг фиксированной строки и найти поле количества, пока формат вообще неизвестен.",
+    "should_trigger": false
+  }
+]

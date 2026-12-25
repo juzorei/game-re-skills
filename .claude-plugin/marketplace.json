@@ -35,6 +35,7 @@
         "./skills/binary-format-identification",
         "./skills/binary-change-map",
         "./skills/binary-bitfield-layout",
+        "./skills/kaitai-schema-contract",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

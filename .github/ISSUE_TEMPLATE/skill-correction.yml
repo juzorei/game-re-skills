@@ -28,6 +28,7 @@ body:
         - binary-format-identification
         - binary-change-map
         - binary-bitfield-layout
+        - kaitai-schema-contract
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
