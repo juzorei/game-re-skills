@@ -4,16 +4,30 @@
     "name": "juzorei"
   },
   "metadata": {
-    "description": "Game reverse-engineering skills: pointer chains, AOB signatures, Unreal and Unity offsets, external readers, patch-day recovery",
-    "version": "0.1.0"
+    "description": "Game reverse engineering and offline modding: file formats, engine assets, mod diagnostics, replays, memory layouts and patch recovery",
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "game-re-skills",
-      "description": "Find game data in memory, describe it with signatures that survive patches, and read it from your own tools",
+      "description": "Compare saves and replays, trace engine assets, diagnose mod conflicts, and verify game data layouts across offline builds",
       "source": "./",
       "strict": false,
       "skills": [
+        "./skills/savegame-diff",
+        "./skills/binary-record-layout",
+        "./skills/chunked-file-map",
+        "./skills/string-table-analysis",
+        "./skills/unity-yaml-references",
+        "./skills/unreal-asset-dependencies",
+        "./skills/godot-scene-references",
+        "./skills/localization-audit",
+        "./skills/mod-file-conflicts",
+        "./skills/mod-load-order",
+        "./skills/game-log-triage",
+        "./skills/replay-desync",
+        "./skills/frame-time-regression",
+        "./skills/coordinate-system-calibration",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

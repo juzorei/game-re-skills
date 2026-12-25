@@ -6,11 +6,84 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-Agent skills for game reverse engineering, plus a small CLI that checks the agent's work.
+**20 agent skills for offline game reverse engineering and modding.** Compare saves and replays, follow broken asset references, diagnose mod conflicts, or check what changed between builds. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
-```text
-$ npx skills add juzorei/game-re-skills
-$ pip install game-re-sigtool
+```bash
+npx skills add juzorei/game-re-skills
+```
+
+Works with Claude Code, Codex, Cursor, ZCode and other agents that support skills. [Other installation methods](#install) · [Scope](#scope)
+
+## Where to start
+
+- **“The mod won't load.”** Start with `game-log-triage`. If a dependency is missing, use `mod-load-order`. If the game loads the wrong texture instead, compare the paths with `mod-file-conflicts`.
+- **“I have three exports and no format spec.”** Map section boundaries with `chunked-file-map`, infer row widths with `binary-record-layout`, then check names with `string-table-analysis`. Keep one export for testing the prediction.
+- **“This patch feels worse.”** Compare like-for-like frame captures with `frame-time-regression`. If the simulation itself diverges, compare recorded ticks with `replay-desync` instead.
+
+## Skills
+
+### Saves and data formats
+
+| Skill | Use it when |
+|---|---|
+| [savegame-diff](skills/savegame-diff) | Compare two JSON saves and a no-action control to separate likely gameplay changes from background updates. |
+| [binary-record-layout](skills/binary-record-layout) | Infer the stride, byte order and fields of a repeated table, then test a held-out row. |
+| [chunked-file-map](skills/chunked-file-map) | Account for block headers, payload ranges, alignment and gaps in a plain file. |
+| [string-table-analysis](skills/string-table-analysis) | Trace IDs to text, test length units and distinguish bad offsets from missing IDs. |
+
+### Engine assets and localization
+
+| Skill | Use it when |
+|---|---|
+| [unity-yaml-references](skills/unity-yaml-references) | Follow a missing Unity script, material or sprite from its serialized field to a GUID and local file ID. |
+| [unreal-asset-dependencies](skills/unreal-asset-dependencies) | Trace a package through exported Unreal dependencies, cook lists and staging manifests. |
+| [godot-scene-references](skills/godot-scene-references) | Diagnose broken `.tscn` and `.tres` links, case mismatches and stale UIDs. |
+| [localization-audit](skills/localization-audit) | Check translations for missing keys, invalid placeholders, broken plurals and unintended fallback. |
+
+### Mod profiles and startup
+
+| Skill | Use it when |
+|---|---|
+| [mod-file-conflicts](skills/mod-file-conflicts) | Find two mods providing the same path and tell whether the winner is known. |
+| [mod-load-order](skills/mod-load-order) | Separate missing requirements from actual dependency cycles and verify a feasible order. |
+| [game-log-triage](skills/game-log-triage) | Find the earliest supported blocker in a noisy log and cite the lines that connect it to the symptom. |
+
+### Replays, performance and maps
+
+| Skill | Use it when |
+|---|---|
+| [replay-desync](skills/replay-desync) | Find the earliest observed mismatch on shared ticks without treating a gap as a desync. |
+| [frame-time-regression](skills/frame-time-regression) | Compare median, p95, p99 and over-budget frames across two comparable CSV captures. |
+| [coordinate-system-calibration](skills/coordinate-system-calibration) | Fit a world-to-map transform and measure error on landmarks not used in the fit. |
+
+### Memory and patch recovery
+
+| Skill | Use it when |
+|---|---|
+| [cheat-engine-pointer-chains](skills/cheat-engine-pointer-chains) | You can see a value (health, gold, position) and need a pointer chain that survives restarts. |
+| [aob-signatures](skills/aob-signatures) | An address changes every update and you need a pattern that doesn't, or you need to resolve `[rip+x]` and field offsets from code. |
+| [unreal-sdk-offsets](skills/unreal-sdk-offsets) | UE4/UE5 game: find GObjects, GNames and GWorld, dump the SDK with Dumper-7 or UE4SS, and walk to the local player. |
+| [unity-il2cpp-offsets](skills/unity-il2cpp-offsets) | Unity IL2CPP game: dump `GameAssembly.dll` + `global-metadata.dat`, read `dump.cs`, and find static instances. |
+| [external-memory-reader](skills/external-memory-reader) | You have offsets and want a read-only Python reader that is fast, testable without the game, and doesn't return silent zeros. |
+| [game-patch-recovery](skills/game-patch-recovery) | The game updated and your mod, reader or trainer broke. Find what moved and fix it. |
+
+## Try it without a game
+
+Four skills include read-only Python 3.11+ helpers, small synthetic inputs and tests. No packages or game installation required. From a checkout of this repository:
+
+```bash
+python -I skills/replay-desync/scripts/replay_desync.py skills/replay-desync/assets/left.csv skills/replay-desync/assets/right.csv
+```
+
+Both traces agree at tick **40**. The first observed difference is **42** (`A2` vs `B2`). The right trace is missing tick **41**, so the report says `earlier_gap: true`. It cannot tell you whether the simulations first diverged at 41 or 42.
+
+Try the other examples: [one coin vs an idle save](skills/savegame-diff/SKILL.md), [overlapping mod files](skills/mod-file-conflicts/SKILL.md), [frame-time comparison](skills/frame-time-regression/SKILL.md). Each command prints JSON on success (exit `0`, even if differences exist) or a diagnostic on stderr for invalid input (exit `2`).
+
+## sigtool
+
+[`tools/sigtool`](tools/sigtool) is the separate offline CLI for the memory and patch-recovery skills (Python 3.11+, no runtime dependencies). Its demo uses two synthetic builds:
+
+```console
 $ sigtool demo && cd sigtool-demo
 $ sigtool check signatures.toml game-1.0.exe game-1.1.exe
 == game-1.0.exe
@@ -24,34 +97,7 @@ $ sigtool check signatures.toml game-1.0.exe game-1.1.exe
 5/6 passed
 ```
 
-The game patched: code moved and the health field shifted from `0x1A8` to `0x1B0`. The wildcarded signatures survived it and now report the new values. The one that hardcoded the offset failed — which is what you want to find out before your users do.
-
-Coding agents already know a lot about x64, Cheat Engine and Unreal internals. What they lack is a workflow: they guess offsets, hardcode addresses that break on the next patch, and say "should work" without checking. These skills give Claude Code, Codex, Cursor, ZCode and other agents a step-by-step process for each job, and every skill ends with a result verified by `sigtool`.
-
-## Skills
-
-| Skill | Use it when |
-|---|---|
-| [cheat-engine-pointer-chains](skills/cheat-engine-pointer-chains) | You can see a value (health, gold, position) and need a pointer chain that survives restarts. |
-| [aob-signatures](skills/aob-signatures) | An address changes every update and you need a pattern that doesn't, or you need to resolve `[rip+x]` and field offsets from code. |
-| [unreal-sdk-offsets](skills/unreal-sdk-offsets) | UE4/UE5 game: find GObjects, GNames and GWorld, dump the SDK with Dumper-7 or UE4SS, and walk to the local player. |
-| [unity-il2cpp-offsets](skills/unity-il2cpp-offsets) | Unity IL2CPP game: dump `GameAssembly.dll` + `global-metadata.dat`, read `dump.cs`, and find static instances. |
-| [external-memory-reader](skills/external-memory-reader) | You have offsets and want a read-only Python reader that is fast, testable without the game, and doesn't return silent zeros. |
-| [game-patch-recovery](skills/game-patch-recovery) | The game updated and your mod, reader or trainer broke. Find what moved and fix it. |
-
-The skills point to each other. A typical path: `unreal-sdk-offsets` finds GWorld, `aob-signatures` makes it patch-proof, `external-memory-reader` reads it, and `game-patch-recovery` takes over on patch day.
-
-## sigtool
-
-[`tools/sigtool`](tools/sigtool) is an offline CLI (Python 3.11+, no dependencies) the skills use to verify results:
-
-```console
-$ sigtool check signatures.toml game-1.0.exe game-1.1.exe
-== game-1.1.exe
-  ok   GWorld           matches 1  rva 0x1180  rel -> rva 0x3040 (va 0x140003040, offset 0xc40)
-  ok   HealthOffset     matches 1  rva 0x1200  read = 0x1b0 (432)
-  FAIL OldHealthOffset  matches 0
-```
+The one failure is intentional: the health field moved from `0x1A8` to `0x1B0`, and the signature that hardcoded the previous offset no longer matches. The check exits `1`.
 
 It scans patterns (IDA/CE syntax, nibble wildcards), resolves RIP-relative targets, generates the shortest unique signature with relocatable operands wildcarded, regression-tests a signatures file across builds and walks Cheat Engine style pointer chains (Windows, read-only). Run `sigtool demo` to try it on synthetic builds.
 
@@ -72,7 +118,7 @@ As a Claude Code plugin:
 
 Manually: copy the folders from `skills/` into your agent's skills directory (`~/.claude/skills/`, `~/.agents/skills/`, `.codex/skills/` and so on).
 
-Then install sigtool:
+Install the separate CLI only for skills that call `sigtool`:
 
 ```bash
 pip install game-re-sigtool

@@ -7,6 +7,20 @@ body:
     attributes:
       label: Skill
       options:
+        - savegame-diff
+        - binary-record-layout
+        - chunked-file-map
+        - string-table-analysis
+        - unity-yaml-references
+        - unreal-asset-dependencies
+        - godot-scene-references
+        - localization-audit
+        - mod-file-conflicts
+        - mod-load-order
+        - game-log-triage
+        - replay-desync
+        - frame-time-regression
+        - coordinate-system-calibration
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

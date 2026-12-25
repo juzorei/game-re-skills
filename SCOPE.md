@@ -1,6 +1,6 @@
 # Scope and acceptable use
 
-These skills teach an agent the reverse-engineering workflow behind game modding: finding data in memory, describing it in a way that survives updates, and reading it from your own tools.
+These skills teach an agent the reverse-engineering workflow behind game modding: understanding offline data and project exports, diagnosing changes between builds, and describing game data in a way that survives updates.
 
 ## In scope
 
@@ -9,6 +9,7 @@ These skills teach an agent the reverse-engineering workflow behind game modding
 - Interoperability and research on software you own a copy of.
 - Private servers and test environments you run yourself.
 - Learning how engines, compilers and memory layouts work.
+- Comparing local saves, logs, replay traces, mod manifests and authorized project exports. Work on copies, keep original files intact and redact personal data before sharing findings.
 
 ## Out of scope
 
