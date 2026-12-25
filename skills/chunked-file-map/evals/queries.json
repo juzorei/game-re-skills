@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В начале каждого блока есть тег и длина. Учитывает ли длина заголовок и где следующий блок?",
+    "should_trigger": true
+  },
+  {
+    "query": "Account for the alignment bytes between these tagged chunks before interpreting their payloads.",
+    "should_trigger": true
+  },
+  {
+    "query": "Do the names at these offsets use byte counts or character counts?",
+    "should_trigger": false
+  }
+]

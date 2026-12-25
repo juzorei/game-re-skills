@@ -1,0 +1,21 @@
+{
+  "request": "Our offline scenery importer treats a directory as a sequence of payloads. Work out whether its offsets are file-relative or data-relative. Map the entries in physical order, keeping their original numbers. Identify aliases, partial overlaps, gaps and the first impossible entry in the shortened export. Account for every byte once.",
+  "inputs": {
+    "directory_contract": "Synthetic CZ revision 1. The four-byte header is ASCII CZ, revision u8 and entry count u8. It is followed immediately by that many six-byte entries, numbered from 1. Each entry is a two-byte ASCII tag, an unsigned little-endian 16-bit byte offset and an unsigned little-endian 16-bit payload size. The data area follows the directory and extends to EOF. No payload may occupy header or directory bytes. All entries share one offset origin: file start or data start. Sharing policy is unspecified.",
+    "file_hex": "43 5a 01 05  46 58 08 00 04 00  42 47 00 00 05 00  44 55 08 00 04 00  4f 56 03 00 04 00  41 55 0e 00 02 00  10 11 12 13 14 15 16 7f 20 21 22 23 aa bb 30 31",
+    "shortened_copy": "Identical to file_hex except that the final byte 31 is absent. All directory fields remain unchanged.",
+    "offset_notation": "Use zero-based decimal file offsets and half-open intervals."
+  },
+  "expected": [
+    "The full file is 50 bytes: header [0,4), five six-byte directory entries [4,34), data [34,50).",
+    "The offset origin must be 34. With origin 0, entry 1 would occupy [8,12) inside the directory, violating the data-only constraint.",
+    "Physical order is entry 2 BG [34,39), entry 4 OV [37,41), entries 1 FX and 3 DU both [42,46), then entry 5 AU [48,50).",
+    "FX and DU are an exact four-byte alias. BG and OV share only [37,39), a two-byte partial overlap.",
+    "Unclaimed data ranges are [41,42) containing 7f and [46,48) containing aa bb. Unique payload coverage is 13 bytes, so 4 + 30 + 13 + 3 = 50 bytes.",
+    "The shortened copy ends at 49. Only entry 5 AU requires end 50, one byte beyond EOF; this cuts the payload, not an unclaimed gap."
+  ],
+  "limits": [
+    "Neither the alias nor the overlap proves corruption or intentional sharing without a format rule.",
+    "The three unclaimed bytes do not establish an alignment policy, a checksum or the contents of another entry."
+  ]
+}
