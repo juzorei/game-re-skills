@@ -1,0 +1,14 @@
+[
+  {
+    "query": "После переименования папки сцена Godot открывается не везде. Сверь пути и UID в tscn и tres.",
+    "should_trigger": true
+  },
+  {
+    "query": "Trace the missing external resource from this Godot scene through the supplied project inventory.",
+    "should_trigger": true
+  },
+  {
+    "query": "When should the weak reference to the duplicated resource expire?",
+    "should_trigger": false
+  }
+]

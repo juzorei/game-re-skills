@@ -1,0 +1,23 @@
+{
+  "request": "My Godot clock theme was moved. The dial appears in the desktop export but the hand does not. Follow the scene through the nested theme using the supplied UID index, then compare both imported textures with the export inventory. Separate a stale fallback path from the missing staged dependency, and cite the referring lines.",
+  "inputs": {
+    "context": "Synthetic Godot 4.3 project, revision copper-6, Linux export. All excerpts start at line 1. Resolve res:// from the folder containing project.godot and use exact case. For this review, a version-matched UID mapping selects its existing project path ahead of a fallback path. Resource IDs are local to their declaring file. The staged file list and image remaps are complete for these assets. Only remapped image targets are needed, not original PNGs.",
+    "res://ui/Clock.tscn": "[gd_scene load_steps=2 format=3]\n[ext_resource type=\"Theme\" uid=\"uid://bq3f66xtc2e7r\" path=\"res://themes/Old.tres\" id=\"1_face\"]\n[node name=\"Clock\" type=\"Control\"]\ntheme = ExtResource(\"1_face\")\nfocus_neighbor_right = NodePath(\"Hand\")\n[node name=\"Hand\" type=\"Control\" parent=\".\"]",
+    "res://themes/Copper.tres": "[gd_resource type=\"Theme\" load_steps=3 format=3 uid=\"uid://bq3f66xtc2e7r\"]\n[ext_resource type=\"Texture2D\" path=\"res://art/Face.png\" id=\"1_face\"]\n[ext_resource type=\"Texture2D\" path=\"res://art/Hand.png\" id=\"2_hand\"]\n[resource]\nClock/icons/Face = ExtResource(\"1_face\")\nClock/icons/Hand = ExtResource(\"2_hand\")",
+    "project_inventory": ["res://project.godot", "res://ui/Clock.tscn", "res://themes/Copper.tres", "res://art/Face.png", "res://art/Hand.png"],
+    "uid_index": {"uid://bq3f66xtc2e7r": "res://themes/Copper.tres"},
+    "image_remaps": {"res://art/Face.png": "res://.godot/imported/Face-a1.ctex", "res://art/Hand.png": "res://.godot/imported/Hand-b2.ctex"},
+    "staged_files": ["res://ui/Clock.tscn", "res://themes/Copper.tres", "res://.godot/imported/Face-a1.ctex"]
+  },
+  "expected": [
+    "Clock.tscn:4 resolves its local external ID 1_face via line 2. The fallback res://themes/Old.tres is absent, but uid://bq3f66xtc2e7r maps to the existing and staged res://themes/Copper.tres.",
+    "Copper.tres:5 uses that file's own 1_face declaration at line 2, not the scene's theme declaration. It resolves to res://art/Face.png and its staged remap res://.godot/imported/Face-a1.ctex.",
+    "Copper.tres:6 uses 2_hand declared at line 3. The source res://art/Hand.png exists with the exact spelling, but its required remap res://.godot/imported/Hand-b2.ctex is absent from staging.",
+    "The NodePath at Clock.tscn:5 refers to a node, not an image. Neither missing original PNG in the staged list is itself a defect under the remap policy.",
+    "The missing staged Hand-b2.ctex is the differentiating dependency. Check the Hand import and staging records for this export profile against the working Face control."
+  ],
+  "limits": [
+    "The manifests do not say whether the Hand target failed to import or was excluded later.",
+    "The stale fallback alone does not establish that the theme failed to resolve, and changing it alone cannot supply the missing remapped file."
+  ]
+}
