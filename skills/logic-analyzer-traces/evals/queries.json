@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Есть выгрузка sample,level от моего учебного генератора при 1 МГц. Сколько длятся высокие уровни и какова частота по нарастающим фронтам?",
+    "should_trigger": true
+  },
+  {
+    "query": "This saved single-channel timing trace starts high. Which pulses are complete and which are only one sample wide?",
+    "should_trigger": true
+  },
+  {
+    "query": "В декодированном CSV от моего датчика I2C после второго байта стоит NACK. Проверь, ожидаемо ли это для чтения двух байтов.",
+    "should_trigger": false
+  }
+]
