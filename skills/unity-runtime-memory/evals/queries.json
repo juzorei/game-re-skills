@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Как в собственной отладочной сцене Unity сохранить поля известного GameObject и счётчики памяти в JSON?",
+    "should_trigger": true
+  },
+  {
+    "query": "Use the Unity Profiler API in my development build to export allocated and reserved memory at a checkpoint.",
+    "should_trigger": true
+  },
+  {
+    "query": "I already have a series of live object counts across warmed scene reloads. Is it a plateau?",
+    "should_trigger": false
+  }
+]
