@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**46 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**47 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -109,6 +109,12 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | [calling-convention-analysis](skills/calling-convention-analysis) | Check a simple library signature and supplied caller and callee compiler reports against the documented target ABI. |
 | [compiler-artifact-analysis](skills/compiler-artifact-analysis) | Compare controlled builds of a single owned source file to separate a compiler preset's measured effect from baseline variation. |
 | [reproducible-build-diff](skills/reproducible-build-diff) | Compare two build inventories by path, content digest and metadata to distinguish missing outputs from byte or timestamp changes. |
+
+### Managed libraries
+
+| Skill | Use it when |
+|---|---|
+| [dotnet-assembly-analysis](skills/dotnet-assembly-analysis) | Trace declared .NET base types through metadata and check referenced assembly identities against a local package. |
 
 ### Memory and patch recovery
 

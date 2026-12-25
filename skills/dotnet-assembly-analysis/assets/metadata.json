@@ -1,0 +1,30 @@
+{
+  "target": "net8.0",
+  "assembly": ["Trail.Editor", "2.0.0.0", "neutral", "null"],
+  "assembly_refs": {
+    "AssemblyRef:1": ["System.Runtime", "8.0.0.0", "neutral", "b03f5f7f11d50a3a"],
+    "AssemblyRef:2": ["Trail.Core", "2.0.0.0", "neutral", "null"],
+    "AssemblyRef:3": ["Trail.Shapes", "2.0.0.0", "neutral", "null"],
+    "AssemblyRef:4": ["Trail.Brush", "1.0.0.0", "neutral", "null"]
+  },
+  "type_refs": {
+    "TypeRef:1": {"name": "System.Object", "scope": "AssemblyRef:1"},
+    "TypeRef:2": {"name": "Trail.Core.Node", "scope": "AssemblyRef:2"},
+    "TypeRef:3": {"name": "Trail.Shapes.Shape", "scope": "AssemblyRef:3"},
+    "TypeRef:4": {"name": "Trail.Brush.Stroke", "scope": "AssemblyRef:4"}
+  },
+  "type_defs": {
+    "TypeDef:2": {"name": "Editor.Project", "base": "TypeRef:1"},
+    "TypeDef:3": {"name": "Editor.Level", "base": "TypeDef:2"},
+    "TypeDef:4": {"name": "Editor.Layer", "base": "TypeRef:2"},
+    "TypeDef:5": {"name": "Editor.Polygon", "base": "TypeRef:3"},
+    "TypeDef:6": {"name": "Editor.Pen", "base": "TypeRef:4"},
+    "TypeDef:7": {"name": "Editor.Palette", "base": "TypeSpec:1"}
+  },
+  "type_specs": {"TypeSpec:1": null},
+  "framework_refs_by_policy": ["AssemblyRef:1"],
+  "package_identities": [
+    ["Trail.Core", "2.0.0.0", "neutral", "null"],
+    ["Trail.Shapes", "1.0.0.0", "neutral", "null"]
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Выгрузил таблицы TypeDef, TypeRef и AssemblyRef нашего редактора. Какой базовый класс у Editor.Polygon и есть ли в пакете запрошенная версия сборки?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our plugin metadata refers to a local base type, a framework type and a TypeSpec. Which references can be resolved from this package inventory without loading the assembly?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни выгрузки публичных сигнатур .NET двух версий SDK и перечисли добавленные и удалённые методы.",
+    "should_trigger": false
+  }
+]
