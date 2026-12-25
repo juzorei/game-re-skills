@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В моём Unity-проекте после закрытия магазина растёт число Texture2D. Есть CSV из Memory Profiler для четырёх возвратов в хаб и отдельного прогона без магазина. Сравни динамику после прогрева.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our IL2CPP player's inventory pool jumps in size once. Can you check the exported managed object counts and bytes over six matched unload cycles and tell me what would disprove retention?",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня два JSON-снимка одного GameObject в Unity. Сравни active, world_y и reserved до и после возврата в пул.",
+    "should_trigger": false
+  }
+]

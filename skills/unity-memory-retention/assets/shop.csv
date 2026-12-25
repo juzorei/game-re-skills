@@ -1,0 +1,17 @@
+context,session,series,cycle,checkpoint,cohort,live_count,live_bytes
+shop-dev17-win64,idle-1,control,0,hub-settled,native:Texture2D,10,10240
+shop-dev17-win64,idle-1,control,0,hub-settled,managed:Slot,4,256
+shop-dev17-win64,idle-1,control,1,hub-settled,native:Texture2D,11,11264
+shop-dev17-win64,idle-1,control,1,hub-settled,managed:Slot,4,256
+shop-dev17-win64,idle-1,control,2,hub-settled,native:Texture2D,11,11264
+shop-dev17-win64,idle-1,control,2,hub-settled,managed:Slot,4,256
+shop-dev17-win64,idle-1,control,3,hub-settled,native:Texture2D,11,11264
+shop-dev17-win64,idle-1,control,3,hub-settled,managed:Slot,4,256
+shop-dev17-win64,shop-1,exercise,0,hub-settled,native:Texture2D,10,10240
+shop-dev17-win64,shop-1,exercise,0,hub-settled,managed:Slot,4,256
+shop-dev17-win64,shop-1,exercise,1,hub-settled,native:Texture2D,12,12288
+shop-dev17-win64,shop-1,exercise,1,hub-settled,managed:Slot,8,512
+shop-dev17-win64,shop-1,exercise,2,hub-settled,native:Texture2D,14,14336
+shop-dev17-win64,shop-1,exercise,2,hub-settled,managed:Slot,8,512
+shop-dev17-win64,shop-1,exercise,3,hub-settled,native:Texture2D,16,16384
+shop-dev17-win64,shop-1,exercise,3,hub-settled,managed:Slot,8,512
