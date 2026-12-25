@@ -26,6 +26,17 @@ def test_hidden_or_misplaced_scope_does_not_count(skill, replacement):
     assert any("scope" in error.lower() for error in validator.check(skill))
 
 
+def test_last_line_ending_is_not_an_extra_line(skill):
+    path = skill / "SKILL.md"
+    remaining = validator.MAX_LINES - len(path.read_text(encoding="utf-8").splitlines())
+    with path.open("a", encoding="utf-8") as f:
+        f.write("example\n" * remaining)
+    assert not validator.check(skill)
+    with path.open("a", encoding="utf-8") as f:
+        f.write("one too many")
+    assert validator.check(skill)
+
+
 def test_analyzer_requires_example_and_executable_tests(skill):
     (skill / "scripts").mkdir()
     (skill / "scripts" / "inspect_data.py").write_text("print(1)")

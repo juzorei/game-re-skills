@@ -100,7 +100,7 @@ def check(skill_dir: Path) -> list[str]:
             errors.append(f"{skill_dir.name}: helper needs a sample in assets/")
         if not any(p.is_file() for p in (skill_dir / "tests").glob("test_*.py")):
             errors.append(f"{skill_dir.name}: helper needs tests/test_*.py")
-    lines = text.count("\n") + 1
+    lines = len(text.splitlines())
     if lines > MAX_LINES:
         errors.append(f"{skill_dir.name}: SKILL.md is {lines} lines (max {MAX_LINES}); move detail to references/")
     base = skill_dir.resolve()
