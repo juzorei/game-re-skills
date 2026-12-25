@@ -22,6 +22,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 - **“Which bytes changed when I picked up an item?”** Check for a known header with `binary-format-identification`. Compare the action and an idle export with `binary-change-map`. In its [example](skills/binary-change-map/SKILL.md), offset 2 also changes at idle. Treat the remaining three changed bytes as candidates, not proof. Test a proposed layout on another export and record what it actually confirms with `re-evidence-report`.
 - **“The library is in the package. Why did the upgrade break it?”** Check the target architecture with `native-binary-inventory` and the package contents with `native-dependency-analysis`. If the names still match, compare type layouts with `abi-compatibility-diff` or public .NET signatures with `dotnet-api-diff`. A matching name is not a compatibility test.
 - **“Memory rises every time I reload this scene.”** Use comparable checkpoints after warm-up. Choose `unity-memory-retention` for counts and bytes, `unreal-memory-insights` for allocation lifetimes or `godot-resource-lifetime` for weak references and cached resources. Compare against an idle run before attributing growth to a leak.
+- **“The new build loads my save. Did it keep everything?”** Check which reader accepts which schema in `schema-evolution-analysis`, then verify the migrated data with `savegame-migration-validation`. A successful load can still drop an item or leave a reference pointing nowhere.
 
 ## Skills
 
