@@ -67,10 +67,12 @@ def load_layout(path: Path) -> Layout:
 def check_reports(path: Path, layout: Layout) -> dict[str, int | None]:
     """Check length, prefix and required-zero bits without dumping report bytes."""
     count = 0
-    with path.open("rb") as stream:
+    # Preserve universal newlines. Let fromhex reject non-ASCII on its own line,
+    # not during read-ahead while a preceding report is still being checked.
+    with path.open(encoding="ascii", errors="surrogateescape") as stream:
         for count, line in enumerate(stream, 1):
             try:
-                report = bytes.fromhex(line.decode("ascii"))
+                report = bytes.fromhex(line)
             except ValueError as exc:
                 raise ValueError(f"line {count}: invalid ASCII hex pairs") from exc
             if not report:

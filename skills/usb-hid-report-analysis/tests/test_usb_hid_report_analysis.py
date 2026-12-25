@@ -67,6 +67,7 @@ def test_unnumbered_payload_starts_at_byte_zero_and_padding_crosses_bytes(
 @pytest.mark.parametrize(
     ("row", "reason"),
     [
+        (b"05 11\r80 7f\r", "length"),
         (b"05 00 00", "length"),
         (b"05 00 00 00 00", "length"),
         (b"00 00 00 00", "ID"),
