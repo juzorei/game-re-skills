@@ -1,0 +1,5 @@
+frame,mode,bit_order,word_bits,cs_asserted,cs_released,miso_hex
+P,0,MSB,8,yes,yes,00 01 2C
+Q,0,MSB,8,yes,no,00 01
+R,3,MSB,8,yes,yes,00 01 2C
+S,0,MSB,8,yes,yes,FF 00 80

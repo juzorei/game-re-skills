@@ -1,0 +1,5 @@
+frame,start,address7_hex,direction,address_ack,data0_hex,data0_ack,data1_hex,data1_ack,stop
+A,yes,2A,R,ACK,01,ACK,2C,NACK,yes
+B,yes,2A,R,NACK,,,,,yes
+C,yes,2A,R,ACK,00,ACK,80,ACK,yes
+D,yes,2A,R,ACK,00,ACK,80,NACK,yes

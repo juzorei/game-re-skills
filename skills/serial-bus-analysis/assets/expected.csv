@@ -1,0 +1,9 @@
+bus,frame,disposition,count
+i2c,A,valid,300
+i2c,B,address_declined,
+i2c,C,unexpected_final_ack,
+i2c,D,valid,128
+spi,P,valid,300
+spi,Q,incomplete,
+spi,R,mode_mismatch,
+spi,S,valid,128

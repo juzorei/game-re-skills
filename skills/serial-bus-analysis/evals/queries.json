@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В декодированном CSV моего учебного I2C-датчика видны NACK на адресе и после последнего байта. Какие из этих строк содержат корректный отсчёт?",
+    "should_trigger": true
+  },
+  {
+    "query": "My sensor's published SPI read format has a latency byte. Check the saved MISO transactions against the documented mode and select boundaries before comparing the counts.",
+    "should_trigger": true
+  },
+  {
+    "query": "Найди среднюю частоту по номерам нарастающих фронтов в одноканальном CSV логического анализатора.",
+    "should_trigger": false
+  }
+]

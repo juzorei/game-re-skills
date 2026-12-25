@@ -1,0 +1,17 @@
+Lumen-Lab L2 | fictional classroom sensor | published format, revision 1
+
+The saved observation is one unsigned 16-bit light count, most significant
+byte first. There is no scale factor, sign bit or checksum in this exercise.
+A numeric match between two frames does not identify the same measurement.
+
+I2C view: one complete, isolated read per exported row. Seven-bit address 0x2A.
+An acknowledged address is followed by two data octets. The controller
+acknowledges the first data octet, declines a third octet with NACK after
+the second, then the transaction ends with STOP. An unacknowledged address
+has no measurement. No combined transactions appear in this profile.
+
+SPI view: mode 0, active-low select, MSB first, 8 bits per word. One complete
+select interval contains three returned octets. The first is unspecified
+latency data; the next two form the reading. An incomplete interval, a mode
+mismatch or a different octet count cannot establish the value. Only saved
+return data is provided. No outbound bytes are part of this example.

@@ -79,6 +79,7 @@
         "./skills/legacy-format-migration",
         "./skills/usb-hid-report-analysis",
         "./skills/logic-analyzer-traces",
+        "./skills/serial-bus-analysis",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",
