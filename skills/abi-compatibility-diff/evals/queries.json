@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Мы расширили поле публичной структуры, но после strip abidiff показывает ноль. Можно ли по этому отчёту считать старых клиентов совместимыми?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our two Linux SDK builds export the same C names. Use the supplied layout reports to check whether a caller allocating the old record still meets the new ABI.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the public C# method signatures exported for two releases of my managed SDK and list removed overloads.",
+    "should_trigger": false
+  }
+]

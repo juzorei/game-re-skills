@@ -1,0 +1,16 @@
+{
+  "old_build": null,
+  "new_build": null,
+  "target_and_abi": null,
+  "consumer_contract": null,
+  "tool_version_and_options": null,
+  "old_type_evidence": null,
+  "new_type_evidence": null,
+  "filters_and_suppressions": [],
+  "identity_control": null,
+  "type_change_control": null,
+  "exit_status": null,
+  "changes": [],
+  "coverage_limit": null,
+  "next_check": null
+}

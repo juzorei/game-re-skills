@@ -39,6 +39,7 @@ body:
         - clean-room-behavior-spec
         - native-binary-inventory
         - native-dependency-analysis
+        - abi-compatibility-diff
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

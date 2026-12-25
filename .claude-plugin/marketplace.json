@@ -46,6 +46,7 @@
         "./skills/clean-room-behavior-spec",
         "./skills/native-binary-inventory",
         "./skills/native-dependency-analysis",
+        "./skills/abi-compatibility-diff",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

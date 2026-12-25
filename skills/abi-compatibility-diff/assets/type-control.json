@@ -1,0 +1,31 @@
+{
+  "target": "linux-x64",
+  "public_c_declaration": "int tile_read(const struct Tile *tile);",
+  "old": {
+    "exports": ["tile_read"],
+    "size_bytes": 8,
+    "alignment_bytes": 4,
+    "members": [
+      {"name": "id", "type": "uint32_t", "offset_bytes": 0},
+      {"name": "weight", "type": "uint16_t", "offset_bytes": 4},
+      {"name": "flags", "type": "uint16_t", "offset_bytes": 6}
+    ]
+  },
+  "new": {
+    "exports": ["tile_read"],
+    "size_bytes": 12,
+    "alignment_bytes": 4,
+    "members": [
+      {"name": "id", "type": "uint32_t", "offset_bytes": 0},
+      {"name": "weight", "type": "uint32_t", "offset_bytes": 4},
+      {"name": "flags", "type": "uint16_t", "offset_bytes": 8}
+    ]
+  },
+  "synthetic_observations": [
+    {"pair": "old vs old", "coverage": "public types", "status": 0, "changes": []},
+    {"pair": "old vs new", "coverage": "dynamic symbols only", "status": 0, "changes": []},
+    {"pair": "old vs new", "coverage": "public types", "status": 4, "changes": ["tile_read -> Tile: size 64 to 96 bits; flags offset 48 to 64 bits"]},
+    {"pair": "old vs removed-export control", "coverage": "dynamic symbols only", "status": 12, "changes": ["removed tile_read"]},
+    {"pair": "old vs unreadable input", "coverage": "none", "status": 1, "changes": []}
+  ]
+}
