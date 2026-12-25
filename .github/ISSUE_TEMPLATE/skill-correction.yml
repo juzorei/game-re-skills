@@ -27,6 +27,7 @@ body:
         - runtime-snapshot-diff
         - binary-format-identification
         - binary-change-map
+        - binary-bitfield-layout
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

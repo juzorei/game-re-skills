@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В файле карты по смещению 0x20 лежит двухбайтовое слово little-endian. С младшего бита идут 3 бита режима, 4 бита знаковой поправки и 5 бит счётчика. Прочитай их и покажи остаток.",
+    "should_trigger": true
+  },
+  {
+    "query": "The exporter calls the top bit of a 32-bit big-endian word bit 0. At offset 12, read bits 5 through 13 as an unsigned number and check whether the gaps around it are zero.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have three binary tables with no layout notes. Can you infer the row stride and locate the start of each record from repeating values?",
+    "should_trigger": false
+  }
+]
