@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В двух JSON-снимках одной сессии сравни поля объектов по ID и доступные счётчики памяти.",
+    "should_trigger": true
+  },
+  {
+    "query": "Did this tracked crate disappear or just change fields between these two exported checkpoints?",
+    "should_trigger": true
+  },
+  {
+    "query": "How do I add a sampling component to my own Unity scene?",
+    "should_trigger": false
+  }
+]
