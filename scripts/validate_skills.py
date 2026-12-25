@@ -1,9 +1,11 @@
-"""Check every skills/<name>/SKILL.md: frontmatter, scope section, size and local links."""
+"""Check skill content and keep installation, documentation and issue forms in sync."""
 
 from __future__ import annotations
 
+import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 import yaml
@@ -14,6 +16,16 @@ LINK_RE = re.compile(r"\]\(((?:references|templates|assets|scripts)/[^)#\s]+)")
 SCOPE_LINE = "Don't help bypass or hide from anti-cheat"
 MAX_LINES = 300
 MAX_DESCRIPTION = 1024
+MARKETPLACE = ".claude-plugin/marketplace.json"
+CORRECTION_FORM = ".github/ISSUE_TEMPLATE/skill-correction.yml"
+ROW_RE = re.compile(r"^ {0,3}\|[ \t]*\[([^\]\n]+)\]\(skills/([^)\n]+)\)[ \t]*\|", re.MULTILINE)
+# A closing fence must use the same character and be at least as long as its opener.
+HIDDEN_RE = re.compile(
+    r"<!--.*?(?:-->|\Z)"
+    r"|^ {0,3}(?P<fence>(?P<mark>`|~)(?P=mark){2,})[^\n]*\n"
+    r".*?(?:^ {0,3}(?P=fence)(?P=mark)*[ \t]*$|\Z)",
+    re.MULTILINE | re.DOTALL,
+)
 
 
 def frontmatter(text: str) -> dict | None:
@@ -42,13 +54,13 @@ def check(skill_dir: Path) -> list[str]:
         return [f"{skill_dir.name}: {exc}"]
     if meta is None:
         return [f"{skill_dir.name}: SKILL.md has no '---' frontmatter block"]
-    name, description = str(meta.get("name", "")), str(meta.get("description", ""))
+    name, description = meta.get("name"), meta.get("description")
     if name != skill_dir.name:
         errors.append(f"{skill_dir.name}: name {name!r} doesn't match the directory")
-    if not NAME_RE.match(name) or len(name) > 64:
+    elif not NAME_RE.fullmatch(name) or len(name) > 64:
         errors.append(f"{skill_dir.name}: name must be kebab-case, at most 64 chars")
-    if not description:
-        errors.append(f"{skill_dir.name}: description is empty")
+    if not isinstance(description, str) or not description.strip():
+        errors.append(f"{skill_dir.name}: description must be a nonempty string")
     elif len(description) > MAX_DESCRIPTION:
         errors.append(f"{skill_dir.name}: description is {len(description)} chars (max {MAX_DESCRIPTION})")
     if SCOPE_LINE not in text:
@@ -63,12 +75,54 @@ def check(skill_dir: Path) -> list[str]:
     return errors
 
 
+def catalog_entries(source: str) -> list[str]:
+    text = (ROOT / source).read_text(encoding="utf-8")
+    if source == MARKETPLACE:
+        plugins = json.loads(text)["plugins"]
+        plugin, = [p for p in plugins if p["name"] == "game-re-skills"]
+        entries = plugin["skills"]
+    elif source == CORRECTION_FORM:
+        fields = yaml.safe_load(text)["body"]
+        field, = [f for f in fields if isinstance(f, dict) and f.get("id") == "skill"]
+        entries = field["attributes"]["options"]
+    else:
+        # Count only the first cell of catalog rows, not links in examples or prose.
+        rows = ROW_RE.findall(HIDDEN_RE.sub("", text))
+        for label, target in rows:
+            if label != target:
+                raise ValueError(f"{label!r} links to skills/{target}")
+        return [target for _, target in rows]
+    if not isinstance(entries, list) or not all(isinstance(e, str) for e in entries):
+        raise ValueError("expected a list of skill names or paths")
+    return entries
+
+
+def check_catalogs(names: set[str]) -> list[str]:
+    errors = []
+    for source in (MARKETPLACE, CORRECTION_FORM, "README.md", "README.ru.md"):
+        expected = {f"./skills/{name}" for name in names} if source == MARKETPLACE else names
+        try:
+            counts = Counter(catalog_entries(source))
+        except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
+            errors.append(f"{source}: invalid catalog: {exc}")
+            continue
+        for name in sorted(expected - counts.keys()):
+            errors.append(f"{source}: missing {name}")
+        for name, count in counts.items():
+            if name not in expected:
+                errors.append(f"{source}: unknown skill {name}")
+            if count > 1:
+                errors.append(f"{source}: duplicate {name} ({count} entries)")
+    return errors
+
+
 def main() -> int:
     skill_dirs = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
     if not skill_dirs:
         print("no skills found")
         return 1
     errors = [e for d in skill_dirs for e in check(d)]
+    errors.extend(check_catalogs({d.name for d in skill_dirs}))
     for error in errors:
         print(f"error: {error}")
     print(f"{len(skill_dirs)} skills checked, {len(errors)} problems")
