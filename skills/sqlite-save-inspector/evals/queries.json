@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Игра штатно выгрузила локальную копию slot.db без сопутствующих файлов. Какие в ней таблицы и есть ли ошибки целостности? Данные персонажа не выводи.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our offline SQLite save backup passes integrity_check. Can you check for violations of declared foreign keys without dumping the records?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни два JSON-экспорта одного сохранения и покажи, какие поля изменились после покупки предмета.",
+    "should_trigger": false
+  }
+]

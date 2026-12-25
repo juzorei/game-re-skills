@@ -30,6 +30,7 @@ body:
         - binary-bitfield-layout
         - kaitai-schema-contract
         - binary-roundtrip-validation
+        - sqlite-save-inspector
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**29 agent skills for offline game reverse engineering and modding.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**30 agent skills for offline game reverse engineering and modding.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -76,6 +76,12 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | [binary-bitfield-layout](skills/binary-bitfield-layout) | Read packed integer fields in a known byte span and check byte order, bit numbering and possible padding against hand-worked examples. |
 | [kaitai-schema-contract](skills/kaitai-schema-contract) | Express variable-length records in a bounded Kaitai Struct schema and check it against valid and malformed exports. |
 | [binary-roundtrip-validation](skills/binary-roundtrip-validation) | Check a binary export after reserialization for semantic drift, byte differences and loss of opaque data. |
+
+### Structured data and relationships
+
+| Skill | Use it when |
+|---|---|
+| [sqlite-save-inspector](skills/sqlite-save-inspector) | List tables in an offline SQLite save and check structural integrity separately from declared foreign keys. |
 
 ### Memory and patch recovery
 
