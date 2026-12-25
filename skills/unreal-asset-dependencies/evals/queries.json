@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Карта открывается в редакторе UE, но в пакете нет материала. Где оборвалась цепочка cook и staging?",
+    "should_trigger": true
+  },
+  {
+    "query": "Use our exported package graph and staging manifest to trace why a soft reference is unavailable in the build.",
+    "should_trigger": true
+  },
+  {
+    "query": "Which allocations were still alive on the second return to this map?",
+    "should_trigger": false
+  }
+]

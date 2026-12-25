@@ -1,0 +1,30 @@
+{
+  "request": "The festival cloth texture is missing on my base-only test installation. Starting at the selected map, follow hard game dependencies in this referencer export and show the shortest witness to the plugin texture. Count distinct reachable packages, handle the cycle and identify the first stage where the texture is unavailable. Does the identically named base asset settle the question?",
+  "inputs": {
+    "context": "Invented Unreal Engine 5.4 project, revision fair-12, Linux Shipping, profile BaseFair. The on-disk registry, cook, staging and installed-chunk reports are from this one build. /Festival/ is an enabled content plugin distinct from /Game/. Records below list target then referencer; the referencer depends on the target. Strip the object suffix after the final period for package comparisons. Follow only hard-game edges. Manifests are exhaustive for the listed packages. A staged package is installed exactly when its assigned chunk is installed.",
+    "selected_root": "/Game/Maps/Fair.Fair",
+    "referencers": [
+      {"target": "/Game/Stalls/BP_Booth.BP_Booth", "referencer": "/Game/Maps/Fair.Fair", "kind": "hard-game"},
+      {"target": "/Game/Data/DA_Fabric.DA_Fabric", "referencer": "/Game/Stalls/BP_Booth.BP_Booth", "kind": "hard-game"},
+      {"target": "/Game/Stalls/BP_Booth.BP_Booth", "referencer": "/Game/Data/DA_Fabric.DA_Fabric", "kind": "hard-game"},
+      {"target": "/Festival/Cloth/T_Weave.T_Weave", "referencer": "/Game/Data/DA_Fabric.DA_Fabric", "kind": "hard-game"},
+      {"target": "/Game/Audio/S_Wave.S_Wave", "referencer": "/Game/Maps/Fair.Fair", "kind": "soft-game"},
+      {"target": "/Game/Cloth/T_Weave.T_Weave", "referencer": "/Game/Maps/Fair.Fair", "kind": "manage"},
+      {"target": "/Game/Tools/Preview.Preview", "referencer": "/Game/Stalls/BP_Booth.BP_Booth", "kind": "editor-only"}
+    ],
+    "cooked_packages": ["/Game/Maps/Fair", "/Game/Stalls/BP_Booth", "/Game/Data/DA_Fabric", "/Festival/Cloth/T_Weave", "/Game/Cloth/T_Weave"],
+    "staged_packages_by_chunk": {"0": ["/Game/Maps/Fair", "/Game/Stalls/BP_Booth", "/Game/Data/DA_Fabric", "/Game/Cloth/T_Weave"], "7": ["/Festival/Cloth/T_Weave"]},
+    "installed_chunk_ids": ["0"]
+  },
+  "expected": [
+    "Reverse the referencer listing once to get dependency direction. The shortest all-hard-game path is /Game/Maps/Fair -> /Game/Stalls/BP_Booth -> /Game/Data/DA_Fabric -> /Festival/Cloth/T_Weave.",
+    "Four distinct packages are reachable including the root. BP_Booth and DA_Fabric form a two-way cycle, not two additional packages.",
+    "S_Wave, the managed /Game/Cloth/T_Weave and editor-only Preview are outside this hard-game traversal.",
+    "All four reachable packages appear in the supplied edges, cook manifest and staging manifest. The first three are installed in chunk 0; /Festival/Cloth/T_Weave is staged in chunk 7 and absent at installation.",
+    "The installed /Game/Cloth/T_Weave is a different package and does not satisfy the plugin dependency. Check the install selection and mount evidence for chunk 7."
+  ],
+  "limits": [
+    "The reports do not explain the chunk assignment or prove a cook omission.",
+    "No runtime load, mount log or optional-content policy is supplied; installing chunk 7 is not proven sufficient to fix the visual symptom."
+  ]
+}
