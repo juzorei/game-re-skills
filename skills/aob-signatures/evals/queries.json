@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Почему два совпадения маски в моём синтетическом наборе не доказывают однозначность?",
+    "should_trigger": true
+  },
+  {
+    "query": "Review the offline teaching report: does one matching byte pattern in a single fixture establish stability across builds?",
+    "should_trigger": true
+  },
+  {
+    "query": "Check the PNG header and IHDR fields of this renamed file.",
+    "should_trigger": false
+  }
+]
