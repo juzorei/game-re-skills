@@ -1,0 +1,14 @@
+[
+  {
+    "query": "После выгрузки уровня в моей игре на UE5 в теге UI остаются аллокации. Есть выгрузка Memory Insights со временем выделения и освобождения, метки возврата и контрольный прогон. Какие блоки ещё живы?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Unreal trace export shows 6 KiB of new live allocations at the final hub bookmark but net growth is smaller. Reconcile the two numbers by allocation site using the exported lifetimes.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни два JSON-снимка нашего UE5 Actor из Development-сборки: как изменились world_z, hidden и UsedPhysical?",
+    "should_trigger": false
+  }
+]

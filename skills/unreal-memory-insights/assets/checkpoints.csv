@@ -1,0 +1,9 @@
+session,series,cycle,checkpoint,at_us
+idle-17,control,0,hub-settled,1000000
+idle-17,control,1,hub-settled,2000000
+idle-17,control,2,hub-settled,3000000
+idle-17,control,3,hub-settled,4000000
+shop-17,exercise,0,hub-settled,1000000
+shop-17,exercise,1,hub-settled,2000000
+shop-17,exercise,2,hub-settled,3000000
+shop-17,exercise,3,hub-settled,4000000

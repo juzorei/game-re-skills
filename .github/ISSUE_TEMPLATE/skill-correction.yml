@@ -51,6 +51,7 @@ body:
         - dotnet-api-diff
         - unity-memory-retention
         - unity-addressables-analysis
+        - unreal-memory-insights
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

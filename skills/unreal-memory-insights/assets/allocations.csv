@@ -1,0 +1,11 @@
+session,lifetime,alloc_us,free_us,size_bytes,tag,callsite
+idle-17,world,100000,open,8192,World,Hub::Start
+idle-17,rows-0,500000,open,1024,UI,Inventory::BuildRows
+idle-17,rows-1,1500000,open,1024,UI,Inventory::BuildRows
+idle-17,scratch,1600000,2000000,16384,UI,Inventory::BuildRows
+shop-17,world,100000,open,8192,World,Hub::Start
+shop-17,rows-0,500000,3000000,1024,UI,Inventory::BuildRows
+shop-17,rows-1,1300000,open,2048,UI,Inventory::BuildRows
+shop-17,rows-2,2600000,open,2048,UI,Inventory::BuildRows
+shop-17,rows-3,4000000,open,2048,UI,Inventory::BuildRows
+shop-17,scratch,1200000,1900000,32768,UI,Inventory::BuildRows
