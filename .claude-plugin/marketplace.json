@@ -57,6 +57,7 @@
         "./skills/dotnet-assembly-analysis",
         "./skills/dotnet-api-diff",
         "./skills/unity-memory-retention",
+        "./skills/unity-addressables-analysis",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

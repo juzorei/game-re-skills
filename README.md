@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**49 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**50 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -123,6 +123,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | Skill | Use it when |
 |---|---|
 | [unity-memory-retention](skills/unity-memory-retention) | Compare live Unity object counts and bytes across repeated post-warm-up returns and an idle control to distinguish continued growth from a plateau. |
+| [unity-addressables-analysis](skills/unity-addressables-analysis) | Find implicit dependencies packed into multiple Unity Addressables bundles and verify their serialized sizes against a single build export. |
 
 ### Memory and patch recovery
 

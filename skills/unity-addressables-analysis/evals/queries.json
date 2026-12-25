@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В Build Layout моей сборки Unity одна иконка встречается у нескольких владельцев. По выгрузке проверь, в каких бандлах она реально упакована как неявная зависимость.",
+    "should_trigger": true
+  },
+  {
+    "query": "Addressables Analyze flags a shared material in our content build. Can you check the exported GUID placements and explain what to remeasure before moving it to a shared group?",
+    "should_trigger": true
+  },
+  {
+    "query": "После Release у меня в Unity остаются живые текстуры. Сравни контрольную серию и шесть возвратов по числу объектов в экспортах Memory Profiler.",
+    "should_trigger": false
+  }
+]

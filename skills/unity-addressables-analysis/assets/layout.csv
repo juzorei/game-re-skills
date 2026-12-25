@@ -1,0 +1,7 @@
+build,bundle,guid,asset_path,inclusion,serialized_bytes
+client-17-win64,shop_ui.bundle,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,Assets/UI/Badge.png,implicit,4096
+client-17-win64,inventory_ui.bundle,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,Assets/UI/Badge.png,implicit,4352
+client-17-win64,shop_ui.bundle,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb,Assets/UI/Shop.prefab,explicit,2048
+client-17-win64,inventory_ui.bundle,cccccccccccccccccccccccccccccccc,Assets/UI/Inventory.prefab,explicit,3072
+client-17-win64,inventory_ui.bundle,dddddddddddddddddddddddddddddddd,Assets/Icons/Badge.png,implicit,512
+client-17-win64,shared.bundle,eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee,Assets/UI/Theme.mat,explicit,1024
