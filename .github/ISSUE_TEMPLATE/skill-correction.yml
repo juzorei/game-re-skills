@@ -21,6 +21,7 @@ body:
         - replay-desync
         - frame-time-regression
         - coordinate-system-calibration
+        - runtime-snapshot-diff
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

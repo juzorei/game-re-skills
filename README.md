@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**20 agent skills for offline game reverse engineering and modding.** Compare saves and replays, follow broken asset references, diagnose mod conflicts, or check what changed between builds. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**21 agent skills for offline game reverse engineering and modding.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -56,6 +56,14 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | [frame-time-regression](skills/frame-time-regression) | Compare median, p95, p99 and over-budget frames across two comparable CSV captures. |
 | [coordinate-system-calibration](skills/coordinate-system-calibration) | Fit a world-to-map transform and measure error on landmarks not used in the fit. |
 
+### Runtime state and memory
+
+| Skill | Use it when |
+|---|---|
+| [runtime-snapshot-diff](skills/runtime-snapshot-diff) | Compare two JSON checkpoints from one run by stable object ID, field and byte counter. |
+
+**Did the object disappear, or did the allocator keep its pool?** Use the matching engine template in your own development build, then compare two checkpoints with `runtime-snapshot-diff`. The templates accept references your project already owns. A missing counter is not zero, and a process-wide increase is not the size of an object.
+
 ### Memory and patch recovery
 
 | Skill | Use it when |
@@ -69,13 +77,16 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 
 ## Try it without a game
 
-Four skills include read-only Python 3.11+ helpers, small synthetic inputs and tests. No packages or game installation required. From a checkout of this repository:
+Five skills include read-only Python 3.11+ helpers, small synthetic inputs and tests. No packages or game installation required. From a checkout or a [skills release ZIP](https://github.com/juzorei/game-re-skills/releases), try the replay and runtime examples:
 
 ```bash
 python -I skills/replay-desync/scripts/replay_desync.py skills/replay-desync/assets/left.csv skills/replay-desync/assets/right.csv
+python -I skills/runtime-snapshot-diff/scripts/runtime_snapshot_diff.py skills/runtime-snapshot-diff/assets/before.json skills/runtime-snapshot-diff/assets/after.json
 ```
 
 Both traces agree at tick **40**. The first observed difference is **42** (`A2` vs `B2`). The right trace is missing tick **41**, so the report says `earlier_gap: true`. It cannot tell you whether the simulations first diverged at 41 or 42.
+
+In the snapshot pair, `crate-1.world_y` changes from `1.5` to `2.5` and `allocated` rises by 4,096 bytes. There is no delta for `reserved`: the second reading is unavailable. The report does not attribute the allocation to the crate.
 
 Try the other examples: [one coin vs an idle save](skills/savegame-diff/SKILL.md), [overlapping mod files](skills/mod-file-conflicts/SKILL.md), [frame-time comparison](skills/frame-time-regression/SKILL.md). Each command prints JSON on success (exit `0`, even if differences exist) or a diagnostic on stderr for invalid input (exit `2`).
 

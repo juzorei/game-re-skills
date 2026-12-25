@@ -1,0 +1,10 @@
+{
+  "engine": "unity",
+  "session": "lab-1",
+  "sample": 2,
+  "memory_bytes": {"allocated": 1052672, "reserved": null},
+  "objects": [
+    {"id": "spark-1", "fields": {"active": true}},
+    {"id": "crate-1", "fields": {"active": true, "world_y": 2.5}}
+  ]
+}
