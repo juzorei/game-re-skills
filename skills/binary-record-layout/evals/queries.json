@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Из четырёх записей известны ID и цена. Как проверить шаг строк и предсказать пятую?",
+    "should_trigger": true
+  },
+  {
+    "query": "Does this plain export store rows consecutively, or could the columns live in separate arrays?",
+    "should_trigger": true
+  },
+  {
+    "query": "Draw the gaps between these already labeled file sections.",
+    "should_trigger": false
+  }
+]

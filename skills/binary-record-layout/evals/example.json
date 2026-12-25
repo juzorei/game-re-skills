@@ -1,0 +1,25 @@
+{
+  "request": "My offline waypoint editor reorders stations on save. Infer the fixed row layout from exports A through C, identify the changed station by its key and give the exact byte ranges on both sides. Predict the fields in D and decide whether the damaged copy is safe to decode. Use zero-based, half-open file offsets.",
+  "inputs": {
+    "format_notes": "Synthetic WP revision 2. Each complete hex string is a file. The first five bytes are WP, revision, then a big-endian two-byte row count. The final three bytes FA CE 00 are outside the table. Rows contain a contiguous 32-bit unsigned station code and a contiguous 16-bit unsigned dwell time in seconds. Their offsets and byte order are not documented. There is no gap between rows.",
+    "A_hex": "57 50 02 00 01  01 02 03 04 a5 01 2c 9e  fa ce 00",
+    "B_hex": "57 50 02 00 03  01 02 03 04 a5 01 2c 9e  02 00 00 11 5d 00 09 40  00 01 02 03 77 04 00 20  fa ce 00",
+    "B_editor_rows": [{"code": 16909060, "dwell_s": 300}, {"code": 33554449, "dwell_s": 9}, {"code": 66051, "dwell_s": 1024}],
+    "C_hex": "57 50 02 00 03  02 00 00 11 5d 00 09 40  00 01 02 03 77 04 00 20  01 02 03 04 a5 02 01 9e  fa ce 00",
+    "edit_history": "B adds two stations to A. C changes one dwell time in B to 513 seconds and changes the display order. No station was added or removed in C.",
+    "D_held_out_hex": "57 50 02 00 01  10 00 01 02 b0 03 05 7f  fa ce 00",
+    "damaged_D_hex": "57 50 02 00 01  10 00 01 02 b0 03 05  fa ce 00"
+  },
+  "expected": [
+    "A has 16 bytes and one row; B has 32 bytes and three rows. The stride is (32 - 16) / (3 - 1) = 8 bytes, with 8 bytes of non-table overhead.",
+    "The row area is [5,13) in A and D and [5,29) in B and C. Zero-based row i starts at 5 + 8*i.",
+    "The code occupies row bytes [0,4) as unsigned big-endian and dwell occupies [5,7) as unsigned big-endian. Bytes at +4 and +7 remain opaque.",
+    "Code 16909060 moves from the first row of B to the third row of C. Its dwell bytes change from 01 2c at [10,12) to 02 01 at [26,28), or 300 to 513 seconds. The other two keyed records are unchanged.",
+    "D predicts code 268435714 and dwell 773 seconds, with opaque bytes b0 and 7f in that order.",
+    "Damaged D leaves [5,12), only seven row bytes for one declared row. Reject it without consuming the first footer byte."
+  ],
+  "limits": [
+    "No supplied edit establishes a meaning for either opaque byte or shows that it is padding.",
+    "The inferred field positions apply to these WP revision 2 exports, not necessarily to other revisions or native object layouts."
+  ]
+}
