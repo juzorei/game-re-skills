@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 Fields = dict[str, str | bool | int | float | None]
@@ -36,11 +37,19 @@ def unique_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
 
 
 def finite(token: str) -> float:
-    """Reject nonstandard constants and numbers that overflow a float."""
+    """Require finite floats whose decimal spelling preserves the input value."""
     number = float(token)
     if not math.isfinite(number):
         raise SnapshotError(f"non-finite JSON number {token!r}")
-    return number
+    try:
+        if Decimal(token) == Decimal(str(number)):
+            return number
+    except InvalidOperation:
+        # An extreme negative exponent can exceed Decimal's own range.
+        pass
+    raise SnapshotError(
+        f"precision loss for JSON number {token!r}; export an exact integer or a string"
+    )
 
 
 def validate(doc: object) -> Snapshot:

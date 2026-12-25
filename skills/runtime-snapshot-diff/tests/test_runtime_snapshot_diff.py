@@ -196,6 +196,45 @@ def test_validate_first_snapshot_even_when_ordered(
     )
 
 
+@pytest.mark.parametrize(
+    ("side", "token"),
+    [
+        ("after", "9007199254740993.0"),
+        ("before", "0.10000000000000001"),
+        ("after", "1e-400"),
+        ("after", "1e-9999999999999999999999999"),
+    ],
+)
+def test_reject_precision_loss_in_exported_field(
+    tmp_path: Path, side: str, token: str
+) -> None:
+    for sample, name in enumerate(("before", "after")):
+        doc = snapshot(sample, objects=[{"id": "a", "fields": {"n": "TOKEN"}}])
+        value = token if name == side else "9007199254740992.0"
+        data = json.dumps(doc).replace('"TOKEN"', value)
+        (tmp_path / f"{name}.json").write_bytes(data.encode())
+    result = run(tmp_path, tmp_path / "before.json", tmp_path / "after.json")
+    assert result.returncode == 2 and not result.stdout
+    assert f"{side}.json" in result.stderr and "Traceback" not in result.stderr
+    assert all(s in result.stderr for s in ("precision", "exact integer", "string"))
+
+
+def test_safe_fraction_and_exact_integer_changes_survive(tmp_path: Path) -> None:
+    old = {"n": 9007199254740992, "x": 0.1}
+    new = {"n": 9007199254740993, "x": 0.2}
+    report = compare(
+        tmp_path,
+        snapshot(0, objects=[{"id": "a", "fields": old}]),
+        snapshot(1, objects=[{"id": "a", "fields": new}]),
+    )
+    assert report["field_changes"] == {
+        "a": {
+            "n": {"before": 9007199254740992, "after": 9007199254740993},
+            "x": {"before": 0.1, "after": 0.2},
+        }
+    }
+
+
 def test_bundled_example(tmp_path: Path) -> None:
     assets = ROOT / "assets"
     result = run(tmp_path, assets / "before.json", assets / "after.json")

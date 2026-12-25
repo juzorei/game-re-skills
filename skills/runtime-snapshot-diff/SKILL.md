@@ -22,6 +22,7 @@ Request `before.json` and `after.json`, each containing one UTF-8 JSON object. R
 - Treat `memory_bytes` as a map of named counters to nonnegative integer bytes or `null` (unavailable). Check that the exporter used the same counter definitions in both samples. Do not sum potentially overlapping categories.
 - Accept any number of `objects`, including zero. Require a unique, nonblank string `id` and a `fields` object of flat JSON scalars per entry. Confirm IDs are stable and not reused within the session. Check that the same object filters and field units apply; matching names alone cannot verify this.
 - Reject duplicate keys and non-finite numbers. Do not repair data by guessing values or renumbering IDs.
+- Check precision errors at export time. For each decimal or exponent token, the CLI compares its decimal value with the decimal value printed by Python's float conversion. `0.1` is accepted, but `9007199254740992.0` → `9007199254740993.0` would collapse to one float, so the second input triggers exit `2` instead of an empty diff. Ask for another export from the original data: use exact integers such as `9007199254740993`, or strings for exact decimal **fields**. Keep `sample` and measured byte counters as integers. This check cannot recover digits already rounded by the exporter.
 
 ## 2. Run the read-only comparison
 
