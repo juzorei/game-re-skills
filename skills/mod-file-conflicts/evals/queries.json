@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Один мод кладёт файл ui/map, другой — ui/map/tile. Найди такие пересечения в манифестах.",
+    "should_trigger": true
+  },
+  {
+    "query": "Which files would collide on a case-insensitive mod mount, and do we know the winner?",
+    "should_trigger": true
+  },
+  {
+    "query": "Find a dependency cycle in this list of required mods.",
+    "should_trigger": false
+  }
+]
