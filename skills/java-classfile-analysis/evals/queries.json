@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Наш плагин по-разному считает номер полосы на Java 16 и 17. По манифесту, списку записей JAR и трём листингам javap определи, какой Bucket.class выбирается и что получится для −1.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have the javap output from our old caller and the Java 21 deployment JAR. Does the selected class still expose the static descriptor the caller invokes?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Gradle build selects two versions of the same logging dependency. Can you explain the conflict from this dependency tree and lockfile?",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,42 @@
+Synthetic javap -v -s -c excerpts for lane-api/7.0.0+31, compacted.
+All three classes are public final team.lane.Bucket, extending java.lang.Object.
+Public methods shown in full; a private constructor is omitted.
+
+Classfile jar:file:///ci/lane-api-7.jar!/team/lane/Bucket.class
+  minor version: 0
+  major version: 52
+  public static int bucket(int);
+    descriptor: (I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: iload_0
+         1: iconst_4
+         2: irem
+         3: ireturn
+
+Classfile jar:file:///ci/lane-api-7.jar!/META-INF/versions/11/team/lane/Bucket.class
+  minor version: 0
+  major version: 55
+  public static int bucket(int);
+    descriptor: (I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: iload_0
+         1: iconst_4
+         2: irem
+         3: ireturn
+
+Classfile jar:file:///ci/lane-api-7.jar!/META-INF/versions/17/team/lane/Bucket.class
+  minor version: 0
+  major version: 61
+  public static int bucket(int);
+    descriptor: (I)I
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: iload_0
+         1: iconst_3
+         2: iand
+         3: ireturn

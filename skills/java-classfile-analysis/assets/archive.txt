@@ -1,0 +1,14 @@
+Synthetic CI inventory: lane-api-7.jar (artifact lane-api/7.0.0+31)
+Manifest main section:
+Manifest-Version: 1.0
+Multi-Release: true
+
+Selected file listing (all Bucket entries, plus a different class):
+  team/lane/Bucket.class
+  META-INF/versions/11/team/lane/Bucket.class
+  META-INF/versions/17/team/lane/Bucket.class
+  META-INF/versions/21/team/lane/Palette.class
+
+Deployment record: ordinary application class path, default multi-release
+lookup, no earlier copy of team.lane.Bucket, no custom class loader or override.
+Lanes to predict: Java 8, 11, 16, 17 and 21. Focus: bucket(-1) and bucket(5).

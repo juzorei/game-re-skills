@@ -57,6 +57,7 @@ body:
         - shader-interface-analysis
         - mesh-format-analysis
         - gltf-animation-analysis
+        - java-classfile-analysis
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
