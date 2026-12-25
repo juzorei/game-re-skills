@@ -33,6 +33,7 @@ body:
         - sqlite-save-inspector
         - protobuf-wire-analysis
         - data-relationship-mapping
+        - re-experiment-design
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

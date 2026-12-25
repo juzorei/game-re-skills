@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В моей одиночной головоломке маяк загорается после трёх нажатий примерно на четвёртом тике. Как проверить, важны время, число нажатий или оба условия?",
+    "should_trigger": true
+  },
+  {
+    "query": "The workshop export changes after I toggle a recipe, but the clock also advances. Design a small set of reset runs with a no-action control and predictions that distinguish the two causes.",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня уже есть два файла с тиками и хешами состояний. Сравни их и назови первое наблюдаемое расхождение без новых прогонов.",
+    "should_trigger": false
+  }
+]

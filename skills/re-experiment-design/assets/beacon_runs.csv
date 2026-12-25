@@ -1,0 +1,16 @@
+run,block,role,fixture,inputs,lit_after_each_tick
+r01,1,negative,dark_reference,W,0
+r02,1,positive,lit_reference,W,1
+r03,1,baseline,reset,WWWW,0000
+r04,1,test,reset,PPWW,0000
+r05,1,test,reset,PPPW,0001
+r06,1,test,reset,PPWP,0001
+r07,2,positive,lit_reference,W,1
+r08,2,negative,dark_reference,W,0
+r09,2,test,reset,PPWP,0001
+r10,2,test,reset,PPPW,0001
+r11,2,test,reset,PPWW,0000
+r12,2,baseline,reset,WWWW,0000
+r13,3,negative,dark_reference,W,0
+r14,3,positive,lit_reference,W,1
+r15,3,holdout,reset,WWWPPP,000001
