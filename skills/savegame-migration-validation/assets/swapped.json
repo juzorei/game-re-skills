@@ -1,0 +1,10 @@
+{
+  "profile": "demo-slot",
+  "version": 2,
+  "items": [
+    {"id": "stack-C", "kind": "rope", "quantity": 1},
+    {"id": "stack-B", "kind": "potion", "quantity": 2},
+    {"id": "stack-A", "kind": "potion", "quantity": 5}
+  ],
+  "slots": {"backup": "stack-C", "quick": "stack-B", "spare": null}
+}

@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**63 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**64 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -153,6 +153,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 |---|---|
 | [serialization-format-analysis](skills/serialization-format-analysis) | Distinguish JSON, CBOR, MessagePack and fixed-field encodings using known values, byte boundaries and independent unit checks. |
 | [schema-evolution-analysis](skills/schema-evolution-analysis) | Check schema compatibility in both writer-to-reader directions with counterexamples for unknown fields, ranges, enum changes and units. |
+| [savegame-migration-validation](skills/savegame-migration-validation) | Audit a migrated inventory export against its ID map, slot references, per-stack quantities and totals by item kind. |
 
 ### Memory and patch recovery
 

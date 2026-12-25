@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В моём сохранении после обновления поменялись все ID стопок. Есть два JSON-экспорта и таблица соответствий. Проверь, сохранились ли количества и ссылки панели быстрого доступа.",
+    "should_trigger": true
+  },
+  {
+    "query": "The new save has the right potion total and every slot resolves, yet the selected stack seems wrong. Verify the upgrade against my independent old-to-new item map and flag any missing keys.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни два JSON-сохранения одной версии до и после покупки, отсеяв изменения таймера по третьему сохранению без действия.",
+    "should_trigger": false
+  }
+]

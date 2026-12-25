@@ -1,0 +1,6 @@
+{
+  "profile": "demo-slot",
+  "from_version": 1,
+  "to_version": 2,
+  "keys": {"01": "stack-A", "1": "stack-B", "kit": "stack-C"}
+}

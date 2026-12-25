@@ -64,6 +64,7 @@ body:
         - wasm-module-analysis
         - serialization-format-analysis
         - schema-evolution-analysis
+        - savegame-migration-validation
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

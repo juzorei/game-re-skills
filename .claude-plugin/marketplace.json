@@ -71,6 +71,7 @@
         "./skills/wasm-module-analysis",
         "./skills/serialization-format-analysis",
         "./skills/schema-evolution-analysis",
+        "./skills/savegame-migration-validation",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",
