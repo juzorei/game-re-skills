@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В двух реплеях пропущены разные тики. Найди первое наблюдаемое расхождение и следующие совпадения.",
+    "should_trigger": true
+  },
+  {
+    "query": "Do these sparse simulation traces show one mismatch or a run of mismatched shared ticks?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the p95 and worst frame times of two captures.",
+    "should_trigger": false
+  }
+]
