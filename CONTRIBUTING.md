@@ -68,6 +68,16 @@ read = "4:u32"     # optional: read a field offset embedded in the instruction
 
 - `chain` is Windows-only and read-only. It walks `[[module+base]+o1]+o2...` the way Cheat Engine does and prints every hop.
 
+## Release tags
+
+Use `skills-vX.Y.Z` for catalog-only releases. Match the marketplace version, run the checks below, then build the archive from the verified commit (replace `HEAD` if needed):
+
+```bash
+git archive --format=zip -o game-re-skills-X.Y.Z.zip HEAD skills .claude-plugin/marketplace.json LICENSE SCOPE.md
+```
+
+Attach that ZIP to the GitHub release. Its `skills/` directory is ready for manual installation. The standard GitHub source archives include the entire repository. Only release tags beginning with `v` trigger the `sigtool` wheel and automatic PyPI publication; keep those for CLI releases. The manual PyPI dispatch is independent.
+
 ## Before opening a PR
 
 ```bash

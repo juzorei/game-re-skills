@@ -9,6 +9,7 @@ permissions:
 
 jobs:
   wheels:
+    if: startsWith(github.event.release.tag_name, 'v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
