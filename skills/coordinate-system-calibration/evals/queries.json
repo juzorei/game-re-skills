@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Сверь координаты трёх маяков в мире и на миникарте, а четвёртый оставь для проверки.",
+    "should_trigger": true
+  },
+  {
+    "query": "Fit a world-to-map transform from landmarks and tell me whether a flipped axis explains the residual error.",
+    "should_trigger": true
+  },
+  {
+    "query": "Check a temperature sensor's offset against an independent reference thermometer.",
+    "should_trigger": false
+  }
+]

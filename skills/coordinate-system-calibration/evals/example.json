@@ -1,0 +1,38 @@
+{
+  "request": "My exported observatory plan looks reflected. Fit the world-to-image transform using only the marked calibration IDs, test the elevation control separately and score all held-out markers without refitting. Give the determinant, scale, per-marker predictions and signed errors, maximum and RMS error, pass or fail at the stated tolerance, and an inverse check on the unrounded Dome prediction.",
+  "inputs": {
+    "frames": "Synthetic observatory revision O6, same floor and zoom. World coordinates are (x,y,z) in metres; z is elevation. The orthographic plan uses the horizontal (x,y) plane. Image coordinates (u,v) are pixel centers from top left, u right and v down, with 0 <= u < 640 and 0 <= v < 480. Assume a single uniform-scale planar rotation or reflection plus translation, no perspective. Pair rows by ID, not by position.",
+    "scoring": "Use only fit rows to solve. For check rows only, residual = observed minus predicted in pixels. Euclidean error <= 3 px passes. Report the maximum and sqrt(mean(squared Euclidean error)) over the check rows. The elevation control is not a fit or scoring row.",
+    "world": [
+      {"id": "OriginPost", "role": "fit", "xyz": [10, 5, 0]},
+      {"id": "EastPost", "role": "fit", "xyz": [30, 5, 0]},
+      {"id": "NorthPost", "role": "fit", "xyz": [10, 25, 0]},
+      {"id": "RoofPost", "role": "elevation", "xyz": [10, 5, 20]},
+      {"id": "Dome", "role": "check", "xyz": [60, 40, 3]},
+      {"id": "Ramp", "role": "check", "xyz": [20, 80, 1]},
+      {"id": "Shed", "role": "check", "xyz": [40, 70, 4]}
+    ],
+    "image": [
+      {"id": "Ramp", "uv": [500, 100]},
+      {"id": "NorthPost", "uv": [250, 225]},
+      {"id": "Shed", "uv": [519, 212]},
+      {"id": "OriginPost", "uv": [170, 285]},
+      {"id": "Dome", "uv": [463, 376]},
+      {"id": "RoofPost", "uv": [170, 285]},
+      {"id": "EastPost", "uv": [230, 365]}
+    ]
+  },
+  "expected": [
+    "The fit gives u = 3*x + 4*y + 120 and v = 4*x - 3*y + 260. Both linear columns have length 5 px/m and are perpendicular.",
+    "The determinant is -25, so the map reverses orientation in the stated coordinate frames. RoofPost and OriginPost project to (170,285) despite their 20 m elevation difference.",
+    "Dome predicts (460,380), residual (+3,-4) px, magnitude 5 px: fail.",
+    "Ramp predicts (500,100), residual (0,0) px, magnitude 0 px: pass.",
+    "Shed predicts (520,210), residual (-1,+2) px, magnitude sqrt(5) or about 2.236 px: pass.",
+    "Two of three check points pass. Maximum error is 5 px and RMS is sqrt((25 + 0 + 5) / 3) = sqrt(10), about 3.162 px. The fit and elevation rows do not enter either score.",
+    "The inverse is x = (3*(u-120) + 4*(v-260))/25 and y = (4*(u-120) - 3*(v-260))/25. Applying it to the predicted Dome pixel returns (60,40) metres."
+  ],
+  "limits": [
+    "The sign of the determinant describes these axis conventions, not proof that the exporter introduced a mirroring bug.",
+    "The failed Dome check prevents a claim of uniform three-pixel accuracy. The observations do not isolate the cause of its error or validate other floors, zooms or crops."
+  ]
+}
