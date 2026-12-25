@@ -1,0 +1,14 @@
+{
+  "target": "linux-x64",
+  "symbol_files": [
+    {"name": "libroute.so.debug", "build_id": "1020304050607080", "source_revision": "route-r17", "line_records": {
+      "0x1214": [["Grid::inside", "grid.cc:18"], ["Route::step", "route.cc:73"]],
+      "0x1350": [["??", "??:0"]],
+      "0x14c0": [["Preview::tick", "preview.cc:46"]]
+    }},
+    {"name": "libpaint.so.debug", "build_id": "fe00000000000002", "source_revision": "paint-r18", "line_records": {
+      "0x1214": [["Brush::draw", "brush.cc:91"]]
+    }}
+  ],
+  "source_cross_check": {"revision": "route-r17", "location": "preview.cc:46", "enclosing_function": "Preview::tick"}
+}

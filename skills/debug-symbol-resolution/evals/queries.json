@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В отчёте о падении нашего Linux-редактора есть стек и build ID. Сверь их с локальными отладочными файлами и отметь, каким строкам исходников можно доверять.",
+    "should_trigger": true
+  },
+  {
+    "query": "My archived addr2line transcript shows two inline entries for one frame and question marks on the next. Can you reconcile it with our saved build manifest without running the app?",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть только имена экспортов старой и новой библиотеки: можно ли по ним подтвердить совместимость публичных структур?",
+    "should_trigger": false
+  }
+]

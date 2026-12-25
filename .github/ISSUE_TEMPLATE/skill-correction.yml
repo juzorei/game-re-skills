@@ -40,6 +40,7 @@ body:
         - native-binary-inventory
         - native-dependency-analysis
         - abi-compatibility-diff
+        - debug-symbol-resolution
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

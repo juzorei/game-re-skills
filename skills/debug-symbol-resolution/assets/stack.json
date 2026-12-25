@@ -1,0 +1,14 @@
+{
+  "target": "linux-x64",
+  "coordinate": "ELF link-time virtual PC",
+  "modules": {
+    "route": {"artifact": "libroute.so", "crash_build_id": "1020304050607080", "archived_image_build_id": "1020304050607080"},
+    "paint": {"artifact": "libpaint.so", "crash_build_id": "fe00000000000001", "archived_image_build_id": "fe00000000000001"}
+  },
+  "frames": [
+    {"index": 0, "module": "route", "pc": "0x1214"},
+    {"index": 1, "module": "paint", "pc": "0x1214"},
+    {"index": 2, "module": "route", "pc": "0x1350"},
+    {"index": 3, "module": "route", "pc": "0x14c0"}
+  ]
+}

@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**39 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**40 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -102,6 +102,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | [native-binary-inventory](skills/native-binary-inventory) | Inventory the image kind, bitness and architecture of PE, ELF and Mach-O libraries in local build packages. |
 | [native-dependency-analysis](skills/native-dependency-analysis) | Compare exported native imports with package contents and separate missing bundled names from unverified system dependencies. |
 | [abi-compatibility-diff](skills/abi-compatibility-diff) | Review native ELF ABI changes with abidiff and a public type control that exposes gaps in symbol-only comparisons. |
+| [debug-symbol-resolution](skills/debug-symbol-resolution) | Verify build IDs and resolve a saved ELF stack against local symbols while preserving inline and unresolved frames. |
 
 ### Memory and patch recovery
 
