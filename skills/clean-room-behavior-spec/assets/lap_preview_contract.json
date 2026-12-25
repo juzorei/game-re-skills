@@ -1,0 +1,48 @@
+{
+  "profile": "lap-preview/1",
+  "purpose": "Report one fastest lap from a small synthetic offline CSV export.",
+  "domain": {
+    "encoding": "UTF-8 without BOM",
+    "records": "CRLF including final terminator; exactly two fields per record; header driver,lap_ms; at least one data record",
+    "driver": "Nonempty ASCII letters, spaces and commas; CSV quote fields containing commas; no embedded newlines",
+    "lap_ms": "Unquoted canonical decimal integer from 1 to 999999, or empty for the specified error case"
+  },
+  "requirements": {
+    "R1": "Treat a comma in a quoted driver field as part of the name; return the decoded spelling.",
+    "R2": "Return status ok, driver and integer lap_ms for the smallest numeric lap time.",
+    "R3": "On equal minimum times, return the first such driver in input order.",
+    "R4": "If any lap_ms is empty, return only status invalid_lap and the one-based data record of the first empty time. Exclude the header from numbering."
+  },
+  "cases": [
+    {
+      "id": "quoted-name",
+      "checks": ["R1", "R2"],
+      "input_csv": "driver,lap_ms\r\n\"North, Bay\",93\r\nSouth,102\r\n",
+      "expect": {"status": "ok", "driver": "North, Bay", "lap_ms": 93}
+    },
+    {
+      "id": "tie-forward",
+      "checks": ["R2", "R3"],
+      "input_csv": "driver,lap_ms\r\nZed,400\r\nAda,400\r\n",
+      "expect": {"status": "ok", "driver": "Zed", "lap_ms": 400}
+    },
+    {
+      "id": "tie-reversed",
+      "checks": ["R2", "R3"],
+      "input_csv": "driver,lap_ms\r\nAda,400\r\nZed,400\r\n",
+      "expect": {"status": "ok", "driver": "Ada", "lap_ms": 400}
+    },
+    {
+      "id": "missing-second-time",
+      "checks": ["R4"],
+      "input_csv": "driver,lap_ms\r\nKai,200\r\nMira,\r\nNoa,\r\n",
+      "expect": {"status": "invalid_lap", "record": 2}
+    },
+    {
+      "id": "independent-boundary",
+      "checks": ["R1", "R2", "R3"],
+      "input_csv": "driver,lap_ms\r\nFin,999999\r\n\"West, Hill\",1\r\nElm,1\r\n",
+      "expect": {"status": "ok", "driver": "West, Hill", "lap_ms": 1}
+    }
+  ]
+}

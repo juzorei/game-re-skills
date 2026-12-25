@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Независимая команда будет писать просмотрщик результатов гонки. Есть открытое описание CSV и наши синтетические наблюдения при равных временах. Подготовь функциональные требования и примеры для передачи без исходников.",
+    "should_trigger": true
+  },
+  {
+    "query": "We need a clean-room handoff for an offline map import preview. Separate documented rules from behavior seen in invented fixtures, spell out who can review what and add acceptance cases for missing labels.",
+    "should_trigger": true
+  },
+  {
+    "query": "По уже согласованному контракту и готовым тестовым векторам напиши сам импортёр таблицы результатов на Python, без подготовки новой спецификации.",
+    "should_trigger": false
+  }
+]
