@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В своей сцене Godot хочу записать координаты Node3D, число узлов и память для двух контрольных точек.",
+    "should_trigger": true
+  },
+  {
+    "query": "Use Godot's built-in monitors to export node and orphan counts alongside a tracked node's state.",
+    "should_trigger": true
+  },
+  {
+    "query": "Explain why cached Resource paths and live WeakRef targets differ in this existing CSV.",
+    "should_trigger": false
+  }
+]
