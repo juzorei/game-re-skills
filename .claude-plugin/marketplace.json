@@ -42,6 +42,7 @@
         "./skills/data-relationship-mapping",
         "./skills/re-experiment-design",
         "./skills/re-evidence-report",
+        "./skills/behavior-state-machine",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

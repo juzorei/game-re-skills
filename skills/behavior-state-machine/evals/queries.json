@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В door.csv есть run,tick,state,event, состояние записано после действия. Собери таблицу переходов двери и покажи, где use в закрытом состоянии дал разные результаты.",
+    "should_trigger": true
+  },
+  {
+    "query": "My offline NPC log interleaves three runs and skips a few ticks. Count the observed patrol and wait transitions, including self-loops, and cite a witness for each.",
+    "should_trigger": true
+  },
+  {
+    "query": "Два повтора из одной сохранённой позиции: найди первый общий тик, на котором расходятся значения state_hash, и проверь пропуски до него.",
+    "should_trigger": false
+  }
+]

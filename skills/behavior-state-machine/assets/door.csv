@@ -1,0 +1,11 @@
+run,tick,state,event
+A,0,closed,reset
+A,1,opening,use
+A,2,open,finish
+A,3,open,wait
+A,4,closed,close
+A,5,opening,use
+B,0,closed,reset
+B,1,closed,use
+B,3,open,use
+B,4,closed,close

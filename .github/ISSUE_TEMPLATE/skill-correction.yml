@@ -35,6 +35,7 @@ body:
         - data-relationship-mapping
         - re-experiment-design
         - re-evidence-report
+        - behavior-state-machine
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
