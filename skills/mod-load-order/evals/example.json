@@ -1,0 +1,29 @@
+{
+  "request": "My offline loader warns about a loop, but some rules are only preferences. Check version feasibility, show which mandatory pairs the saved order violates, then compute the stable hard-only order and the final order after priorities. Explain each ignored hint with a witness and tell me whether any hard cycle remains.",
+  "inputs": {
+    "loader": "Synthetic Grove Loader 3.1, offline desktop profile. The saved order lists all enabled IDs from earliest to latest. Each installed ID is unique. Compare major.minor versions as pairs of decimal integers. A requires rule is mandatory for presence and minimum version only; it creates no ordering edge. Hard before and after rules must be honored. Consider hints in ascending numeric priority, skipping an endpoint that is not enabled or a hint that would create a cycle with already accepted edges. For each sort choose the zero-indegree ID earliest in the saved order, then by exact ID. No other constraints apply.",
+    "saved_order": ["Lantern", "Orchard", "Timber", "Palette", "Rail"],
+    "installed_versions": {"Lantern": "2.0", "Orchard": "1.10", "Timber": "3.2", "Palette": "1.3", "Rail": "2.1", "Chimes": "1.0"},
+    "manifest_records": [
+      {"ref": "Palette:4", "owner": "Palette", "rule": "requires", "target": "Orchard", "minimum": "1.9"},
+      {"ref": "Lantern:7", "owner": "Lantern", "rule": "after", "target": "Palette"},
+      {"ref": "Rail:3", "owner": "Rail", "rule": "before", "target": "Lantern"},
+      {"ref": "Orchard:6", "owner": "Orchard", "rule": "after", "target": "Timber"},
+      {"ref": "Orchard:9", "owner": "Orchard", "rule": "hint_before", "target": "Palette", "priority": 20},
+      {"ref": "Timber:8", "owner": "Timber", "rule": "hint_after", "target": "Lantern", "priority": 10},
+      {"ref": "Rail:11", "owner": "Rail", "rule": "hint_after", "target": "Chimes", "priority": 30}
+    ]
+  },
+  "expected": [
+    "Palette:4 is satisfied because enabled Orchard 1.10 is numerically newer than 1.9. This requirement does not put Orchard before Palette.",
+    "The saved order violates all three hard edges: Palette -> Lantern (Lantern:7), Rail -> Lantern (Rail:3) and Timber -> Orchard (Orchard:6). The hard graph is acyclic.",
+    "The stable hard-only order is Timber, Orchard, Palette, Rail, Lantern.",
+    "Priority 10 Timber:8 adds Lantern -> Timber. Reject priority 20 Orchard:9 because adding Orchard -> Palette would close Palette -> Lantern -> Timber -> Orchard -> Palette.",
+    "Skip priority 30 Rail:11 because Chimes is installed but disabled, not a missing mandatory requirement.",
+    "The final order is Palette, Rail, Lantern, Timber, Orchard. Every enabled ID occurs exactly once and all mandatory edges and the accepted hint point forward."
+  ],
+  "limits": [
+    "The rejected preference is not a hard dependency cycle, and the tie-broken order is not the only mathematically feasible order.",
+    "This manifest analysis does not verify the loader's actual startup sequence or determine which mod's files win any overlap."
+  ]
+}

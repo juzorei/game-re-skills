@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Два мода требуют загрузки друг перед другом. Покажи цикл и отдельно перечисли отсутствующие зависимости.",
+    "should_trigger": true
+  },
+  {
+    "query": "Given required mods and before/after rules, is there any valid loading order for this profile?",
+    "should_trigger": true
+  },
+  {
+    "query": "Which mods both supply the exact same UI texture path?",
+    "should_trigger": false
+  }
+]
