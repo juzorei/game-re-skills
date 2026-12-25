@@ -1,0 +1,9 @@
+{
+  "build": "local-B",
+  "artifacts": [
+    {"path": "data/wind.txt", "size": 5, "sha256": "0baa7d84458090c136180be99ad4c8881981a19719497cfcd08ce299d0fb7e9a", "mode": "0644", "mtime": 1700000060},
+    {"path": "notes/new.txt", "size": 4, "sha256": "7aa7a5359173d05b63cfd682e3c38487f3cb4f7f1d60659fe59fab1505977d4c", "mode": "0644", "mtime": 1700000000},
+    {"path": "data/map.txt", "size": 7, "sha256": "177f243f728915493372ec2599864a243335239a8dbf179cde67a1df7ef2e815", "mode": "0644", "mtime": 1700000060},
+    {"path": "ui/hud.txt", "size": 4, "sha256": "6f52ef2812c357b9a818aab8ef12b45653bcd5aba4b52b79f2c9109a5c5a5f13", "mode": "0644", "mtime": 1700000000}
+  ]
+}

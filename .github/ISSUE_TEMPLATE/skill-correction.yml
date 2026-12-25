@@ -46,6 +46,7 @@ body:
         - cpp-object-layout
         - calling-convention-analysis
         - compiler-artifact-analysis
+        - reproducible-build-diff
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

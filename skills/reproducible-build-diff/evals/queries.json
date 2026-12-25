@@ -1,0 +1,14 @@
+[
+  {
+    "query": "У меня есть два JSON-инвентаря собственных сборок редактора. Раздели новые, пропавшие и изменившиеся файлы, отдельно покажи, где поменялся только mtime.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare my two exported package manifests. One map has the same size but a new SHA-256, and a launcher changed mode. Which differences affect the reported content?",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a single C++ source file and want a controlled experiment to measure the effect of changing the compiler optimization preset, not a manifest comparison.",
+    "should_trigger": false
+  }
+]
