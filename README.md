@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**36 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**37 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -94,6 +94,12 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | [re-evidence-report](skills/re-evidence-report) | Audit the evidence behind each claim, separating held-out checks from open questions. |
 | [behavior-state-machine](skills/behavior-state-machine) | Count observed state transitions in an offline CSV and flag conflicting outcomes without bridging missing ticks. |
 | [clean-room-behavior-spec](skills/clean-room-behavior-spec) | Write a functional interoperability contract from public documentation and synthetic observations, with independent roles and acceptance cases. |
+
+### Builds and compatibility
+
+| Skill | Use it when |
+|---|---|
+| [native-binary-inventory](skills/native-binary-inventory) | Inventory the image kind, bitness and architecture of PE, ELF and Mach-O libraries in local build packages. |
 
 ### Memory and patch recovery
 

@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Сверь заголовки нативных библиотек из наших сборок Windows и Linux: не положили ли мы 32-битную DLL в пакет x64 и ту ли архитектуру выбрали для ARM64?",
+    "should_trigger": true
+  },
+  {
+    "query": "The build manifest calls our macOS library universal. Do these exported thin headers actually include an arm64 dylib alongside x86-64?",
+    "should_trigger": true
+  },
+  {
+    "query": "Тип и архитектура библиотеки уже известны. Проверь по импортам, каких зависимостей нет в архиве поставки.",
+    "should_trigger": false
+  }
+]

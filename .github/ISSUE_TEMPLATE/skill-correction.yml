@@ -37,6 +37,7 @@ body:
         - re-evidence-report
         - behavior-state-machine
         - clean-room-behavior-spec
+        - native-binary-inventory
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

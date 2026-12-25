@@ -44,6 +44,7 @@
         "./skills/re-evidence-report",
         "./skills/behavior-state-machine",
         "./skills/clean-room-behavior-spec",
+        "./skills/native-binary-inventory",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

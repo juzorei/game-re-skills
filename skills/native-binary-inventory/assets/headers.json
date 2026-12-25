@@ -1,0 +1,14 @@
+{
+  "build": "mapkit-17",
+  "records": [
+    {"artifact": "tile-win", "target": "win-x64", "format": "PE", "signature": "50 45 00 00", "machine": "0x014c", "optional_magic": "0x010b", "characteristics": "0x2102"},
+    {"artifact": "tile-linux", "target": "linux-arm64", "format": "ELF", "magic": "7f 45 4c 46", "class": 2, "data": 1, "type": 3, "machine": 183, "role_from_manifest": "shared library"},
+    {"artifact": "tile-mac", "target": "macos-arm64", "format": "Mach-O universal", "magic_bytes": "ca fe ba be", "nfat_arch": 2,
+     "outer_cputypes": ["0x01000007", "0x0100000c"],
+     "slices": [
+      {"magic_bytes": "cf fa ed fe", "cputype": "0x01000007", "filetype": 6},
+      {"magic_bytes": "cf fa ed fe", "cputype": "0x0100000c", "filetype": 6}
+    ]},
+    {"artifact": "cut-win", "target": "win-x64", "format": "unconfirmed", "magic_bytes": "4d 5a"}
+  ]
+}
