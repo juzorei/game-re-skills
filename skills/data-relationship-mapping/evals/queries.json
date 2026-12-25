@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Выгрузил из редактора квесты и награды в CSV. Проверь, ссылается ли rewards.quest_id на quests.id, и посчитай ссылки без цели.",
+    "should_trigger": true
+  },
+  {
+    "query": "Joining my local drops.csv to items.csv on item_code = code increases the row count. How many drops have multiple possible parent rows, and is the parent key unique?",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня два CSV с tick и state_hash одной записи игры. На каком общем тике впервые расходится состояние?",
+    "should_trigger": false
+  }
+]

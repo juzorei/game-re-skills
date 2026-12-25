@@ -32,6 +32,7 @@ body:
         - binary-roundtrip-validation
         - sqlite-save-inspector
         - protobuf-wire-analysis
+        - data-relationship-mapping
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

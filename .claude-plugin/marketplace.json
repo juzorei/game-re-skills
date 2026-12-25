@@ -39,6 +39,7 @@
         "./skills/binary-roundtrip-validation",
         "./skills/sqlite-save-inspector",
         "./skills/protobuf-wire-analysis",
+        "./skills/data-relationship-mapping",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",
