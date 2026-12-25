@@ -1,0 +1,24 @@
+Synthetic text listing, build ridge-55
+Implementation and version: CPython 3.11.9, standard release build, optimize=0
+Function: trail.budget.remainder(count, spent), positional arguments, no closure
+Source starts at line 20; dis.dis, adaptive=False, show_caches=True, depth=0
+co_stacksize=2; co_consts=(None, -1); co_varnames=('count', 'spent')
+Exception table: empty
+
+ 20           0 RESUME                   0
+
+ 21           2 LOAD_FAST                1 (spent)
+              4 LOAD_FAST                0 (count)
+              6 COMPARE_OP               5 (>=)
+              8 CACHE                    0
+             10 CACHE                    0
+             12 POP_JUMP_FORWARD_IF_FALSE     2 (to 18)
+
+ 22          14 LOAD_CONST               1 (-1)
+             16 RETURN_VALUE
+
+ 23     >>   18 LOAD_FAST                0 (count)
+             20 LOAD_FAST                1 (spent)
+             22 BINARY_OP               10 (-)
+             24 CACHE                    0
+             26 RETURN_VALUE

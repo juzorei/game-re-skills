@@ -67,6 +67,7 @@
         "./skills/java-classfile-analysis",
         "./skills/android-apk-comparison",
         "./skills/android-stacktrace-analysis",
+        "./skills/python-bytecode-analysis",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

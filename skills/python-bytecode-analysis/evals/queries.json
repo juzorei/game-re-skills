@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Вот два вывода dis нашей функции remainder из CPython 3.11.9. Почему при равных аргументах новая сборка возвращает −1? Сверь переходы с таблицей QA.",
+    "should_trigger": true
+  },
+  {
+    "query": "We saved CPython 3.11.9 dis text with caches shown. Which offsets are actual branches, and can the visible CACHE rows explain our changed result?",
+    "should_trigger": true
+  },
+  {
+    "query": "Here is a Python traceback from our test suite and the failing source line. Why did the fixture pass None where the function expects a list?",
+    "should_trigger": false
+  }
+]

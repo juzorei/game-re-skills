@@ -1,0 +1,12 @@
+Synthetic, independent QA log. Values are built-in Python integers; argument
+order is count, spent. Policy note: -1 denotes an unavailable action. A zero
+balance should be usable if exactly the full budget was spent.
+
+count   spent   ridge-54   ridge-55
+    7       2          5          5
+    7       7          0         -1
+    7       9         -1         -1
+    0       0          0         -1
+
+Unpaired report: ridge-55-custom had objects with an overloaded comparison.
+No listing, input values, method contracts or trace are available for that run.

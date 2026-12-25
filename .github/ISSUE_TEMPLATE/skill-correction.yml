@@ -60,6 +60,7 @@ body:
         - java-classfile-analysis
         - android-apk-comparison
         - android-stacktrace-analysis
+        - python-bytecode-analysis
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
