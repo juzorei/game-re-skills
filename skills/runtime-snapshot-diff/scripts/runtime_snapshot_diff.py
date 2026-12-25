@@ -42,7 +42,11 @@ def finite(token: str) -> float:
     if not math.isfinite(number):
         raise SnapshotError(f"non-finite JSON number {token!r}")
     try:
-        if Decimal(token) == Decimal(str(number)):
+        exact = Decimal(token)
+        # A float's shortest spelling can hide a different integral value.
+        if exact == Decimal(str(number)) and (
+            not number.is_integer() or exact == int(number)
+        ):
             return number
     except InvalidOperation:
         # An extreme negative exponent can exceed Decimal's own range.

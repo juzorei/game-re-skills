@@ -200,6 +200,8 @@ def test_validate_first_snapshot_even_when_ordered(
     ("side", "token"),
     [
         ("after", "9007199254740993.0"),
+        ("before", "100000000000000020.0"),
+        ("after", "-100000000000000020.0"),
         ("before", "0.10000000000000001"),
         ("after", "1e-400"),
         ("after", "1e-9999999999999999999999999"),
