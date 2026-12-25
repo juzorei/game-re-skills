@@ -1,0 +1,23 @@
+{
+  "exercise": "Badge color in the owner's offline tutorial",
+  "domain": "One integer points in 0..255 inclusive, no side effects; exact lowercase label result.",
+  "signed8_definition": "Return points if points < 128, otherwise points - 256.",
+  "teaching_pseudocode": [
+    "v = signed8(points)",
+    "if v > 100: return 'gold'",
+    "if v >= 10: return 'silver'",
+    "return 'bronze'"
+  ],
+  "owner_tests": [
+    {"case": "T0", "points": 0, "expected": "bronze"},
+    {"case": "T1", "points": 9, "expected": "bronze"},
+    {"case": "T2", "points": 10, "expected": "silver"},
+    {"case": "T3", "points": 99, "expected": "silver"},
+    {"case": "T4", "points": 100, "expected": "gold"},
+    {"case": "T5", "points": 101, "expected": "gold"},
+    {"case": "T6", "points": 127, "expected": "gold"},
+    {"case": "T7", "points": 128, "expected": "gold"},
+    {"case": "T8", "points": 255, "expected": "gold"}
+  ],
+  "held_out": {"case": "H1", "points": 200, "expected": "gold"}
+}

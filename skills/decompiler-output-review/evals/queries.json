@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В учебном псевдокоде моей функции наград есть signed8 и условие > 100. На руках исходные тесты на 99, 100, 127 и 128. Покажи, на каких примерах расходятся трактовки.",
+    "should_trigger": true
+  },
+  {
+    "query": "Here is a pseudocode listing from my classroom project and the original expected outputs. Does an inclusive cutoff explain every wrong label, or is the numeric interpretation also inconsistent?",
+    "should_trigger": true
+  },
+  {
+    "query": "Review a supplied match table for two versions of my editor and decide which historical annotation suggestions should stay on hold.",
+    "should_trigger": false
+  }
+]

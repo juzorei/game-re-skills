@@ -42,6 +42,7 @@ body:
         - abi-compatibility-diff
         - debug-symbol-resolution
         - ghidra-version-review
+        - decompiler-output-review
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

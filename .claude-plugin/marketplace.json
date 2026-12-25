@@ -49,6 +49,7 @@
         "./skills/abi-compatibility-diff",
         "./skills/debug-symbol-resolution",
         "./skills/ghidra-version-review",
+        "./skills/decompiler-output-review",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",
