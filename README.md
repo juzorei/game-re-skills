@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**55 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**56 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -134,6 +134,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | [renderdoc-frame-analysis](skills/renderdoc-frame-analysis) | Relate a pixel's observed color changes to exported RenderDoc pipeline state in a frame from your own application. |
 | [shader-interface-analysis](skills/shader-interface-analysis) | Compare Vulkan vertex outputs and fragment inputs by location, component and type in a published shader reflection table. |
 | [mesh-format-analysis](skills/mesh-format-analysis) | Check position stride, offsets and indices in exported mesh buffers and compare full and indexed bounds. |
+| [gltf-animation-analysis](skills/gltf-animation-analysis) | Validate decoded glTF animation key times and output counts, including cubic tangents and morph weights. |
 
 ### Memory and patch recovery
 

@@ -56,6 +56,7 @@ body:
         - renderdoc-frame-analysis
         - shader-interface-analysis
         - mesh-format-analysis
+        - gltf-animation-analysis
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

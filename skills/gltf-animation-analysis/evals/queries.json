@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Мой экспортёр glTF выдал два времени и 12 скаляров для CUBICSPLINE с двумя морф-целями. Правильно ли сгруппированы значения и касательные?",
+    "should_trigger": true
+  },
+  {
+    "query": "My decoded STEP channel has a repeated timestamp. Can you check the timeline and whether each scale key has exactly one VEC3 output?",
+    "should_trigger": true
+  },
+  {
+    "query": "Выгрузил из glTF вершинный и индексный буферы треугольной сетки. Проверь границы индексов и смещение POSITION.",
+    "should_trigger": false
+  }
+]
