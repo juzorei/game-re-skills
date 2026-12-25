@@ -4,13 +4,13 @@
     "name": "juzorei"
   },
   "metadata": {
-    "description": "Offline reverse engineering for game data, native builds, .NET and modding",
-    "version": "0.5.0"
+    "description": "Offline reverse engineering for game engines, graphics, data and build compatibility",
+    "version": "0.6.0"
   },
   "plugins": [
     {
       "name": "game-re-skills",
-      "description": "Check build inventories, dependency graphs and public APIs; compare local data, engine exports and game behavior",
+      "description": "Compare memory and rendering exports, validate asset layouts, trace build changes and diagnose offline mods",
       "source": "./",
       "strict": false,
       "skills": [
