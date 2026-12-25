@@ -85,6 +85,39 @@ def test_globs_cannot_silently_hide_a_conflict(tmp_path: Path, mask: str) -> Non
     reject(run(tmp_path, a, b), "literal")
 
 
+def test_hierarchical_mount_conflict_is_not_an_override(tmp_path: Path) -> None:
+    a = manifest(tmp_path, "A", ["ui/map"], 10)
+    b = manifest(tmp_path, "B", [r"UI\map\tile.dds", "ui/maps/icon"], 20)
+    c = manifest(tmp_path, "C", ["ui/./map/north/icon", "ui//map/tile.dds"])
+    args = ["--ignore-case", "--priority", "higher"]
+    assert "structural_conflicts" not in json.loads(run(tmp_path, *args, a, b).stdout)
+    result = run(tmp_path, "--hierarchical", *args, a, b, c)
+    assert result.returncode == 0, result.stderr
+    report = json.loads(result.stdout)
+    assert report["structural_conflicts"] == [
+        {
+            "path": "ui/map",
+            "file_providers": ["A"],
+            "descendants": {"ui/map/north/icon": ["C"], "ui/map/tile.dds": ["B", "C"]},
+        }
+    ]
+    assert [item["path"] for item in report["conflicts"]] == ["ui/map/tile.dds"]
+    assert run(tmp_path, "--hierarchical", *args, c, b, a).stdout == result.stdout
+    assert json.loads(run(tmp_path, "--hierarchical", a, b).stdout)["structural_conflicts"] == []
+
+
+def test_nested_file_ancestors_also_detect_inconsistent_single_mod(tmp_path: Path) -> None:
+    a = manifest(tmp_path, "A", ["ui", "ui/map"])
+    b = manifest(tmp_path, "B", ["ui/map/tile.dds"])
+    result = run(tmp_path, "--hierarchical", a, b)
+    assert result.returncode == 0, result.stderr
+    first, second = json.loads(result.stdout)["structural_conflicts"]
+    assert first["path"] == "ui"
+    assert first["descendants"] == {"ui/map": ["A"], "ui/map/tile.dds": ["B"]}
+    assert second["path"] == "ui/map"
+    assert second["descendants"] == {"ui/map/tile.dds": ["B"]}
+
+
 def test_disjoint_paths_are_a_successful_report(tmp_path: Path) -> None:
     a = manifest(tmp_path, "A", ["a", "./a"])
     b = manifest(tmp_path, "B", ["b"])

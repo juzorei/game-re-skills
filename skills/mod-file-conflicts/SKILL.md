@@ -38,6 +38,7 @@ python -I scripts/mod_file_conflicts.py --ignore-case assets/atlas.json assets/n
 2. Preserve case by default. Add `--ignore-case` for Unicode case folding **only** if the loader uses equivalent matching. If uncertain, run both ways and label case-only matches conditional. Do not infer the loader's rules from the host OS.
 3. Group by the full normalized path, not the basename. Count a provider once per path, retaining distinct original spellings in `providers`. Inspect `conflicts` for groups with two or more distinct mods; `unique_paths` counts all groups.
 4. Supply `--priority higher` or `--priority lower` only for a documented largest- or smallest-number-wins rule. Omit it for unknown, merging or more complicated rules. Read `winner` per path, never globally.
+5. For a hierarchical mount, add `--hierarchical`. If A ships `ui/map` and B ships `UI/map/tile.dds`, `--ignore-case` now reports a `structural_conflicts` entry for `ui/map`: `file_providers` lists A and `descendants` maps `ui/map/tile.dds` to B. `ui/maps/icon` is unrelated. Check for contradictions even inside a single provider. Do not predict a winner here: a file replacement rule does not say whether a directory can be shadowed. Flat asset keys may permit both, so this check is opt-in.
 
 | `reason` | What to report |
 |---|---|

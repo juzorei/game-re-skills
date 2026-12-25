@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from bisect import bisect_left
 from pathlib import Path
 
 
@@ -75,8 +76,31 @@ def resolve(ranks: dict[str, int | None], rule: str | None) -> tuple[str | None,
     return winners[0], "unique_priority"
 
 
+def structural_conflicts(
+    index: dict[str, dict[str, list[str]]],
+) -> list[dict[str, object]]:
+    """A file can't also be a directory on a hierarchical mount."""
+    names = sorted(index)
+    conflicts = []
+    for name in names:
+        prefix = name + "/"
+        pos = bisect_left(names, prefix)
+        children = {}
+        while pos < len(names) and names[pos].startswith(prefix):
+            child = names[pos]
+            children[child] = sorted(index[child])
+            pos += 1
+        if children:
+            conflicts.append({
+                "path": name,
+                "file_providers": sorted(index[name]),
+                "descendants": children,
+            })
+    return conflicts
+
+
 def compare(
-    paths: list[Path], ignore_case: bool, rule: str | None
+    paths: list[Path], ignore_case: bool, rule: str | None, hierarchical: bool = False
 ) -> dict[str, object]:
     """Index by virtual path, counting each mod at most once per path."""
     priorities: dict[str, int | None] = {}
@@ -100,13 +124,16 @@ def compare(
         conflicts.append(
             {"path": name, "providers": providers, "winner": winner, "reason": reason}
         )
-    return {
+    report: dict[str, object] = {
         "case_sensitive": not ignore_case,
         "priority_rule": rule,
         "priorities": priorities,
         "unique_paths": len(index),
         "conflicts": conflicts,
     }
+    if hierarchical:
+        report["structural_conflicts"] = structural_conflicts(index)
+    return report
 
 
 def main() -> None:
@@ -119,11 +146,14 @@ def main() -> None:
     parser.add_argument(
         "--priority", choices=("higher", "lower"), help="which rank wins"
     )
+    parser.add_argument(
+        "--hierarchical", action="store_true", help="report file/directory collisions"
+    )
     args = parser.parse_args()
     if len(args.manifests) < 2:
         parser.error("provide at least two mod manifests")
     try:
-        report = compare(args.manifests, args.ignore_case, args.priority)
+        report = compare(args.manifests, args.ignore_case, args.priority, args.hierarchical)
     except ValueError as exc:
         parser.error(str(exc))
     print(json.dumps(report, sort_keys=True, indent=2))
