@@ -1,0 +1,4 @@
+{
+  "mod": "Atlas",
+  "files": ["UI\\Map.dds", "ui/compass.dds"]
+}

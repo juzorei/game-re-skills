@@ -1,0 +1,5 @@
+{
+  "mod": "Night",
+  "files": ["./ui//map.dds", "sky/moon.dds"],
+  "priority": 20
+}
