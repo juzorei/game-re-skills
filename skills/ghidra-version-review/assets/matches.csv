@@ -1,0 +1,8 @@
+row,source,destination,hint,kind,proposed_text,destination_text
+M1,a01,b14,0.87,comment,Count started groups of eight slots.,
+M2,a02,b21,0.99,name,fold_label,
+M3,a02,b22,0.93,name,fold_label,
+M4,a06,b22,0.76,name,fold_caption,
+M5,a03,b31,0.98,comment,Report brightness as a whole percent.,
+M6,a04,b37,0.95,comment,Count visible rows.,Count rows including collapsed groups.
+M7,a05,b41,0.96,name,tab_width,

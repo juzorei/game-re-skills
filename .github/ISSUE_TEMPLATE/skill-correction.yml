@@ -41,6 +41,7 @@ body:
         - native-dependency-analysis
         - abi-compatibility-diff
         - debug-symbol-resolution
+        - ghidra-version-review
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

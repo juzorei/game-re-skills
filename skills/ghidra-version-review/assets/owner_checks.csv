@@ -1,0 +1,13 @@
+build,unit,public_contract,signature,case_id,observed
+A,a01,grid.pages.v1,u16->u16,slots_8_and_9,1;2
+B,b14,grid.pages.v1,u16->u16,slots_8_and_9,1;2
+A,a02,label.fold.v1,text->text,word_Stone,stone
+B,b21,label.fold.v1,text->text,word_Stone,stone
+B,b22,label.fold.v1,text->text,word_Stone,stone
+A,a06,caption.fold.v1,text->text,word_Stone,stone
+A,a03,light.percent.v1,u8->u16,half_light,50
+B,b31,light.ratio.v2,u8->f32,half_light,0.5
+A,a04,tree.count.v1,tree->u16,flat_tree_3,3
+B,b37,tree.count.v1,tree->u16,flat_tree_3,3
+A,a05,grid.tab.v1,u16->u16,tab_2,16
+B,b41,grid.tab.v1,u16->u16,tab_2,

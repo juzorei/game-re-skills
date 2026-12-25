@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Я выгрузил из Ghidra таблицу соответствий двух версий своей утилиты для тайлов. У одного элемента две пары. Проверь, какие комментарии подтверждают мои тесты, и оставь спорные без переноса.",
+    "should_trigger": true
+  },
+  {
+    "query": "My own editor has an A-to-B Version Tracking export and a separate API test ledger. Which proposed names conflict with existing notes even though their match scores are high?",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух JSON-инвентарях моих сборок сопоставь файлы по путям и проверь, где изменились только метаданные.",
+    "should_trigger": false
+  }
+]
