@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В учебном отчёте моего проекта UE5 смешаны унаследованные и собственные поля. Какие сведения о версии SDK нужны для проверки раскладки?",
+    "should_trigger": true
+  },
+  {
+    "query": "Explain the unit and build assumptions behind member offsets in my own generated Unreal SDK documentation.",
+    "should_trigger": true
+  },
+  {
+    "query": "Why did cooking omit a referenced package from this UE staging manifest?",
+    "should_trigger": false
+  }
+]
