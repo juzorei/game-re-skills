@@ -1,6 +1,6 @@
 ---
 name: replay-desync
-description: Locate the earliest observed state difference at a shared simulation tick in two offline replay CSV exports. Use for "where did my replays desync?", "compare these tick and state_hash logs", "find the first divergent tick" or "is this a dropped sample or a state mismatch?" when per-tick CSV data is available. Not for network debugging, live capture or decoding proprietary replay formats.
+description: Locate the earliest observed state difference at a shared simulation tick in two offline replay CSV exports. Trace mismatch intervals and the first subsequent match of the selected field. Use for "where did my replays desync?", "compare these tick and state_hash logs", "find the first divergent tick", "did the states match again?" or "is this a dropped sample or a state mismatch?" when per-tick CSV data is available. Not for network debugging, live capture or decoding proprietary replay formats.
 ---
 
 # Locate an observed replay difference
@@ -35,14 +35,39 @@ Require unique nonblank header names, at least one data row, consistent widths a
 3. For a difference, quote the tick and both values. `last_match_before` is the latest matching shared tick before it, or null if none. With no difference it is the last shared match. Later agreement does not erase an earlier observation.
 4. If `earlier_gap` is true, explicitly state that a difference could have occurred sooner. If false, the prefix is complete **only within the reported window**. It says nothing about earlier unrecorded history. The flag is null without a mismatch. Never call the observed tick the cause of a desync or a proven first divergence of the entire simulation.
 
+### Check whether the selected field matched again
+
+Add `--details` to inspect the full comparison, keeping `--field COLUMN` if needed:
+
+```bash
+python -I scripts/replay_desync.py assets/left.csv assets/right.csv --details
+```
+
+This adds only a top-level `details` object. Without the flag, the original JSON is unchanged.
+
+- `mismatched_common_ticks` counts shared ticks where the selected strings differ. Compare it with `common_ticks`, not the window length.
+- `mismatch_ranges` lists inclusive `[first, last]` pairs of consecutive mismatching tick numbers. A match or a tick missing from either or both exports breaks the run. Sparse gaps stay compressed: mismatches at 2 and 9 with nothing between them yield `[[2, 2], [9, 9]]`.
+- `first_match_after` is the first shared tick **after the earliest mismatch** where the selected field matches. It is null if there was no mismatch or no later observed match. A gap is not evidence of agreement. If a match follows a gap, quote only the observed tick; do not infer when the field started matching or that the entire simulation recovered.
+
 ## Example and verification
 
 For “Did the missing sample cause a desync?”, run the command above on [left](assets/left.csv) and [right](assets/right.csv). Expect this answer:
 
 > The two shared ticks are 40 and 42. State matches at 40 (`A0`). The earliest observed mismatch is at 42 (`A2` vs `B2`). The right export lacks tick 41, so we cannot tell whether the states already differed then. The gap itself is not a mismatch or evidence of a cause.
 
-Verify by locating both shared ticks in the source rows, not by comparing line numbers. Compare the left example with itself: expect three shared ticks, no gaps and a null difference. For a real gap, request a denser export covering the missing interval and the preceding match. If available, compare a second stable field separately to narrow the affected state. A matching digest alone does not establish full simulation equality.
+With `--details`, expect one mismatch, `[[42, 42]]` and no later observed match. Verify by locating both shared ticks in the source rows, not by comparing line numbers. Compare the left example with itself: expect three shared ticks, no gaps and a null difference. For a real gap, request a denser export covering the missing interval and the preceding match. If available, compare a second stable field separately to narrow the affected state. A matching digest alone does not establish full simulation equality.
+
+### Same first difference, different outcomes
+
+Read each letter as the selected field at ticks 0 through 3. Both comparisons first differ at tick 1 (`B` vs `X`). The [CLI test](tests/test_replay_details.py) reproduces the distinction:
+
+| Left vs right | `mismatched_common_ticks` | `mismatch_ranges` | `first_match_after` |
+|---|---:|---|---:|
+| `ABCD` vs `AXCD` | 1 | `[[1, 1]]` | `2` |
+| `ABCD` vs `AXYZ` | 3 | `[[1, 3]]` | `null` |
+
+In the first pair the field matches again at tick 2 (`C`). In the second, it differs through the last sample; nothing is known about tick 4.
 
 ## Deliverable
 
-Return the command, state field, setup assumptions, tick window, shared count and missing ranges by side. Give the last preceding match and earliest observed difference with both values, or explicitly report no overlap or no observed mismatch. State what was verified, whether earlier gaps limit the result, and the smallest additional export needed to test the remaining uncertainty.
+Return the command, state field, setup assumptions, tick window, shared count and missing ranges by side. Give the last preceding match and earliest observed difference with both values, or explicitly report no overlap or no observed mismatch. With `--details`, include the mismatch count, intervals and first later field match, if any. State what was verified, whether earlier gaps limit the result, and the smallest additional export needed to test the remaining uncertainty.

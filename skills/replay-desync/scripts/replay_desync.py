@@ -66,7 +66,9 @@ def gaps(trace: Trace, start: int, end: int) -> list[tuple[int, int]]:
     return missing
 
 
-def compare(left: Trace, right: Trace, field: str) -> dict[str, object]:
+def compare(
+    left: Trace, right: Trace, field: str, *, details: bool = False
+) -> dict[str, object]:
     """Compare shared ticks only, keeping sampling gaps separate from differences."""
     start = min(next(iter(left)), next(iter(right)))
     end = max(next(reversed(left)), next(reversed(right)))
@@ -75,20 +77,35 @@ def compare(left: Trace, right: Trace, field: str) -> dict[str, object]:
     last_match = None
     difference = None
     earlier_gap = None
+    mismatches = 0
+    ranges: list[tuple[int, int]] = []
+    first_match_after = None
     for tick, state in left.items():
         if tick not in right:
             continue
         common += 1
-        if difference is not None:
+        if difference is not None and not details:
             continue
         if state == right[tick]:
-            last_match = tick
-        else:
+            if difference is None:
+                last_match = tick
+            elif first_match_after is None:
+                first_match_after = tick
+            continue
+        if difference is None:
             difference = {"tick": tick, "left": state, "right": right[tick]}
             earlier_gap = any(
-                ranges and ranges[0][0] < tick for ranges in missing.values()
+                gaps_for_side and gaps_for_side[0][0] < tick
+                for gaps_for_side in missing.values()
             )
-    return {
+        if details:
+            mismatches += 1
+            # Adjacent observations may be separated by an unsampled interval.
+            if ranges and ranges[-1][1] + 1 == tick:
+                ranges[-1] = (ranges[-1][0], tick)
+            else:
+                ranges.append((tick, tick))
+    report: dict[str, object] = {
         "field": field,
         "window": [start, end],
         "common_ticks": common,
@@ -97,6 +114,13 @@ def compare(left: Trace, right: Trace, field: str) -> dict[str, object]:
         "first_observed_difference": difference,
         "earlier_gap": earlier_gap,
     }
+    if details:
+        report["details"] = {
+            "mismatched_common_ticks": mismatches,
+            "mismatch_ranges": ranges,
+            "first_match_after": first_match_after,
+        }
+    return report
 
 
 def main() -> None:
@@ -107,6 +131,11 @@ def main() -> None:
     parser.add_argument(
         "--field", default="state", help="stable state column (default: state)"
     )
+    parser.add_argument(
+        "--details",
+        action="store_true",
+        help="include mismatch count, tick ranges and the first subsequent field match",
+    )
     args = parser.parse_args()
     if args.field == "tick" or not args.field.strip():
         parser.error("--field must name a nonblank column other than 'tick'")
@@ -115,7 +144,8 @@ def main() -> None:
         right = load(args.right, args.field)
     except ValueError as exc:
         parser.error(str(exc))
-    print(json.dumps(compare(left, right, args.field), indent=2))
+    report = compare(left, right, args.field, details=args.details)
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
