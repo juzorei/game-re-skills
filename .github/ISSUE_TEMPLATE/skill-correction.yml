@@ -63,6 +63,7 @@ body:
         - python-bytecode-analysis
         - wasm-module-analysis
         - serialization-format-analysis
+        - schema-evolution-analysis
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

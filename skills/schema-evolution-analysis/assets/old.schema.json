@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Route preset v1",
+  "type": "object",
+  "properties": {
+    "mode": {"enum": ["classic", "daily"]},
+    "delay": {"type": "integer", "minimum": 0, "maximum": 60, "description": "Simulation ticks, each lasting 20 ms"}
+  },
+  "required": ["mode", "delay"],
+  "additionalProperties": false
+}

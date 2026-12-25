@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Route preset v2",
+  "type": "object",
+  "properties": {
+    "mode": {"enum": ["classic", "sprint"]},
+    "delay": {"type": "integer", "minimum": 0, "maximum": 120, "description": "Milliseconds"},
+    "pinned": {"type": "boolean", "default": false}
+  },
+  "required": ["mode", "delay"],
+  "additionalProperties": false
+}

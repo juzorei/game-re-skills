@@ -1,0 +1,5 @@
+writer,reader,writer_domain,reader_policy,witness,writer_valid,reader_accepts,writer_meaning,reader_meaning,after_resave,verdict,smallest_fix,follow_up
+old,new,,,,,,,,,,,
+new,old,,,,,,,,,,,
+old,old,,,,,,,,,,,
+new,new,,,,,,,,,,,

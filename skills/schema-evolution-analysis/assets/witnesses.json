@@ -1,0 +1,14 @@
+[
+  {"case":"zero-control", "payload":{"mode":"classic","delay":0}, "old":true, "new":true, "old_ms":0, "new_ms":0},
+  {"case":"same-shape-new-unit", "payload":{"mode":"classic","delay":3}, "old":true, "new":true, "old_ms":60, "new_ms":3},
+  {"case":"old-only-mode", "payload":{"mode":"daily","delay":0}, "old":true, "new":false, "old_ms":0, "new_ms":null},
+  {"case":"new-only-mode", "payload":{"mode":"sprint","delay":0}, "old":false, "new":true, "old_ms":null, "new_ms":0},
+  {"case":"optional-present", "payload":{"mode":"classic","delay":0,"pinned":false}, "old":false, "new":true, "old_ms":null, "new_ms":0},
+  {"case":"old-maximum", "payload":{"mode":"classic","delay":60}, "old":true, "new":true, "old_ms":1200, "new_ms":60},
+  {"case":"first-new-only-value", "payload":{"mode":"classic","delay":61}, "old":false, "new":true, "old_ms":null, "new_ms":61},
+  {"case":"new-maximum", "payload":{"mode":"classic","delay":120}, "old":false, "new":true, "old_ms":null, "new_ms":120},
+  {"case":"over-both", "payload":{"mode":"classic","delay":121}, "old":false, "new":false, "old_ms":null, "new_ms":null},
+  {"case":"null-not-absent", "payload":{"mode":"classic","delay":0,"pinned":null}, "old":false, "new":false, "old_ms":null, "new_ms":null},
+  {"case":"missing-delay", "payload":{"mode":"classic"}, "old":false, "new":false, "old_ms":null, "new_ms":null},
+  {"case":"holdout", "payload":{"mode":"classic","delay":7,"pinned":true}, "old":false, "new":true, "old_ms":null, "new_ms":7}
+]

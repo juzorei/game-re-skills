@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В моей новой JSON-схеме появилось необязательное поле и пропал один режим игры. Сможет ли новая версия открыть старые пресеты и что будет при откате? Покажи контрпримеры.",
+    "should_trigger": true
+  },
+  {
+    "query": "Both revisions accept the same integer delay, but we changed ticks to milliseconds. Compare reader compatibility, value semantics and what survives an old-client resave using our local contracts.",
+    "should_trigger": true
+  },
+  {
+    "query": "После переноса сохранения на новую версию проверь по таблице старых и новых ID, остались ли предметы в правильных слотах.",
+    "should_trigger": false
+  }
+]
