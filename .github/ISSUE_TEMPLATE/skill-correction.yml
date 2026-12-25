@@ -23,6 +23,7 @@ body:
         - coordinate-system-calibration
         - unity-runtime-memory
         - unreal-runtime-memory
+        - godot-runtime-memory
         - runtime-snapshot-diff
         - cheat-engine-pointer-chains
         - aob-signatures

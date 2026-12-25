@@ -30,6 +30,7 @@
         "./skills/coordinate-system-calibration",
         "./skills/unity-runtime-memory",
         "./skills/unreal-runtime-memory",
+        "./skills/godot-runtime-memory",
         "./skills/runtime-snapshot-diff",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
