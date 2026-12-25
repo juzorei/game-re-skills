@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Есть длина файла и таблица секций с началом и концом каждой. Нарисуй в тексте, какие участки не покрыты и где секции налезают друг на друга.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a sparse layout for a large local terrain export. Can you show the gaps and all owners of overlapping ranges without building a web page or reading the file?",
+    "should_trigger": true
+  },
+  {
+    "query": "Нет таблицы секций, только несколько экспортов карты. Помоги найти границы повторяющихся блоков по их заголовкам.",
+    "should_trigger": false
+  }
+]

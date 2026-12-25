@@ -74,6 +74,7 @@
         "./skills/savegame-migration-validation",
         "./skills/variable-length-records",
         "./skills/binary-endianness-analysis",
+        "./skills/binary-structure-visualizer",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

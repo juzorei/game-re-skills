@@ -67,6 +67,7 @@ body:
         - savegame-migration-validation
         - variable-length-records
         - binary-endianness-analysis
+        - binary-structure-visualizer
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

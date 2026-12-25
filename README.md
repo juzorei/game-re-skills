@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**66 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**67 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -162,6 +162,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | Skill | Use it when |
 |---|---|
 | [binary-endianness-analysis](skills/binary-endianness-analysis) | Test integer byte order against known values and independent controls, retaining ambiguous or conflicting results. |
+| [binary-structure-visualizer](skills/binary-structure-visualizer) | Draw a passive text map of declared byte ranges with exact gaps, overlap owners and coverage counts. |
 
 ### Memory and patch recovery
 
