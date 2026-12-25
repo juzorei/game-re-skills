@@ -74,6 +74,7 @@ body:
         - logic-analyzer-traces
         - serial-bus-analysis
         - sensor-data-calibration
+        - hardware-register-map
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

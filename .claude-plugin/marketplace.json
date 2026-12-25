@@ -81,6 +81,7 @@
         "./skills/logic-analyzer-traces",
         "./skills/serial-bus-analysis",
         "./skills/sensor-data-calibration",
+        "./skills/hardware-register-map",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

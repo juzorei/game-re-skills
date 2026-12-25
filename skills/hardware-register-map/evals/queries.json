@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Проверь по паспорту моего учебного датчика, не перекрываются ли маски полей 16-битного слова. В файле уже есть пары LOW и HIGH.",
+    "should_trigger": true
+  },
+  {
+    "query": "My saved T1 sensor snapshot has a signed 12-bit field and a ready flag. Does the published map justify a negative reading, and which samples should I discard?",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть уже декодированные измерения и показания эталона. Рассчитай коэффициент калибровки и ошибку на отложенных данных.",
+    "should_trigger": false
+  }
+]

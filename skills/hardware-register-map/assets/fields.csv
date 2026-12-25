@@ -1,0 +1,5 @@
+field,lsb,width,mask_hex,interpretation
+reading,4,12,FFF0,signed_twos_complement
+ready,3,1,0008,valid_if_one
+reserved,1,2,0006,must_be_zero
+fault,0,1,0001,invalid_if_one

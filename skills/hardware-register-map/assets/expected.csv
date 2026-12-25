@@ -1,0 +1,9 @@
+snapshot,word_hex,disposition,temperature_degC
+A,1908,valid,25
+B,FF68,valid,-0.625
+C,1909,fault,
+D,1900,not_ready,
+E,190C,reserved_nonzero,
+F,8008,valid,-128
+G,7FF8,valid,127.9375
+H,,unsupported_revision,

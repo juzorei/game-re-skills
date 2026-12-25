@@ -1,0 +1,14 @@
+ThermTile T1 | fictional classroom sensor | published format, revision T1
+
+Local snapshot labels: byte at offset 0x04 = LOW, byte at 0x05 = HIGH.
+A saved observation consists of one coherent 16-bit little-endian sample.
+Bit numbers use the assembled unsigned word, with bit 0 least significant.
+
+15:4  reading    signed 12-bit two's complement; 1 count = 1/16 degC
+3     ready      1 = sample complete
+2:1   reserved   documented zero for T1; any other pattern is unsupported
+0     fault      1 = reading invalid, even if ready is set
+
+Only revision T1 is documented. No default sample, reset value, time of
+measurement or meaning for another revision is specified. This exercise
+covers retained observations only, not device access or configuration.
