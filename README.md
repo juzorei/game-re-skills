@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**30 agent skills for offline game reverse engineering and modding.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**31 agent skills for offline game reverse engineering and modding.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -82,6 +82,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | Skill | Use it when |
 |---|---|
 | [sqlite-save-inspector](skills/sqlite-save-inspector) | List tables in an offline SQLite save and check structural integrity separately from declared foreign keys. |
+| [protobuf-wire-analysis](skills/protobuf-wire-analysis) | Map field numbers, wire types and byte ranges in a local Protobuf sample without guessing what length-delimited fields contain. |
 
 ### Memory and patch recovery
 

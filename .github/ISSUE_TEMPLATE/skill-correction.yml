@@ -31,6 +31,7 @@ body:
         - kaitai-schema-contract
         - binary-roundtrip-validation
         - sqlite-save-inspector
+        - protobuf-wire-analysis
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

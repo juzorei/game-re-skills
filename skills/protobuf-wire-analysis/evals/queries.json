@@ -1,0 +1,14 @@
+[
+  {
+    "query": "У меня учебный файл sample.hex с одним сообщением Protobuf из моего локального сериализатора. Покажи номера полей, типы wire и смещения в байтах.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our offline test serializer wrote one unframed .pb file. Can you check whether the length prefix of the second field runs past the end, without interpreting its payload?",
+    "should_trigger": true
+  },
+  {
+    "query": "В локальной таблице предметов все записи одинаковой длины. По двум экспортам определи шаг записи и смещение количества.",
+    "should_trigger": false
+  }
+]
