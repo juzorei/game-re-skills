@@ -93,6 +93,12 @@ In the snapshot pair, `crate-1.world_y` changes from `1.5` to `2.5` and `allocat
 
 Try the other examples: [one coin vs an idle save](skills/savegame-diff/SKILL.md), [overlapping mod files](skills/mod-file-conflicts/SKILL.md), [frame-time comparison](skills/frame-time-regression/SKILL.md). Each command prints JSON on success (exit `0`, even if differences exist) or a diagnostic on stderr for invalid input (exit `2`).
 
+### When the first comparison isn't enough
+
+- **Inventory sorted itself?** Add `--match-by-id /bag id` to `savegame-diff` when that key is stable and unique in all exports. Without it arrays remain positional. Export identifiers as strings or exact integers: the save and snapshot tools reject decimal inputs that would silently change value on a JSON float round trip.
+- **One long freeze, unchanged p99?** Add `--details` to `frame-time-regression` for the worst frame, time over budget and consecutive stalls. The same flag in `replay-desync` shows mismatch intervals and the next observed match of that field, not proof of full recovery.
+- **A mod supplies a file where another needs a directory?** Use `--hierarchical` in `mod-file-conflicts` if the loader treats paths as a tree. This does not assume a winner.
+
 ## sigtool
 
 [`tools/sigtool`](tools/sigtool) is the separate offline CLI for the memory and patch-recovery skills (Python 3.11+, no runtime dependencies). Its demo uses two synthetic builds:
