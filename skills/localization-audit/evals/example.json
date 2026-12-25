@@ -1,0 +1,22 @@
+{
+  "request": "Audit my Spanish race HUD after the source update. Show which argument contracts changed or no longer match, identify duplicate and obsolete rows, and calculate native presence, usable native coverage and usable coverage with fallback. Include row numbers and explain how the literal percent sign and dynamic precision affect the counts.",
+  "inputs": {
+    "policy": "Synthetic race HUD, namespace race, English source revision 11 to 12, Spanish target revision 12. Each array is an ordered list of [key, text] pairs, numbered from 1. Keys are case-sensitive. The last target row wins for duplicates. Only absent keys fall back from es to the current en source; empty or incompatible present rows do not. A usable value is nonempty and has exactly the source argument sequence. Count distinct current source keys as the denominator, excluding orphans.",
+    "formatter": "Sequential printf subset: %s consumes one string; %d consumes one int; %f consumes one double. Each * for width or precision consumes an int before the value, in that order. A decimal precision such as .1 consumes no argument. %% is a literal percent and consumes nothing. No positional parameters.",
+    "en_11": [["pace", "Lap %d: %*.*f s"], ["charge", "Charge %d%%"], ["pilot", "Pilot: %s"], ["exit", "Exit"], ["reset", "Reset"], ["rank", "Rank %d"]],
+    "en_12": [["pace", "Lap %d: %*.*f s"], ["charge", "Charge %d%%"], ["pilot", "Pilot: %s"], ["exit", "Exit"], ["reset", "Reset"], ["rank", "%s: rank %d"]],
+    "es_12": [["pilot", "Piloto: %d"], ["pace", "Vuelta %d: %*.1f s"], ["rank", "Puesto %d"], ["exit", ""], ["legacy", "Anterior"], ["charge", "Carga %d%%"], ["pilot", "Piloto: %s"]]
+  },
+  "expected": [
+    "Only rank changed between English revisions, at source row 6. It now requires [string, int] instead of [int]. Spanish row 3 still has only [int].",
+    "Source pace row 1 consumes [int, int, int, double] for lap, width, precision and value. Spanish row 2 consumes [int, int, double] because .1 removes the dynamic precision argument. It is incompatible.",
+    "Spanish pilot is duplicated at rows 1 and 7. The winning row 7 correctly consumes [string]; the earlier [int] row is shadowed. Spanish legacy at row 5 is an orphan.",
+    "Spanish charge at row 6 needs just [int] and matches the source because %% is literal. The usable native keys are charge and pilot.",
+    "Spanish exit at row 4 remains empty. Only the absent reset key uses fallback, resolving to English row 5, Reset.",
+    "Of six current source keys, native presence is 5/6, usable native coverage is 2/6 and usable coverage including fallback is 3/6."
+  ],
+  "limits": [
+    "This audit does not establish translation quality, UI fit or an actual runtime crash.",
+    "The duplicate winner and fallback results rely on the stated loader policy, not a universal rule for printf catalogs."
+  ]
+}

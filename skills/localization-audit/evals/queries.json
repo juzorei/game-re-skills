@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Сопоставь ключи русской и английской локализаций: где сломаны подстановки или множественное число?",
+    "should_trigger": true
+  },
+  {
+    "query": "Are these untranslated messages caused by missing keys, empty values or fallback? Check the two locale tables.",
+    "should_trigger": true
+  },
+  {
+    "query": "Find where the string table starts in my binary export.",
+    "should_trigger": false
+  }
+]
