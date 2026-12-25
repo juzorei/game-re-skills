@@ -58,6 +58,7 @@ body:
         - mesh-format-analysis
         - gltf-animation-analysis
         - java-classfile-analysis
+        - android-apk-comparison
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

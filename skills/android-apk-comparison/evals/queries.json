@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В двух выгрузках APK Analyzer для нашей offlineRelease сам APK вырос, а Download Size уменьшился. Сверь DEX, ресурсы и библиотеки по ABI и объясни расхождение.",
+    "should_trigger": true
+  },
+  {
+    "query": "I exported file inventories for the same Android feature split from builds 41 and 42. Which files appeared or shrank, and how much raw growth belongs to x86_64?",
+    "should_trigger": true
+  },
+  {
+    "query": "После обновления нашей Android-игры на телефоне вырос каталог пользовательского кэша. Вот замеры занятого места по дням, найди момент роста.",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "application_id": "org.example.canyon",
+  "variant": "offlineRelease",
+  "split": "universal",
+  "build": "trail-42",
+  "raw_bytes": 13400,
+  "download_bytes": 8700,
+  "entries": [
+    {"path": "lib/arm64-v8a/libtrail.so", "raw_bytes": 3200},
+    {"path": "resources.arsc", "raw_bytes": 800},
+    {"path": "classes.dex", "raw_bytes": 4600},
+    {"path": "AndroidManifest.xml", "raw_bytes": 400},
+    {"path": "lib/x86_64/libtrail.so", "raw_bytes": 2600},
+    {"path": "classes2.dex", "raw_bytes": 600},
+    {"path": "res/raw/wind.ogg", "raw_bytes": 200}
+  ]
+}

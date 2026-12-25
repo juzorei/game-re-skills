@@ -65,6 +65,7 @@
         "./skills/mesh-format-analysis",
         "./skills/gltf-animation-analysis",
         "./skills/java-classfile-analysis",
+        "./skills/android-apk-comparison",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",
