@@ -1,0 +1,8 @@
+org.example.waypoint.TileCodec -> p.a:
+    12:14:int decode(java.lang.String):87:89 -> a
+    16:17:int decode(int):101:102 -> a
+org.example.waypoint.SaveLoader -> p.b:
+    4:4:void restore(java.lang.String):41:41 -> a
+    8:9:void open(java.lang.String):49:50 -> b
+org.example.waypoint.MapMenu -> p.c:
+    2:2:void onOpen():32:32 -> c

@@ -1,0 +1,10 @@
+FATAL EXCEPTION: main
+Process: org.example.waypoint, PID: 120
+java.lang.IllegalStateException: Checkpoint could not be opened
+    at p.b.b(SourceFile:9)
+    at p.c.c(SourceFile:2)
+Caused by: java.lang.IllegalArgumentException: Tile label not accepted
+    at p.a.a(SourceFile:13)
+    at p.b.a(SourceFile:4)
+    at p.b.b(SourceFile:8)
+    ... 1 more

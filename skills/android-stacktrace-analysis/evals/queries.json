@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Из нашего релиза 318 сохранились mapping.txt, номер сборки и стек с p.a.a(SourceFile:13). Какая перегрузка бросила исключение, а какой кадр только обернул его?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Android crash report has two candidate methods after Retrace and one frame with Unknown Source. Can the archived R8 mapping and source index disambiguate the cause?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Android crash is a native tombstone with a libtrail.so backtrace and matching unstripped symbols. Which C++ frame is shown first?",
+    "should_trigger": false
+  }
+]

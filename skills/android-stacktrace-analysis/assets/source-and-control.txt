@@ -1,0 +1,12 @@
+Synthetic, independently archived source index: checkpoint-318b
+TileCodec.java:87-89     decode(String)      line 88 rejects the unknown label
+TileCodec.java:101-102   decode(int)         handles numeric tile codes only
+SaveLoader.java:41       restore(String)     calls TileCodec.decode(String)
+SaveLoader.java:49       open(String)        calls restore(String)
+SaveLoader.java:50       open(String)        wraps a restore failure
+MapMenu.java:32          onOpen()            calls SaveLoader.open(String)
+
+Separate truncated report (same build, no line information or callers):
+java.lang.IllegalArgumentException
+    at p.a.a(Unknown Source)
+Do not associate this second incident with the complete stack by proximity.
