@@ -1,0 +1,73 @@
+import json
+
+import pytest
+
+import validate_skills as validator
+
+
+@pytest.fixture
+def skill(tmp_path):
+    directory = tmp_path / "example"
+    directory.mkdir()
+    (directory / "SKILL.md").write_text(
+        "---\nname: example\ndescription: Check exported evidence\n---\n\n"
+        f"# Check evidence\n\n## Scope\n{validator.SCOPE_LINE}\n",
+        encoding="utf-8",
+    )
+    assert validator.check(directory) == []
+    return directory
+
+
+@pytest.mark.parametrize("replacement", ["## Example", "<!--\n## Scope", "```text\n## Scope"])
+def test_hidden_or_misplaced_scope_does_not_count(skill, replacement):
+    doc = skill / "SKILL.md"
+    end = "-->" if replacement.startswith("<") else "```" if replacement.startswith("`") else ""
+    doc.write_text(doc.read_text(encoding="utf-8").replace("## Scope", replacement) + end + "\n", encoding="utf-8")
+    assert any("scope" in error.lower() for error in validator.check(skill))
+
+
+def test_analyzer_requires_example_and_executable_tests(skill):
+    (skill / "scripts").mkdir()
+    (skill / "scripts" / "inspect_data.py").write_text("print(1)")
+    errors = validator.check(skill)
+    assert any("assets" in error for error in errors)
+    assert any("tests" in error for error in errors)
+    (skill / "assets").mkdir()
+    (skill / "assets" / "sample.txt").write_text("sample")
+    (skill / "tests").mkdir()
+    (skill / "tests" / "test_example.py").write_text("def test_example(): assert 1")
+    assert not validator.check(skill)
+
+
+def test_local_links_cannot_depend_on_other_skills(skill):
+    (skill.parent / "elsewhere").mkdir()
+    (skill.parent / "elsewhere" / "example.txt").write_text("sample")
+    with (skill / "SKILL.md").open("a", encoding="utf-8") as doc:
+        doc.write("[Sample](../elsewhere/example.txt)\n")
+    assert any("elsewhere" in error for error in validator.check(skill))
+
+
+@pytest.mark.parametrize("problem", ["only_positives", "duplicate", "blank", "string_flag", "bad_shape"])
+def test_trigger_cases_need_distinct_queries_and_both_outcomes(skill, problem):
+    folder = skill / "evals"
+    folder.mkdir()
+    path = folder / "queries.json"
+    cases = [
+        {"query": "Compare these two exports", "should_trigger": True},
+        {"query": "Сравни две выгрузки", "should_trigger": True},
+        {"query": "Which exports should I collect?", "should_trigger": False},
+    ]
+    path.write_text(json.dumps(cases))
+    assert not validator.check(skill)
+    if problem == "only_positives":
+        cases[2]["should_trigger"] = True
+    elif problem == "duplicate":
+        cases[2]["query"] = cases[0]["query"]
+    elif problem == "blank":
+        cases[0]["query"] = " "
+    elif problem == "string_flag":
+        cases[0]["should_trigger"] = "true"
+    else:
+        cases = [1, None]
+    path.write_text(json.dumps(cases))
+    assert any("queries.json" in error for error in validator.check(skill))

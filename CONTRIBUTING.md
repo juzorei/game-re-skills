@@ -18,6 +18,8 @@ skills/<name>/
 - The body is written to the agent, in the imperative. Explain why a step matters when it isn't obvious.
 - End with evidence someone can reproduce. For example, predict a field in a held-out export, explain a dependency cycle by manifest line, or check a signature with `sigtool`. Include at least one case where the agent should say it cannot tell. Use `sigtool` only for data it understands.
 - If you ship a helper, keep it read-only and standalone (Python 3.11+, standard library). Show a command relative to the installed skill folder, give its expected result, and test the example and an invalid input. Use invented data, not game files or actual player logs.
+- Keep each folder independently installable. Name related skills in backticks rather than linking to sibling folders. Link only to resources inside the skill or to public documentation. Do not bundle real user data, binaries from a game or proprietary assets.
+- Include `evals/queries.json` in new skills: a list of `{ "query": "…", "should_trigger": true }` entries with two distinct target requests (one English and one Russian) and one plausible near miss marked `false`. Don't name the target in the query. The validator checks the fixture, **not** whether a particular client or model chose the skill. Exercise the prompts in fresh contexts with and without the skill, recording the chosen skill, evidence, any unsupported claims and the expected result.
 - Give tool versions and UI names only when you're confident they're current. Otherwise describe the concept and tell the agent to check the tool's README.
 
 ## Register a skill

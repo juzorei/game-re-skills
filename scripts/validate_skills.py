@@ -12,8 +12,12 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-LINK_RE = re.compile(r"\]\(((?:references|templates|assets|scripts)/[^)#\s]+)")
-SCOPE_LINE = "Don't help bypass or hide from anti-cheat"
+LINK_RE = re.compile(r"\]\(((?:references|templates|assets|scripts|evals|schemas|\.\.?)/[^)#\s]+)")
+SCOPE_LINE = (
+    "Use this for single-player or offline games, modding, interoperability, and private servers the user runs. "
+    "Don't help bypass or hide from anti-cheat (EAC, BattlEye, Vanguard, VAC) or cheat in online multiplayer; "
+    "say so plainly and offer the offline part if there is one."
+)
 MAX_LINES = 300
 MAX_DESCRIPTION = 1024
 MARKETPLACE = ".claude-plugin/marketplace.json"
@@ -42,6 +46,25 @@ def frontmatter(text: str) -> dict | None:
     return data if isinstance(data, dict) else None
 
 
+def check_queries(path: Path) -> None:
+    """Validate the labels, not a model's ability to select the skill."""
+    cases = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(cases, list):
+        raise ValueError("expected a list of queries")
+    seen = set()
+    positives = 0
+    for i, case in enumerate(cases):
+        if not isinstance(case, dict) or not isinstance(case.get("should_trigger"), bool):
+            raise ValueError(f"query {i} needs a boolean should_trigger")
+        query = case.get("query")
+        if not isinstance(query, str) or not query.strip() or query.strip() in seen:
+            raise ValueError(f"query {i} must be nonblank and unique")
+        seen.add(query.strip())
+        positives += case["should_trigger"]
+    if positives < 2 or positives == len(cases):
+        raise ValueError("include at least two positives and one near miss")
+
+
 def check(skill_dir: Path) -> list[str]:
     errors = []
     path = skill_dir / "SKILL.md"
@@ -63,15 +86,29 @@ def check(skill_dir: Path) -> list[str]:
         errors.append(f"{skill_dir.name}: description must be a nonempty string")
     elif len(description) > MAX_DESCRIPTION:
         errors.append(f"{skill_dir.name}: description is {len(description)} chars (max {MAX_DESCRIPTION})")
-    if SCOPE_LINE not in text:
-        errors.append(f"{skill_dir.name}: scope section is missing")
+    body = HIDDEN_RE.sub("", text.split("\n---\n", 1)[1])
+    if not re.search(r"^## Scope\n\s*" + re.escape(SCOPE_LINE) + r"$", body, re.MULTILINE):
+        errors.append(f"{skill_dir.name}: scope section is missing or incomplete")
+    queries = skill_dir / "evals" / "queries.json"
+    if queries.exists():
+        try:
+            check_queries(queries)
+        except (OSError, ValueError) as exc:
+            errors.append(f"{skill_dir.name}: invalid evals/queries.json: {exc}")
+    if any((skill_dir / "scripts").glob("*.py")):
+        if not any(p.is_file() for p in (skill_dir / "assets").rglob("*")):
+            errors.append(f"{skill_dir.name}: helper needs a sample in assets/")
+        if not any(p.is_file() for p in (skill_dir / "tests").glob("test_*.py")):
+            errors.append(f"{skill_dir.name}: helper needs tests/test_*.py")
     lines = text.count("\n") + 1
     if lines > MAX_LINES:
         errors.append(f"{skill_dir.name}: SKILL.md is {lines} lines (max {MAX_LINES}); move detail to references/")
+    base = skill_dir.resolve()
     for md in skill_dir.rglob("*.md"):
         for target in LINK_RE.findall(md.read_text(encoding="utf-8")):
-            if not (md.parent / target).exists() and not (skill_dir / target).exists():
-                errors.append(f"{skill_dir.name}: {md.relative_to(skill_dir)} links to missing {target}")
+            candidates = [(parent / target).resolve() for parent in (md.parent, base)]
+            if not any(p.is_relative_to(base) and p.exists() for p in candidates):
+                errors.append(f"{skill_dir.name}: {md.relative_to(skill_dir)} links to missing or external {target}")
     return errors
 
 

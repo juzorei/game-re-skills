@@ -80,7 +80,7 @@ npx skills add juzorei/game-re-skills
 
 ## Попробовать без игры
 
-У пяти скиллов есть утилиты на Python 3.11+, синтетические примеры и тесты. Утилиты только читают файлы. Ставить пакеты или запускать игру не нужно. Из корня локальной копии или распакованного [ZIP со скиллами](https://github.com/juzorei/game-re-skills/releases) попробуй сравнить реплеи и снимки состояния:
+У скиллов с Python-утилитами есть синтетические примеры и тесты. Утилиты работают на Python 3.11+ со стандартной библиотекой и только читают файлы. Ставить пакеты или запускать игру не нужно. Из корня локальной копии или распакованного [ZIP со скиллами](https://github.com/juzorei/game-re-skills/releases) попробуй сравнить реплеи и снимки состояния:
 
 ```bash
 python -I skills/replay-desync/scripts/replay_desync.py skills/replay-desync/assets/left.csv skills/replay-desync/assets/right.csv

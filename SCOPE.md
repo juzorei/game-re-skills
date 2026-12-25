@@ -1,6 +1,6 @@
 # Scope and acceptable use
 
-These skills teach an agent the reverse-engineering workflow behind game modding: understanding offline data and project exports, diagnosing changes between builds, and describing game data in a way that survives updates.
+These skills cover offline game modding and software interoperability: understanding local data, diagnosing changes between builds, and documenting formats and behavior in a way that survives updates. The same techniques apply to your own libraries, exported assets and recorded device measurements.
 
 ## In scope
 

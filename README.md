@@ -80,7 +80,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 
 ## Try it without a game
 
-Five skills include read-only Python 3.11+ helpers, small synthetic inputs and tests. No packages or game installation required. From a checkout or a [skills release ZIP](https://github.com/juzorei/game-re-skills/releases), try the replay and runtime examples:
+Skills with Python helpers include synthetic inputs and tests. The read-only helpers use Python 3.11+ and the standard library. No packages or game installation required. From a checkout or a [skills release ZIP](https://github.com/juzorei/game-re-skills/releases), try the replay and runtime examples:
 
 ```bash
 python -I skills/replay-desync/scripts/replay_desync.py skills/replay-desync/assets/left.csv skills/replay-desync/assets/right.csv
