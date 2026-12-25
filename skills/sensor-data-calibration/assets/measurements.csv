@@ -1,0 +1,6 @@
+id,split,raw,raw_unit,reference,reference_unit
+F1,fit,100,count,0,degC
+F2,fit,200,count,10,degC
+F3,fit,300,count,20,degC
+C1,check,150,count,5.25,degC
+C2,check,250,count,14.5,degC

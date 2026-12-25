@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Для учебного термодатчика есть CSV с отсчётами АЦП и эталоном в градусах. Рассчитай линейное преобразование по fit и проверь предел 0,5 градуса на check.",
+    "should_trigger": true
+  },
+  {
+    "query": "My displacement sensor has a negative slope. Use the held-out measurements to check the millimeter errors and flag any extrapolation.",
+    "should_trigger": true
+  },
+  {
+    "query": "В сохранённых байтах учебного датчика младшие четыре бита заняты флагами. Проверь знак и маску поля по документации.",
+    "should_trigger": false
+  }
+]

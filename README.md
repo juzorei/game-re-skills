@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**72 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**73 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -173,6 +173,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | [usb-hid-report-analysis](skills/usb-hid-report-analysis) | Check report length, ID prefixes and required padding in saved examples from your own teaching gamepad. |
 | [logic-analyzer-traces](skills/logic-analyzer-traces) | Measure complete pulses and rising-edge periods in saved digital traces and flag sampling limits. |
 | [serial-bus-analysis](skills/serial-bus-analysis) | Check decoded I2C and SPI sensor exports against documented frame boundaries, acknowledgments and byte order. |
+| [sensor-data-calibration](skills/sensor-data-calibration) | Fit sensor gain and offset from saved measurements and compare independent control errors with a stated tolerance. |
 
 ### Memory and patch recovery
 

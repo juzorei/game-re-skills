@@ -73,6 +73,7 @@ body:
         - usb-hid-report-analysis
         - logic-analyzer-traces
         - serial-bus-analysis
+        - sensor-data-calibration
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
