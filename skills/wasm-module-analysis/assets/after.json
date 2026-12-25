@@ -1,0 +1,19 @@
+{
+  "types": [
+    {"params": [], "results": ["i64"]},
+    {"params": ["i64"], "results": []},
+    {"params": ["i32", "f32"], "results": ["i32"]},
+    {"params": ["i32"], "results": []}
+  ],
+  "imports": [
+    {"module": "clock", "name": "now", "type": 0},
+    {"module": "ui", "name": "notify", "type": 1},
+    {"module": "log", "name": "mark", "type": 3}
+  ],
+  "functions": [3, 2],
+  "exports": [
+    {"name": "stamp", "func": 0},
+    {"name": "clear", "func": 3},
+    {"name": "step", "func": 4}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "types": [
+    {"params": ["i32"], "results": []},
+    {"params": ["f32", "i32"], "results": ["i32"]},
+    {"params": [], "results": ["i64"]}
+  ],
+  "imports": [
+    {"module": "ui", "name": "notify", "type": 0},
+    {"module": "clock", "name": "now", "type": 2}
+  ],
+  "functions": [1, 0],
+  "exports": [
+    {"name": "step", "func": 2},
+    {"name": "stamp", "func": 1},
+    {"name": "reset", "func": 3}
+  ]
+}

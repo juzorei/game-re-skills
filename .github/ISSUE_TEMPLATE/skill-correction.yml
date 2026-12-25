@@ -61,6 +61,7 @@ body:
         - android-apk-comparison
         - android-stacktrace-analysis
         - python-bytecode-analysis
+        - wasm-module-analysis
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В таблицах двух сборок нашего Wasm-модуля экспорт step сменил индекс с 2 на 4. Сравни сигнатуры и проверь, какие функции теперь нужны от хоста.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our generated core Wasm tables show stamp now re-exports function 0 and the type order changed. Did its actual parameters or return values change?",
+    "should_trigger": true
+  },
+  {
+    "query": "I have two WIT interface files for our Component Model world. Which records and variant cases changed in the generated bindings?",
+    "should_trigger": false
+  }
+]
