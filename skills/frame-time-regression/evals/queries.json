@@ -1,0 +1,14 @@
+[
+  {
+    "query": "После патча один кадр завис на четверть секунды, но p99 прежний. Сравни эти два замера.",
+    "should_trigger": true
+  },
+  {
+    "query": "Count consecutive stalls and time over the 16 ms budget in my baseline and candidate CSVs.",
+    "should_trigger": true
+  },
+  {
+    "query": "Did the simulation checksums first disagree before or after tick 200?",
+    "should_trigger": false
+  }
+]
