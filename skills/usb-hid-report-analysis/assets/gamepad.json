@@ -1,0 +1,8 @@
+{
+  "report_id": 5,
+  "fields": [
+    {"kind": "data", "size_bits": 1, "count": 5},
+    {"kind": "zero_pad", "size_bits": 3, "count": 1},
+    {"kind": "data", "size_bits": 8, "count": 2}
+  ]
+}

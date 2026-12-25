@@ -1,0 +1,14 @@
+[
+  {
+    "query": "По опубликованной разметке моего учебного геймпада полезная часть занимает три байта, а в файле четыре. Проверь, учтён ли Report ID.",
+    "should_trigger": true
+  },
+  {
+    "query": "My classroom gamepad specification requires three zero padding bits. Check these saved hexadecimal examples against the published layout without interpreting the controls.",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть CSV с номерами отсчётов и уровнями цифрового сигнала. Посчитай длительность полных импульсов.",
+    "should_trigger": false
+  }
+]

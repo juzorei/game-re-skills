@@ -1,0 +1,9 @@
+StudyPad P1 | fictional classroom gamepad | published input layout v1
+
+One numbered report, ID 0x05. Each saved row includes the ID byte once.
+The payload is 24 bits long. Within an octet, bit 0 is the least significant.
+Bits 0..4: five one-bit gamepad indicators, treated as opaque data.
+Bits 5..7: three constant padding bits, required to be zero by this profile.
+Bits 8..23: two eight-bit axis fields, treated as opaque data.
+There is no transport header, length byte or trailer in this saved format.
+This exercise specifies framing only. It does not assign behavior to values.

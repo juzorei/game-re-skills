@@ -77,6 +77,7 @@
         "./skills/binary-structure-visualizer",
         "./skills/compression-format-analysis",
         "./skills/legacy-format-migration",
+        "./skills/usb-hid-report-analysis",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",
