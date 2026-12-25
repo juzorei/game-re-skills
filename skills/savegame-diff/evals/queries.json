@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Сопоставь предметы по ID в двух сохранениях JSON и отсей изменения, которые есть в контрольном сохранении.",
+    "should_trigger": true
+  },
+  {
+    "query": "Which JSON paths changed after I bought a potion, apart from changes that also occur at idle?",
+    "should_trigger": true
+  },
+  {
+    "query": "The files are opaque byte arrays. Which offsets changed in both samples?",
+    "should_trigger": false
+  }
+]
