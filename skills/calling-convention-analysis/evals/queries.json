@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Для своей учебной библиотеки под Windows x64 дал сигнатуру и отчёты клиента и библиотеки. Оба указывают XMM1 для второго аргумента, но в одном стоит float вместо double. Совместимы ли описания?",
+    "should_trigger": true
+  },
+  {
+    "query": "Review the supplied compiler summaries for my five-argument C-linkage function against the documented default x64 ABI. Should the fourth float and the fifth integer occupy the positions shown?",
+    "should_trigger": true
+  },
+  {
+    "query": "По отчёту компилятора моей структуры объясни, почему в массиве записей шаг 12 байт, а в формате файла 7. Сигнатур функций здесь нет.",
+    "should_trigger": false
+  }
+]

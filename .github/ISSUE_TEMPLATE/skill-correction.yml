@@ -44,6 +44,7 @@ body:
         - ghidra-version-review
         - decompiler-output-review
         - cpp-object-layout
+        - calling-convention-analysis
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

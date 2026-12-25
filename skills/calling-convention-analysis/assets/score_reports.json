@@ -1,0 +1,18 @@
+{
+  "profile": "Synthetic Windows x64 default ABI, MSVC, fixed-arity nonmember C-linkage function",
+  "signature": "extern \"C\" int score(int area, double factor, int streak, float bonus, int cap);",
+  "notation": "Normalized compiler report summaries, not native compiler output. Field order is source order; low bits only for scalar register values.",
+  "declarations": [
+    {"position": 1, "name": "area", "type": "int", "bits": 32},
+    {"position": 2, "name": "factor", "type": "double", "bits": 64},
+    {"position": 3, "name": "streak", "type": "int", "bits": 32},
+    {"position": 4, "name": "bonus", "type": "float", "bits": 32},
+    {"position": 5, "name": "cap", "type": "int", "bits": 32}
+  ],
+  "reports": [
+    {"id": "library", "target": "windows-x64", "abi": "default", "arguments": ["RCX:i32", "XMM1:f64", "R8:i32", "XMM3:f32", "stack:i32"], "result": "RAX:i32"},
+    {"id": "client-a", "target": "windows-x64", "abi": "default", "arguments": ["RCX:i32", "XMM1:f32", "R8:i32", "XMM3:f32", "stack:i32"], "result": "RAX:i32"},
+    {"id": "client-b", "target": "windows-x64", "abi": "default", "arguments": ["RCX:i32", "XMM1:f64", "R8:i32", "XMM3:f32", "stack:i32"], "result": "RAX:i32"},
+    {"id": "unlabeled", "target": "unknown", "abi": "unknown", "arguments": ["RCX:i32", "XMM1:f64", "R8:i32", "XMM3:f32", "stack:i32"], "result": "RAX:i32"}
+  ]
+}
