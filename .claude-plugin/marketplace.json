@@ -4,13 +4,13 @@
     "name": "juzorei"
   },
   "metadata": {
-    "description": "Game reverse engineering and offline modding: runtime snapshots, file formats, engine assets, mod diagnostics, replays, memory layouts and patch recovery",
-    "version": "0.3.1"
+    "description": "Offline reverse engineering for game data, modding and software interoperability",
+    "version": "0.4.0"
   },
   "plugins": [
     {
       "name": "game-re-skills",
-      "description": "Compare saves and replays, trace engine assets, diagnose mod conflicts, and verify game data layouts across offline builds",
+      "description": "Identify formats, compare saves and replays, inspect engine exports and test claims against independent samples",
       "source": "./",
       "strict": false,
       "skills": [

@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**36 agent skills for offline game reverse engineering and modding.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**36 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -19,6 +19,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 - **“The mod won't load.”** Start with `game-log-triage`. If a dependency is missing, use `mod-load-order`. If the game loads the wrong texture instead, compare the paths with `mod-file-conflicts`.
 - **“I have three exports and no format spec.”** Map section boundaries with `chunked-file-map`, infer row widths with `binary-record-layout`, then check names with `string-table-analysis`. Keep one export for testing the prediction.
 - **“This patch feels worse.”** Compare like-for-like frame captures with `frame-time-regression`. If the simulation itself diverges, compare recorded ticks with `replay-desync` instead.
+- **“Which bytes changed when I picked up an item?”** Check for a known header with `binary-format-identification`. Compare the action and an idle export with `binary-change-map`. In its [example](skills/binary-change-map/SKILL.md), offset 2 also changes at idle. Treat the remaining three changed bytes as candidates, not proof. Test a proposed layout on another export and record what it actually confirms with `re-evidence-report`.
 
 ## Skills
 
