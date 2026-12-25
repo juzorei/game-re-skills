@@ -298,6 +298,8 @@ def test_match_requires_one_unambiguous_key(
     ("side", "token"),
     [
         ("after", "9007199254740993.0"),
+        ("before", "100000000000000020.0"),
+        ("control", "-100000000000000020.0"),
         ("before", "0.10000000000000001"),
         ("control", "1e-400"),
         ("control", "1e-9999999999999999999999999"),
