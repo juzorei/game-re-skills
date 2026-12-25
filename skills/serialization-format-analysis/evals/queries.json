@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Есть локальные выгрузки пары таймер и подпись при значениях 23, 24, 127 и 128. Как по байтам отличить CBOR от MessagePack и проверить, в чём хранится время?",
+    "should_trigger": true
+  },
+  {
+    "query": "My editor exported the same value as compact text and a short byte sequence. Compare a fixed little-endian layout with typed serialization using an empty label and an accented name as controls.",
+    "should_trigger": true
+  },
+  {
+    "query": "По первым байтам переименованного файла проверь, похож ли его заголовок на PNG или RIFF/WAVE.",
+    "should_trigger": false
+  }
+]

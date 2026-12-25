@@ -69,6 +69,7 @@
         "./skills/android-stacktrace-analysis",
         "./skills/python-bytecode-analysis",
         "./skills/wasm-module-analysis",
+        "./skills/serialization-format-analysis",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

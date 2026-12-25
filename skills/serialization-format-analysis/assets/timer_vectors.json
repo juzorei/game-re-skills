@@ -1,0 +1,84 @@
+{
+  "format": "timer-vectors/v1",
+  "value_order": ["timer", "label"],
+  "vectors": [
+    {
+      "case": "empty-label",
+      "duration_ms": 0,
+      "value": [0, ""],
+      "json_utf8": "5b 30 2c 22 22 5d",
+      "cbor": "82 00 60",
+      "messagepack": "92 00 a0",
+      "fixed": "00 00 00"
+    },
+    {
+      "case": "below-cbor-boundary",
+      "duration_ms": 460,
+      "value": [23, "A"],
+      "json_utf8": "5b 32 33 2c 22 41 22 5d",
+      "cbor": "82 17 61 41",
+      "messagepack": "92 17 a1 41",
+      "fixed": "17 00 01 41"
+    },
+    {
+      "case": "at-cbor-boundary",
+      "duration_ms": 480,
+      "value": [24, "A"],
+      "json_utf8": "5b 32 34 2c 22 41 22 5d",
+      "cbor": "82 18 18 61 41",
+      "messagepack": "92 18 a1 41",
+      "fixed": "18 00 01 41"
+    },
+    {
+      "case": "below-fixint-boundary",
+      "duration_ms": 2540,
+      "value": [127, "A"],
+      "json_utf8": "5b 31 32 37 2c 22 41 22 5d",
+      "cbor": "82 18 7f 61 41",
+      "messagepack": "92 7f a1 41",
+      "fixed": "7f 00 01 41"
+    },
+    {
+      "case": "at-fixint-boundary",
+      "duration_ms": 2560,
+      "value": [128, "A"],
+      "json_utf8": "5b 31 32 38 2c 22 41 22 5d",
+      "cbor": "82 18 80 61 41",
+      "messagepack": "92 cc 80 a1 41",
+      "fixed": "80 00 01 41"
+    },
+    {
+      "case": "one-scalar-two-bytes",
+      "duration_ms": 2560,
+      "value": [128, "é"],
+      "json_utf8": "5b 31 32 38 2c 22 c3 a9 22 5d",
+      "cbor": "82 18 80 62 c3 a9",
+      "messagepack": "92 cc 80 a2 c3 a9",
+      "fixed": "80 00 02 c3 a9"
+    },
+    {
+      "case": "two-scalars-three-bytes",
+      "duration_ms": 2560,
+      "value": [128, "e\u0301"],
+      "json_utf8": "5b 31 32 38 2c 22 65 cc 81 22 5d",
+      "cbor": "82 18 80 63 65 cc 81",
+      "messagepack": "92 cc 80 a3 65 cc 81",
+      "fixed": "80 00 03 65 cc 81"
+    },
+    {
+      "case": "holdout",
+      "duration_ms": 5120,
+      "value": [256, "\ud801\udc37"],
+      "json_utf8": "5b 32 35 36 2c 22 f0 90 90 b7 22 5d",
+      "cbor": "82 19 01 00 64 f0 90 90 b7",
+      "messagepack": "92 cd 01 00 a4 f0 90 90 b7",
+      "fixed": "00 01 04 f0 90 90 b7"
+    }
+  ],
+  "controls": [
+    {"hex": "00", "observation": "valid scalar zero in both CBOR and MessagePack, not a timer pair"},
+    {"hex": "82 18 80 62 c3", "observation": "CBOR text claims two bytes but only one remains"},
+    {"hex": "92 17 a1 41 00", "observation": "MessagePack pair ends at 4; one unconsumed byte violates the one-value envelope"},
+    {"hex": "5b 32 33 2c 22 5c 75 30 30 34 31 22 5d", "observation": "valid JSON equivalent to [23, \"A\"] with the label escaped; different from the compact literal vector"}
+  ]
+}
