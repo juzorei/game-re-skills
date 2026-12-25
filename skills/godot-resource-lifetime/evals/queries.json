@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В моём проекте Godot 4 после закрытия окна тема всё ещё в кеше. По CSV с WeakRef для копий темы проверь, какие экземпляры пережили смену сцены и очистку истории.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Autoload keeps an undo stack of duplicated Resources. Compare the exported probe history with the control run and tell me whether the copies outlive eviction even though node counts stay flat.",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух снимках Node3D из Godot после queue_free изменились число сирот и static memory. Сверь счётчики и видимость узла.",
+    "should_trigger": false
+  }
+]

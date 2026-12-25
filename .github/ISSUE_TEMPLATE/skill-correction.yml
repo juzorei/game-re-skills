@@ -52,6 +52,7 @@ body:
         - unity-memory-retention
         - unity-addressables-analysis
         - unreal-memory-insights
+        - godot-resource-lifetime
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

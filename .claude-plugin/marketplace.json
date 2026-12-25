@@ -59,6 +59,7 @@
         "./skills/unity-memory-retention",
         "./skills/unity-addressables-analysis",
         "./skills/unreal-memory-insights",
+        "./skills/godot-resource-lifetime",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

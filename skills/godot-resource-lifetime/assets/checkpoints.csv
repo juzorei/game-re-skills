@@ -1,0 +1,11 @@
+session,series,cycle,checkpoint,phase,source_path,path_cached,expected_tokens,resource_count,node_count,orphan_count
+clean-4,control,0,hub-settled,baseline,res://ui/theme.tres,1,0,40,12,0
+clean-4,control,1,hub-settled,return,res://ui/theme.tres,1,1,40,12,0
+clean-4,control,2,hub-settled,return,res://ui/theme.tres,1,2,40,12,0
+clean-4,control,3,hub-settled,return,res://ui/theme.tres,1,3,40,12,0
+clean-4,control,4,hub-settled,clear,res://ui/theme.tres,1,3,40,12,0
+history-4,exercise,0,hub-settled,baseline,res://ui/theme.tres,1,0,40,12,0
+history-4,exercise,1,hub-settled,return,res://ui/theme.tres,1,1,41,12,0
+history-4,exercise,2,hub-settled,return,res://ui/theme.tres,1,2,42,12,0
+history-4,exercise,3,hub-settled,return,res://ui/theme.tres,1,3,43,12,0
+history-4,exercise,4,hub-settled,clear,res://ui/theme.tres,1,3,40,12,0
