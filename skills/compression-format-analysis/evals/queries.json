@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Наш редактор выгрузил небольшой файл карты без расширения. Проверь, gzip это или zlib, и проходит ли проверка целостности без распаковки на диск.",
+    "should_trigger": true
+  },
+  {
+    "query": "A local test export starts with 1f 8b but might be cut short. Can you check one member under a strict output limit and report only the counts and trailer checks?",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня обычный ZIP-пакет ресурсов. Сравни список путей в его каталоге с манифестом поставки, не извлекая файлы.",
+    "should_trigger": false
+  }
+]

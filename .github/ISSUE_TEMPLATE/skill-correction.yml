@@ -68,6 +68,7 @@ body:
         - variable-length-records
         - binary-endianness-analysis
         - binary-structure-visualizer
+        - compression-format-analysis
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
