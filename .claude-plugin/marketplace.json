@@ -32,6 +32,7 @@
         "./skills/unreal-runtime-memory",
         "./skills/godot-runtime-memory",
         "./skills/runtime-snapshot-diff",
+        "./skills/binary-format-identification",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

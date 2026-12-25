@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Редактор мода выгрузил значок как tile.dat. Проверь по первым байтам, похож ли он на PNG или GIF, и объясни, какие поля это подтверждают.",
+    "should_trigger": true
+  },
+  {
+    "query": "A local audio export starts with RIFF, but I only have part of the file. Can its header establish WAVE, and does the declared size fit the copy?",
+    "should_trigger": true
+  },
+  {
+    "query": "Я уже знаю, что это контейнер уровней. Построй карту вложенных секций по смещениям и длинам блоков во всём файле.",
+    "should_trigger": false
+  }
+]

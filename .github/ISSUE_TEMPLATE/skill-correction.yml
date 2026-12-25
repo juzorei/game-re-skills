@@ -25,6 +25,7 @@ body:
         - unreal-runtime-memory
         - godot-runtime-memory
         - runtime-snapshot-diff
+        - binary-format-identification
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

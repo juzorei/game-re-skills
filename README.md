@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**24 agent skills for offline game reverse engineering and modding.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**25 agent skills for offline game reverse engineering and modding.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -66,6 +66,12 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | [runtime-snapshot-diff](skills/runtime-snapshot-diff) | Compare two JSON checkpoints from one run by stable object ID, field and byte counter. |
 
 **Did the object disappear, or did the allocator keep its pool?** Use the matching engine template in your own development build, then compare two checkpoints with `runtime-snapshot-diff`. The templates accept references your project already owns. A missing counter is not zero, and a process-wide increase is not the size of an object.
+
+### Offline binary formats
+
+| Skill | Use it when |
+|---|---|
+| [binary-format-identification](skills/binary-format-identification) | Check PNG, GIF, WAVE and SQLite headers against structural fields and file bounds without relying on extensions. |
 
 ### Memory and patch recovery
 
