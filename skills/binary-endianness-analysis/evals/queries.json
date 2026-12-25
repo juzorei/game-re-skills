@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В нашем экспорте по смещению 12 хранится 16-битное число 300, а по смещению 24 — известная длина 70000 в четырёх байтах. Какой порядок байтов согласуется с обоими значениями?",
+    "should_trigger": true
+  },
+  {
+    "query": "The only confirmed tag in our offline level file is 0x5a5a. Can it distinguish big from little endian, and which known field would make a useful control?",
+    "should_trigger": true
+  },
+  {
+    "query": "Порядок байтов уже известен. Раздели это 16-битное слово на флаги и знаковое поле, покажи незанятые биты.",
+    "should_trigger": false
+  }
+]
