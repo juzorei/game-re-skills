@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В текстовом префабе пропала ссылка на материал. Проверь пару GUID и fileID по выгрузке проекта.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have the Unity scene YAML and .meta files. Which serialized reference lost its target after the move?",
+    "should_trigger": true
+  },
+  {
+    "query": "Which implicit texture is packed into two Addressables bundles?",
+    "should_trigger": false
+  }
+]

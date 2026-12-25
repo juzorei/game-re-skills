@@ -1,0 +1,25 @@
+{
+  "request": "Only the pressed icon on the Stamp button stopped resolving between my two Unity project exports. Trace the local links and all three icon fields in the current prefab, identify the first broken lookup with line evidence, and explain whether another sprite with the same numeric ID can satisfy it. Give a safe next check, not a replacement edit.",
+  "inputs": {
+    "context": "Synthetic Unity 2022.3 project. The prefab excerpt is unchanged between revisions R17 and R18 and starts at line 1. R18 is current. The two texture files exist; these are the complete relevant metadata and editor sprite-ID lists from Assets. No package resources are involved. Only top-level guid fields own assets. disabledIcon is optional. Preserve all local IDs exactly.",
+    "Assets/UI/Stamp.prefab": "--- !u!1 &-9007199254741007\nGameObject:\n  m_Name: Stamp\n  m_Component:\n  - component: {fileID: 6104}\n--- !u!114 &6104\nMonoBehaviour:\n  m_GameObject: {fileID: -9007199254741007}\n  normalIcon: {fileID: 21300002, guid: 0123456789abcdeffedcba9876543210, type: 3}\n  pressedIcon: {fileID: 21300004, guid: 0123456789abcdeffedcba9876543210, type: 3}\n  disabledIcon: {fileID: 0}",
+    "Assets/Art/Buttons.png.meta": "fileFormatVersion: 2\nguid: 0123456789abcdeffedcba9876543210\nTextureImporter:\n  spriteMode: 2",
+    "Assets/Art/Badges.png.meta": "fileFormatVersion: 2\nguid: 7890abcdef123456654321fedcba0987\nTextureImporter:\n  externalObjects:\n  - second: {fileID: 21300002, guid: 0123456789abcdeffedcba9876543210, type: 3}",
+    "sprite_catalogs": {
+      "R17": {"Assets/Art/Buttons.png": {"21300002": "Idle", "21300004": "Pressed"}, "Assets/Art/Badges.png": {"21300004": "Medal"}},
+      "R18": {"Assets/Art/Buttons.png": {"21300002": "Idle", "21300008": "PressedAlt"}, "Assets/Art/Badges.png": {"21300004": "Medal"}}
+    }
+  },
+  "expected": [
+    "Stamp.prefab:5 links document -9007199254741007 to local document 6104; line 8 links 6104 back to -9007199254741007. Both local references resolve.",
+    "The only owner of GUID 0123456789abcdeffedcba9876543210 is Assets/Art/Buttons.png, declared at line 2 of its .meta. The nested reference in Badges.png.meta is not a second owner.",
+    "Document 6104 normalIcon at line 9 resolves to Buttons.png sprite 21300002 (Idle) in both revisions.",
+    "Document 6104 pressedIcon at line 10 resolves the GUID but fails the target-local lookup for 21300004 in R18. R17 listed that ID as Pressed in Buttons.png.",
+    "Badges.png sprite 21300004 belongs to a different GUID and cannot satisfy pressedIcon. The optional disabledIcon at line 11 is null, not broken.",
+    "Ask for an owner-confirmed sprite identity or import-history comparison between R17 and R18 before proposing a new reference."
+  ],
+  "limits": [
+    "The catalog change does not establish why the local ID disappeared or whether the original art was deleted.",
+    "The name PressedAlt and new ID 21300008 do not establish that it is the intended replacement."
+  ]
+}
