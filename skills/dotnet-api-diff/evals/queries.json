@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Есть две JSON-выгрузки публичного API нашего SDK для net8.0. Удалилась ли перегрузка Cost(int) или изменился только её возвращаемый тип?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare last week's public signature snapshot to this release candidate for our C# editor library. List the added properties and any missing overloads without guessing renames.",
+    "should_trigger": true
+  },
+  {
+    "query": "В одной нашей .NET-сборке надо найти базовые классы и понять, какие ссылки на другие сборки не покрыты поставкой.",
+    "should_trigger": false
+  }
+]

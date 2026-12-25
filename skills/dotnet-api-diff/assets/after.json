@@ -1,0 +1,11 @@
+{
+  "assembly": "Trail.Grid",
+  "target": "net8.0",
+  "profile": "public-v1",
+  "signatures": [
+    "property instance System.String Trail.Grid.Tile::Name {get;}",
+    "method instance System.Int64 Trail.Grid.Tile::Cost(System.Int32)",
+    "method instance System.Int32 Trail.Grid.Tile::Cost()",
+    "type public class Trail.Grid.Tile"
+  ]
+}

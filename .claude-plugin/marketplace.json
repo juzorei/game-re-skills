@@ -55,6 +55,7 @@
         "./skills/compiler-artifact-analysis",
         "./skills/reproducible-build-diff",
         "./skills/dotnet-assembly-analysis",
+        "./skills/dotnet-api-diff",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

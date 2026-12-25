@@ -48,6 +48,7 @@ body:
         - compiler-artifact-analysis
         - reproducible-build-diff
         - dotnet-assembly-analysis
+        - dotnet-api-diff
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
