@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Как в своём UE5-проекте снять состояние известного Actor и общий счётчик памяти процесса?",
+    "should_trigger": true
+  },
+  {
+    "query": "Show how my development build can export a checkpoint for an Actor it already owns, without attributing global memory to it.",
+    "should_trigger": true
+  },
+  {
+    "query": "I already exported allocation lifetimes from Memory Insights. Which blocks survived?",
+    "should_trigger": false
+  }
+]
