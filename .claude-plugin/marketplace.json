@@ -28,6 +28,7 @@
         "./skills/replay-desync",
         "./skills/frame-time-regression",
         "./skills/coordinate-system-calibration",
+        "./skills/unity-runtime-memory",
         "./skills/runtime-snapshot-diff",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
