@@ -1,0 +1,14 @@
+Source: tile_row.cpp; MSVC 19.51.36248 for x64, C++17, default packing.
+Compiler layout excerpt (spacing normalized, units in bytes):
+
+class TileRow size(12):
+    +---
+ 0  | kind
+    | <alignment member> (size=3)
+ 4  | tile_id
+ 8  | quantity
+    | <alignment member> (size=2)
+    +---
+
+Independent compile-time checks in the declaration unit: alignof(TileRow) == 4,
+sizeof(TileRow[2]) == 24, and all three offsetof assertions accepted.

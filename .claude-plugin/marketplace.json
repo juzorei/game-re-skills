@@ -50,6 +50,7 @@
         "./skills/debug-symbol-resolution",
         "./skills/ghidra-version-review",
         "./skills/decompiler-output-review",
+        "./skills/cpp-object-layout",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

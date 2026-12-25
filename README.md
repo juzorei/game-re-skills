@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**42 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**43 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -105,6 +105,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | [debug-symbol-resolution](skills/debug-symbol-resolution) | Verify build IDs and resolve a saved ELF stack against local symbols while preserving inline and unresolved frames. |
 | [ghidra-version-review](skills/ghidra-version-review) | Review supplied Ghidra version matches against owner tests and hold ambiguous or conflicting annotations for manual review. |
 | [decompiler-output-review](skills/decompiler-output-review) | Check supplied teaching pseudocode against original test vectors and isolate competing interpretations of types and boundaries. |
+| [cpp-object-layout](skills/cpp-object-layout) | Read padding and stride from your compiler's C++ layout report and compare them with an independently specified file record. |
 
 ### Memory and patch recovery
 

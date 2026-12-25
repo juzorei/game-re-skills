@@ -43,6 +43,7 @@ body:
         - debug-symbol-resolution
         - ghidra-version-review
         - decompiler-output-review
+        - cpp-object-layout
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Свой компилятор показал size 12 для TileRow, хотя в моём файле поля занимают 7 байт. По дампу раскладки объясни промежутки и шаг массива.",
+    "should_trigger": true
+  },
+  {
+    "query": "Here are my standard-layout C++ declaration, compiler layout excerpt and two little-endian export rows. Which bytes are ABI padding and where does the second file record begin?",
+    "should_trigger": true
+  },
+  {
+    "query": "I know only the sizes and item counts of three exports. Infer an unknown fixed record stride from those files without any C++ declaration or compiler report.",
+    "should_trigger": false
+  }
+]

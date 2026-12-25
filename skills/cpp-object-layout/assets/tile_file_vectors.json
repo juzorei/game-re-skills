@@ -1,0 +1,8 @@
+{
+  "format": "Synthetic tiles/v1: no header; each row is kind:u8, tile_id:u32le, quantity:u16le. No padding or trailer.",
+  "cases": [
+    {"id": "one", "hex": "03 78 56 34 12 2c 01", "expected": [[3, 305419896, 300]]},
+    {"id": "held-out-pair", "hex": "03 78 56 34 12 2c 01  05 01 01 00 00 00 02", "expected": [[3, 305419896, 300], [5, 257, 512]]},
+    {"id": "truncated", "hex": "03 78 56 34 12 2c 01  05 01 01 00 00 00", "error": "incomplete file row"}
+  ]
+}
