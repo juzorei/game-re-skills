@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**74 agent skills for offline reverse engineering, modding and software interoperability.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**74 agent skills for offline reverse engineering of games, software, file formats and device measurements.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -23,6 +23,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 - **“The library is in the package. Why did the upgrade break it?”** Check the target architecture with `native-binary-inventory` and the package contents with `native-dependency-analysis`. If the names still match, compare type layouts with `abi-compatibility-diff` or public .NET signatures with `dotnet-api-diff`. A matching name is not a compatibility test.
 - **“Memory rises every time I reload this scene.”** Use comparable checkpoints after warm-up. Choose `unity-memory-retention` for counts and bytes, `unreal-memory-insights` for allocation lifetimes or `godot-resource-lifetime` for weak references and cached resources. Compare against an idle run before attributing growth to a leak.
 - **“The new build loads my save. Did it keep everything?”** Check which reader accepts which schema in `schema-evolution-analysis`, then verify the migrated data with `savegame-migration-validation`. A successful load can still drop an item or leave a reference pointing nowhere.
+- **“My sensor readings look wrong.”** Check the timebase with `logic-analyzer-traces`, the decoded transactions with `serial-bus-analysis` and the documented fields with `hardware-register-map`. Use `sensor-data-calibration` for physical units, keeping an independent measurement for verification.
 
 ## Skills
 

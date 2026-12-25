@@ -4,13 +4,13 @@
     "name": "juzorei"
   },
   "metadata": {
-    "description": "Offline reverse engineering for platforms, serialization, game data, engines and builds",
-    "version": "0.7.0"
+    "description": "Offline reverse engineering for games, software interoperability, file formats and recorded device data",
+    "version": "0.8.0"
   },
   "plugins": [
     {
       "name": "game-re-skills",
-      "description": "Review platform exports, test data migrations, compare APIs, inspect rendering and memory measurements and diagnose offline mods",
+      "description": "Compare builds and saves, inspect engine exports, document formats and check recorded signals against device specifications",
       "source": "./",
       "strict": false,
       "skills": [
