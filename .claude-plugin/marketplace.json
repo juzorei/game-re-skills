@@ -52,6 +52,7 @@
         "./skills/decompiler-output-review",
         "./skills/cpp-object-layout",
         "./skills/calling-convention-analysis",
+        "./skills/compiler-artifact-analysis",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

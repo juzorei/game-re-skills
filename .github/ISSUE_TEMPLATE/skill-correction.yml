@@ -45,6 +45,7 @@ body:
         - decompiler-output-review
         - cpp-object-layout
         - calling-convention-analysis
+        - compiler-artifact-analysis
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

@@ -1,0 +1,9 @@
+block,run,working_directory_characters,preset,compile_exit,object_bytes
+A,A1,55,/Od,0,1463
+A,A2,55,/O2,0,783
+A,A3,55,/O2,0,783
+A,A4,55,/Od,0,1463
+B,B1,60,/Od,0,1467
+B,B2,60,/O2,0,787
+B,B3,60,/O2,0,787
+B,B4,60,/Od,0,1467

@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Собираю свой reward.cpp с /Od и /O2. Как построить контрольные прогоны, чтобы отличить эффект пресета от разницы рабочих каталогов и корректно сравнить размер obj?",
+    "should_trigger": true
+  },
+  {
+    "query": "I have compiler summaries from four clean runs of the same small library source. Check the within-preset spread and tell me what the size delta actually establishes.",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня есть два полных JSON-инвентаря готовых пакетов. Сгруппируй отличия по путям, SHA-256, правам и времени файлов, без отдельных экспериментов с флагами.",
+    "should_trigger": false
+  }
+]
