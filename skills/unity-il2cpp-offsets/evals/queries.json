@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Почему в учебном отчёте по моей сборке IL2CPP смещение поля не равно размеру сериализованной записи?",
+    "should_trigger": true
+  },
+  {
+    "query": "In the supplied IL2CPP layout report for my own Unity build, distinguish static fields from per-instance fields.",
+    "should_trigger": true
+  },
+  {
+    "query": "Trace a broken material GUID through a Unity prefab YAML export.",
+    "should_trigger": false
+  }
+]
