@@ -36,6 +36,7 @@
         "./skills/binary-change-map",
         "./skills/binary-bitfield-layout",
         "./skills/kaitai-schema-contract",
+        "./skills/binary-roundtrip-validation",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

@@ -1,0 +1,53 @@
+{
+  "source_hex": "49 54 01 02  2a 00 03 00 80 01  4d 00 05 00 aa 7e  fe 00",
+  "cases": [
+    {
+      "id": "no-op",
+      "set_quantity": null,
+      "candidate_hex": "49 54 01 02  2a 00 03 00 80 01  4d 00 05 00 aa 7e  fe 00",
+      "expected": {"valid": true, "semantic_ok": true, "opaque_ok": true, "bytes_equal_input": true, "changed_ranges": [], "pass": true}
+    },
+    {
+      "id": "reordered",
+      "set_quantity": null,
+      "candidate_hex": "49 54 01 02  4d 00 05 00 aa 7e  2a 00 03 00 80 01  fe 00",
+      "expected": {"valid": true, "semantic_ok": true, "opaque_ok": true, "bytes_equal_input": false, "changed_ranges": [[4,5],[6,7],[8,11],[12,13],[14,16]], "pass": false}
+    },
+    {
+      "id": "discarded-unknowns",
+      "set_quantity": null,
+      "candidate_hex": "49 54 01 02  2a 00 03 00 00 00  4d 00 05 00 aa 7e  00 00",
+      "expected": {"valid": true, "semantic_ok": true, "opaque_ok": false, "bytes_equal_input": false, "changed_ranges": [[8,10],[16,17]], "pass": false}
+    },
+    {
+      "id": "unrequested-change",
+      "set_quantity": null,
+      "candidate_hex": "49 54 01 02  2a 00 03 01 80 01  4d 00 05 00 aa 7e  fe 00",
+      "expected": {"valid": true, "semantic_ok": false, "opaque_ok": true, "bytes_equal_input": false, "changed_ranges": [[7,8]], "pass": false}
+    },
+    {
+      "id": "intentional-change",
+      "set_quantity": {"id": 42, "value": 259},
+      "candidate_hex": "49 54 01 02  2a 00 03 01 80 01  4d 00 05 00 aa 7e  fe 00",
+      "expected": {"valid": true, "semantic_ok": true, "opaque_ok": true, "bytes_equal_input": false, "changed_ranges": [[7,8]], "pass": true}
+    },
+    {
+      "id": "edit-ignored",
+      "set_quantity": {"id": 42, "value": 259},
+      "candidate_hex": "49 54 01 02  2a 00 03 00 80 01  4d 00 05 00 aa 7e  fe 00",
+      "expected": {"valid": true, "semantic_ok": false, "opaque_ok": true, "bytes_equal_input": true, "changed_ranges": [], "pass": false}
+    },
+    {
+      "id": "duplicate-key",
+      "set_quantity": null,
+      "candidate_hex": "49 54 01 02  2a 00 03 00 80 01  2a 00 05 00 aa 7e  fe 00",
+      "expected": {"valid": false, "semantic_ok": null, "opaque_ok": null, "bytes_equal_input": false, "changed_ranges": [[10,11]], "pass": false}
+    },
+    {
+      "id": "missing-tail-byte",
+      "set_quantity": null,
+      "candidate_hex": "49 54 01 02  2a 00 03 00 80 01  4d 00 05 00 aa 7e  fe",
+      "expected": {"valid": false, "semantic_ok": null, "opaque_ok": null, "bytes_equal_input": false, "changed_ranges": [[17,18]], "pass": false}
+    }
+  ]
+}

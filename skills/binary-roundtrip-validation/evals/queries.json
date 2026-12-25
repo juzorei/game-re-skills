@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Экспортировал таблицу предметов, прочитал её и сохранил заново без правок. Количества совпали, но hex отличается. Как отличить пересортировку строк от потери неизвестных байтов?",
+    "should_trigger": true
+  },
+  {
+    "query": "I asked the writer to change item 42 from 3 to 259. Compare the rebuilt file with the original and the intended edit, including untouched row extensions and the trailer.",
+    "should_trigger": true
+  },
+  {
+    "query": "The section layout is known. Write a Kaitai .ksy reader that stops before the footer and rejects a truncated final record.",
+    "should_trigger": false
+  }
+]
