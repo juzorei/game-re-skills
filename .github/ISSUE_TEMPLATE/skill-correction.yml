@@ -38,6 +38,7 @@ body:
         - behavior-state-machine
         - clean-room-behavior-spec
         - native-binary-inventory
+        - native-dependency-analysis
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

@@ -1,0 +1,4 @@
+{
+  "target": "linux-x64",
+  "provides": ["libink.so.1", "libgrid.so.1"]
+}

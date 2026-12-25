@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Сборка под Linux требует libink.so.2, а в поставке вижу только libink.so.1. Проверь по двум выгрузкам, что мы забыли упаковать и что должна предоставить ОС.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Windows plugin has a direct import list and I have the release manifest. Which required DLL names are absent, and which providers are still unknown?",
+    "should_trigger": true
+  },
+  {
+    "query": "По манифестам модов построй порядок их загрузки и покажи, где возникает цикл зависимостей.",
+    "should_trigger": false
+  }
+]

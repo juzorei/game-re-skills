@@ -1,0 +1,10 @@
+{
+  "module": "libroute.so",
+  "target": "linux-x64",
+  "imports": [
+    {"name": "libweather.so", "source": "unknown"},
+    {"name": "libink.so.2", "source": "package"},
+    {"name": "libc.so.6", "source": "system"},
+    {"name": "libgrid.so.1", "source": "package"}
+  ]
+}
