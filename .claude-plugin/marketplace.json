@@ -41,6 +41,7 @@
         "./skills/protobuf-wire-analysis",
         "./skills/data-relationship-mapping",
         "./skills/re-experiment-design",
+        "./skills/re-evidence-report",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

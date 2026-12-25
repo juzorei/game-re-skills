@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**33 agent skills for offline game reverse engineering and modding.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**34 agent skills for offline game reverse engineering and modding.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -90,6 +90,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | Skill | Use it when |
 |---|---|
 | [re-experiment-design](skills/re-experiment-design) | Design controlled offline experiments that separate competing explanations and test a prediction on a fresh run. |
+| [re-evidence-report](skills/re-evidence-report) | Audit the evidence behind each claim, separating held-out checks from open questions. |
 
 ### Memory and patch recovery
 

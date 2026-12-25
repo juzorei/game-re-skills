@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В отчёте написано, что поля уже подтверждены. На какие образцы он опирается и что ещё не доказано?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can I cite my training sample as independent confirmation of this layout? Check my findings file.",
+    "should_trigger": true
+  },
+  {
+    "query": "We have no samples yet. Which control runs should I collect tomorrow?",
+    "should_trigger": false
+  }
+]

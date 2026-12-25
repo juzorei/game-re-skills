@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "skill": "binary-record-layout",
+  "sources": {
+    "one": "First export: 8 bytes, 1 item, 2-byte header.",
+    "two": "Second export: 14 bytes, 2 items, same header.",
+    "three": "Independent export: predicted 20 bytes for 3 items; observed 20."
+  },
+  "findings": [
+    {
+      "id": "total-size",
+      "status": "validated",
+      "claim": "The total size in bytes is 2 + 6 * count for these exports.",
+      "evidence": ["one", "two"],
+      "check": "three"
+    },
+    {
+      "id": "layout",
+      "status": "ambiguous",
+      "claim": "The lengths fit both contiguous records and separate arrays of fields.",
+      "evidence": ["one", "two", "three"],
+      "next_check": "Change only durability for each of three items in turn. Compare changed offsets and spacing against both predictions and an idle export."
+    }
+  ]
+}
