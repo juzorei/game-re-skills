@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В журнале запуска сотни ошибок. Какая первая подтверждённая причина остановки загрузки?",
+    "should_trigger": true
+  },
+  {
+    "query": "Trace the earliest actionable failure across these two offline game startup logs and cite the supporting lines.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have no logs; can you order these packages by their dependency manifests?",
+    "should_trigger": false
+  }
+]

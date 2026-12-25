@@ -1,0 +1,20 @@
+{
+  "request": "My palette preview aborts on the second launch in failed.log. Reconstruct only that launch with original line numbers. Identify the earliest supported blocker and its nested cause, group repeated downstream messages, compare the successful run and suggest one controlled check with a falsifying result. Do the logs prove the application crashed?",
+  "inputs": {
+    "context": "Synthetic offline editor logs, one physical line per newline, numbered from 1 independently for each file. Compare run B with run G: editor 3.8, loader 2, profile ink, same platform and preview selection. Job IDs are local to a run. Timestamps may be buffered across workers; preserve file order. The preview requires the selected dusk palette. No other log segments or CSV contents are available.",
+    "failed.log": "09:00:00 [main] START run=A editor=3.7 profile=chalk\n09:00:01 [preview] ERROR E_GRID grid preset absent\n09:00:02 [main] END run=A\n10:12:00.000 [main] START run=B editor=3.8 loader=2 profile=ink\n10:12:00.010 [fonts] WARN W_FONT optional font absent; fallback ready\n10:12:00.020 [main] INFO catalog ready; selected=palettes/dusk.csv\n10:12:00.031 [worker-2] ERROR E_IMPORT job=P7 asset=palettes/dusk.csv\n  Caused by: RowWidthError row=6 expected=4 actual=3\n10:12:00.030 [worker-1] INFO job=P8 asset=palettes/dawn.csv imported\n10:12:00.040 [preview] ERROR E_DEP job=P7 palette=dusk unavailable\n10:12:00.040 [preview] ERROR E_DEP job=P7 palette=dusk unavailable\n10:12:00.042 [preview] ERROR E_DEP job=P7 palette=dusk unavailable\n10:12:00.045 [main] ERROR preview aborted dependencyJob=P7",
+    "good.log": "11:15:00.000 [main] START run=G editor=3.8 loader=2 profile=ink\n11:15:00.010 [fonts] WARN W_FONT optional font absent; fallback ready\n11:15:00.020 [main] INFO catalog ready; selected=palettes/dusk.csv\n11:15:00.030 [worker-1] INFO job=Q2 asset=palettes/dawn.csv imported\n11:15:00.031 [worker-2] INFO job=Q3 asset=palettes/dusk.csv imported\n11:15:00.040 [preview] INFO job=Q3 palette=dusk ready\n11:15:00.045 [main] INFO preview displayed dependencyJob=Q3\n11:15:15.000 [main] END run=G"
+  },
+  "expected": [
+    "Run B occupies failed.log:4-13 with no END marker. Lines 1-3 belong to run A, including the unrelated E_GRID at line 2.",
+    "The optional-font warning appears once in each comparable run at failed.log:5 and good.log:2. The selected catalog is ready at failed.log:6, the last successful shared checkpoint before the dusk import problem.",
+    "The earliest supported blocker is failed.log:7-8: worker-2 job P7 fails to import palettes/dusk.csv, with a nested RowWidthError at CSV row 6 reporting four expected fields and three observed.",
+    "Line 9 is a separate successful dawn import for P8. The three E_DEP events for P7 and dusk form one group, first line 10 and last line 12, leading to the preview abort linked by dependencyJob=P7 at line 13.",
+    "In good.log the corresponding dusk job is Q3, not P7. It imports at line 5, becomes ready at line 6 and the preview displays at line 7.",
+    "A controlled test changes only the dusk input to an owner-validated four-field version under the same setup. Predict a successful dusk import and no linked E_DEP cascade. A successful import followed by the same linked abort would refute the claim that this import failure alone explains the symptom."
+  ],
+  "limits": [
+    "A preview abort followed by the end of an excerpt is not proof of a process crash, termination or memory exhaustion.",
+    "The importer diagnostic alone does not identify the missing column, establish how the file was produced or distinguish bad source data from a parser configuration mismatch."
+  ]
+}
