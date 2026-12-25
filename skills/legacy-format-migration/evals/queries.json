@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Переносим старый справочник нашего редактора из Windows-1251 в UTF-8. Перед именем стоит длина в одном байте. Как проверить, что имена не обрезались, а следующие записи не сдвинулись ошибочно?",
+    "should_trigger": true
+  },
+  {
+    "query": "We have the old and new schemas plus a sample export from a separate implementation. Can you check which text fields or empty records our converter would lose and whether the round trip is meaningful?",
+    "should_trigger": true
+  },
+  {
+    "query": "Нужно только определить, где лежат строки и какие смещения на них ссылаются в недокументированной таблице, без перехода на новую схему.",
+    "should_trigger": false
+  }
+]

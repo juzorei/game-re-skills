@@ -1,0 +1,17 @@
+{
+  "source_encoding": "cp1251",
+  "target_encoding": "utf-8",
+  "framing": "one unsigned byte of payload length followed by exactly that many bytes",
+  "records": [
+    {"source_range": [0, 4], "code_points": ["U+041C", "U+0438", "U+0440"], "target_range": [0, 7]},
+    {"source_range": [4, 6], "code_points": ["U+0401"], "target_range": [7, 10]},
+    {"source_range": [6, 9], "code_points": ["U+0041", "U+0000"], "target_range": [10, 13]},
+    {"source_range": [9, 10], "code_points": [], "target_range": [13, 14]}
+  ],
+  "negative_controls": [
+    {"source_hex": "01 98", "expected": "undefined CP1251 byte"},
+    {"source_hex": "03 cc e8", "expected": "incomplete record"},
+    {"source_hex": "01 a8", "alternative_target": "ascii", "expected": "unrepresentable U+0401"},
+    {"payload_byte_hex": "cc", "repeat": 128, "expected": "256 target bytes exceed the one-byte length"}
+  ]
+}
