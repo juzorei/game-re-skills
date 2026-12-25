@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Как в тесте на выдуманных данных отличить ошибку чтения от корректного нуля без запуска игры?",
+    "should_trigger": true
+  },
+  {
+    "query": "Review my mock reader's unit test: a short read is being reported as zero. What should the test assert?",
+    "should_trigger": true
+  },
+  {
+    "query": "Which memory counters are exposed by the Godot Performance API?",
+    "should_trigger": false
+  }
+]
