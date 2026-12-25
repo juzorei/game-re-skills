@@ -25,6 +25,9 @@ def decimal(token: str) -> Fraction:
     """Bound decimal expansion before constructing an exact ratio."""
     if len(token) > 128:
         raise ValueError("numeric input exceeds 128 characters")
+    # Decimal silently strips underscores even in malformed inputs such as 5.__25.
+    if "_" in token:
+        raise ValueError("expected a decimal number without separators")
     try:
         value = Decimal(token)
     except InvalidOperation as exc:

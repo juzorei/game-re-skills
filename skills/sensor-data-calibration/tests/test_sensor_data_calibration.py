@@ -122,7 +122,9 @@ def test_bad_measurements_never_produce_partial_coefficients(
     assert "Traceback" not in result.stderr
 
 
-@pytest.mark.parametrize("tolerance", ["-1", "NaN", "Inf", "invalid", "1e-50000000", "1e50000000", "1/2"])
+@pytest.mark.parametrize(
+    "tolerance", ["-1", "NaN", "Inf", "invalid", "1e-50000000", "1e50000000", "1/2", "_5", "5.__25"]
+)
 def test_tolerance_requires_a_finite_nonnegative_number(
     tmp_path: Path, tolerance: str
 ) -> None:
