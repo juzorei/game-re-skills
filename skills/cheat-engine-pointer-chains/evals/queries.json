@@ -1,0 +1,14 @@
+[
+  {
+    "query": "В учебной таблице после перезапуска изменились промежуточные значения. Достаточно ли наблюдений, чтобы назвать цепочку стабильной?",
+    "should_trigger": true
+  },
+  {
+    "query": "Explain why one successful pointer-chain observation in my toy offline project isn't a restart test.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare two item arrays by stable string ID.",
+    "should_trigger": false
+  }
+]
