@@ -1,0 +1,14 @@
+[
+  {
+    "query": "Во французском экспорте имена съезжают после первого é. В чём измеряются смещения строк?",
+    "should_trigger": true
+  },
+  {
+    "query": "Map these text IDs through the offset table and distinguish an absent name from an out-of-bounds pointer.",
+    "should_trigger": true
+  },
+  {
+    "query": "The strings are decoded. Which translations lost a placeholder?",
+    "should_trigger": false
+  }
+]

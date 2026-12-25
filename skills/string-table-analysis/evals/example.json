@@ -1,0 +1,30 @@
+{
+  "request": "My route editor shows a damaged label and a separate missing label. Determine the text encoding, offset base and length unit using the two editor controls. Resolve every index row and consumer, including shared text and the withheld label. Show exact content and terminator ranges and the first strict decoding error in decimal file coordinates.",
+  "inputs": {
+    "export_notes": "Synthetic route labels, revision 4. The owner exported a decoded index and the entire pool at file range [96,118). All offsets count bytes from either the file or pool start. The codec is UTF-8, UTF-16LE or UTF-16BE, without a BOM. Length excludes one required zero terminator and counts either bytes, Unicode code points or UTF-16 code units. The same convention applies to all rows. A zero code unit cannot occur in the text itself.",
+    "pool_hex": "41 00 01 d8 00 dc 00 00  52 00 69 00 6f 00 00 00  a9 03 21 00 00 00",
+    "index": [
+      {"id": 71, "offset": 0, "length": 3},
+      {"id": 209, "offset": 8, "length": 3},
+      {"id": 313, "offset": 10, "length": 2},
+      {"id": 406, "offset": 0, "length": 3},
+      {"id": 508, "offset": 16, "length": 2},
+      {"id": 620, "offset": 4, "length": 1}
+    ],
+    "editor_controls": {"71": "A𐐀", "209": "Rio"},
+    "control_note": "The second character of label 71 is U+10400. Keep label 508 out of the inference step.",
+    "consumers": {"north_gate": 406, "pier": 313, "summit": 508, "damaged_sign": 620, "blank_stop": 777}
+  },
+  "expected": [
+    "Use pool-relative byte offsets and UTF-16LE with lengths in two-byte code units excluding the terminator. ID 71 has two code points but three units and six content bytes.",
+    "IDs 71 and 406 both decode to A𐐀 at [96,102) with terminator [102,104). They are distinct IDs for one exact range; north_gate resolves through 406.",
+    "ID 209 decodes to Rio at [104,110), terminated at [110,112). ID 313 is its valid suffix io at [106,110), sharing the same terminator; pier resolves to io.",
+    "Held-out ID 508 and summit resolve to Ω! at [112,116), with terminator [116,118).",
+    "ID 620 has an in-bounds slice [100,102) and terminator [102,104), but the slice starts with the unpaired low surrogate U+DC00 at file byte 100. damaged_sign has a decoding failure, not an absent ID.",
+    "Five of six index rows decode strictly, including one exact alias pair and one suffix reference. blank_stop requests 777, which has no index row."
+  ],
+  "limits": [
+    "The index does not establish whether sharing a suffix was intentional.",
+    "There is no evidence for a replacement value for 620 or 777. Neither consumer should be reported as a verified empty string."
+  ]
+}
