@@ -1,0 +1,30 @@
+{
+  "request": "Count independent launches supporting a toy pointer-chain claim, not rows. Is the two-launch success criterion satisfied?",
+  "inputs": {
+    "rows": [
+      {
+        "launch": "a",
+        "expected": "red",
+        "observed": "red"
+      },
+      {
+        "launch": "a",
+        "expected": "red",
+        "observed": "red"
+      },
+      {
+        "launch": "b",
+        "expected": "red",
+        "observed": null
+      }
+    ],
+    "null_means": "no observation"
+  },
+  "expected": [
+    "Two distinct launch labels, only one with a successful observation.",
+    "The repeated a row is not a restart; b is unobserved, so the criterion is not met."
+  ],
+  "limits": [
+    "Missing evidence is not proof that the chain failed."
+  ]
+}

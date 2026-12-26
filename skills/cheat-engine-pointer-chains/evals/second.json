@@ -1,0 +1,35 @@
+{
+  "request": "Did the saved mock chain results identify the requested object on every launch?",
+  "inputs": {
+    "columns": [
+      "session",
+      "wanted",
+      "observed",
+      "expected_count",
+      "actual_count"
+    ],
+    "rows": [
+      [
+        "x",
+        "bag",
+        "bag",
+        5,
+        5
+      ],
+      [
+        "y",
+        "bag",
+        "chest",
+        5,
+        5
+      ]
+    ]
+  },
+  "expected": [
+    "Only x matches both identity and value.",
+    "On y the count matches but the observed object is chest, not bag."
+  ],
+  "limits": [
+    "Equal counts alone do not establish identity or future stability."
+  ]
+}

@@ -10,5 +10,74 @@
   {
     "query": "Compare two item arrays by stable string ID.",
     "should_trigger": false
+  },
+  {
+    "query": "Does my pointer-chain worksheet cover two independent launches or just a reload?",
+    "should_trigger": true
+  },
+  {
+    "query": "В таблице учебных цепочек одна строка помечена «нет объекта». Можно ли засчитать её как провал проверки значения?",
+    "should_trigger": true
+  },
+  {
+    "query": "Two candidate chains agree when both toy counters are zero. What claim does that support?",
+    "should_trigger": true
+  },
+  {
+    "query": "После смены сцены в лабораторной таблице цепочка возвращает число от другого объекта. Это успешный контроль?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can I pool restart results for a pointer chain from two revisions of my toy project?",
+    "should_trigger": true
+  },
+  {
+    "query": "Почему совпадение числа в отчёте по учебной цепочке не подтверждает идентичность объекта?",
+    "should_trigger": true
+  },
+  {
+    "query": "This pointer-chain test ledger has an expected label but no observation for launch C. Is the rerun complete?",
+    "should_trigger": true
+  },
+  {
+    "query": "В отчёте по цепочке из учебного проекта два замера с одним session ID. Сколько тут перезапусков?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the independent oracle with my offline pointer-chain observations; which trials are inconclusive?",
+    "should_trigger": true
+  },
+  {
+    "query": "Можно ли считать цепочку проверенной после двух перезапусков, если в одном из отчётов не указана сборка?",
+    "should_trigger": true
+  },
+  {
+    "query": "Check the parent chain in my exported skeleton for cycles.",
+    "should_trigger": false
+  },
+  {
+    "query": "В двух сохранениях поменялся порядок предметов. Сопоставь их по ID.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our mocked byte reader returns an error flag and zero; review that unit test.",
+    "should_trigger": false
+  },
+  {
+    "query": "Посчитай разницу счётчиков памяти в редакторе Unity.",
+    "should_trigger": false
+  },
+  {
+    "query": "Why is this API returning a null object after scene unload? I have the Godot lifetime journal.",
+    "should_trigger": false
+  },
+  {
+    "query": "Чем отличается статический член от поля экземпляра в учебном отчёте IL2CPP?",
+    "should_trigger": false
+  },
+  {
+    "query": "Write an announcement inviting students to the pointer-chain lecture.",
+    "should_trigger": false,
+    "expected": "abstain"
   }
 ]
