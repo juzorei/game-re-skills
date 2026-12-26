@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Our saved load tasks include queue, start and end times plus prerequisite IDs. Which branch actually finished last before SceneReady?",
+    "should_trigger": true
+  },
+  {
+    "query": "В выгрузке загрузчика нашей игры Mesh долго ждёт после постановки в очередь. Отдели ожидание зависимостей от времени, когда задачу уже можно было запустить.",
+    "should_trigger": true
+  },
+  {
+    "query": "The duration sum of our level loads is longer than the whole transition. For the target upload, merge active intervals and count peak parallel tasks.",
+    "should_trigger": true
+  },
+  {
+    "query": "По сохранённым задачам загрузки сцены найди самый длинный путь по длительностям и сравни с цепочкой последних завершившихся предшественников.",
+    "should_trigger": true
+  },
+  {
+    "query": "A background icon load finishes after the map is ready. Can you exclude it using the declared dependencies rather than a timestamp cutoff?",
+    "should_trigger": true
+  },
+  {
+    "query": "В таблице очереди ассетов одна задача отправлена после конца предшественника. Сколько задержки приходится на позднюю подачу, а сколько на ожидание старта?",
+    "should_trigger": true
+  },
+  {
+    "query": "Here is our offline loading DAG in microseconds. Check whether any prerequisite actually finishes after its consumer starts before computing the waterfall.",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть origin_us, target и список загрузок с depends_on. Сверь время до готовности с суммой исполнения и промежутков на фактической цепочке завершений.",
+    "should_trigger": true
+  },
+  {
+    "query": "Two parallel tasks feed the same upload and share an index read. Count the shared ancestor once and find gaps with no relevant load task active.",
+    "should_trigger": true
+  },
+  {
+    "query": "Почему в нашей сохранённой загрузке короткая ветка задержала Ready сильнее длинной? Распиши время очереди и старта для каждой задачи.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our exported scene task list is not topologically sorted. Can you reconstruct the selected readiness chain and handle a tie in prerequisite finish times?",
+    "should_trigger": true
+  },
+  {
+    "query": "Две стадии загрузки в журнале задач соприкасаются концом и началом. По явным зависимостям и меткам проверь пик параллелизма до открытия уровня.",
+    "should_trigger": true
+  },
+  {
+    "query": "Which Unreal package pulled this map into the cook? I have Asset Registry dependency edges and a staging manifest, no runtime times.",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть каталоги Unity Addressables и размеры бандлов. Сколько места занимают повторно упакованные неявные зависимости?",
+    "should_trigger": false
+  },
+  {
+    "query": "I saved Chrome B/E and X spans only. Pair them by thread and show the union; there are no task dependency IDs.",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь порядок подключения модов по manifest и ограничениям before/after, замеров загрузки нет.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you use this browser HAR to split network timing into DNS, TLS and first-byte waits for each URL?",
+    "should_trigger": false
+  },
+  {
+    "query": "Лог загрузки Godot жалуется на отсутствующий ресурс. По тексту сцены выясни, какой путь сломался после переименования.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our build report has per-step durations for cooking assets. Compare two production builds for packaging regressions, not game startup.",
+    "should_trigger": false
+  },
+  {
+    "query": "Запусти редактор и добавь инструментирование очереди подгрузки текстур, чтобы записать новый прогон.",
+    "should_trigger": false
+  }
+]

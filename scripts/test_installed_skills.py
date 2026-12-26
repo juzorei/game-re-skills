@@ -43,6 +43,7 @@ EXAMPLES = {
     "indexed_offset_spans": ("slot_to_span.0", 2),
     "inspect_scene_signals": ("connections.1.issues.0", 'method_not_listed'),
     "ktx2_level_index": ("levels.0.byteOffset", 256),
+    "load_ready_path": ("work_path.0", 'Music'),
     "logic_analyzer_traces": ("intervals.0.samples", 3),
     "mesh_format_analysis": ("referenced_vertices", 3),
     "mod_file_conflicts": ("conflicts.0.path", "ui/map.dds"),

@@ -1,0 +1,47 @@
+{
+  "request": "Our shorter branch finished last. Explain how Late affected Ready, including submission delay, and check whether the included tasks ever ran concurrently.",
+  "inputs": {
+    "source": "assets/late.json",
+    "context": "One synthetic load, microseconds from the given origin. A root is released at origin. Split each last-predecessor-to-start gap into pre-submission and post-readiness parts.",
+    "document": {
+      "profile": "load-ready/v1",
+      "origin_us": 0,
+      "target": "Ready",
+      "tasks": [
+        {
+          "id": "Atlas",
+          "queued_us": 0,
+          "start_us": 0,
+          "end_us": 20,
+          "depends_on": []
+        },
+        {
+          "id": "Late",
+          "queued_us": 5,
+          "start_us": 25,
+          "end_us": 30,
+          "depends_on": []
+        },
+        {
+          "id": "Ready",
+          "queued_us": 28,
+          "start_us": 35,
+          "end_us": 40,
+          "depends_on": [
+            "Late",
+            "Atlas"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Atlas to Ready leads by duration with 20 + 5 = 25 us. Late ends at 30 after Atlas at 20, so the actual finish path goes through Late.",
+    "Late accounts for a 5 us submission gap, 20 us ready wait and 5 us execution. Ready waits 2 us on dependencies, then 5 us ready and runs for 5 us.",
+    "5 + 20 + 5 + 5 + 5 = 40 us elapsed without adding the 2 us twice. Coverage is 30 us, idle 10 us and peak parallelism 1."
+  ],
+  "limits": [
+    "Do not call all ready time idle time.",
+    "This does not prove a scheduling fault or show what a different queue would do."
+  ]
+}

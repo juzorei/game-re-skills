@@ -103,6 +103,7 @@ body:
         - chrome-trace-spans
         - dotnet-gc-pauses
         - frame-pacing-analysis
+        - async-load-waterfall
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

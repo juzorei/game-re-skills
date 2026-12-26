@@ -1,0 +1,47 @@
+{
+  "profile": "load-ready/v1",
+  "origin_us": 100,
+  "target": "Upload",
+  "tasks": [
+    {
+      "id": "Upload",
+      "queued_us": 120,
+      "start_us": 151,
+      "end_us": 161,
+      "depends_on": [
+        "Mesh",
+        "Music"
+      ]
+    },
+    {
+      "id": "Index",
+      "queued_us": 100,
+      "start_us": 100,
+      "end_us": 110,
+      "depends_on": []
+    },
+    {
+      "id": "Mesh",
+      "queued_us": 102,
+      "start_us": 115,
+      "end_us": 150,
+      "depends_on": [
+        "Index"
+      ]
+    },
+    {
+      "id": "Music",
+      "queued_us": 100,
+      "start_us": 100,
+      "end_us": 148,
+      "depends_on": []
+    },
+    {
+      "id": "Icons",
+      "queued_us": 110,
+      "start_us": 110,
+      "end_us": 170,
+      "depends_on": []
+    }
+  ]
+}

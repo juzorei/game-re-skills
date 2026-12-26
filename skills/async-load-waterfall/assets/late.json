@@ -1,0 +1,31 @@
+{
+  "profile": "load-ready/v1",
+  "origin_us": 0,
+  "target": "Ready",
+  "tasks": [
+    {
+      "id": "Atlas",
+      "queued_us": 0,
+      "start_us": 0,
+      "end_us": 20,
+      "depends_on": []
+    },
+    {
+      "id": "Late",
+      "queued_us": 5,
+      "start_us": 25,
+      "end_us": 30,
+      "depends_on": []
+    },
+    {
+      "id": "Ready",
+      "queued_us": 28,
+      "start_us": 35,
+      "end_us": 40,
+      "depends_on": [
+        "Late",
+        "Atlas"
+      ]
+    }
+  ]
+}
