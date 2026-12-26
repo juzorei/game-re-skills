@@ -1,0 +1,28 @@
+{
+  "request": "Assess our archived L7 to L8 replacement check. Separate the export finding, the type evidence and the failed retry; identify a minimal useful rerun.",
+  "inputs": {
+    "builds": "Our classroom liblabels.so, Linux aarch64, same C ABI, packing and supported declarations. The L7 client requires label@L_1. Handle is opaque and allocated only by the library.",
+    "symbols": {
+      "L7": [
+        "label@L_1",
+        "open_label@L_1"
+      ],
+      "L8": [
+        "label@@L_2",
+        "open_label@L_1"
+      ]
+    },
+    "symbol_report": "Saved abidiff A, status 12, label@L_1 removed; no filters. Both ELF images stripped. L7 matching external types read. L8 image ID 8c01, only debug ID 8c02 available and excluded.",
+    "controls": "L7 vs itself 0. With the same one-sided type coverage, a known public field change with fixed names returned 0; removing an export returned 12.",
+    "retry": "Status 1: cannot read second image. Status bits: 1 error, 2 usage, 4 change, 8 incompatible change."
+  },
+  "expected": [
+    "L7 clients requesting label@L_1 lose that exact export in L8; label@@L_2 does not provide the listed old version. Status 12 combines change and incompatibility.",
+    "The symbol control works, but the known type change was missed. L8 debug ID 8c02 does not match 8c01, so corresponding type coverage is missing.",
+    "The retry failed and supplies no new ABI verdict. Request the L8 types matching 8c01, repeat the identity and type controls with both sides covered, then repeat L7 to L8."
+  ],
+  "limits": [
+    "The missing symbol is evidence for affected callers, not proof of failure for clients using only open_label.",
+    "Do not claim type equality, or a caller layout break just from changes inside a library-owned opaque Handle."
+  ]
+}

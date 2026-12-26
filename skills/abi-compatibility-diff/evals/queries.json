@@ -10,5 +10,73 @@
   {
     "query": "Compare the public C# method signatures exported for two releases of my managed SDK and list removed overloads.",
     "should_trigger": false
+  },
+  {
+    "query": "Can we ship our new libpalette.so to users who still have the old editor? The saved ELF comparison lost paint@PAL_1 but gained paint@@PAL_2.",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух релизах нашего Linux SDK увеличился только закрытый тип кисти. По заголовкам и отчёту о типах проверь, затрагивает ли это старый клиент с непрозрачным дескриптором.",
+    "should_trigger": true
+  },
+  {
+    "query": "The ABI report for my teaching library returned 4, not 12. Which changes in the attached public type tree actually reach the old caller?",
+    "should_trigger": true
+  },
+  {
+    "query": "Наш CI пометил замену libnotes.so как успешную. В логе abidiff статус 5 и жалоба на чтение; что записать в заключении для старой версии редактора?",
+    "should_trigger": true
+  },
+  {
+    "query": "I kept both separate DWARF files for our stripped Linux builds. The attached ID ledger disagrees on one side. How much of the compatibility result survives?",
+    "should_trigger": true
+  },
+  {
+    "query": "В контрольном примере с заведомо более широким полем abidiff молчит, но удаление функции видит. Что это говорит о проверке ABI наших двух .so?",
+    "should_trigger": true
+  },
+  {
+    "query": "Both versions of our C library still export mix. Do the supplied ELF reports show that changing the element type of its public array affects prebuilt callers?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверяем замену нашей библиотеки без пересборки клиента. Сопоставь размеры и смещения из двух отчётов DWARF в битах с записями старого заголовка в байтах.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our release comparison says no incompatible changes, but the old-against-old control flags a removed symbol. Can I use that run to approve the new shared object?",
+    "should_trigger": true
+  },
+  {
+    "query": "В пакете Linux мы перешли с x86-64 на AArch64. По приложенным целям и отчётам скажи, корректно ли считать разницу регрессией ABI для прежней платформы.",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть только одна раскладка C++ структуры нашего редактора. Откуда взялись два пустых байта в конце элемента массива?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our ELF package manifest lists libtone.so.3; the direct import report asks for libtone.so.4. Is the requested name shipped?",
+    "should_trigger": false
+  },
+  {
+    "query": "Для одной сборки сравни отчёты клиента и библиотеки о передаче третьего float по стандартному соглашению Windows x64.",
+    "should_trigger": false
+  },
+  {
+    "query": "Match our Linux crash frames to the archived build IDs and tell me which source lines are supported by the symbolizer log.",
+    "should_trigger": false
+  },
+  {
+    "query": "Что за архитектура у нашей libpen.so по полям EI_CLASS и e_machine в экспорте заголовка?",
+    "should_trigger": false
+  },
+  {
+    "query": "Two inventories of our SDK have matching sizes but different digests. Separate changed files from mode-only differences.",
+    "should_trigger": false
+  },
+  {
+    "query": "Старый Java-клиент вызывает статический метод. Проверь его дескриптор по нашему листингу javap для JDK 17.",
+    "should_trigger": false
   }
 ]

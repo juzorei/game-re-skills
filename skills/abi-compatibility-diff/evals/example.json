@@ -1,0 +1,44 @@
+{
+  "request": "Can our prebuilt plotter P3 use the P4 library for arrays of Point? Reconcile the type report with the headers and judge the controls.",
+  "inputs": {
+    "scope": "Synthetic local libplot.so, P3 -> P4; x86_64-linux-gnu, SysV C, same default packing, public export plot@PLOT_1: void plot(const Point*, unsigned count). P3 client allocates adjacent Point objects.",
+    "units": "One byte is eight bits. Both records are aligned to four bytes. Fields are listed in declaration order.",
+    "P3": {
+      "fields": [
+        "uint32_t id",
+        "uint16_t x",
+        "uint16_t y"
+      ],
+      "member_offsets_bits": [
+        0,
+        32,
+        48
+      ],
+      "size_bits": 64
+    },
+    "P4": {
+      "fields": [
+        "uint32_t id",
+        "uint32_t x",
+        "uint16_t y"
+      ],
+      "member_offsets_bits": [
+        0,
+        32,
+        64
+      ],
+      "size_bits": 96
+    },
+    "saved_abidiff": "Local tool A, no filters, suppressions or diagnostics. Confirmed matching DWARF on each side. Status: P3/P3 0; same-symbol public widening control 4 with the changed field reported; P3/P4 4 naming plot parameter 1 -> Point. Bit 4 means change; bit 8 is the tool incompatibility flag."
+  },
+  "expected": [
+    "P3 to P4: plot@PLOT_1 is retained but its first argument exposes Point storage owned by P3 clients.",
+    "P3 offsets are 0, 4, 6 bytes, stride 8; P4 offsets are 0, 4, 8, stride 12. The new y ends at 10 and two tail bytes round up to 12.",
+    "The second element starts at byte 8 for the caller versus 12 for P4. The old array layout is not compatible with this contract.",
+    "Identity and type-only controls behave as intended. Status 4 reports change without bit 8; it does not override the observed layout conflict."
+  ],
+  "limits": [
+    "Do not infer unchanged field widths from the stable export or claim a specific runtime symptom.",
+    "This finding concerns this target and consumers supplying Point storage, not every other API."
+  ]
+}
