@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ru" data-zcode-design>
+<html lang="en" data-zcode-design>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Каталог game-re-skills для ИИ-агентов: анализ игровых файлов, модов, журналов и производительности.">
-  <title>Каталог скиллов · game-re-skills</title>
+  <meta name="description" content="Skills for AI agents to analyze game files, mods, logs and performance.">
+  <title>Skill catalog · game-re-skills</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230d1117'/%3E%3Cpath fill='%237ac3ff' d='M7 3h18v5H8v16h16v-6h-9v-5h14v12h-4v4H7v-4H3V7h4z'/%3E%3Cpath fill='%23fff' d='M25 3h4v5h-4z'/%3E%3C/svg%3E">
   <style>{{CSS}}</style>
 </head>
@@ -30,7 +30,7 @@
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
   </svg>
 
-  <a class="skip" id="skip" href="#results" data-text="skip">Перейти к скиллам</a>
+  <a class="skip" id="skip" href="#results" data-text="skip">Skip to skills</a>
   <header class="masthead">
     <div class="container mast-row">
       <div class="brand">
@@ -40,12 +40,12 @@
         </svg>
         <h1>game-re-skills</h1>
         <span class="version" id="version"></span>
-        <span class="tagline" data-text="tagline">Реверс игр для ИИ-агентов</span>
+        <span class="tagline" data-text="tagline">Game reverse engineering for AI agents</span>
       </div>
       <div class="tools">
-        <div id="languages" class="segmented languages" role="group" aria-label="Язык">
-          <button lang="ru" data-lang="ru" aria-label="RU — Русский" aria-pressed="true">RU</button>
-          <button lang="en" data-lang="en" aria-label="EN — English" aria-pressed="false">EN</button>
+        <div id="languages" class="segmented languages" role="group" aria-label="Language">
+          <button lang="en" data-lang="en" aria-label="EN — English" aria-pressed="true">EN</button>
+          <button lang="ru" data-lang="ru" aria-label="RU — Русский" aria-pressed="false">RU</button>
         </div>
         <a class="repo" href="https://github.com/juzorei/game-re-skills" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
           <svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg><span>GitHub</span><svg class="icon outward" aria-hidden="true"><use href="#i-external"/></svg>
@@ -58,32 +58,32 @@
     <div class="finder" id="finder" data-od-id="search">
       <div class="container">
         <div class="search" role="search">
-          <label class="sr" for="search" data-text="searchLabel">Поиск по всем полям на русском и английском</label>
+          <label class="sr" for="search" data-text="searchLabel">Search all fields in English and Russian</label>
           <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-          <input id="search" type="search" inputmode="search" autocomplete="off" spellcheck="false" aria-keyshortcuts="/ Control+k Meta+k" aria-controls="skills" placeholder="Найти скилл по названию или задаче">
+          <input id="search" type="search" inputmode="search" autocomplete="off" spellcheck="false" aria-keyshortcuts="/ Control+k Meta+k" aria-controls="skills" placeholder="Search skills by name, task or file format">
           <kbd id="searchKey" aria-hidden="true">/</kbd>
-          <button id="clear" class="square" aria-label="Очистить поиск" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+          <button id="clear" class="square" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
         </div>
         <div class="scenarios" role="group" aria-labelledby="scenarioTitle" id="scenarios">
-          <span class="scenario-title" id="scenarioTitle" data-text="scenarios">Сценарии</span>
+          <span class="scenario-title" id="scenarioTitle" data-text="scenarios">Scenarios</span>
         </div>
       </div>
     </div>
 
     <div class="container desk">
       <div id="sidebar">
-        <nav id="filters" aria-label="Фильтры">
+        <nav id="filters" aria-label="Filters">
           <button class="nav-row all" id="all" aria-pressed="true">
             <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
-            <span data-text="all">Все скиллы</span><span class="amount" id="total"></span>
+            <span data-text="all">All skills</span><span class="amount" id="total"></span>
           </button>
           <label class="switch only-cli">
             <svg class="icon" aria-hidden="true"><use href="#i-cli"/></svg>
-            <span data-text="cli">Только с CLI</span><input id="cli" type="checkbox" role="switch"><span class="track" aria-hidden="true"></span>
+            <span data-text="cli">CLI only</span><input id="cli" type="checkbox" role="switch"><span class="track" aria-hidden="true"></span>
           </label>
-          <div class="segmented modes" role="group" id="modes" aria-label="Разделы каталога">
-            <button id="categories" aria-controls="options" aria-pressed="true" data-text="categories">Рубрики</button>
-            <button id="packs" aria-controls="options" aria-pressed="false" data-text="packs">Наборы</button>
+          <div class="segmented modes" role="group" id="modes" aria-label="Catalog sections">
+            <button id="categories" aria-controls="options" aria-pressed="true" data-text="categories">Categories</button>
+            <button id="packs" aria-controls="options" aria-pressed="false" data-text="packs">Packs</button>
           </div>
           <div id="options"></div>
         </nav>
@@ -92,14 +92,14 @@
       <section class="results" id="results" data-od-id="results" aria-labelledby="listHeading" tabindex="-1">
         <div class="list-head">
           <div class="list-line">
-            <h2 id="listHeading" data-text="skills">Скиллы</h2><span id="count" class="amount"></span>
-            <span class="key-tip" aria-hidden="true"><kbd><svg class="icon"><use href="#i-up"/></svg></kbd><kbd><svg class="icon down"><use href="#i-up"/></svg></kbd><span data-text="browse">Выбор</span></span>
+            <h2 id="listHeading" data-text="skills">Skills</h2><span id="count" class="amount"></span>
+            <span class="key-tip" aria-hidden="true"><kbd><svg class="icon"><use href="#i-up"/></svg></kbd><kbd><svg class="icon down"><use href="#i-up"/></svg></kbd><span data-text="browse">Browse</span></span>
             <button id="findAgain" class="square" hidden>
               <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-              <span class="sr" data-text="findAgain">К поиску</span>
+              <span class="sr" data-text="findAgain">Back to search</span>
             </button>
             <button id="openFilters" class="outline" aria-haspopup="dialog" aria-controls="filterDialog">
-              <svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg><span data-text="filters">Фильтры</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg><span data-text="filters">Filters</span>
             </button>
           </div>
           <div id="applied" hidden></div>
@@ -108,14 +108,14 @@
         <ol id="skills" role="list"></ol>
         <div class="empty" id="empty" hidden>
           <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-          <h3 data-text="noResults">Скиллы не найдены</h3>
-          <p data-text="tryAgain">Измените запрос или снимите фильтры.</p>
-          <button class="outline" id="reset" data-text="reset">Сбросить всё</button>
+          <h3 data-text="noResults">No skills found</h3>
+          <p data-text="tryAgain">Try a different search or remove the filters.</p>
+          <button class="outline" id="reset" data-text="reset">Reset all</button>
         </div>
       </section>
 
       <article id="details" aria-labelledby="skillName" tabindex="-1" data-od-id="skill">
-        <button id="back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span data-text="back">К списку</span><span id="backName" aria-hidden="true"></span></button>
+        <button id="back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span data-text="back">Back to list</span><span id="backName" aria-hidden="true"></span></button>
         <div id="info">
           <div class="detail-meta">
             <span class="rubric"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span id="categoryName"></span></span>
@@ -125,14 +125,14 @@
           <p id="description"></p>
           <p id="stepWhy" hidden></p>
           <dl class="io">
-            <div><dt data-text="input">Что передать</dt><dd id="input"></dd></div>
-            <div><dt data-text="result">Результат</dt><dd id="result"></dd></div>
+            <div><dt data-text="input">Input</dt><dd id="input"></dd></div>
+            <div><dt data-text="result">Result</dt><dd id="result"></dd></div>
           </dl>
 
           <figure id="map" hidden>
             <figcaption>
-              <h3 data-text="map">Карта изменений</h3>
-              <label class="switch"><span data-text="control">Контроль</span><input type="checkbox" id="control" role="switch" aria-describedby="mapNote"><span class="track" aria-hidden="true"></span></label>
+              <h3 data-text="map">Byte changes</h3>
+              <label class="switch"><span data-text="control">Control</span><input type="checkbox" id="control" role="switch" aria-describedby="mapNote"><span class="track" aria-hidden="true"></span></label>
             </figcaption>
             <div id="bytes"></div>
             <div id="legend"></div>
@@ -141,42 +141,42 @@
 
           <section class="install" data-od-id="install" aria-labelledby="installLabel">
             <div class="section-title">
-              <h3 id="installLabel" data-text="install">Установка</h3>
-              <button class="copy primary" id="copyCommand" data-copy="command"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-text="copy">Копировать</span></button>
+              <h3 id="installLabel" data-text="install">Installation</h3>
+              <button class="copy primary" id="copyCommand" data-copy="command"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-text="copy">Copy</span></button>
             </div>
             <div class="terminal"><svg class="icon" aria-hidden="true"><use href="#i-cli"/></svg><code id="command"></code></div>
           </section>
           <section class="prompt" data-od-id="prompt" aria-labelledby="promptLabel">
             <div class="section-title">
-              <h3 id="promptLabel" data-text="prompt">Запрос агенту</h3>
-              <button class="copy outline" id="copyPrompt" data-copy="query"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-text="copy">Копировать</span></button>
+              <h3 id="promptLabel" data-text="prompt">Agent prompt</h3>
+              <button class="copy outline" id="copyPrompt" data-copy="query"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-text="copy">Copy</span></button>
             </div>
             <p id="query"></p>
           </section>
           <dl class="specs">
-            <dt data-text="limit">Ограничения</dt><dd id="limit"></dd>
+            <dt data-text="limit">Limitations</dt><dd id="limit"></dd>
           </dl>
         </div>
         <div class="empty" id="noSelection" hidden>
           <svg class="icon" aria-hidden="true"><use href="#i-bytes"/></svg>
-          <p data-text="noSelection">Здесь появятся описание и команда установки.</p>
+          <p data-text="noSelection">Select a skill to see its description and install command.</p>
         </div>
       </article>
     </div>
   </main>
 
   <dialog class="drawer" id="filterDialog" aria-labelledby="filterTitle">
-    <div class="drawer-title"><h2 id="filterTitle" data-text="filters">Фильтры</h2><button class="square" id="closeFilters" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="drawer-title"><h2 id="filterTitle" data-text="filters">Filters</h2><button class="square" id="closeFilters" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div id="drawerBody"></div>
-    <div class="drawer-foot"><button class="outline" id="clearFilters" data-text="removeFilters">Сбросить</button><button class="primary" id="apply"></button></div>
+    <div class="drawer-foot"><button class="outline" id="clearFilters" data-text="removeFilters">Reset</button><button class="primary" id="apply"></button></div>
   </dialog>
   <dialog id="manual" aria-labelledby="manualTitle">
-    <div class="drawer-title"><h2 id="manualTitle" data-text="manual">Скопируйте текст вручную</h2><button id="closeManual" class="square" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="drawer-title"><h2 id="manualTitle" data-text="manual">Copy the text manually</h2><button id="closeManual" class="square" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <textarea id="copyText" readonly aria-labelledby="manualTitle" rows="5"></textarea>
   </dialog>
   <div class="sr" id="notice" role="status" aria-atomic="true"></div>
   <p id="failure" role="alert" hidden></p>
-  <noscript><p>Для поиска и просмотра скиллов включите JavaScript. <span lang="en">Enable JavaScript to browse the catalog.</span></p></noscript>
+  <noscript><p>Enable JavaScript to browse the catalog.</p></noscript>
   <script id="catalog" type="application/json">{{DATA}}</script>
   <script>{{JS}}</script>
 </body>

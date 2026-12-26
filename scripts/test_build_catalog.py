@@ -22,6 +22,24 @@ def test_languages_are_joined_by_skill_id_and_not_row_number():
         site.rows(a.replace('skills/b', 'skills/c'))
 
 
+def test_catalog_starts_in_english_before_scripts_run():
+    page = site.render(site.collect()).split('<script', 1)[0]
+    assert '<html lang="en"' in page
+    assert '<title>Skill catalog · game-re-skills</title>' in page
+    assert 'All skills' in page and 'Search skills' in page
+
+
+def test_russian_categories_and_descriptions_follow_ids():
+    guide = {'b': ('Save', 'Second'), 'a': ('Build', 'First')}
+    ru = {'categories': {'Build': 'Сборка', 'Save': 'Игра'},
+          'descriptions': {'a': 'Первый', 'b': 'Второй'}}
+    assert site.russian_rows(guide, ru) == {'a': ('Сборка', 'Первый'), 'b': ('Игра', 'Второй')}
+    for field, key in [('categories', 'Build'), ('descriptions', 'b')]:
+        for bad in [{}, {key: ' '}, {**ru[field], 'extra': 'ещё'}]:
+            with pytest.raises(ValueError, match=field):
+                site.russian_rows(guide, {**ru, field: bad})
+
+
 def test_example_tracks_the_offline_fixture():
     data = site.collect()
     names = {skill['name'] for skill in data['skills']}

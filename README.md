@@ -1,7 +1,5 @@
 # game-re-skills
 
-[English](README.md) | [Русский](README.ru.md)
-
 [![CI](https://github.com/juzorei/game-re-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/juzorei/game-re-skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
@@ -14,9 +12,9 @@ npx skills add juzorei/game-re-skills
 
 Works with Claude Code, Codex, Cursor, ZCode and other agents that support skills. [Other installation methods](#install) · [Scope](#scope)
 
-**[Download the offline catalog](https://github.com/juzorei/game-re-skills/raw/refs/heads/main/docs/index.html)** · [JSON data](docs/catalog.json) · [Manual installation](INSTALL)
+**[Browse the catalog](https://juzorei.github.io/game-re-skills/)** · [Download for offline use](https://github.com/juzorei/game-re-skills/raw/refs/heads/main/docs/index.html) · [JSON data](docs/catalog.json) · [Manual installation](INSTALL)
 
-Save `index.html` and open it in your browser. Select **EN** for English. Search in either language, filter to the 68 skills with a Python helper or follow one of 16 task paths. Each card shows the input, result, limitations, example prompt and a command to install just that skill. Try **Which bytes changed?** and switch on **Control** to see why four differences leave only three candidates. The page uses bundled samples and needs no server.
+The catalog opens in English. Search across languages, filter to the 68 skills with a Python helper or follow one of 16 task paths. Each card shows the input, result, limitations, example prompt and a command to install just that skill. Try **Which bytes changed?** and switch on **Control** to see why four differences leave only three candidates. To work offline, save `index.html` and open it in a browser. No server is required.
 
 ## Where to start
 

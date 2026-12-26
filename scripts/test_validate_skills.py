@@ -7,7 +7,7 @@ import validate_skills as validator
 
 PLUGIN = ".claude-plugin/marketplace.json"
 FORM = ".github/ISSUE_TEMPLATE/skill-correction.yml"
-CATALOGS = [PLUGIN, FORM, "README.md", "README.ru.md"]
+CATALOGS = [PLUGIN, FORM, "README.md"]
 
 
 def write_skill(root: Path, name: str, description: str = "Compare two saves") -> None:
@@ -35,7 +35,6 @@ def catalog(tmp_path, monkeypatch):
         PLUGIN: '{"plugins": [{"name": "game-re-skills", "skills": ["./skills/example"]}]}',
         FORM: 'body:\n  - id: other\n  - id: skill\n    attributes:\n      options: [example]\n',
         "README.md": "| [example](skills/example) | English |\n",
-        "README.ru.md": "| [example](skills/example) | Пример |\n",
     }
     for path, text in files.items():
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
@@ -110,7 +109,7 @@ def test_hidden_readme_rows_do_not_register_a_skill(catalog, start, end, capsys)
 
 
 def test_readme_example_does_not_duplicate_a_visible_row(catalog):
-    path = catalog / "README.ru.md"
+    path = catalog / "README.md"
     row = path.read_text(encoding="utf-8")
     path.write_text(f"````markdown\n```\n{row}`````\n\n{row}", encoding="utf-8")
     assert validator.main() == 0

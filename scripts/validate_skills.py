@@ -223,7 +223,7 @@ def catalog_entries(source: str) -> list[str]:
 
 def check_catalogs(names: set[str]) -> list[str]:
     errors = []
-    for source in (MARKETPLACE, CORRECTION_FORM, "README.md", "README.ru.md"):
+    for source in (MARKETPLACE, CORRECTION_FORM, "README.md"):
         expected = {f"./skills/{name}" for name in names} if source == MARKETPLACE else names
         try:
             counts = Counter(catalog_entries(source))

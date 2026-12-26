@@ -61,9 +61,31 @@ def routes(names):
     return packs
 
 
+def check_keys(values, expected, field):
+    if not isinstance(values, dict):
+        raise ValueError(f'{field}: expected an object')
+    if set(values) != set(expected):
+        raise ValueError(f'{field}: key mismatch: {sorted(set(expected) ^ set(values))}')
+
+
+def translations(values, expected, field):
+    check_keys(values, expected, field)
+    for key, text in values.items():
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError(f'{field}.{key}: expected nonblank text')
+
+
+def russian_rows(english, ru):
+    check_keys(ru, ('categories', 'descriptions'), 'ru')
+    translations(ru['categories'], {row[0] for row in english.values()}, 'ru.categories')
+    translations(ru['descriptions'], english, 'ru.descriptions')
+    return {name: (ru['categories'][category], ru['descriptions'][name])
+            for name, (category, _) in english.items()}
+
+
 def collect():
-    guides = {lang: rows((ROOT / book).read_text(encoding='utf-8'))
-              for lang, book in zip(LANGUAGES, ('README.md', 'README.ru.md'))}
+    english = rows((ROOT / 'README.md').read_text(encoding='utf-8'))
+    guides = {'en': english, 'ru': russian_rows(english, validator.read_eval(WEB / 'locales/ru.json'))}
     details = validator.read_eval(WEB / 'details.json')
     names = {p.parent.name for p in (ROOT / 'skills').glob('*/SKILL.md')}
     problems = validator.check_catalogs(names)
@@ -105,8 +127,9 @@ def render(data):
     page = (WEB / 'template.html').read_text(encoding='utf-8')
     # A literal </script> ends even a non-executable JSON element in the HTML parser.
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    js = '\n'.join((WEB / script).read_text(encoding='utf-8') for script in ('language.js', 'app.js'))
     for key, value in [('CSS', (WEB / 'style.css').read_text(encoding='utf-8')),
-                       ('JS', (WEB / 'app.js').read_text(encoding='utf-8')), ('DATA', payload)]:
+                       ('JS', js), ('DATA', payload)]:
         token = '{{' + key + '}}'
         if page.count(token) != 1:
             raise ValueError(f'expected one {token} slot')

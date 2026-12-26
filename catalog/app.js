@@ -74,6 +74,7 @@
   };
 
   const params = () => new URLSearchParams(location.hash.slice(1) || location.search);
+  const language = () => routeLanguage(location, ['en', 'ru']);
   const pair = value => ['ru', 'en'].every(lang => typeof value?.[lang] === 'string' && value[lang].trim());
   const fields = ['category', 'description', 'query', 'input', 'result', 'limit'];
   let catalog;
@@ -96,7 +97,7 @@
     }
   } catch (error) {
     console.error('Catalog data:', error);
-    const en = params().get('lang') === 'en';
+    const en = language() === 'en';
     document.documentElement.lang = en ? 'en' : 'ru';
     $('content').hidden = $('skip').hidden = $('languages').hidden = true;
     $('failure').textContent = text.failed[Number(en)];
@@ -132,7 +133,7 @@
     const pack = packs.has(p.get('pack')) ? p.get('pack') : '';
     const category = !pack && [...categories.keys()].find(key => key === p.get('category') || categories.get(key).title.ru === p.get('category'));
     return {
-      lang: p.get('lang') === 'en' ? 'en' : 'ru',
+      lang: language(),
       q: p.get('q') || '', cli: p.get('cli') === '1',
       pack, category: category || '', skill: p.get('skill') || '', control: p.get('control') === '1'
     };

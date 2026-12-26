@@ -38,6 +38,7 @@ jobs:
       - name: Rebuild the offline catalog and compare it to the checked-in site
         run: |
           node --check catalog/app.js
+          node --test scripts/test_catalog_languages.js
           python -I scripts/build_catalog.py dist/site
           diff -ru docs dist/site
       - name: Build and test the installable ZIP from this commit
