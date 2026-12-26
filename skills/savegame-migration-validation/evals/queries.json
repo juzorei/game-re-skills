@@ -10,5 +10,73 @@
   {
     "query": "Сравни два JSON-сохранения одной версии до и после покупки, отсеяв изменения таймера по третьему сохранению без действия.",
     "should_trigger": false
+  },
+  {
+    "query": "Two old ingredient stacks became two new IDs after the format upgrade. Using the supplied mapping, check quantities per stack as well as the total for each ingredient.",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух CSV одинаковой версии сопоставь столбец slots.item_id со справочником items.id. Нужно найти дубли родительского ключа и пустые ссылки.",
+    "should_trigger": false
+  },
+  {
+    "query": "После переноса слота из версии 4 в 5 запасная ячейка исчезла вместо того, чтобы остаться пустой. Проверь набор имён и привязки по карте разработчика.",
+    "should_trigger": true
+  },
+  {
+    "query": "The conversion log says success, but a new default tool appeared. Compare both projected inventories against our no-additions, one-to-one ID contract and list any extras or omissions.",
+    "should_trigger": true
+  },
+  {
+    "query": "Both saves are from build 8.2. I equipped a bow in one and stood still in the other; filter out idle changes from the JSON diff.",
+    "should_trigger": false
+  },
+  {
+    "query": "Таблица переноса направляет две старые стопки в одну новую. Можно ли по такому соответствию подтвердить сохранность экипировки, если слияния не предусмотрены?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our old and new save schemas disagree on whether slot IDs are optional. Review reader and writer compatibility from the schema definitions alone.",
+    "should_trigger": false
+  },
+  {
+    "query": "A migrated shortcut points to an ID absent from the new inventory. Check for a dangling link separately from a wrong target using these versioned exports and the expected ID pairs.",
+    "should_trigger": true
+  },
+  {
+    "query": "В исходном сохранении два слота указывают на одну стопку. Сверь, что после смены версии обе ссылки ведут к её новому ID из независимой таблицы.",
+    "should_trigger": true
+  },
+  {
+    "query": "Нужно сопоставить старый и новый двоичные форматы уровней и описать перевод координат и единиц измерения, без инвентаря и слотов.",
+    "should_trigger": false
+  },
+  {
+    "query": "My pre-upgrade save already has a broken equipment link. Can this source and mapping support a valid migration verdict, or do I need another export?",
+    "should_trigger": true
+  },
+  {
+    "query": "Check the built-in integrity and declared references of a standalone SQLite slot backup. No version conversion was involved.",
+    "should_trigger": false
+  },
+  {
+    "query": "В выгрузке после обновления разработчик перемешал порядок предметов и заменил ID. Используй выданный список пар, чтобы проверить типы предметов и остатки, включая нулевые.",
+    "should_trigger": true
+  },
+  {
+    "query": "По логу обновления найди, на каком шаге конвертер прекратил работу. Готового сохранения новой версии нет.",
+    "should_trigger": false
+  },
+  {
+    "query": "We suspect the upgrader confused stack '01' with '1'. Check our explicit mapping against the two save versions, even though both items have the same kind and quantity.",
+    "should_trigger": true
+  },
+  {
+    "query": "После перехода с v6 на v8 изменилось число стрел. Покажи по контракту миграции, где нарушено количество в конкретной стопке, а где расходится итог по типу.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a graph of scene references after moving assets between folders. Which resource IDs no longer resolve in the exported Godot scene?",
+    "should_trigger": false
   }
 ]

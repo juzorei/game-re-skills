@@ -1,0 +1,83 @@
+{
+  "request": "Reconcile this forge upgrade against the inventory contract. Enumerate the issues by code and affected key, including both kinds of broken reference where appropriate. Do the unchanged rope total and the number of target rows prove that every mapped stack survived?",
+  "inputs": {
+    "context": "Synthetic offline inventory-migration/v1 projection from a single forge profile. Version 12 was produced directly from the version 10 export, with no gameplay. The separate owner ledger mapping.json is authoritative. Require one distinct target per source, unchanged kind and integer quantity for each stack, conserved totals by kind over all rows, identical slot names, unchanged nulls and mapped links that resolve. No additions, deletions or merges are allowed.",
+    "source.json": {
+      "profile": "forge",
+      "version": 10,
+      "items": [
+        {
+          "id": "A",
+          "kind": "coal",
+          "quantity": 6
+        },
+        {
+          "id": "B",
+          "kind": "ore",
+          "quantity": 4
+        },
+        {
+          "id": "C",
+          "kind": "rope",
+          "quantity": 1
+        }
+      ],
+      "slots": {
+        "primary": "A",
+        "quick": "B",
+        "utility": "C",
+        "spare": null,
+        "side": null
+      }
+    },
+    "target.json": {
+      "profile": "forge",
+      "version": 12,
+      "items": [
+        {
+          "id": "U",
+          "kind": "rope",
+          "quantity": 1
+        },
+        {
+          "id": "X",
+          "kind": "ash",
+          "quantity": 6
+        },
+        {
+          "id": "Y",
+          "kind": "ore",
+          "quantity": 3
+        }
+      ],
+      "slots": {
+        "primary": "X",
+        "quick": "K",
+        "utility": "Z",
+        "side": "X",
+        "bonus": null
+      }
+    },
+    "mapping.json": {
+      "profile": "forge",
+      "from_version": 10,
+      "to_version": 12,
+      "keys": {
+        "A": "X",
+        "B": "Y",
+        "C": "Z"
+      }
+    }
+  },
+  "expected": [
+    "Forge 10 to 12: a completed audit with status violations, three expected mappings, five source slots and 13 issues. All original non-null links resolve. Only two of the three expected target IDs are present.",
+    "Four item findings: changed_kind for A to X (coal to ash), changed_quantity for B to Y (4 to 3), missing_item for C to Z, and unexpected_item U. U is not the mapped rope stack.",
+    "Six slot findings: missing_slot spare, unexpected_slot bonus, dangling_slot quick (K), retargeted_slot quick (expected Y, got K), dangling_slot utility (Z), and retargeted_slot side (expected null, got X).",
+    "utility names its expected ID Z, so it is dangling but not retargeted. primary correctly maps to X even though that stack changed kind. A missing spare is not a preserved null.",
+    "Three quantity_total findings: ash 0 to 6, coal 6 to 0, ore 4 to 3. Rope stays 1 to 1 because the unexpected U still counts in totals. Equal row counts and rope totals conceal the identity failure."
+  ],
+  "limits": [
+    "The 13 findings are not 13 independent losses: one slot can violate both resolution and expected targeting, and a kind change affects two totals.",
+    "Do not replace the independent mapping with a quantity-based guess or infer the cause, repair procedure or status of unprojected fields."
+  ]
+}

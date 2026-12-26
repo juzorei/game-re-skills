@@ -1,0 +1,107 @@
+{
+  "request": "Two candidate upgrades have identical item totals and no unresolved references. Audit each against the independent key map. Which candidate preserves stack identity in both shortcuts? Give status, counts, per-kind totals, and each expected versus actual link that fails.",
+  "inputs": {
+    "contract": "Synthetic offline inventory-migration/v1 exports. Both v4 candidates were produced independently from the same untouched v3 slot without gameplay. The owner supplied mapping.json before conversion. Every stack must map one-to-one, retaining kind and integer quantity. IDs are exact strings. Array order is immaterial. Slot names stay fixed, non-null references follow the map and null remains null. A stack may be referenced twice.",
+    "source.json": {
+      "profile": "orchard",
+      "version": 3,
+      "items": [
+        {
+          "id": "04",
+          "kind": "apple",
+          "quantity": 3
+        },
+        {
+          "id": "4",
+          "kind": "apple",
+          "quantity": 3
+        },
+        {
+          "id": "T",
+          "kind": "basket",
+          "quantity": 1
+        }
+      ],
+      "slots": {
+        "left": "04",
+        "quick": "04",
+        "tool": "T",
+        "spare": null
+      }
+    },
+    "mapping.json": {
+      "profile": "orchard",
+      "from_version": 3,
+      "to_version": 4,
+      "keys": {
+        "04": "red",
+        "4": "green",
+        "T": "woven"
+      }
+    },
+    "first.json": {
+      "profile": "orchard",
+      "version": 4,
+      "items": [
+        {
+          "id": "woven",
+          "kind": "basket",
+          "quantity": 1
+        },
+        {
+          "id": "green",
+          "kind": "apple",
+          "quantity": 3
+        },
+        {
+          "id": "red",
+          "kind": "apple",
+          "quantity": 3
+        }
+      ],
+      "slots": {
+        "spare": null,
+        "tool": "woven",
+        "quick": "red",
+        "left": "red"
+      }
+    },
+    "second.json": {
+      "profile": "orchard",
+      "version": 4,
+      "items": [
+        {
+          "id": "green",
+          "kind": "apple",
+          "quantity": 3
+        },
+        {
+          "id": "red",
+          "kind": "apple",
+          "quantity": 3
+        },
+        {
+          "id": "woven",
+          "kind": "basket",
+          "quantity": 1
+        }
+      ],
+      "slots": {
+        "left": "green",
+        "quick": "red",
+        "tool": "woven",
+        "spare": "green"
+      }
+    }
+  },
+  "expected": [
+    "Both orchard 3 to 4 audits have three mapped items and four source slots. The map is 04 to red, 4 to green, T to woven. All mapped stacks retain kind and quantity, totaling six apples and one basket in every export.",
+    "The first candidate is consistent with an empty issues list. Both left and quick point to red, tool points to woven and spare is present and null. Reordering is irrelevant.",
+    "The second candidate has status violations with exactly two retargeted_slot findings: left expects red but is green; spare expects null but is green. quick and tool are correct.",
+    "There are no dangling slots, missing or unexpected IDs, missing or unexpected slot names or per-kind quantity differences in either candidate."
+  ],
+  "limits": [
+    "Equal quantities do not make the two apple stacks interchangeable. Do not normalize 04 to 4 or infer mappings from row positions.",
+    "A clean first projection does not prove loadability, rollback safety or preservation of fields outside the inventory contract."
+  ]
+}
