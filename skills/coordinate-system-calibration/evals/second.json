@@ -1,0 +1,51 @@
+{
+  "request": "Can the atlas orientation be recovered from our calibration strip? Evaluate the two proposed maps, score the reserved strip point, and give both predictions for the off-strip well. Specify the minimal extra measurement that could decide between them without consuming the existing holdout.",
+  "inputs": {
+    "frames": "Synthetic level editor export Quarry Q2. Same floor and crop. Use world (x,z) in centimetres, y is elevation and is fixed. Image pixel centers u right, v down from top left, 0 <= u < 400, 0 <= v < 300. Orthographic uniform scale, axis reflection allowed.",
+    "candidates": {
+      "A": "u=80+0.2*x, v=130+0.2*z",
+      "B": "u=80+0.2*x, v=130-0.2*z"
+    },
+    "fit_xz_uv": [
+      [
+        0,
+        0,
+        80,
+        130
+      ],
+      [
+        200,
+        0,
+        120,
+        130
+      ],
+      [
+        500,
+        0,
+        180,
+        130
+      ]
+    ],
+    "strip_check_xz_uv": [
+      1000,
+      0,
+      281,
+      129
+    ],
+    "well_xz": [
+      300,
+      250
+    ],
+    "rules": "Do not refit. Residual is observed minus predicted. Euclidean tolerance 1.5 pixels inclusive. The well has no measured pixel yet. Report determinant, scale in px/m, and maximum and RMS over check points only."
+  },
+  "expected": [
+    "Each candidate maps the three fit points exactly to (80,130), (120,130), (180,130); the fit baselines have rank one because z is zero throughout.",
+    "Both use 0.2 px/cm = 20 px/m. Determinants in px^2/cm^2 are +0.04 for A and -0.04 for B, so only B reverses orientation in these frames.",
+    "The reserved point predicts (280,130) in both cases. Residual (+1,-1) px gives a pass; maximum and RMS each equal sqrt(2) px for this one check.",
+    "The well predicts (140,180) for A versus (140,80) for B, both inside the crop. Measure its matched pixel on Q2, or another off-line landmark with nonzero z and adequate separation, to supply the missing perpendicular baseline."
+  ],
+  "limits": [
+    "Neither the exact fit nor the passing strip check chooses the sign of the z term. Do not count the unmeasured well as validation.",
+    "If the well is used to select the orientation, reserve another off-strip point for independent accuracy testing. Nothing here tests elevation or a different crop."
+  ]
+}

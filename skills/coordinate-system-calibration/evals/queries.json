@@ -10,5 +10,73 @@
   {
     "query": "Check a temperature sensor's offset against an independent reference thermometer.",
     "should_trigger": false
+  },
+  {
+    "query": "В редакторе X и Z заданы в сантиметрах, а план размечен в клетках. По парным точкам оцени масштаб и проверь дальний угол отдельно.",
+    "should_trigger": true
+  },
+  {
+    "query": "Four anchors sit on the same straight road in our exported level. Can I tell which side of the map the hill belongs on from those alone?",
+    "should_trigger": true
+  },
+  {
+    "query": "Для уже совмещённого плана найди кратчайший путь по проходимым клеткам между двумя метками.",
+    "should_trigger": false
+  },
+  {
+    "query": "My cropped atlas is off by the same pixel vector at every check point. Compare the old origin with the crop bounds before changing the scale.",
+    "should_trigger": true
+  },
+  {
+    "query": "На выгрузке этажа есть две отметки лифта на разной высоте. Как выбрать между плоскостями XY и XZ и проверить проекцию на схеме?",
+    "should_trigger": true
+  },
+  {
+    "query": "Use this saved camera matrix to project the eight crate corners into a perspective screenshot and clip points behind the camera.",
+    "should_trigger": false
+  },
+  {
+    "query": "Could independent pixel scales explain the stretch in my tile export? Compare that model to a uniform fit on the same reserved landmarks.",
+    "should_trigger": true
+  },
+  {
+    "query": "Координаты маяков в таблице уже в пикселях. Нарисуй подписи на PNG, чтобы они не пересекались.",
+    "should_trigger": false
+  },
+  {
+    "query": "На плане причала после поворота оси поменялись местами. Вычисли обратное преобразование из пикселей в метры и проверь на дробной точке.",
+    "should_trigger": true
+  },
+  {
+    "query": "Pair the shuffled marker IDs from my debug export, then report max and RMS pixel error on the checkpoints, excluding all calibration pins.",
+    "should_trigger": true
+  },
+  {
+    "query": "The world positions match; it is the replay clock that drifts. Align the two recorded timelines using these common event IDs.",
+    "should_trigger": false
+  },
+  {
+    "query": "В двух версиях карты разный зум. Хватит ли совпадающих ориентиров, чтобы перенести метки в новую систему отсчёта и оценить погрешность?",
+    "should_trigger": true
+  },
+  {
+    "query": "После экспорта карты локальные трансформации костей повёрнуты. Пересчитай мировые матрицы скелета из иерархии родителей.",
+    "should_trigger": false
+  },
+  {
+    "query": "I have floor-plan pixels and editor metres for a dozen control points. Check whether this apparent mirror is just the downward image axis.",
+    "should_trigger": true
+  },
+  {
+    "query": "У контрольных точек ошибка растёт к правой границе атласа. Сравни гипотезы о неверном масштабе и смещении начала координат по выгрузке.",
+    "should_trigger": true
+  },
+  {
+    "query": "Разложи уже готовые тайлы по папкам с именами зумов, координаты внутри файлов не меняй.",
+    "should_trigger": false
+  },
+  {
+    "query": "From the exported terrain height grid alone, compute the steepest slope along this marked path.",
+    "should_trigger": false
   }
 ]
