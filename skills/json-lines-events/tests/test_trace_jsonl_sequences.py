@@ -43,8 +43,14 @@ def test_interleaving_and_source_offsets():
     assert report["order"][2]["byte"] == path.read_bytes().index(b'{"stream":"map","seq":13')
 
 
-def test_closed_gap_crlf_and_no_final_newline():
-    report = invoke(ASSETS / "late.ndjson")
+def test_closed_gap_crlf_and_no_final_newline(tmp_path):
+    path = tmp_path / "late.ndjson"
+    lines = (ASSETS / "late.ndjson").read_bytes().splitlines()
+    path.write_bytes(b"\n".join(lines))
+    assert [row["byte"] for row in invoke(path)["order"]] == [0, 36, 72]
+    path.write_bytes(b"\r\n".join(lines))
+    report = invoke(path)
+    assert [row["byte"] for row in report["order"]] == [0, 37, 74]
     assert report["final_lf"] is False
     assert report["streams"][0]["missing"] == []
     assert report["streams"][0]["counts"] == {"a": 1, "b": 2}
