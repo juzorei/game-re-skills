@@ -1,0 +1,20 @@
+{
+  "request": "Audit this completed run card. Tabulate the predicted final bit under each candidate, separate unusable observations from counterexamples, and evaluate the frozen rule on the reserved run. Which apparent disagreement actually matters? Give a next discriminating schedule if the check fails.",
+  "inputs": {
+    "setup": "Our synthetic offline Palette P8 debug build, default settings, no mods, seed 4, one accepted command per tick at 20 Hz. Each test resets to a blank panel with flag 0 and no queued input. R selects red, B selects blue, W waits without changing selection. Log the flag immediately after tick 3 only. All resets and input sequences were confirmed. D and L are separate fixed recorder references expected to give 0 and 1 respectively. A failed reference excludes its entire block. '?' is missing, never zero.",
+    "rules": "Ever: any R so far. Current: most recent non-W selection is red. Last: command at tick 3 is R. Blank counts as not red. Reject on any valid mismatch. Do not use block 3 in choosing a rule.",
+    "log_csv": "id,block,role,schedule,bit\n01,1,D,WWW,0\n02,1,L,WWW,1\n03,1,test,WWW,0\n04,1,test,RBW,0\n05,1,test,RWW,1\n06,1,test,WWR,1\n07,2,D,WWW,0\n08,2,L,WWW,0\n09,2,test,WWR,1\n10,2,test,RWW,0\n11,2,test,RBW,?\n12,2,test,WWW,0\n13,3,D,WWW,0\n14,3,L,WWW,1\n15,3,holdout,BRW,0",
+    "follow_up": "If needed, compare Current against a fourth proposal, First: flag is one if the first non-W selection was red. Give predictions for WRW and RBB."
+  },
+  "expected": [
+    "In Ever, Current, Last order: WWW -> 000, RBW -> 100, RWW -> 110, WWR -> 111. These triples are final bits across hypotheses, not per-tick traces.",
+    "Block 1 references 01/02 pass. Idle 03=0 and positive endpoint 06=1 are shared. Row 04 RBW=0 rejects Ever; 05 RWW=1 rejects Last. Current alone fits block 1.",
+    "Block 2 fails at 08 (0 instead of 1). Set aside rows 07-12 including apparent counterexample 10. Keep 11 as missing. No valid second replicate remains there.",
+    "Freeze Current: BRW predicts 1 (Ever 1, Last 0). Block 3 references 13/14 pass; 15 reports 0. This valid contradiction reopens the hypotheses. None of the original three fits all usable tests.",
+    "WRW predicts 1 under Current and First. RBB predicts Current 0 versus First 1, but First already fails RBW in row 04. Use new reset trials with references to recheck the discrepancy, not to retroactively relabel 15."
+  ],
+  "limits": [
+    "Do not salvage parts of the failed block or count a missing bit as dark. A holdout failure is not evidence of a particular internal mechanism.",
+    "Do not present First as confirmed or reuse the opened holdout as independent validation for any revision."
+  ]
+}

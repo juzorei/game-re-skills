@@ -1,0 +1,23 @@
+{
+  "request": "Design a deterministic experiment without running it. Give exact per-tick predictions for the specified schedules, identify a separating observation for each competing rule, define controls and rejection criteria, and reserve a fresh check. Supply a blank observation record, not invented results.",
+  "inputs": {
+    "setup": "Synthetic local debug scene Arch-2, seed 31, default settings, no add-ons, 10 simulation ticks/s. Restore checkpoint Empty before every trial: tick 0 has no presses, no queued actions and lamp off. P is one accepted press, W is idle. The recorder reports the lamp as 0 or 1 immediately after each tick. Once lit it stays lit through that run.",
+    "rules": {
+      "total": "Lights on the second P anywhere.",
+      "adjacent": "Lights on the first pair of consecutive P ticks.",
+      "elapsed": "Lights at tick 3 regardless of input."
+    },
+    "budget": "Use two blocks with opposite schedule order. In each, test WWWW, PWPW, PPWW once each and run fixed-dark and fixed-lit four-tick recorder references. Reserve WPPW for a third block with its own references. No outcomes have been recorded."
+  },
+  "expected": [
+    "Reset to Arch-2 Empty with the specified seed and settings each time. Blocks 1 and 2 reverse the three test schedules, with one fresh reset per schedule and separate fixed references predicting 0000 and 1111 in each block. WWWW is the idle test, not a known-dark reference.",
+    "In order total, adjacent, elapsed: WWWW predicts 0000,0000,0011; PWPW predicts 0011,0000,0011; PPWW predicts 0111,0111,0011.",
+    "WWWW at tick 3 separates elapsed from the count rules. PWPW at tick 3 separates total from adjacent. PPWW at tick 2 distinguishes early lighting from elapsed. Reject any rule contradicted by a valid observation, not by a majority vote.",
+    "Freeze before block 3. WPPW predicts 0011 under all three; it can check consistency but cannot select a rule. A fresh alternative WPWP would predict 0001,0000,0011 respectively.",
+    "Use a separate blank log with run ID, block, role, build and reset, initial lamp, requested and accepted inputs, four raw bits, deviations and validity. Keep invalid rows visible. A failed reference invalidates its block; bad reset, dropped presses or missing readings invalidate the trial. Budget is 5+5+3 = 13 reset runs including references."
+  ],
+  "limits": [
+    "All bit strings are predictions only. Do not report a surviving rule, observed effect or passing control.",
+    "Ticks within a reset are not independent runs. Two reversed blocks cannot estimate the probability of a rare error."
+  ]
+}

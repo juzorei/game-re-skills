@@ -10,5 +10,79 @@
   {
     "query": "У меня уже есть два файла с тиками и хешами состояний. Сравни их и назови первое наблюдаемое расхождение без новых прогонов.",
     "should_trigger": false
+  },
+  {
+    "query": "In my offline editor the cost jumps when I add a tile and cross a row boundary. How do we vary those independently with reset fixtures?",
+    "should_trigger": true
+  },
+  {
+    "query": "The two synthetic save exports already differ at row 14. Decode the changed quantity using this field map.",
+    "should_trigger": false
+  },
+  {
+    "query": "В нашей тестовой сцене цвет меняется после двух соседних кликов. Подбери последовательности, различающие два клика подряд и любые два клика.",
+    "should_trigger": true,
+    "alternatives": [
+      "behavior-state-machine"
+    ]
+  },
+  {
+    "query": "We can only read the indicator at the end of a replay. Is there a short input schedule that separates a latched flag from a current-state flag?",
+    "should_trigger": true,
+    "alternatives": [
+      "behavior-state-machine"
+    ]
+  },
+  {
+    "query": "Разметь уже готовый отчёт статусами observed и inferred и проверь ссылки на подтверждающие образцы.",
+    "should_trigger": false
+  },
+  {
+    "query": "После перезапуска симулятора иногда остаётся старое значение. Как проверить надёжность сброса до сравнения вариантов и какие прогоны браковать?",
+    "should_trigger": true
+  },
+  {
+    "query": "Составь карточку опыта для нашей головоломки: фиксируем seed, меняем только порядок рычагов и оставляем одну комбинацию на независимую проверку.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compute a confidence interval for the mean of these already collected frame times, grouped by scene.",
+    "should_trigger": false
+  },
+  {
+    "query": "My two proposed rules predict the same result on every recorded run. Find the smallest new counterexample and specify what the logger should capture.",
+    "should_trigger": true
+  },
+  {
+    "query": "Покажи на графике, на каких тиках изменилась яркость лампы в уже записанных прогонах.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our debug scene sometimes drops an input. Design paired trials that record accepted actions and test the output channel with fixed references.",
+    "should_trigger": true
+  },
+  {
+    "query": "Предмет появляется при смене комнаты после подбора монеты. Как отличить условие по монете от условия по комнате и их сочетания?",
+    "should_trigger": true
+  },
+  {
+    "query": "Turn the agreed interaction rules for an independent viewer into a handoff with exact acceptance cases.",
+    "should_trigger": false
+  },
+  {
+    "query": "В обоих вариантах к концу прогона счёт совпадает. Где поставить промежуточный замер и какой контроль отличит задержку от накопления очков?",
+    "should_trigger": true
+  },
+  {
+    "query": "Воспроизведи расчёт итогового счёта для заданной последовательности по утверждённой формуле без новых гипотез.",
+    "should_trigger": false
+  },
+  {
+    "query": "The first run always has a longer animation in my local build. Plan counterbalanced blocks so warm-up doesn't masquerade as an effect of the selected skin.",
+    "should_trigger": true
+  },
+  {
+    "query": "Check whether the reserve sample in our results ledger is just a renamed copy of the training export.",
+    "should_trigger": false
   }
 ]
