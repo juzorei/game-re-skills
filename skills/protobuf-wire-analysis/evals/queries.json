@@ -10,5 +10,73 @@
   {
     "query": "В локальной таблице предметов все записи одинаковой длины. По двум экспортам определи шаг записи и смещение количества.",
     "should_trigger": false
+  },
+  {
+    "query": "В моём синтетическом сообщении дважды встречается тег 12 в hex. Покажи оба вхождения по порядку и длины их тел без догадок о типе поля.",
+    "should_trigger": true
+  },
+  {
+    "query": "My local Protobuf exercise uses a two-byte tag for field 16. Does the reported span include both tag bytes and the LEN prefix?",
+    "should_trigger": true
+  },
+  {
+    "query": "Как определить смещение оборванного varint в учебном файле .pb, если текст с hex разбит пробелами и переводами строк?",
+    "should_trigger": true
+  },
+  {
+    "query": "An offline serializer emitted a zero-length LEN followed by a fixed32. Walk the top-level fields and check that the empty body still advances the cursor.",
+    "should_trigger": true
+  },
+  {
+    "query": "В одном сообщении Protocol Buffers внутри LEN видны байты 08 01. Нужно показать границы внешнего поля и объяснить, что можно сказать о вложенности без схемы.",
+    "should_trigger": true
+  },
+  {
+    "query": "I know this is one unframed Protobuf fixture. Is the last I64 field missing a byte, and where should the reader report the error?",
+    "should_trigger": true
+  },
+  {
+    "query": "У моего тестового сериализатора первое поле начинается с нулевого номера. Допустим ли такой тег и на каком байте остановится разбор?",
+    "should_trigger": true
+  },
+  {
+    "query": "Distinguish a deprecated group tag from an invalid wire type in these two separate teaching messages. Don't decode application values.",
+    "should_trigger": true
+  },
+  {
+    "query": "В локальном примере Protobuf нужно сверить сумму размеров всех полей с размером сообщения. Учти многобайтную длину в поле с wire type 2.",
+    "should_trigger": true
+  },
+  {
+    "query": "The payload varint in my hand-built .pb example has ten continuation bytes. Is that a width violation or just a missing terminator, and at what offset?",
+    "should_trigger": true
+  },
+  {
+    "query": "Draw an ASCII ownership map from this already completed wire report with byte ranges for every field.",
+    "should_trigger": false
+  },
+  {
+    "query": "Известно, что записи идут друг за другом с фиксированным двухбайтовым префиксом длины, без тегов. Проверь, где заканчивается последняя.",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare reader acceptance under two documented revisions that reserve different field numbers. Give an old-writer counterexample.",
+    "should_trigger": false
+  },
+  {
+    "query": "Мой редактор вывел значение 128 и букву в компактной паре. Узнай, чем это закодировано — CBOR или MessagePack.",
+    "should_trigger": false
+  },
+  {
+    "query": "I have offsets and sizes in the directory of a chunked level file. Locate any aliased payloads and gaps.",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь, совпадают ли целые числа из журнала с чтением четырёх байтов в прямом и обратном порядке.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a Kaitai contract for an already specified section of tag, u16 length and raw data records, followed by END.",
+    "should_trigger": false
   }
 ]

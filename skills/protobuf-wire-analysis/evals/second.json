@@ -1,0 +1,26 @@
+{
+  "request": "Triage these independent offline Protobuf wire exercises. Report the first offending byte offset and kind of failure for each rejected vector, distinguishing unsupported groups from invalid types. Give a complete occurrence table only for accepted data.",
+  "inputs": {
+    "boundary": "Each ASCII hex string represents one synthetic unframed message starting at zero. Count decoded bytes, not hex characters. The empty string is a zero-byte message.",
+    "vectors": {
+      "whole": "09 00 01 02 03 04 05 06 07 12 03 aa bb cc",
+      "short_body": "09 00 01 02 03 04 05 06 07 12 03 aa bb",
+      "short_length": "12 80",
+      "overflow": "08 80 80 80 80 80 80 80 80 80 02",
+      "group": "0b",
+      "invalid": "0e",
+      "empty": ""
+    },
+    "rules": "Tag is a varint of (number << 3) | wire. Wire 1 skips 8, wire 2 uses a varint length then raw bytes, wire 0 has a 64-bit unsigned varint on the wire. Groups 3/4 are unsupported, 6/7 invalid. Report failed body bounds at tag start and failed varints at varint start."
+  },
+  "expected": [
+    "Whole has 14 bytes. Number 1 wire 1 [0,9), 9 total and 8 payload. Number 2 wire 2 [9,14), 5 total and 3 payload at [11,14). Empty is a successful zero-byte walk with zero occurrences.",
+    "Short_body has 13 bytes: offset 9 declares a body to 14 with only two of three bytes left. Short_length fails at byte 1: continuation 80 has no next byte.",
+    "Overflow fails at byte 1: nine groups of 7 bits leave only one bit for the tenth byte; 02 exceeds 64 bits even though it terminates.",
+    "Group 0b at offset 0 is field 1 wire 3, unsupported. Invalid 0e at offset 0 is field 1 wire 6, invalid. No partial map for any rejection."
+  ],
+  "limits": [
+    "A supported walk does not prove a schema, declared types or boundaries of concatenated messages.",
+    "Do not resynchronize or classify a group as intrinsically malformed merely because the walker omits it."
+  ]
+}
