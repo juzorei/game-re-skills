@@ -1,0 +1,46 @@
+{
+  "request": "Review whether this structurally valid report actually has an independent check. Return the checker summary before and after a minimal evidence correction, keeping both finding IDs and source IDs. Give a concrete next test and a properly scoped reading of the direct observation.",
+  "inputs": {
+    "context": "Local synthetic editor debug build D6. Plain text export, fixed settings, bytes measured for the entire output. These descriptions are the full available evidence. A and B were used to derive the formula. C was made by renaming a copy of B. No other export was measured.",
+    "report": {
+      "schema_version": "1.0",
+      "skill": "export-size-review",
+      "sources": {
+        "A": "D6, empty list, 8 bytes",
+        "B": "D6, two tokens, 14 bytes",
+        "C": "D6, renamed duplicate of B, two tokens, 14 bytes"
+      },
+      "findings": [
+        {
+          "id": "empty",
+          "claim": "The D6 empty export measured 8 bytes.",
+          "status": "observed",
+          "evidence": [
+            "A"
+          ]
+        },
+        {
+          "id": "size",
+          "claim": "For D6 the length in bytes is 8 + 3 times token count.",
+          "status": "validated",
+          "evidence": [
+            "A",
+            "B"
+          ],
+          "check": "C"
+        }
+      ]
+    },
+    "decision": "Use inferred for a specific formula supported only by fitting examples. For the next check predict the length of a new three-token export before observing it. Summary keys are skill, findings, with_holdout, unresolved."
+  },
+  "expected": [
+    "Before correction the summary is {\"skill\":\"export-size-review\",\"findings\":2,\"with_holdout\":[\"size\"],\"unresolved\":[]}. C is a distinct ID, not a distinct observation.",
+    "Keep empty observed with evidence [A] scoped to the measured D6 export. The two fits give intercept 8 and (14-8)/2 = 3 bytes per token. Keep size evidence [A,B], downgrade to inferred, remove check, and retain C as a documented copy in sources.",
+    "Add next_check to size: freeze 8+3*3 = 17 bytes for a fresh three-token D6 export with the same settings. A different length would contradict the rule.",
+    "Corrected summary: {\"skill\":\"export-size-review\",\"findings\":2,\"with_holdout\":[],\"unresolved\":[\"size\"]}."
+  ],
+  "limits": [
+    "No three-token result exists here. Do not turn the proposed test into a completed measurement or promote a copy to independent evidence.",
+    "An ID consistency check cannot establish provenance. Total length does not locate fields or prove compatibility with other revisions."
+  ]
+}

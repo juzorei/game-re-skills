@@ -1,0 +1,25 @@
+{
+  "request": "Build a separate schema 1.0 findings ledger in the specified order. Evaluate two frozen predictions against the same independent run, record a live ambiguity and an unmeasured question, and provide the resulting checker summary. Identify the unavailable citation.",
+  "inputs": {
+    "producer": "marker-export-review",
+    "source_context": "Local synthetic debug scene V7. Reset to empty, add named markers in order, export once as plain text with a line per marker and no header. Each export below is a separate reset run. Lines numbered from 1.",
+    "sources": {
+      "S": "V7, add A then B; lines 1-2: A, B",
+      "T": "V7, add C then D; lines 1-2: C, D",
+      "U": "V7, add Z then F; lines 1-2: Z, F"
+    },
+    "freeze": "S and T were inspected first. Before opening U the reviewer recorded append predicts Z,F and alphabet predicts F,Z. U was not used to fit either. The same new run can test both predictions.",
+    "ordered_claims": "append: insertion order on these trials. alphabet: ascending alphabetical order. repeats: duplicates could be kept or collapsed; none occur in S,T,U. restart: is order preserved after restarting? An alleged restart run W is not supplied or inspected. No restart evidence is available.",
+    "format": "Set schema_version to string 1.0 and skill to producer. Include sources plus findings with id, claim, status, evidence; reserve check for validated or rejected and give next_check for ambiguous or unknown. Cite all unique applicable source IDs."
+  },
+  "expected": [
+    "Preserve S,T,U with V7 settings, actions and line outcomes under producer marker-export-review. The initial A,B and C,D are consistent with both rules.",
+    "append is validated on this check, evidence [S,T], check U: Z,F matches. alphabet is rejected, evidence [S,T], check U: F,Z conflicts with Z,F. Keep both findings.",
+    "repeats is ambiguous with [S,T,U]; propose adding A,A after reset and comparing two A lines against one. restart is unknown with [] and a next_check comparing a known nonalphabetical order before and after a defined restart. Flag W as unavailable, not a verified source.",
+    "Summary: {\"skill\":\"marker-export-review\",\"findings\":4,\"with_holdout\":[\"append\",\"alphabet\"],\"unresolved\":[\"repeats\",\"restart\"]}."
+  ],
+  "limits": [
+    "U is one independent run, not two replicates. A rejected claim still has a holdout.",
+    "Do not infer duplicate behavior, persistence or general sorting internals from three unique pairs. Do not cite W as inspected."
+  ]
+}

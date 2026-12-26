@@ -10,5 +10,73 @@
   {
     "query": "We have no samples yet. Which control runs should I collect tomorrow?",
     "should_trigger": false
+  },
+  {
+    "query": "У меня один и тот же синтетический экспорт под двумя именами. Проверь, где в отчёте его посчитали отдельным подтверждением.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our findings file passed its schema check, but one prediction was written after seeing the test row. Which labels need to change?",
+    "should_trigger": true
+  },
+  {
+    "query": "По байтам учебной таблицы определи порядок байтов и ширину счётчика, отчёта по ней пока нет.",
+    "should_trigger": false
+  },
+  {
+    "query": "Split this paragraph about our debug replay into individually testable claims with source IDs, confidence and an explicit next check for each open question.",
+    "should_trigger": true
+  },
+  {
+    "query": "My offline mod report shows a missing dependency. Work out a load order from the supplied manifests.",
+    "should_trigger": false
+  },
+  {
+    "query": "В журнале доказательств есть опровергнутая гипотеза. Как сохранить её вместе с исходными ссылками и конкретным контрпримером?",
+    "should_trigger": true
+  },
+  {
+    "query": "В сводке указано «наблюдали сжатие», хотя измеряли только длину файла. Отдели наблюдение от предположения и укажи, чего не хватает.",
+    "should_trigger": true
+  },
+  {
+    "query": "Какие два контрольных запуска отличат зависимость от частоты кадров от таймера в нашем симуляторе?",
+    "should_trigger": false
+  },
+  {
+    "query": "Does the evidence ledger really support compatibility across three revisions, or do all of its citations refer to the same build?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the tick columns of the two local replay logs and return the first unequal row with its neighbors.",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь идентификаторы источников в findings.json: где ссылки висят в воздухе, где повторяются и где нужен next_check?",
+    "should_trigger": true
+  },
+  {
+    "query": "Please turn these annotated synthetic rows into a separate review record without changing the tool's JSON. List any citations we couldn't actually inspect.",
+    "should_trigger": true
+  },
+  {
+    "query": "Составь пакет функциональных требований для независимой команды по публичным правилам импорта и искусственным примерам.",
+    "should_trigger": false
+  },
+  {
+    "query": "У двух выводов одинаковые основания, а одному дали статус validated. Проверь, для какого из них на самом деле был заранее предсказан результат.",
+    "should_trigger": true
+  },
+  {
+    "query": "В отладочной сборке расходятся названия полей JSON и CSV. Напиши преобразователь по готовой схеме соответствий.",
+    "should_trigger": false
+  },
+  {
+    "query": "Audit the rejected size rule in my handoff: does its check cite a fresh observation, and which findings still lack a discriminating test?",
+    "should_trigger": true
+  },
+  {
+    "query": "Plot these already verified export sizes by build and add a legend to the chart.",
+    "should_trigger": false
   }
 ]
