@@ -1,0 +1,24 @@
+{
+  "request": "Measure deduplication evidence in this known pool. Report aliases, byte-identical full records, equal targets, suffix owners, untouched records and both byte totals including terminators.",
+  "inputs": {
+    "format": "Consecutive strict UTF-8 strings, one NUL each, no padding. Ordered pool-relative byte offsets may target any code-point boundary, including a NUL.",
+    "hex": "73 75 6e 72 69 73 65 00 72 69 73 65 00 73 75 6e 72 69 73 65 00 e7 8c ab 72 69 73 65 00 00",
+    "offsets": [
+      0,
+      0,
+      3,
+      8,
+      21,
+      24
+    ]
+  },
+  "expected": [
+    "Physical starts are 0,8,13,21,29. The two sunrise records at 0 and 13 are byte-identical; slots 0 and 1 alias the same offset 0.",
+    "Offsets 3 and 24 are suffixes owned by starts 0 and 21 respectively, ending at exclusive positions 8 and 29. The character at 21 uses three bytes.",
+    "Targets at 3,8,24 all equal rise plus NUL. Records at 13 and 29 have no reference anywhere inside.",
+    "Logical length is 8+8+5+5+8+5=39. The union [0,13) and [21,29) covers 21 bytes, also 30 minus the two untouched lengths 8 and 1."
+  ],
+  "limits": [
+    "Repeated coverage of 18 bytes is not space guaranteed recoverable. The observed consumer list does not establish global reachability or exporter intent."
+  ]
+}

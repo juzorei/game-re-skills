@@ -82,6 +82,7 @@ body:
         - binary-offset-tables
         - binary-alignment-inference
         - fixed-point-calibration
+        - binary-string-pools
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

@@ -1,0 +1,22 @@
+{
+  "request": "Our editor points into a word and at two terminators. Separate suffix-only usage from unreferenced records and count the coverage, treating a NUL pointer as an empty string.",
+  "inputs": {
+    "format": "Known strict UTF-8 NUL pool, no padding. Byte zero is the pool base. Suffix references are permitted.",
+    "hex": "61 62 63 00 00 62 63 00",
+    "offsets": [
+      1,
+      3,
+      4,
+      5,
+      1
+    ]
+  },
+  "expected": [
+    "Records start at 0,4,5. None are physical duplicates. Slots 0 and 4 alias offset 1. Both 1 and 3 are suffixes of record 0 ending at 4.",
+    "Offsets 1 and 5 resolve to bc plus NUL, while 3 and 4 both resolve to an empty string. Offset 4 is its own physical record, not a suffix of the previous one.",
+    "Every record is touched, but byte 0 remains uncovered. The union is [1,8), seven bytes; logical bytes are 3+1+1+3+3=11."
+  ],
+  "limits": [
+    "Absence of untouched records does not imply complete byte coverage. Equal targets alone do not show that the referenced addresses are interchangeable for all consumers."
+  ]
+}

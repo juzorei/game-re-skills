@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Two menu labels resolve to the same byte offset and a third to the tail of sunrise. Count unique NUL-terminated bytes touched by the slots.",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня только ID 37 и таблица индексов. Помоги установить базу смещений и найти отображаемое имя.",
+    "should_trigger": false
+  },
+  {
+    "query": "В известном пуле UTF-8 одни ссылки совпадают, а другие указывают внутрь слова. Раздели алиасы, суффиксы и физические копии.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our exporter claims to deduplicate labels. Which identical terminated records are still stored twice even if only one copy is referenced?",
+    "should_trigger": true
+  },
+  {
+    "query": "My names are garbled. Determine whether the index lengths count UTF-16 code units or UTF-8 bytes.",
+    "should_trigger": false
+  },
+  {
+    "query": "Given these ordered pool offsets, distinguish three consumers of one pointer from three equal strings at distinct addresses.",
+    "should_trigger": true
+  },
+  {
+    "query": "После трёхбайтового символа ссылка ведёт на общий хвост. Проверь границу UTF-8 и посчитай покрытие без повторного учёта терминатора.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare two decoded translation catalogs and flag missing placeholders and duplicate keys.",
+    "should_trigger": false
+  },
+  {
+    "query": "В двоичном индексе спрайтов последняя ячейка задаёт конец блока. Восстанови диапазоны по относительным началам.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни строку rise в отдельной записи и суффикс sunrise по уже известным байтовым смещениям. Сколько мест хранения текста видно?",
+    "should_trigger": true
+  },
+  {
+    "query": "In my plain UTF-8 bank a slot points straight at the NUL. Is it an empty suffix or a separate empty record given these record boundaries?",
+    "should_trigger": true
+  },
+  {
+    "query": "Оцени повторяющиеся зависимости в сборках Unity по отчёту Addressables, сгруппируй их по GUID.",
+    "should_trigger": false
+  },
+  {
+    "query": "В пуле без выравнивания одна запись используется только с середины. Покажи, какая часть реально покрыта потребителями.",
+    "should_trigger": true
+  },
+  {
+    "query": "Count the logical string lengths versus the union of referenced byte intervals for these six offsets. Include repeated aliases and NULs.",
+    "should_trigger": true
+  },
+  {
+    "query": "Should my length-prefixed name include its header in the length field? There are no terminators.",
+    "should_trigger": false
+  },
+  {
+    "query": "По списку потребителей найди физические дубликаты даже среди неиспользуемых строк и отдели их от общих окончаний.",
+    "should_trigger": true
+  },
+  {
+    "query": "I already decoded every name into CSV. Which item rows point to nonexistent localization IDs?",
+    "should_trigger": false
+  },
+  {
+    "query": "The codec and base are settled. Can you group equal resolved labels without normalizing Unicode and keep the suffix owners visible?",
+    "should_trigger": true
+  },
+  {
+    "query": "Измени редактор, чтобы при сборке он объединял одинаковые строки и переписывал все ссылки в файле.",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь дедупликацию в выгрузке названий, где два индекса делят один адрес, а третий указывает на копию тех же байтов.",
+    "should_trigger": true
+  }
+]
