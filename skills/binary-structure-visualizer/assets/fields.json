@@ -1,0 +1,8 @@
+{
+  "message_bytes": 12,
+  "fields": [
+    {"offset": 0, "field_number": 1, "wire_type": 0, "size_bytes": 3, "payload_bytes": 2},
+    {"offset": 3, "field_number": 2, "wire_type": 2, "size_bytes": 4, "payload_bytes": 2},
+    {"offset": 7, "field_number": 3, "wire_type": 5, "size_bytes": 5, "payload_bytes": 4}
+  ]
+}

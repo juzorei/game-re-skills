@@ -1,0 +1,15 @@
+{
+  "input_bytes": 16,
+  "start": 2,
+  "end": 15,
+  "width": 2,
+  "endian": "little",
+  "length": "payload",
+  "unit": "utf8-codepoints",
+  "record_count": 3,
+  "records": [
+    {"start": 2, "declared": 2, "payload_start": 4, "payload_bytes": 3, "end": 7},
+    {"start": 7, "declared": 0, "payload_start": 9, "payload_bytes": 0, "end": 9},
+    {"start": 9, "declared": 1, "payload_start": 11, "payload_bytes": 4, "end": 15}
+  ]
+}

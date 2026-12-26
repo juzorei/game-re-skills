@@ -1,6 +1,6 @@
 ---
 name: binary-structure-visualizer
-description: Draw a passive ASCII coverage map from a supplied file size and named byte intervals. Use for "show where these sections overlap", "which bytes are not covered by my layout?" or "visualize my offset table without HTML". Preserve exact gap and overlap boundaries. Not for discovering unknown chunks, comparing two files or inferring a schema from raw bytes.
+description: Draw a passive ASCII coverage map from named byte intervals or an existing JSON report from binary-change-map, variable-length-records or protobuf-wire-analysis. Use for "show where these sections overlap", "which bytes are not covered by my layout?", "plot the candidate changes and tail" or "visualize my offset table without HTML". Preserve exact gap and overlap boundaries. Not for discovering unknown chunks, comparing two files or inferring a schema from raw bytes.
 ---
 
 # Draw an exact coverage map from declared ranges
@@ -14,10 +14,18 @@ Use only an authorized, simple local JSON description. No underlying binary is n
 
 Confirm all offsets refer to the same copy and the same origin. Do not mix file offsets with positions relative to an embedded section. Get the actual file size separately. Express every range as zero-based half-open bytes `[start, end)`. For a supplied length use `end = start + length`; for a confirmed inclusive final offset add one. Do not silently clip or merge declarations.
 
-Use [layout.json](assets/layout.json) as the input template. A UTF-8 object contains exactly `size` (integer 0 through `2^63 - 1`) and `ranges` (up to 26 rows). Each row has:
+Use [layout.json](assets/layout.json) for the default `layout` format. The UTF-8 object contains exactly `size` (integer 0 through `2^63 - 1`) and `ranges` (up to 26 rows). Each row has exactly these fields:
 
 - `name`: a unique case-sensitive identifier, 1–48 ASCII characters starting with a letter, followed only by letters, digits, `_` or `-`. Use short neutral aliases instead of paths, markup or private names.
 - `start` and `end`: integers satisfying `0 <= start < end <= size`. An empty list is valid. Distinct names may share identical bounds. Preserve declaration order to keep legend letters stable.
+
+For a shared manifest or more than 26 declarations, use `--format re-ranges/v1`. Add exactly one top-level field, `"schema":"re-ranges/v1"`. The other fields, name checks and coordinate rules stay the same. For example:
+
+```json
+{"schema":"re-ranges/v1","size":6,"ranges":[{"name":"Body","start":1,"end":4}]}
+```
+
+Expect `.AAA..` and three uncovered bytes. The schema identifies the **input**, not the drawing returned on stdout.
 
 ## Generate a passive view
 
@@ -27,11 +35,34 @@ Run [binary_structure_visualizer.py](scripts/binary_structure_visualizer.py) wit
 python -I -B scripts/binary_structure_visualizer.py assets/layout.json
 ```
 
-Exit `0` returns a single JSON object on stdout, even for overlapping layouts. Invalid ranges, duplicate keys or names, unsupported labels and manifests larger than 65,536 bytes produce exit `2` with a stderr diagnostic. The helper writes no files.
+Exit `0` returns one JSON object on stdout, even for overlapping layouts. The helper writes no files. Use `--format` explicitly for anything other than `layout`; there is no format guessing. For a producer report, pass the complete JSON object saved from that tool's successful stdout, not a table excerpt or a raw file. The bundled examples work without any other installed skills.
 
-Use `legend` to map `A` through `Z` to declarations in input order. A dot means no owner; `!` means at least two. At up to 128 bytes, `mode` is `bytes` and each character represents exactly one byte. For larger sizes, `mode` is `runs`: read `A*40 .*9 !*2` as lengths 40, 9 and 2, **not** a proportional drawing. Large sizes do not allocate a character per byte.
+```bash
+python -I -B scripts/binary_structure_visualizer.py assets/ranges.json --format re-ranges/v1
+python -I -B scripts/binary_structure_visualizer.py assets/changes.json --format binary-change-map --group changed --include-tail
+python -I -B scripts/binary_structure_visualizer.py assets/changes.json --format binary-change-map --group candidates
+python -I -B scripts/binary_structure_visualizer.py assets/records.json --format variable-length-records
+python -I -B scripts/binary_structure_visualizer.py assets/fields.json --format protobuf-wire-analysis
+```
 
-Treat `spans` as authoritative. Each JSON `range` pair is half-open; its `owners` list gives all covering letters. Split at every boundary, including a change in owners under two consecutive `!` segments. `gap_bytes` and `overlap_bytes` count distinct byte positions, so a triple overlap counts once.
+- [Shared ranges](assets/ranges.json): expect the same output as `layout.json`, including the legend, spans and byte counts.
+- [Change report](assets/changes.json): choose exactly one group with `--group`. `changed` (default), `candidates`, `ambiguous` and `uncontrolled` use `max(before_size, after_size)`. `control_changes` uses `max(before_size, control_size)` and requires a supplied control; zero bytes is not the same as no control. The groups are alternatives, not layers: plotting `changed` and its subdivisions together would count the same bytes twice.
+- Only `binary-change-map` accepts `--group` and `--include-tail`. By default, unmatched bytes are uncovered. Add `--include-tail` to draw `tail` for the action comparison or `control_tail` for the control comparison as a **separate** owner. It covers `[shorter_size, longer_size)` and names the longer copy; equal sizes add nothing. Expect `.AAA...BCC` for `changed` with the after-only `[8,10)` marked `C` (`tail_after`), `.A.B...C..` for candidates alone, and `..A..B..` for `control_changes`. A suffix is not evidence of a replacement or insertion. A dot means only “outside this selection,” not necessarily “unchanged.”
+- [Record report](assets/records.json): map each complete `[start,end)` in `input_bytes`, including its prefix. The table occupies `[2,15)` of 16 bytes. Expect `..AAAAABBCCCCCC.` with three uncovered bytes. The empty second body still has a two-byte prefix. Do not treat a declared character count as a byte length or shift the table to zero.
+- [Wire report](assets/fields.json): use `message_bytes` and each `[offset,offset + size_bytes)` including the tag and any length prefix. Expect `AAABBBBCCCCC`. `field_2_2` means field number 2 at the second top-level occurrence. Keep repeated numbers distinct by occurrence position; do not interpret the payload.
+
+### Limits and diagnostics
+
+- Default `layout`: at most 65,536 input bytes and 26 ranges, as before.
+- Explicit report and `re-ranges/v1` formats: at most 2,097,152 input bytes, 10,000 entries per list and 10,000 mapped ranges including any selected tail. This is smaller than the producer's 100,000-run limit for change lists. Record and wire reports describe at most 1,048,576 decoded bytes each, matching their producers.
+- All formats: at most 100,000 total owner references summed across `spans`. A deeply nested layout can exceed this even when its JSON is small. The helper visits endpoints rather than allocating space for the declared file size.
+- Invalid input, duplicate keys or names, unexpected fields, contradictory report bounds or counts, and limit violations produce exit `2`, a stderr diagnostic and **no partial JSON**. Do not clip or drop ranges to make a drawing fit. Request a smaller independently bounded section and record its original offset.
+
+### Read the drawing
+
+Use `legend` to map `A` through `Z`, then `AA`, `AB`, and so on, to declarations in input order. A dot means no owner; `!` means at least two. With at most 128 bytes and at most 26 ranges, `mode` is `bytes` and each character represents exactly one byte. Otherwise `mode` is `runs`: read `AA*40 .*9 !*2` as lengths 40, 9 and 2, **not** a proportional drawing.
+
+Treat `spans` as authoritative. Each JSON `range` pair is half-open; its `owners` list gives all covering keys in declaration order. Split at every boundary, including a change in owners under two consecutive `!` segments. `gap_bytes` and `overlap_bytes` count distinct byte positions, so a triple overlap counts once.
 
 ## Example and cross-check
 

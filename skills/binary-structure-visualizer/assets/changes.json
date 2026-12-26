@@ -1,0 +1,13 @@
+{
+  "comparison": "same_offset",
+  "before_size": 8,
+  "after_size": 10,
+  "control_size": 8,
+  "changed": [[1, 4], [7, 8]],
+  "tail": {"only_in": "after", "range": [8, 10]},
+  "control_changes": [[2, 3], [5, 6]],
+  "control_tail": null,
+  "candidates": [[1, 2], [3, 4], [7, 8]],
+  "ambiguous": [[2, 3]],
+  "uncontrolled": []
+}

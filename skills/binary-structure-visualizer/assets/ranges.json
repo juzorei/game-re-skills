@@ -1,0 +1,9 @@
+{
+  "schema": "re-ranges/v1",
+  "size": 16,
+  "ranges": [
+    {"name": "Header", "start": 0, "end": 4},
+    {"name": "Tiles", "start": 6, "end": 12},
+    {"name": "Notes", "start": 10, "end": 14}
+  ]
+}
