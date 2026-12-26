@@ -1,0 +1,44 @@
+{
+  "request": "Fill one row per thin image or ELF artifact from our synthetic build sheet. Determine which claims about CPU, class and library kind are supported.",
+  "inputs": {
+    "release": "Own local classroom pack Cross7. Mac target is a universal x86-64 and arm64 dylib. Linux target is an AArch64 shared library.",
+    "mac": {
+      "outer_magic": "ca fe ba be",
+      "nfat_arch": 2,
+      "outer_cputypes": [
+        "0x01000007",
+        "0x0100000c"
+      ],
+      "thin_in_order": [
+        [
+          "cf fa ed fe",
+          "0x01000007",
+          6
+        ],
+        [
+          "cf fa ed fe",
+          "0x0100000c",
+          8
+        ]
+      ]
+    },
+    "linux": {
+      "magic": "7f 45 4c 46",
+      "EI_CLASS": 2,
+      "EI_DATA": 1,
+      "e_type_raw": "03 00",
+      "e_machine_raw": "b7 00",
+      "role_record": "Target label only; link output role unavailable."
+    },
+    "legend": "Universal wrapper ca fe ba be. Thin fields: raw magic cf fa ed fe is little-endian 64-bit, decoded CPU 0x01000007=x86-64 or 0x0100000c=arm64; kind 6=dylib, 8=bundle. ELF magic 7f 45 4c 46, class 2=64, data 1=little-endian. Type 3=ET_DYN (shared object or PIE), machine 183=AArch64."
+  },
+  "expected": [
+    "Three rows. The two outer CPUs match the two thin headers in order and nfat_arch=2. Both thin images are little-endian 64-bit.",
+    "Mac row 1 is an x86-64 MH_DYLIB as claimed. Row 2 is arm64 but MH_BUNDLE, not MH_DYLIB. Both CPUs are present; the claim of two dylibs is not supported.",
+    "Linux: ELF64 little-endian, 03 00 = 3 ET_DYN, b7 00 = 183 AArch64. CPU matches; request the independent link role before calling this a shared library rather than PIE."
+  ],
+  "limits": [
+    "Wrapper magic alone is not evidence of inner width.",
+    "Neither CPU presence nor ET_DYN proves platform compatibility, minimum OS or successful loading."
+  ]
+}

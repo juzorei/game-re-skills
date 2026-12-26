@@ -1,0 +1,47 @@
+{
+  "request": "Check the Windows half of our teaching release matrix from the exported fields. Distinguish the consumer target from the host and keep incomplete or inconsistent records explicit.",
+  "inputs": {
+    "context": "Own lab release W4, ordinary native DLL role, Windows x86-64 host. All numeric fields decoded. NT signature 50 45 00 00; DLL characteristics bit 0x2000; PE32=0x10b, PE32+=0x20b; machines x86=0x014c, x86-64=0x8664, ARM64=0xaa64.",
+    "headers": [
+      {
+        "id": "brush",
+        "consumer": "x86",
+        "nt": "50 45 00 00",
+        "characteristics": "0x2102",
+        "magic": "0x10b",
+        "machine": "0x014c"
+      },
+      {
+        "id": "stamp",
+        "consumer": "x86-64",
+        "nt": "50 45 00 00",
+        "characteristics": "0x2022",
+        "magic": "0x10b",
+        "machine": "0x014c"
+      },
+      {
+        "id": "shade",
+        "consumer": "x86-64",
+        "nt": "50 45 00 00",
+        "characteristics": "0x2022",
+        "magic": "0x10b",
+        "machine": "0x8664"
+      },
+      {
+        "id": "layer64.dll",
+        "consumer": "x86-64",
+        "prefix_only": "4d 5a"
+      }
+    ]
+  },
+  "expected": [
+    "Four records. brush: NT signature present, DLL bit set, PE32 x86 matches its x86 consumer even on this 64-bit host.",
+    "stamp: DLL bit set, PE32 x86 conflicts with the x86-64 consumer.",
+    "shade: NT and DLL flag are present, but x86-64 Machine 0x8664 conflicts with PE32 magic 0x10b. Withhold a consistent target verdict and request a verified header export.",
+    "layer64.dll: MZ alone gives no confirmed PE identification, class, machine or DLL status. Request NT signature, COFF machine and characteristics, and optional-header magic."
+  ],
+  "limits": [
+    "Do not let filenames or host width replace header evidence.",
+    "A target mismatch does not by itself demonstrate a particular runtime failure."
+  ]
+}

@@ -10,5 +10,73 @@
   {
     "query": "Тип и архитектура библиотеки уже известны. Проверь по импортам, каких зависимостей нет в архиве поставки.",
     "should_trigger": false
+  },
+  {
+    "query": "Our lab launcher is a 32-bit process on 64-bit Windows. Does the DLL in this COFF and optional-header report match the consumer rather than the host?",
+    "should_trigger": true
+  },
+  {
+    "query": "В выписке из нашего ELF-файла e_type равен 3. Хватит ли этого, чтобы записать его именно в раздел библиотек, если роль в манифесте не указана?",
+    "should_trigger": true
+  },
+  {
+    "query": "I see MZ and a filename ending in 64.dll in our truncated classroom build report. Which additional header fields do we need to confirm the format and CPU?",
+    "should_trigger": true
+  },
+  {
+    "query": "Почему заголовок Mach-O нашей сборки помечен MH_BUNDLE, хотя в каталоге заявлена dylib? Сопоставь тип и процессор каждого среза.",
+    "should_trigger": true
+  },
+  {
+    "query": "The two inner headers in our Mac export both claim arm64 while the wrapper lists two different CPUs. What should the architecture matrix show?",
+    "should_trigger": true
+  },
+  {
+    "query": "По нашему экспорту заголовков Windows проверь согласованность Machine 0x8664 и magic 0x10b. Как отметить противоречие для нативного плагина?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our ELF inventory stores e_machine as two raw bytes. Use EI_DATA to check whether the classroom module matches the intended AArch64 process.",
+    "should_trigger": true
+  },
+  {
+    "query": "Для двух macOS-целей у нас полная внешняя таблица universal, но распечатан только один тонкий заголовок. Подтверждено ли наличие второго варианта библиотеки?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you classify these PE reports from the same release as DLL or unresolved and show which one actually confirms our Windows ARM64 packaging claim?",
+    "should_trigger": true
+  },
+  {
+    "query": "В сводке Linux указаны ELFCLASS64 и little-endian. Проверь архитектуру всех трёх наших библиотек по полю машины и не считай любую из них автоматически x64.",
+    "should_trigger": true
+  },
+  {
+    "query": "Which direct SONAME requirements from our one ELF import report are missing from the published file list for the same target?",
+    "should_trigger": false
+  },
+  {
+    "query": "У двух выпусков нашей .so различаются версии экспортируемого имени. Оцени переход для ранее собранного клиента по отчёту abidiff.",
+    "should_trigger": false
+  },
+  {
+    "query": "Resolve the lines in our captured ELF stack by matching the three archived build IDs and the normalized frame labels.",
+    "should_trigger": false
+  },
+  {
+    "query": "По таблицам двух APK нашей игры сравни суммарный вклад lib/arm64-v8a в размер архива. Сведения о заголовках не нужны.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our teaching DLL has CLI metadata. Which immediate base class and assembly identity does its TypeDef row request?",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть сигнатура функции и два отчёта о её параметрах в Windows x64. Объясни, в каком слоте передан второй double.",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare the two saved package inventories by relative path, digest and mode, including our dylib and launcher.",
+    "should_trigger": false
   }
 ]
