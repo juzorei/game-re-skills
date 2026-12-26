@@ -91,6 +91,7 @@
         "./skills/fixed-point-calibration",
         "./skills/binary-string-pools",
         "./skills/unity-build-report",
+        "./skills/unity-prefab-overrides",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

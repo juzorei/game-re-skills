@@ -1,0 +1,47 @@
+{
+  "request": "Our scene-only export prints the same damage numerically. Identify any serialized differences and distinguish inherited fields from explicit writes.",
+  "inputs": {
+    "scene.json": {
+      "sourceGuid": "a41de015dfc74aceb3dcbfce09710012",
+      "source": [
+        {
+          "target": "-42",
+          "propertyPath": "damage",
+          "value": "10"
+        },
+        {
+          "target": "-42",
+          "propertyPath": "icon",
+          "objectReference": {
+            "guid": "bf8ae025992546acb7dc1c42cbec4970",
+            "fileID": "21300000"
+          }
+        },
+        {
+          "target": "9",
+          "propertyPath": "damage",
+          "value": "3"
+        }
+      ],
+      "layers": [
+        {
+          "name": "SceneOnly",
+          "modifications": [
+            {
+              "target": "-42",
+              "propertyPath": "damage",
+              "value": "10.0"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Only target -42 damage has a write: the exact text changes from 10 to 10.0. Classify it as changed, not restored.",
+    "Icon on -42 keeps its original reference and damage on 9 remains 3. Both are untouched, with empty histories."
+  ],
+  "limits": [
+    "Without the serialized field type and an independent readback, textual inequality does not prove a gameplay change."
+  ]
+}

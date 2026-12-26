@@ -50,6 +50,7 @@ EXAMPLES = {
     "sensor_data_calibration": ("max_abs_error", 0.5),
     "shader_interface_analysis": ("compatible", False),
     "sqlite_save_inspector": ("foreign_key_check.violations", 1),
+    "trace_prefab_layers": ("properties.0.status", 'restored'),
     "unity_addressables_analysis": ("duplicate_implicit_assets.0.total_serialized_bytes", 8448),
     "unity_memory_retention": ("cycles", [0, 1, 2, 3]),
     "usb_hid_report_analysis": ("report_bytes", 4),

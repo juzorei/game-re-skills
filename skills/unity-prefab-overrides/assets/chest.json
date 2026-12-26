@@ -1,0 +1,60 @@
+{
+  "sourceGuid": "a41de015dfc74aceb3dcbfce09710012",
+  "source": [
+    {
+      "target": "-42",
+      "propertyPath": "damage",
+      "value": "10"
+    },
+    {
+      "target": "-42",
+      "propertyPath": "icon",
+      "objectReference": {
+        "guid": "bf8ae025992546acb7dc1c42cbec4970",
+        "fileID": "21300000"
+      }
+    },
+    {
+      "target": "9",
+      "propertyPath": "damage",
+      "value": "3"
+    }
+  ],
+  "layers": [
+    {
+      "name": "IceVariant",
+      "modifications": [
+        {
+          "target": "-42",
+          "propertyPath": "damage",
+          "value": "14"
+        },
+        {
+          "target": "-42",
+          "propertyPath": "icon",
+          "objectReference": null
+        },
+        {
+          "target": "9",
+          "propertyPath": "damage",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "name": "Dock/Chest",
+      "modifications": [
+        {
+          "target": "-42",
+          "propertyPath": "damage",
+          "value": "10"
+        },
+        {
+          "target": "-42",
+          "propertyPath": "legacyCost",
+          "value": "4"
+        }
+      ]
+    }
+  ]
+}

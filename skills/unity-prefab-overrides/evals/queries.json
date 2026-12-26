@@ -1,0 +1,82 @@
+[
+  {
+    "query": "The scene instance shows 10 damage even though its prefab variant says 14. Which layer wrote the original value back in this export?",
+    "should_trigger": true
+  },
+  {
+    "query": "Two components expose the same serialized field on my Unity prefab. Use their mapped local IDs to separate the override histories.",
+    "should_trigger": true
+  },
+  {
+    "query": "Did the scene clear the icon reference, or is its objectReference slot just unused for a scalar? I have property types and modification records.",
+    "should_trigger": true
+  },
+  {
+    "query": "Audit the ordered PropertyModification rows from our base door, winter variant and cabin instance. Which writes are redundant?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our variant still overrides stats.Array.data[2].cost after a refactor. Can the supplied source snapshot establish a baseline for that path?",
+    "should_trigger": true
+  },
+  {
+    "query": "The editor export lists the same prefab target twice in one override layer. Is it defensible to choose the last row?",
+    "should_trigger": true
+  },
+  {
+    "query": "Выгрузил исходный префаб, вариант и экземпляр сцены Unity. Где именно поменялось поле cooldown у компонента с ID -28?",
+    "should_trigger": true
+  },
+  {
+    "query": "Вариант префаба обнулил ссылку на спрайт. Проверь, восстановил ли экземпляр исходный объект или просто не трогал это поле.",
+    "should_trigger": true
+  },
+  {
+    "query": "В списке переопределений Unity значение совпадает с исходным. Отличи повторную запись от возврата после изменения в родительском варианте.",
+    "should_trigger": true
+  },
+  {
+    "query": "Для одного экземпляра префаба у меня есть сопоставление целей с исходными ID. Собери историю по точным propertyPath, не по именам компонентов.",
+    "should_trigger": true
+  },
+  {
+    "query": "Как трактовать запись legacySpeed в изменениях варианта Unity, если у исходного объекта такого поля нет в выгрузке?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни свойства двух слоёв префаба: в сцене значение записано строкой 1.0, в источнике 1. Не потеряй различие сериализации.",
+    "should_trigger": true
+  },
+  {
+    "query": "Which .meta file owns the GUID and fileID of the missing sprite in this Unity prefab YAML?",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you generate a Unity editor button that applies every override to the prefab asset and saves it?",
+    "should_trigger": false
+  },
+  {
+    "query": "The inspector shows a different scale at runtime. Analyze this animation curve dump for writes to Transform.localScale.",
+    "should_trigger": false
+  },
+  {
+    "query": "List the textures embedded in multiple Addressables bundles that include the same prefab.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сломался MonoBehaviour у префаба Unity. Проверь дубли GUID в каталоге метаданных проекта.",
+    "should_trigger": false
+  },
+  {
+    "query": "У нас в одном варианте Unity пропал целый дочерний объект. Нужен структурный diff иерархии без сравнения свойств.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сопоставь слои Animator Controller и проверь, какой переход запускает анимацию двери.",
+    "should_trigger": false
+  },
+  {
+    "query": "Для иконки префаба изменён Android override в TextureImporter. Что выберется при отключённом флаге overridden?",
+    "should_trigger": false
+  }
+]

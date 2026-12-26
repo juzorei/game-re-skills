@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**83 agent skills for offline reverse engineering of games, software, file formats and device measurements.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**84 agent skills for offline reverse engineering of games, software, file formats and device measurements.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -195,6 +195,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | Skill | Use it when |
 |---|---|
 | [unity-build-report](skills/unity-build-report) | Reconcile Unity player build growth by output file, reported role and the gap to each build summary. |
+| [unity-prefab-overrides](skills/unity-prefab-overrides) | Trace Unity prefab property writes across variants and a scene instance, including restored values and cleared references. |
 
 ### Memory and patch recovery
 
@@ -209,7 +210,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 
 ## Try it without a game
 
-The catalog includes **41 standalone Python helpers** with synthetic inputs and tests. They read local files using Python 3.11+ and the standard library. No packages or game installation required. From a checkout or an unpacked [skills release ZIP](https://github.com/juzorei/game-re-skills/releases), try the replay and runtime examples:
+The catalog includes **42 standalone Python helpers** with synthetic inputs and tests. They read local files using Python 3.11+ and the standard library. No packages or game installation required. From a checkout or an unpacked [skills release ZIP](https://github.com/juzorei/game-re-skills/releases), try the replay and runtime examples:
 
 ```bash
 python -I skills/replay-desync/scripts/replay_desync.py skills/replay-desync/assets/left.csv skills/replay-desync/assets/right.csv

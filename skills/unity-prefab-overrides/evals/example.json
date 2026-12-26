@@ -1,0 +1,73 @@
+{
+  "request": "For this aligned chest lineage, separate fields restored by a later layer from same-value writes and missing baselines. What happened to the icon?",
+  "inputs": {
+    "chest.json": {
+      "sourceGuid": "a41de015dfc74aceb3dcbfce09710012",
+      "source": [
+        {
+          "target": "-42",
+          "propertyPath": "damage",
+          "value": "10"
+        },
+        {
+          "target": "-42",
+          "propertyPath": "icon",
+          "objectReference": {
+            "guid": "bf8ae025992546acb7dc1c42cbec4970",
+            "fileID": "21300000"
+          }
+        },
+        {
+          "target": "9",
+          "propertyPath": "damage",
+          "value": "3"
+        }
+      ],
+      "layers": [
+        {
+          "name": "IceVariant",
+          "modifications": [
+            {
+              "target": "-42",
+              "propertyPath": "damage",
+              "value": "14"
+            },
+            {
+              "target": "-42",
+              "propertyPath": "icon",
+              "objectReference": null
+            },
+            {
+              "target": "9",
+              "propertyPath": "damage",
+              "value": "3"
+            }
+          ]
+        },
+        {
+          "name": "Dock/Chest",
+          "modifications": [
+            {
+              "target": "-42",
+              "propertyPath": "damage",
+              "value": "10"
+            },
+            {
+              "target": "-42",
+              "propertyPath": "legacyCost",
+              "value": "4"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Target -42 damage is restored: source 10, IceVariant 14, Dock/Chest 10. Target 9 damage stays 3 with a same-value write.",
+    "The variant explicitly clears the external icon reference on -42. It remains null in the supplied instance sequence.",
+    "legacyCost on -42 has a final text value of 4 but an unknown baseline."
+  ],
+  "limits": [
+    "This does not show a Revert action, prove the legacy field was deleted or establish what the running game reads."
+  ]
+}

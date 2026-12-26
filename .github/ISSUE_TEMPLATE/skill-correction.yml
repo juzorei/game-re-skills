@@ -84,6 +84,7 @@ body:
         - fixed-point-calibration
         - binary-string-pools
         - unity-build-report
+        - unity-prefab-overrides
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
