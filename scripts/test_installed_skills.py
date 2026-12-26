@@ -1,0 +1,97 @@
+"""Run the first documented example of each helper from a standalone install."""
+
+import json
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = sorted(p.parent for p in (ROOT / "skills").glob("*/SKILL.md"))
+
+
+# One distinguishing result per documented command. Full checks live with each skill.
+EXAMPLES = {
+    "apk_comparison": ("raw_bytes.after", 13400),
+    "behavior_state_machine": ("gaps.0.first_missing", 2),
+    "binary_bitfield_layout": ("fields.bias.value", -6),
+    "binary_change_map": ("ambiguous", [[2, 3]]),
+    "binary_endianness_analysis": ("result", "little"),
+    "binary_format_identification": ("candidate", "PNG"),
+    "binary_structure_visualizer": ("diagram", "AAAA..BBBB!!CC.."),
+    "check_evidence": ("unresolved", ["layout"]),
+    "compression_format_analysis": ("output_bytes", 5),
+    "data_relationship_mapping": ("child.distinct_keys", 3),
+    "dotnet_api_diff": ("removed", ["method instance System.Int32 Trail.Grid.Tile::Cost(System.Int32)"]),
+    "frame_time_regression": ("baseline.p99_ms", 20),
+    "gltf_animation_analysis": ("elements_per_key", 6),
+    "logic_analyzer_traces": ("intervals.0.samples", 3),
+    "mesh_format_analysis": ("referenced_vertices", 3),
+    "mod_file_conflicts": ("conflicts.0.path", "ui/map.dds"),
+    "native_dependency_analysis": ("missing_from_package", ["libink.so.2"]),
+    "protobuf_wire_analysis": ("fields.1.offset", 3),
+    "renderdoc_frame_analysis": ("last_change_event", 20),
+    "replay_desync": ("first_observed_difference.tick", 42),
+    "reproducible_build_diff": ("added", ["notes/new.txt"]),
+    "runtime_snapshot_diff": ("field_changes.crate-1.world_y.after", 2.5),
+    "savegame_diff": ("candidates./player/coins.after", 8),
+    "savegame_migration_validation": ("status", "consistent"),
+    "sensor_data_calibration": ("max_abs_error", 0.5),
+    "shader_interface_analysis": ("compatible", False),
+    "sqlite_save_inspector": ("foreign_key_check.violations", 1),
+    "unity_addressables_analysis": ("duplicate_implicit_assets.0.total_serialized_bytes", 8448),
+    "unity_memory_retention": ("cycles", [0, 1, 2, 3]),
+    "usb_hid_report_analysis": ("report_bytes", 4),
+    "variable_length_records": ("record_count", 3),
+    "wasm_module_analysis": ("exports.2.after", "(i32,f32)->(i32)"),
+}
+
+
+@pytest.mark.parametrize("skill", SKILLS, ids=lambda p: p.name)
+def test_routing_targets_use_cyrillic_and_latin_scripts(skill):
+    cases = json.loads((skill / "evals/queries.json").read_bytes())
+    targets = [q["query"] for q in cases if q["should_trigger"]]
+    assert any(re.search("[А-Яа-яЁё]", q) for q in targets)
+    assert any(re.search("[A-Za-z]", q) and not re.search("[А-Яа-яЁё]", q) for q in targets)
+    assert all(skill.name not in q["query"].lower() for q in cases)
+
+
+HELPERS = sorted((ROOT / "skills").glob("*/scripts/*.py"))
+
+
+def test_each_expected_command_is_still_installed_once():
+    assert sorted(script.stem for script in HELPERS) == sorted(EXAMPLES)
+
+
+@pytest.mark.parametrize("script", HELPERS, ids=lambda p: p.stem)
+def test_first_documented_example_works_in_isolation(tmp_path, script):
+    folder = script.parents[1]
+    destination = tmp_path / "Один скилл" / folder.name
+    shutil.copytree(folder, destination, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+    document = (destination / "SKILL.md").read_text(encoding="utf-8")
+    entry = "scripts/" + script.name
+    command = re.search(r"^python(?:3)? -I (?:-B )?" + re.escape(entry) + r" (.+)$", document, re.M)
+    assert command, f"Add a single-line example for {entry}"
+    args = shlex.split(command[1])
+    assert any(arg.startswith("assets/") for arg in args)
+
+    def contents():
+        return {p.relative_to(destination): p.read_bytes() for p in destination.rglob("*") if p.is_file()}
+
+    before = contents()
+    result = subprocess.run(
+        [sys.executable, "-I", "-S", "-B", entry, *args], cwd=destination,
+        capture_output=True, timeout=15,
+    )
+    assert result.returncode == 0 and not result.stderr, result.stderr
+    field, expected = EXAMPLES[script.stem]
+    value = json.loads(result.stdout)
+    for key in field.split("."):
+        value = value[int(key)] if isinstance(value, list) else value[key]
+    assert isinstance(value, bool) == isinstance(expected, bool)
+    assert value == expected, field
+    assert contents() == before
