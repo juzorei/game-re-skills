@@ -1,0 +1,20 @@
+[
+  {
+    "id": "meter",
+    "style": "printf",
+    "source": "%.*f m",
+    "target": "%2$f m (%1$d)"
+  },
+  {
+    "id": "gate",
+    "style": "named",
+    "source": "Open {door}",
+    "target": "{door}, open {door}"
+  },
+  {
+    "id": "sign",
+    "style": "named",
+    "source": "{x}, {y}",
+    "target": "{y} / {x}"
+  }
+]

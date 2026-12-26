@@ -1,0 +1,34 @@
+{
+  "request": "Check the meter, gate and sign hints under the declared formats. Explain whether the same slot numbers or name set is enough to preserve all consumer roles and repetitions.",
+  "inputs": {
+    "hints.json": [
+      {
+        "id": "meter",
+        "style": "printf",
+        "source": "%.*f m",
+        "target": "%2$f m (%1$d)"
+      },
+      {
+        "id": "gate",
+        "style": "named",
+        "source": "Open {door}",
+        "target": "{door}, open {door}"
+      },
+      {
+        "id": "sign",
+        "style": "named",
+        "source": "{x}, {y}",
+        "target": "{y} / {x}"
+      }
+    ]
+  },
+  "expected": [
+    "meter changes 1:precision:int to 1:value:d while keeping 2:value:f. Merely preserving slot numbers is insufficient.",
+    "gate adds one occurrence of door, with none removed. The set of distinct names is unchanged.",
+    "sign reorders x and y without changing their multiplicities. Two of the three rows differ."
+  ],
+  "limits": [
+    "A repeated name can be intentional. Only the producer contract and language review can decide acceptability.",
+    "The lexical comparison does not measure visual width or the effect of dropping precision."
+  ]
+}

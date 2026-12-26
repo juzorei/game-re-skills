@@ -1,0 +1,34 @@
+{
+  "request": "Audit the attached paired strings without rendering. Track POSIX-style printf positions, dynamic width and precision as separate consumers, and compare named tokens as a multiset with doubled braces escaped. Which pairs differ?",
+  "inputs": {
+    "offers.json": [
+      {
+        "id": "price",
+        "style": "printf",
+        "source": "%s: %*.*f%%",
+        "target": "%4$*2$.*3$f%% for %1$s"
+      },
+      {
+        "id": "count",
+        "style": "printf",
+        "source": "%s won %d",
+        "target": "%d for %s"
+      },
+      {
+        "id": "crate",
+        "style": "named",
+        "source": "{{box}} {who}: {n} / {n}",
+        "target": "{who} x {num} / {n}"
+      }
+    ]
+  },
+  "expected": [
+    "Two of three pairs differ. price consumes slot 1 as s, 2 as width int, 3 as precision int and 4 as f. The target uses 2, 3, 4, 1 with the same roles. %% is literal.",
+    "count removes 1:value:s and 2:value:d, adding 1:value:d and 2:value:s. Reordering without explicit positions changes the contract.",
+    "crate has who, n, n versus who, num, n. One n is removed and num is added; escaped box consumes nothing."
+  ],
+  "limits": [
+    "Consumer comparisons are not proofs of runtime types, rendering success, translation quality or fallback behavior.",
+    "Do not execute the strings or treat repetition as automatically erroneous."
+  ]
+}

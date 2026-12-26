@@ -29,6 +29,7 @@ EXAMPLES = {
     "check_evidence": ("unresolved", ["layout"]),
     "check_export_sidecars": ("routes.1.status", 'target_case_only'),
     "compare_cooked_packages": ("reassigned.1.gained.0", 3),
+    "compare_format_slots": ("pairs.2.removed.0", 'n'),
     "compare_player_files": ("changes.0.delta", 200),
     "compression_format_analysis": ("output_bytes", 5),
     "data_relationship_mapping": ("child.distinct_keys", 3),

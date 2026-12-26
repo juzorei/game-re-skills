@@ -1,0 +1,20 @@
+[
+  {
+    "id": "price",
+    "style": "printf",
+    "source": "%s: %*.*f%%",
+    "target": "%4$*2$.*3$f%% for %1$s"
+  },
+  {
+    "id": "count",
+    "style": "printf",
+    "source": "%s won %d",
+    "target": "%d for %s"
+  },
+  {
+    "id": "crate",
+    "style": "named",
+    "source": "{{box}} {who}: {n} / {n}",
+    "target": "{who} x {num} / {n}"
+  }
+]

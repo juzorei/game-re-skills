@@ -107,6 +107,7 @@ body:
         - crash-bucket-comparison
         - json-lines-events
         - csv-dialect-check
+        - localization-placeholders
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

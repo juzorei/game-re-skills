@@ -1,0 +1,82 @@
+[
+  {
+    "query": "The translation changed %s scored %d to %2$d by %1$s. Do the same printf argument positions still get consumed?",
+    "should_trigger": true
+  },
+  {
+    "query": "В оригинале ширина и точность заданы звёздочками в %*.*f. Проверь, не потерял ли перевод один из целочисленных аргументов.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the named substitutions in these paired quest hints. Count repeated {player} but ignore the literal {{reward}}.",
+    "should_trigger": true
+  },
+  {
+    "query": "В переводе поменяли местами %d и %s без номеров. Покажи, какие типы теперь ожидаются на первой и второй позиции.",
+    "should_trigger": true
+  },
+  {
+    "query": "In this export of paired format strings, did a translator turn a precision argument into a displayed integer without changing the slot count?",
+    "should_trigger": true
+  },
+  {
+    "query": "В подсказке было {n} из {n}, стало {n} из {max}. Дай разность с учётом кратности, а не только набор имён.",
+    "should_trigger": true
+  },
+  {
+    "query": "Does %% spend an argument here? Check the source and translation ledgers for the score popup without formatting either string.",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь перевод «%2$*1$d» относительно «%*d»: меня интересует именно роль каждого номера, а не длина подписи.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our copy editor switched %ld to %d in the tooltip. Which exact conversion changed in the paired strings?",
+    "should_trigger": true
+  },
+  {
+    "query": "В строке локализации рядом с %1$s оставили обычный %d. Можно ли однозначно разобрать такую нумерацию по правилам printf?",
+    "should_trigger": true
+  },
+  {
+    "query": "Do the {left} and {right} names still match after reordering if the translated string repeats {right} inside a second sentence?",
+    "should_trigger": true
+  },
+  {
+    "query": "Разбери по позициям две версии подписи цены: где обычный процент, где значение, а где динамическая ширина?",
+    "should_trigger": true
+  },
+  {
+    "query": "Which Spanish keys are absent from the UI catalog, and which are covered by the English fallback chain?",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь в каталоге PO флаги fuzzy и пустые варианты msgstr[2] по заголовку Plural-Forms.",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare the nested ICU select and plural branches for this locale, including apostrophe escaping and the required other case.",
+    "should_trigger": false
+  },
+  {
+    "query": "Подскажи, почему текст обрезается на кнопке в немецкой версии и как изменить размер шрифта.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you check that all color tags in the localized dialogue close in the correct order?",
+    "should_trigger": false
+  },
+  {
+    "query": "В двоичной таблице строк смещение указывает в середину символа. Длина считается в байтах или в кодовых единицах?",
+    "should_trigger": false
+  },
+  {
+    "query": "Do these .NET composite alignment fields and culture-specific date patterns render correctly in French?",
+    "should_trigger": false
+  },
+  {
+    "query": "Переведи описания заданий на английский, сохрани тон персонажа. Техническая проверка подстановок не нужна.",
+    "should_trigger": false
+  }
+]
