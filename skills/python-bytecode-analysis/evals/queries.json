@@ -10,5 +10,73 @@
   {
     "query": "Here is a Python traceback from our test suite and the failing source line. Why did the fixture pass None where the function expects a list?",
     "should_trigger": false
+  },
+  {
+    "query": "У обеих ревизий нашего расчёта очков в dis стоит BINARY_OP 10, но LOAD_FAST идут в разном порядке. По тексту объясни смену знака на примере QA.",
+    "should_trigger": true
+  },
+  {
+    "query": "По двум исходникам функции на Python составь обычный diff и найди опечатку в имени переменной.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you trace both successors of JUMP_IF_TRUE_OR_POP in this CPython 3.11.9 export and show the stack at the shared return?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our baseline and warmed dis listings have different instruction names. Is that evidence of an edit or should we ask for matching exports?",
+    "should_trigger": true
+  },
+  {
+    "query": "My local test runner takes longer after a Python upgrade. Compare the two profiler summaries and identify the slowest call sites.",
+    "should_trigger": false
+  },
+  {
+    "query": "В одном листинге dis нашей сборки нет строки с целью перехода. Какие ветки всё ещё можно обосновать, а что запросить у автора выгрузки?",
+    "should_trigger": true
+  },
+  {
+    "query": "Разбери по исходному коду, почему в выражении a or b возвращается число вместо True. Листинга нет.",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь, согласуется ли co_stacksize со всеми показанными путями нашей функции, включая слияние перед RETURN_VALUE в текстовом dis.",
+    "should_trigger": true
+  },
+  {
+    "query": "The numeric LOAD_CONST operand stayed 1 across both of our debug exports, yet the QA return value changed. Match each dis row to its own constant table.",
+    "should_trigger": true
+  },
+  {
+    "query": "Given a printed WebAssembly function table and its type indices, resolve the exported score function for both builds.",
+    "should_trigger": false
+  },
+  {
+    "query": "В отчёте dis указано только «Python 3». Отдели видимые различия двух выгрузок от выводов, которым нужна точная версия интерпретатора.",
+    "should_trigger": true
+  },
+  {
+    "query": "В отладочной сборке у теста пропала фикстура. Проверь дерево импортов и конфигурацию pytest по тексту файлов.",
+    "should_trigger": false
+  },
+  {
+    "query": "Do the printed exception targets in our saved CPython dis text imply normal fall-through? Separate handler entries from the ordinary paths.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сверь по dis и таблице тестов, почему на нуле локальная функция теперь берёт запасное значение, а на отрицательных числах нет.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare these two package lockfiles and list the dependency versions that changed between our Python builds.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our two CPython exports hide and show caches respectively. Align the operations by resolved operands and tell me whether the subtraction path actually changed.",
+    "should_trigger": true
+  },
+  {
+    "query": "Переведи текстовые сообщения об ошибках из журнала сборки Python на русский, номера строк сохрани.",
+    "should_trigger": false
   }
 ]

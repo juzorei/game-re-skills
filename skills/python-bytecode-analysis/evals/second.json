@@ -1,0 +1,18 @@
+{
+  "request": "QA blamed a new CACHE instruction for a reversed delta. Align these two listings, compute the subtraction operands and peak stack, and audit each QA row. Is every recorded change explained?",
+  "inputs": {
+    "common": "Our synthetic debug builds L8 and L9 export the complete demo.delta(end,start) via dis.dis on standard CPython 3.11.9, optimize=0, adaptive=False, depth=0, byte offsets. Built-in integers only. Positional locals (end,start), constants (None,), no closure, co_stacksize=2, confirmed empty exception tables. Offset 0 is line 12; all remaining operations are line 13. No intended sign convention supplied.",
+    "L8_show_caches_false": "0 RESUME 0\n2 LOAD_FAST 0 (end)\n4 LOAD_FAST 1 (start)\n6 BINARY_OP 10 (-)\n10 RETURN_VALUE",
+    "L9_show_caches_true": "0 RESUME 0\n2 LOAD_FAST 1 (start)\n4 LOAD_FAST 0 (end)\n6 BINARY_OP 10 (-)\n8 CACHE 0\n10 RETURN_VALUE",
+    "saved_independent_qa": "id,end,start,L8,L9\nP,12,5,7,-7\nQ,3,3,0,0\nR,-2,4,-6,5"
+  },
+  "expected": [
+    "The loads at 2 and 4 exchange order: L8 stack [end,start] versus L9 [start,end], bottom to top. Offset 6 consumes the right operand from the top and computes end-start versus start-end. Peak depth 2 drops to 1 before offset 10 returns the result.",
+    "Offset 8 is the cache belonging to BINARY_OP, hidden in L8 and visible in L9. It is not a branch or a separate arithmetic change.",
+    "Expected L8/L9: P 7/-7 and Q 0/0 both match. R -6/+6 matches only L8; recorded L9=5 is one less than predicted. Request a matching L9 input and build record for R rather than changing the arithmetic."
+  ],
+  "limits": [
+    "Equality masks operand reversal. The evidence does not identify which sign is intended or establish why R disagrees.",
+    "Do not infer a source reconstruction, cache-induced result change, or performance effect from display settings."
+  ]
+}

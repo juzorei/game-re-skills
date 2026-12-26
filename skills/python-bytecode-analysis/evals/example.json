@@ -1,0 +1,20 @@
+{
+  "request": "From these text exports alone explain why our selector changed. Show both successors with stack contents and check the merge depth. Predict each QA pair before comparing with the records. Identify which build follows the supplied policy.",
+  "inputs": {
+    "metadata": "Synthetic local debug builds G1 and G2, both standard CPython 3.11.9, optimize=0, dis.dis baseline adaptive=False show_caches=True depth=0. Complete listings for demo.choose(a,b), built-in integers only, positional locals (a,b), constants (None,), no closure, no handlers (empty exception table), co_stacksize=1. Line 8 at offset 0, line 9 at offsets 2-8. Offsets in bytes, resolved targets printed.",
+    "G1": "0 RESUME 0\n2 LOAD_FAST 0 (a)\n4 JUMP_IF_FALSE_OR_POP 1 (to 8)\n6 LOAD_FAST 1 (b)\n8 RETURN_VALUE",
+    "G2": "0 RESUME 0\n2 LOAD_FAST 0 (a)\n4 JUMP_IF_TRUE_OR_POP 1 (to 8)\n6 LOAD_FAST 1 (b)\n8 RETURN_VALUE",
+    "policy": "Return the first argument when it is nonzero and the second otherwise. Compare actual integer values, not truth values.",
+    "independent_qa_csv": "a,b,G1,G2\n0,7,0,7\n-3,9,9,-3\n4,4,4,4\n2,0,0,2"
+  },
+  "expected": [
+    "Offset 2 leaves [a]. At 4 G1 jumps to 8 with [a] on false (a=0), otherwise pops to [] and falls through to 6. G2 instead jumps with [a] on true (a nonzero) and pops on false.",
+    "Offset 6 loads b on the fall-through path. Offset 8 receives one value on both paths, returns that value and has no normal successor. Peak depth 1 matches both headers.",
+    "Predictions (G1,G2) in row order: (0,7), (9,-3), (4,4), (0,2). All four pairs match QA. The equal-arguments case alone is not distinguishing.",
+    "G2 follows the nonzero-first policy, including for negative integers. G1 retains zero when a is zero and otherwise returns b."
+  ],
+  "limits": [
+    "The branch keeps an operand, not a synthesized boolean. Do not assume behavior for objects with custom truth testing.",
+    "The listings support path behavior, not recovery of the original source spelling or the reason for the edit."
+  ]
+}
