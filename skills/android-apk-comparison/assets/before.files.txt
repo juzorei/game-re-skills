@@ -1,0 +1,8 @@
+/
+/AndroidManifest.xml
+/classes.dex
+/assets/
+/assets/old theme.ogg
+/lib/
+/lib/arm64-v8a/
+/lib/arm64-v8a/libtrail.so

@@ -1,6 +1,6 @@
 ---
 name: android-apk-comparison
-description: Compare two inventories from your own Android APK builds, separating changes to DEX files, ABI libraries, assets and resources from APK size and estimated download size. Use for "why did the release APK grow?", "which split gained a native library?" or "why did raw size rise while download fell?" Not for crash retracing, installed storage measurements, reading APK binaries or estimating an update patch.
+description: Compare two inventories from your own Android APK builds, separating changes to DEX files, ABI libraries, assets and resources from APK size and estimated download size. Accept apkanalyzer files list for paths only. Use for "why did the release APK grow?", "which split gained a native library?" or "why did raw size rise while download fell?" Not for crash retracing, installed storage measurements, reading APK binaries or estimating an update patch.
 ---
 
 # Compare APK inventories and size readings
@@ -42,7 +42,19 @@ From the installed skill folder, use [apk_comparison.py](scripts/apk_comparison.
 python -I -B scripts/apk_comparison.py assets/before.json assets/after.json
 ```
 
-Exit `0` prints one JSON object, even with no changes. Exit `2` prints a diagnostic on stderr and no partial JSON. Request corrected exports on error; do not coerce unknown measurements. The helper loads both inventories into memory and only reads their JSON files.
+Exit `0` prints one JSON object, even with no changes. Exit `2` prints a diagnostic on stderr and no partial JSON. Request corrected exports on error; do not coerce unknown measurements. The helper loads both inventories into memory and reads only the two supplied reports. JSON is the default; there is no format detection.
+
+### Optional: paths only from `apkanalyzer files list`
+
+For a packaging question without byte readings, compare two saved [Android SDK `files list` reports](https://developer.android.com/tools/apkanalyzer). Use the same app, variant and split; the lists do not establish these facts. Do not run the analyzer or open any listed path. Try the synthetic [old list](assets/before.files.txt) and [new list](assets/after.files.txt):
+
+```bash
+python -I -B scripts/apk_comparison.py --format apkanalyzer assets/before.files.txt assets/after.files.txt
+```
+
+Accept only UTF-8 (optional BOM), one printable `/`-rooted path per line. Remove one leading slash and ignore the root and directory rows ending in `/` after validation. Require `/AndroidManifest.xml`; reject duplicate names, empty or dot components, `..`, backslashes, colons, blank lines and control characters. Preserve case and internal spaces. This is not a parser for CSV, tree views or size tables.
+
+Expect `added` = `classes2.dex` and `lib/x86_64/libtrail.so`, `removed` = `assets/old theme.ogg`, and `common_count` = 3. `group_file_counts` counts files by the conventions below, **not bytes**. A shared name says nothing about size or content. No raw, download or resize observation is possible; use the JSON mode for the size analysis below.
 
 ## 4. Interpret and cross-check
 

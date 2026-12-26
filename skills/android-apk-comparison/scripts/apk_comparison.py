@@ -176,14 +176,63 @@ def compare(before: Inventory, after: Inventory) -> dict[str, object]:
     }
 
 
+def load_files(path: Path) -> set[str]:
+    """Read slash-rooted apkanalyzer files list rows; directories are not files."""
+    seen: set[str] = set()
+    files: set[str] = set()
+    try:
+        if not path.is_file():
+            raise InventoryError("expected a regular file")
+        with path.open(encoding="utf-8-sig") as source:
+            for number, line in enumerate(source, 1):
+                row = line.removesuffix("\n")
+                name = row[1:].removesuffix("/")
+                if row != "/" and (
+                    not row.startswith("/") or not name.strip() or not row.isprintable()
+                    or "\\" in row or ":" in row
+                    or any(part in {"", ".", ".."} for part in name.split("/"))
+                ):
+                    raise InventoryError(f"line {number}: expected a /rooted APK path")
+                if name in seen:
+                    raise InventoryError(f"line {number}: duplicate path {name!r}")
+                seen.add(name)
+                if not row.endswith("/"):
+                    files.add(name)
+        if "AndroidManifest.xml" not in files:
+            raise InventoryError("missing /AndroidManifest.xml")
+        return files
+    except (OSError, ValueError) as exc:
+        raise InventoryError(f"{path}: {exc}") from exc
+
+
+def compare_files(before: set[str], after: set[str]) -> dict[str, object]:
+    """Count names, not bytes; a shared path makes no claim about contents."""
+    left, right = Counter(map(group, before)), Counter(map(group, after))
+    return {
+        "format": "apkanalyzer",
+        "added": sorted(after - before),
+        "removed": sorted(before - after),
+        "common_count": len(before & after),
+        "group_file_counts": {
+            name: readings(left[name], right[name])
+            for name in sorted(left.keys() | right.keys())
+        },
+    }
+
+
 def main() -> None:
     """Return a single report or exit 2 with no partial output."""
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--format", choices=("json", "apkanalyzer"), default="json",
+                        help="both inputs: normalized JSON or apkanalyzer files list")
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     args = parser.parse_args()
     try:
-        report = compare(load(args.before), load(args.after))
+        if args.format == "apkanalyzer":
+            report = compare_files(load_files(args.before), load_files(args.after))
+        else:
+            report = compare(load(args.before), load(args.after))
         print(json.dumps(report, indent=2, allow_nan=False))
     except InventoryError as exc:
         parser.error(str(exc))

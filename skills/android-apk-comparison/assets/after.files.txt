@@ -1,0 +1,9 @@
+/
+/AndroidManifest.xml
+/classes.dex
+/classes2.dex
+/lib/
+/lib/arm64-v8a/
+/lib/arm64-v8a/libtrail.so
+/lib/x86_64/
+/lib/x86_64/libtrail.so

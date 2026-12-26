@@ -12,11 +12,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "apk_comparison.py"
 
 
-def run(cwd: Path, before: Path, after: Path) -> subprocess.CompletedProcess[str]:
+def run(
+    cwd: Path, before: Path, after: Path, *options: str
+) -> subprocess.CompletedProcess[str]:
     """Invoke the installed script from a directory separate from the exports."""
     assert SCRIPT.is_file(), f"Missing CLI: {SCRIPT}"
     return subprocess.run(
-        [sys.executable, "-I", "-B", SCRIPT, before, after],
+        [sys.executable, "-I", "-B", SCRIPT, *options, before, after],
         cwd=cwd,
         text=True,
         capture_output=True,
@@ -150,3 +152,48 @@ def test_bad_input_never_produces_partial_json(
     assert "bad.json" in result.stderr and "Traceback" not in result.stderr
     if raw and b'"n"' in raw:
         assert "duplicate" in result.stderr
+
+
+def test_apkanalyzer_counts_files_not_directories_or_bytes(tmp_path: Path) -> None:
+    old = ROOT / "assets/before.files.txt"
+    new = ROOT / "assets/after.files.txt"
+    result = run(tmp_path, old, new, "--format", "apkanalyzer")
+    assert result.returncode == 0 and not result.stderr, result.stderr
+    assert json.loads(result.stdout) == {
+        "format": "apkanalyzer",
+        "added": ["classes2.dex", "lib/x86_64/libtrail.so"],
+        "removed": ["assets/old theme.ogg"],
+        "common_count": 3,
+        "group_file_counts": {
+            "assets": {"before": 1, "after": 0, "delta": -1},
+            "dex": {"before": 1, "after": 2, "delta": 1},
+            "lib/arm64-v8a": {"before": 1, "after": 1, "delta": 0},
+            "lib/x86_64": {"before": 0, "after": 1, "delta": 1},
+            "manifest": {"before": 1, "after": 1, "delta": 0},
+        },
+    }
+    assert run(tmp_path, old, new).returncode == 2
+
+
+def test_apkanalyzer_keeps_literal_case_and_utf8(tmp_path: Path) -> None:
+    old = tmp_path / "old.txt"
+    new = tmp_path / "new.txt"
+    old.write_bytes("/AndroidManifest.xml\r\n/assets/É.a\r\n".encode("utf-8-sig"))
+    new.write_bytes("/assets/é.a\n/AndroidManifest.xml".encode())
+    result = run(tmp_path, old, new, "--format", "apkanalyzer")
+    assert result.returncode == 0 and not result.stderr, result.stderr
+    report = json.loads(result.stdout)
+    assert report["removed"] == ["assets/É.a"] and report["added"] == ["assets/é.a"]
+
+
+@pytest.mark.parametrize("data", [
+    b"", b"\xff", b"/classes.dex\n", b"/AndroidManifest.xml\n/AndroidManifest.xml",
+    b"/AndroidManifest.xml\nrelative", b"/AndroidManifest.xml\n/assets/../",
+    b"/AndroidManifest.xml\n//name", b"/AndroidManifest.xml\n/a\\b",
+    b"/AndroidManifest.xml\n/assets/x\x00", b"/AndroidManifest.xml\n/assets/\n/assets",
+])
+def test_bad_apkanalyzer_list_cannot_imply_removals(tmp_path: Path, data: bytes) -> None:
+    bad = export(tmp_path, "bad.txt", data)
+    result = run(tmp_path, ROOT / "assets/before.files.txt", bad, "--format", "apkanalyzer")
+    assert result.returncode == 2 and not result.stdout
+    assert "bad.txt" in result.stderr and "Traceback" not in result.stderr
