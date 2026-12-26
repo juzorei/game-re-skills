@@ -1,0 +1,18 @@
+{
+  "request": "Our teaching team changed its shipped text baseline. Count declarations, show the exact line differences, and decide whether a third snapshot can replace the second for the same comparison.",
+  "inputs": {
+    "scope": "Local Draft.Tools, net8.0, same analyzer, flavor and visibility. Complete PublicAPI.Shipped.txt baselines in A to B order. Ignore empty lines. #nullable enable is a directive, not a declaration. Comparable snapshots must agree on it.",
+    "A": "#nullable enable\nDraft.Tools.Page\n\nDraft.Tools.Page.Find(string! id) -> string?\nstatic Draft.Tools.Page.Count() -> int\n",
+    "B": "#nullable enable\nstatic Draft.Tools.Page.Count() -> int\nDraft.Tools.Page.Find(string! key) -> string?\nDraft.Tools.Page\nDraft.Tools.Page.Title.get -> string!\n",
+    "C": "Draft.Tools.Page\nDraft.Tools.Page.Find(string! key) -> string?\nstatic Draft.Tools.Page.Count() -> int\nDraft.Tools.Page.Title.get -> string!\n"
+  },
+  "expected": [
+    "A and B have nullable enabled. A has 3 declarations, B has 4. The type and static Count line are unchanged (2).",
+    "Removed Draft.Tools.Page.Find(string! id) -> string?; added Draft.Tools.Page.Find(string! key) -> string? and Draft.Tools.Page.Title.get -> string!. Parameter names participate in exact line comparison.",
+    "C has unspecified nullable mode, not enabled. Reject A versus C as incomparable and ask for a baseline with matching directive policy."
+  ],
+  "limits": [
+    "Do not count the directive or blank line or equate the name change with proven loss of binary linkage.",
+    "These declared baselines do not verify the contents or behavior of the built assembly."
+  ]
+}

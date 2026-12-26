@@ -10,5 +10,73 @@
   {
     "query": "В одной нашей .NET-сборке надо найти базовые классы и понять, какие ссылки на другие сборки не покрыты поставкой.",
     "should_trigger": false
+  },
+  {
+    "query": "My two PublicAPI.Shipped.txt exports are for the same classroom library. Does enabling nullable on only one side make the apparent additions trustworthy?",
+    "should_trigger": true
+  },
+  {
+    "query": "У нас в снимках C# остались два метода с именем Open. Сравни полные строки по типам и порядку параметров, а не по количеству имён.",
+    "should_trigger": true
+  },
+  {
+    "query": "The net8.0 SDK export contains a public getter while the older baseline also included a setter. List the exact removed and added contracts.",
+    "should_trigger": true
+  },
+  {
+    "query": "Изменили имя параметра в двух текстовых базах публичного API нашего проекта. Это считается одной прежней строкой или парой изменений при точном сравнении?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our release script picked a net8.0-windows snapshot and a net8.0 snapshot. Can these two C# API lists support a removal count for the same target?",
+    "should_trigger": true
+  },
+  {
+    "query": "В отчёте нашего .NET SDK одна и та же публичная сигнатура повторяется дважды. Можно ли считать результат сравнения полным, если выкинуть дубль?",
+    "should_trigger": true
+  },
+  {
+    "query": "Please reconcile our JSON public surface counts before and after adding a generic overload, then check that swapping snapshots reverses the diff.",
+    "should_trigger": true
+  },
+  {
+    "query": "Публичные сигнатуры моей сборки совпали, но профиль экспорта пропускает значения по умолчанию. Как корректно ответить на вопрос, изменились ли они?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our new .NET reference snapshot is an empty signatures array. How do we distinguish confirmed removal of the entire public surface from a failed export?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сверь две полные базы PublicAPI.Shipped.txt нашего редактора: меня интересуют только исчезнувшие статические методы и общее число неизменных строк.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our native SDK still exports the same C function, but a public struct grew. Review the supplied abidiff results for existing ELF clients.",
+    "should_trigger": false
+  },
+  {
+    "query": "По метаданным нашей единственной управляемой сборки определи базовый класс и версию внешней зависимости, объявленной в AssemblyRef.",
+    "should_trigger": false
+  },
+  {
+    "query": "The two .NET packages have different timestamps. Which entries have identical SHA-256 and only a metadata change?",
+    "should_trigger": false
+  },
+  {
+    "query": "В нашем C#-проекте изменилась схема сохранения настроек. По двум выгрузкам проверь, какие поля старого JSON соответствуют новой схеме.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which public static descriptor does our old Java caller require from the selected JAR entry according to these listings?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни отчёты сборщика мусора нашей Unity-демки: какие управляемые типы остались после закрытия меню?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our .NET app calls a native DLL. Based solely on its PE import list and package inventory, which required DLL names are not supplied?",
+    "should_trigger": false
   }
 ]

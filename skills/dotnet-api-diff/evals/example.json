@@ -1,0 +1,39 @@
+{
+  "request": "Compare the two public surfaces of our teaching Shapes SDK in release order. List exact differences and reconcile both counts without assuming a rename.",
+  "inputs": {
+    "provenance": "Own complete release reference exports, same visibility and exporter, v4 before v5. Profile lab-2 includes accessor visibility and parameter modes but omits optional defaults.",
+    "before": {
+      "assembly": "Shapes",
+      "target": "net8.0",
+      "profile": "lab-2",
+      "signatures": [
+        "type Shapes.Pen",
+        "method instance System.Void Shapes.Pen::Set(System.Int32)",
+        "method instance System.Void Shapes.Pen::Set(System.String)",
+        "property instance System.Int32 Shapes.Pen::Width {get;set;}"
+      ]
+    },
+    "after": {
+      "assembly": "Shapes",
+      "target": "net8.0",
+      "profile": "lab-2",
+      "signatures": [
+        "method instance System.Void Shapes.Pen::Set(System.String)",
+        "type Shapes.Pen",
+        "method instance System.Void Shapes.Pen::Set(System.Int64)",
+        "property instance System.Int32 Shapes.Pen::Width {get;}",
+        "method instance System.Void Shapes.Pen::Clear()"
+      ]
+    }
+  },
+  "expected": [
+    "Shapes net8.0 lab-2, v4 to v5: removed method instance System.Void Shapes.Pen::Set(System.Int32) and property instance System.Int32 Shapes.Pen::Width {get;set;}.",
+    "Added method instance System.Void Shapes.Pen::Set(System.Int64), method instance System.Void Shapes.Pen::Clear() and property instance System.Int32 Shapes.Pen::Width {get;}.",
+    "Unchanged: type Shapes.Pen and method instance System.Void Shapes.Pen::Set(System.String). Old 4 = 2 removed + 2 stable; new 5 = 3 added + 2 stable.",
+    "The old Int32 overload and writable property merit caller review. Reversing the comparison exchanges added and removed, leaving 2 stable."
+  ],
+  "limits": [
+    "Do not report that every Set overload vanished, infer a rename or certify binary compatibility.",
+    "This profile cannot establish that parameter defaults are unchanged."
+  ]
+}
