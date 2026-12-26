@@ -1,0 +1,18 @@
+{
+  "request": "Reconcile the native array and the two saved rows of our teaching palette. Give half-open byte ranges and decode the rows independently of the native gaps.",
+  "inputs": {
+    "native": "MSVC 19.40 x64, C++17 default packing, complete standard-layout struct Swatch { uint16_t hue; uint32_t id; uint8_t kind; }; no other members.",
+    "report": "Byte offsets hue 0, id 4, kind 8. Widths 2, 4, 1; effective alignments 2, 4, 1. sizeof 12, alignof 4, verified by static assertions.",
+    "disk": "Rows only, no header or gaps. Unsigned big-endian fields in order kind (1 byte), hue (2), id (4).",
+    "export_hex": "02 01 2C 00 00 01 02 05 00 0A 00 01 00 00"
+  },
+  "expected": [
+    "Native hue [0,2), internal padding [2,4), id [4,8), kind [8,9), tail [9,12). Seven member bytes plus 2 internal and 3 tail give 12, aligned to 4.",
+    "Native element two starts at 12; two elements occupy 24. On disk kind [0,1), hue [1,3), id [3,7), so the second row starts at 7 and 14 bytes hold exactly two rows.",
+    "In disk order (kind, hue, id), the first row is (2, 300, 258) and the second is (5, 10, 65536)."
+  ],
+  "limits": [
+    "No file bytes here may be skipped as native padding. Do not infer the disk order or endianness from the compiler.",
+    "The reported native stride applies to this declaration and target, not all C++ implementations."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "request": "Our workshop received two exports of Stamp. Does either represent a complete set of rows? Check the claim that each file row needs the same alignment as the array.",
+  "inputs": {
+    "native": "Clang 18, x86_64 SysV, C++20, default packing. Complete plain standard-layout struct alignas(16) Stamp { uint32_t tick; uint16_t zone; }; widths 4 and 2 bytes.",
+    "layout_bits": "tick at 0, zone at 32, complete size 128, type alignment 128. Static assertions sizeof(Stamp)==16 and alignof(Stamp)==16 passed.",
+    "file_spec": "Two-byte header 53 31, then zero or more rows: unsigned tick 4 bytes little-endian, zone 2 bytes little-endian, one explicit reserved byte FF. No trailer.",
+    "complete_candidate": "53 31 08 00 00 00 03 00 FF 00 01 00 00 04 00 FF",
+    "other_candidate": "53 31 08 00 00 00 03 00 FF 00 01 00 00 04 00"
+  },
+  "expected": [
+    "Native fields occupy [0,4) and [4,6) bytes without an internal gap. Alignment 16 rounds the stride to 16 with ten bytes of tail padding [6,16).",
+    "Disk rows are seven bytes, starting at file offsets 2 and 9. Relative fields are [0,4), [4,6) and reserved [6,7).",
+    "The 16-byte candidate leaves 14 bytes after the header: two valid rows (8,3) and (256,4), each ending in FF. The 15-byte candidate leaves 13 bytes, one row plus six bytes; reject the incomplete set."
+  ],
+  "limits": [
+    "The reserved file byte is explicitly required, not optional native padding. Do not supply the omitted byte or silently discard the partial row.",
+    "Equal length of the complete file and one native object does not indicate equal layout."
+  ]
+}

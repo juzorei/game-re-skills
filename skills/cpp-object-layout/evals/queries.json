@@ -10,5 +10,73 @@
   {
     "query": "I know only the sizes and item counts of three exports. Infer an unknown fixed record stride from those files without any C++ declaration or compiler report.",
     "should_trigger": false
+  },
+  {
+    "query": "У структуры моей учебной игры выравнивание 8 и последний член заканчивается на байте 13. По полному отчёту компилятора посчитай хвост и начало следующего объекта.",
+    "should_trigger": true
+  },
+  {
+    "query": "My compiler's layout dump has a three-byte hole between tag and count. Does our plain declaration explain it without assuming another field?",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть выгрузка раскладки C++ и отдельное описание записи big-endian нашего редактора. Покажи, в каких позициях окажется код цвета в объекте и в файле.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our export spec inserts a reserved byte that the native struct doesn't declare. Can you build separate offset tables from the spec and the compiler log?",
+    "should_trigger": true
+  },
+  {
+    "query": "Как сверить alignof и sizeof нашего простого типа с размерами полей, если в отчёте смещения приведены в битах?",
+    "should_trigger": true
+  },
+  {
+    "query": "The layout tool reports 16 bytes per element for my C++ sample, but the file writer lists nine. Is this 26-byte two-row test vector complete given the documented header?",
+    "should_trigger": true
+  },
+  {
+    "query": "В выгрузке конструктора уровней строка файла короче структуры. Разбери две приложенные записи по заданному порядку, чтобы не выбросить байты поля как padding.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a standard-layout declaration and the owner's field offsets but no target or packing note. Which gap calculations are observations and which are provisional?",
+    "should_trigger": true
+  },
+  {
+    "query": "Где начинаются элементы массива моей структуры с alignas(16)? В отчёте есть границы всех полей и итоговый размер, формат на диске не задавался.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our complete layout report lists an internal gap and no tail gap. Check the arithmetic against the declared widths and the independently documented packed file row.",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух отчётах о нативном ABI нашей библиотеки расширился тип записи. Могут ли уже выпущенные клиенты использовать новую .so без пересборки?",
+    "should_trigger": false
+  },
+  {
+    "query": "Use the two compiler summaries to check where the fifth scalar parameter goes in our Windows x64 function contract.",
+    "should_trigger": false
+  },
+  {
+    "query": "Экспортированная таблица флагов задаёт позиции отдельных битов. Расшифруй их на четырёх примерах из нашего редактора, структуры C++ нет.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our known file format gives the sizes and byte order. Can you check a decode and re-encode transcript for unintended changes to reserved bytes?",
+    "should_trigger": false
+  },
+  {
+    "query": "Почему отличаются файлы нашего пакета при одинаковой длине? Разложи две описи по изменениям содержимого и прав доступа.",
+    "should_trigger": false
+  },
+  {
+    "query": "The javap report for our Java tool has a field descriptor [I. What type does that encode and which JAR entry supplied the class?",
+    "should_trigger": false
+  },
+  {
+    "query": "В моей учебной сборке есть только один исходный файл и журналы пробных компиляций. Насколько /O1 изменил размер obj?",
+    "should_trigger": false
   }
 ]
