@@ -1,0 +1,27 @@
+{
+  "request": "Does the proposed cooldown rule for my signal lamp survive an independent check? Build the observed edges for the training runs only, then predict both held-out responses before comparing them with their recorded destinations. Account for the isolated service observation.",
+  "inputs": {
+    "setup": "Synthetic offline signal puzzle, identical build and settings. Each run is a fresh lamp history, one step per tick. The event at t acts on the state at t-1; state at t is the visible result. Run S has only one observation. The cooldown table records an independent reading immediately before each press.",
+    "proposal": "For an off lamp, press changes it to on if cooldown is 0 and leaves it off if cooldown is 1.",
+    "training.csv": "run,tick,state,event\nA,0,off,reset\nA,1,on,press\nA,2,off,release\nB,0,off,reset\nB,1,off,press\nC,0,off,reset\nC,1,on,press\nS,9,service,inspect\n",
+    "cooldown_before_press": {
+      "A:1": 0,
+      "B:1": 1,
+      "C:1": 0,
+      "D:1": 0,
+      "E:1": 1
+    },
+    "held_out.csv": "run,tick,state,event\nD,0,off,reset\nD,1,on,press\nE,0,off,reset\nE,1,on,press\n"
+  },
+  "expected": [
+    "Training: eight rows, four runs, four one-tick steps, no within-run gaps. The three states are off, on and service. S:9 is an isolated anchor with no counted edge.",
+    "Training edges are off + press -> on twice (first A:1, also C:1), off + press -> off once (B:1), and on + release -> off once (A:2).",
+    "The two outcomes for off + press separate in training: both readings of 0 lead to on and the reading of 1 leads to off.",
+    "Predict on at D:1 and off at E:1. Both observed destinations are on. D agrees; E is a counterexample. Only one of two held-out predictions matches.",
+    "B:1 and E:1 both have off, press and a pre-event reading of 1, yet differ in destination. Those three labels are insufficient for the proposed deterministic rule."
+  ],
+  "limits": [
+    "Do not fit a new rule using the held-out results and describe it as independently verified.",
+    "The counterexample does not identify a hidden variable or rule out every possible effect of cooldown. The lone service row says nothing about possible exits."
+  ]
+}

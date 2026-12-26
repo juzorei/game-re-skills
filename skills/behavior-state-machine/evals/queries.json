@@ -10,5 +10,73 @@
   {
     "query": "Два повтора из одной сохранённой позиции: найди первый общий тик, на котором расходятся значения state_hash, и проверь пропуски до него.",
     "should_trigger": false
+  },
+  {
+    "query": "В журнале лифта один и тот же вызов из lobby то оставляет кабину на месте, то запускает подъём. Есть ли в CSV соседние тики, подтверждающие оба исхода?",
+    "should_trigger": true
+  },
+  {
+    "query": "We have the guard's patrol states and input labels already. Draw a clean diagram from the designer's transition table, without inferring any new edges.",
+    "should_trigger": false
+  },
+  {
+    "query": "My fishing minigame records a state after each button event. Which inputs actually took the line from taut to slack, and how often?",
+    "should_trigger": true
+  },
+  {
+    "query": "По выгрузке автомата с призами составь список переходов. Не считай первый жетон после перезапуска действием из предыдущего раунда.",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух снимках отладчика моего проекта проверь, у каких NPC поле mode сменилось с patrol на alert. Объекты узнаются по ID.",
+    "should_trigger": false
+  },
+  {
+    "query": "The mine cart was rolling at tick 11 and stopped at 15. Can that brake event count as a one-step transition? Mark the holes in this run and tally the rest.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our replay CSVs have the same inputs. Find the first shared tick where the selected animation state differs between runs.",
+    "should_trigger": false
+  },
+  {
+    "query": "Глянь лог костра по тактам. Сколько раз wait оставил огонь гореть и где впервые видно такое зацикливание?",
+    "should_trigger": true
+  },
+  {
+    "query": "In this turn-by-turn export from my puzzle, did push ever leave a block stuck? Give a run and destination tick for every outcome from ready.",
+    "should_trigger": true
+  },
+  {
+    "query": "Какую серию одиночных опытов провести, чтобы отделить влияние погоды от усталости стражника? Записей ещё нет.",
+    "should_trigger": false
+  },
+  {
+    "query": "Я пометил попытки прохождения турникета разными run. Проверь, достаточно ли текущего состояния и события, чтобы однозначно описать все замеченные переходы.",
+    "should_trigger": true
+  },
+  {
+    "query": "Given the already verified input/output rules for this offline puzzle, draft a clean-room behavior specification and acceptance cases.",
+    "should_trigger": false
+  },
+  {
+    "query": "I suspect my CSV exporter writes the state before the action. What alignment do we have to confirm before counting the switch's observed edges?",
+    "should_trigger": true
+  },
+  {
+    "query": "После пропуска пары ходов у сундука на один тик видно jammed. Это отдельное наблюдаемое состояние или есть и переход в него? Вот строки по ходам.",
+    "should_trigger": true
+  },
+  {
+    "query": "Игрок застрял на экране loading. По журналу импорта уровня определи, какая ошибка помешала перейти к игре.",
+    "should_trigger": false
+  },
+  {
+    "query": "These rows alternate between two robots. Build one observed transition table without stitching the robots together, and mark the first example of each edge.",
+    "should_trigger": true
+  },
+  {
+    "query": "Check the frame durations in the two turret benchmarks. Did entering alert mode coincide with a longer burst of missed frames in the new build?",
+    "should_trigger": false
   }
 ]

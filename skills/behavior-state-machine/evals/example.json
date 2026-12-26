@@ -1,0 +1,18 @@
+{
+  "request": "Reconstruct the lift transitions witnessed in this trace. Give counts and first destination witnesses in file order, include no-motion steps, and identify any input whose outcome is not determined by the observed source state. How would you test the proposed load sensor explanation?",
+  "inputs": {
+    "context": "Synthetic offline lift test, build 6, fixed rules. Each run follows one lift without a reset. The state is visible after the event on the same row. Each tick is one step. A known idle step is wait. The two histories interleave. The first row per run is an anchor. The proposed guard says a call from parked starts a rise when the sensor reads clear and leaves the lift parked when it reads overload. Sensor readings were not recorded.",
+    "lifts.csv": "run,tick,state,event\nnorth,10,parked,start\nsouth,1,parked,start\nnorth,11,rising,call\nsouth,2,parked,call\nnorth,12,docked,arrive\nsouth,3,rising,call\nnorth,15,parked,call\nsouth,4,docked,arrive\nnorth,16,parked,wait\nsouth,5,docked,wait\nnorth,17,rising,call\n"
+  },
+  "expected": [
+    "There are 11 observations in two runs, with states parked, rising and docked. North lacks ticks 13 through 14 inclusive. North:15 is a new anchor, not a docked-to-parked transition.",
+    "There are five distinct edges and eight counted steps: 11 observations minus two initial anchors and one gap boundary.",
+    "parked + call -> rising occurs three times (north:11 first in file order, south:3 and north:17). parked + call -> parked occurs once at south:2.",
+    "rising + arrive -> docked occurs twice, first at north:12. The wait self-loops each occur once: parked at north:16 and docked at south:5.",
+    "Only parked + call has two observed destinations. In new matched runs record the sensor before calling from parked, vary its reading while holding the other conditions fixed and test the proposed split on separate runs. Predict rising for clear and parked for overload. Either contrary result on a held-out run would disprove that rule."
+  ],
+  "limits": [
+    "The log does not establish that the sensor, randomness or a defect caused the split. Counts are not transition probabilities.",
+    "Do not infer an edge across the missing interval, between lifts or into the first observation of either run."
+  ]
+}
