@@ -109,6 +109,7 @@ body:
         - csv-dialect-check
         - localization-placeholders
         - gettext-catalog-review
+        - ini-precedence-analysis
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

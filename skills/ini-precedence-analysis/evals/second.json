@@ -1,0 +1,16 @@
+{
+  "request": "Use only profile.ini then base.ini. Compare keys case-insensitively inside case-sensitive sections, preserving all duplicates and selecting the last literal assignment. Which scale and mode win, and what remains from the first file?",
+  "inputs": {
+    "profile.ini": "[Video]\nscale = 2\nSCALE = 3\nMode = window\n[Paths]\ninclude = ../not-loaded.ini\n",
+    "base.ini": "; shipped\n[Video]\nScale = 1\nMode = window\n[Audio]\nRate = 48000\n"
+  },
+  "expected": [
+    "Seven assignments form four identities. Video scale runs 2, 3, 1 across layers and ends at base.ini line 3, with two changes.",
+    "Video mode ends at base.ini line 4 as window, an identical repeat with zero changes.",
+    "Paths include remains ../not-loaded.ini from profile.ini line 6; Audio rate comes solely from base.ini line 6 as the string 48000."
+  ],
+  "limits": [
+    "No session layer was supplied. Do not add it or follow any value as a pathname.",
+    "These winners are conditional on the specified order and normalization."
+  ]
+}

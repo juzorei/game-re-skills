@@ -72,6 +72,7 @@ EXAMPLES = {
     "sprite_atlas_bounds": ("overlaps.0.area", 4),
     "sqlite_save_inspector": ("foreign_key_check.violations", 1),
     "texture_color_space": ("uses.1.status", 'unexpected_decode'),
+    "trace_ini_overrides": ("keys.0.history.2.spelling", 'SCALE'),
     "trace_jsonl_sequences": ("streams.0.missing.0", [12, 12]),
     "trace_lane_spans": ("lanes.0.repeated_us", 16),
     "trace_prefab_layers": ("properties.0.status", 'restored'),

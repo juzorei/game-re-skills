@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Given defaults.ini, user.ini and session.ini in this order, which assignment supplies the final Video scale? Show all shadowed lines.",
+    "should_trigger": true
+  },
+  {
+    "query": "В одном INI ключ Quality написан трижды в секции Graphics. Восстанови цепочку значений по правилу последней записи.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our settings layer ends with Music=. Does it override the earlier number with an empty value or leave it untouched under a literal last-wins rule?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сначала читается общий ini, потом профиль. Объединятся ли Rate и RATE, если регистр ключей игнорируется, а имена секций различаются?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you compare the winners if we load the same two INI files in reverse order? Don't edit either file.",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух настройках INI указан одинаковый режим окна. Отдели повторное присваивание от реальной смены значения.",
+    "should_trigger": true
+  },
+  {
+    "query": "Trace the final path setting in these supplied INI layers as raw text. Keep the second equals sign and don't expand environment variables.",
+    "should_trigger": true
+  },
+  {
+    "query": "В настройках два раза встречается [Audio]. Какая строка последней задала громкость, если повторная секция продолжает предыдущую?",
+    "should_trigger": true
+  },
+  {
+    "query": "My config has [Video] and [video]. Keep them distinct and trace which lowercase option names are overridden in each section.",
+    "should_trigger": true
+  },
+  {
+    "query": "По трём файлам INI восстанови, откуда взялось значение с комментарием после точки с запятой. У нас комментарий только с начала строки.",
+    "should_trigger": true
+  },
+  {
+    "query": "List the effective options and file positions for this ordered INI stack, including keys that never appear in the last file.",
+    "should_trigger": true
+  },
+  {
+    "query": "В конфиге игры DEFAULT должен быть обычным разделом. Сравни явные присваивания из двух профилей без наследования.",
+    "should_trigger": true
+  },
+  {
+    "query": "Two mods ship the same relative settings.ini path. Compare their manifests and find which whole files collide.",
+    "should_trigger": false
+  },
+  {
+    "query": "По зависимостям модов построй порядок загрузки и найди цикл, список настроек не нужен.",
+    "should_trigger": false
+  },
+  {
+    "query": "How does Unreal combine +, - and ! array operators in its config hierarchy? I need the engine's exact array results.",
+    "should_trigger": false
+  },
+  {
+    "query": "Открой все файлы, перечисленные в include, и подставь переменные окружения в итоговый конфиг.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you edit the installed game's configuration and launch it to see whether the resolution sticks?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни настройки импорта текстур Unity в двух meta-файлах для Android и Windows.",
+    "should_trigger": false
+  },
+  {
+    "query": "The config files are identical. Which command-line switch did the running process use to override the window mode?",
+    "should_trigger": false
+  },
+  {
+    "query": "В JSON сохранения два раза меняется значение сложности. Покажи различия между снимками, не разбирая INI.",
+    "should_trigger": false
+  }
+]
