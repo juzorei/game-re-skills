@@ -1,0 +1,165 @@
+{
+  "request": "Our debug HUD flags steady growth every time we leave the mine. Use the persistent rig and tree counters to test that description across two returns and a matched idle run. Separate height and visibility changes from project totals.",
+  "inputs": {
+    "context": "My Godot 4.4 debug project, local synthetic Forward+ reports. Same lobby, rig lifetime fixed within each session, world_y in metres. Sample 10 is warm, 11 and 12 follow the first and second mine exits after deferred deletion and stable monitors; idle waits equally. The pool may detach props. The rig stays in the SceneTree. visible means is_visible_in_tree. Memory is MEMORY_STATIC in bytes.",
+    "visits": [
+      {
+        "engine": "godot",
+        "session": "mine",
+        "sample": 10,
+        "memory_bytes": {
+          "static": 10485760
+        },
+        "objects": [
+          {
+            "id": "rig:g1",
+            "fields": {
+              "world_y": 1.5,
+              "visible": true
+            }
+          },
+          {
+            "id": "@tree",
+            "fields": {
+              "nodes": 48,
+              "orphans": 1
+            }
+          }
+        ]
+      },
+      {
+        "engine": "godot",
+        "session": "mine",
+        "sample": 11,
+        "memory_bytes": {
+          "static": 11010048
+        },
+        "objects": [
+          {
+            "id": "rig:g1",
+            "fields": {
+              "world_y": 3,
+              "visible": false
+            }
+          },
+          {
+            "id": "@tree",
+            "fields": {
+              "nodes": 48,
+              "orphans": 3
+            }
+          }
+        ]
+      },
+      {
+        "engine": "godot",
+        "session": "mine",
+        "sample": 12,
+        "memory_bytes": {
+          "static": 11010048
+        },
+        "objects": [
+          {
+            "id": "rig:g1",
+            "fields": {
+              "world_y": 1.5,
+              "visible": true
+            }
+          },
+          {
+            "id": "@tree",
+            "fields": {
+              "nodes": 48,
+              "orphans": 3
+            }
+          }
+        ]
+      }
+    ],
+    "idle": [
+      {
+        "engine": "godot",
+        "session": "rest",
+        "sample": 10,
+        "memory_bytes": {
+          "static": 10485760
+        },
+        "objects": [
+          {
+            "id": "rig:g1",
+            "fields": {
+              "world_y": 1.5,
+              "visible": true
+            }
+          },
+          {
+            "id": "@tree",
+            "fields": {
+              "nodes": 48,
+              "orphans": 1
+            }
+          }
+        ]
+      },
+      {
+        "engine": "godot",
+        "session": "rest",
+        "sample": 11,
+        "memory_bytes": {
+          "static": 10485760
+        },
+        "objects": [
+          {
+            "id": "rig:g1",
+            "fields": {
+              "world_y": 1.5,
+              "visible": true
+            }
+          },
+          {
+            "id": "@tree",
+            "fields": {
+              "nodes": 48,
+              "orphans": 1
+            }
+          }
+        ]
+      },
+      {
+        "engine": "godot",
+        "session": "rest",
+        "sample": 12,
+        "memory_bytes": {
+          "static": 10485760
+        },
+        "objects": [
+          {
+            "id": "rig:g1",
+            "fields": {
+              "world_y": 1.5,
+              "visible": true
+            }
+          },
+          {
+            "id": "@tree",
+            "fields": {
+              "nodes": 48,
+              "orphans": 1
+            }
+          }
+        ]
+      }
+    ],
+    "hud_note": "At mine:11 the parent of rig:g1 was hidden; at mine:12 it was visible again."
+  },
+  "expected": [
+    "In mine, rig:g1 world_y is 1.5 -> 3 -> 1.5 m (steps +1.5, -1.5) and hierarchy visibility is true -> false -> true, consistent with the parent note.",
+    "Nodes are 48 throughout. Orphans are 1 -> 3 -> 3 (steps +2,0). Static bytes are 10485760 -> 11010048 -> 11010048 (steps +524288,0).",
+    "All rest observations remain at baseline. Final changes over the idle change are +524288 bytes (0.5 MiB), 0 nodes and +2 orphans. The second return adds nothing despite visibility recovering.",
+    "This is a first-step increase followed by one flat interval. A longer settled series and the owner’s detached-pool roster would test whether the extra orphans are expected."
+  ],
+  "limits": [
+    "An orphan count is not an identity or a count of proven leaks. No evidence assigns the extra bytes to the rig or any specific node.",
+    "Hierarchy visibility is not camera visibility. A single flat interval does not establish a lasting plateau."
+  ]
+}

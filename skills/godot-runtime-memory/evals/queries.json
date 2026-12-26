@@ -10,5 +10,73 @@
   {
     "query": "Explain why cached Resource paths and live WeakRef targets differ in this existing CSV.",
     "should_trigger": false
+  },
+  {
+    "query": "В Unity у GameObject выключился activeInHierarchy при возврате в пул. Как это согласуется с изменением allocated и reserved в двух снимках?",
+    "should_trigger": false
+  },
+  {
+    "query": "В отладочном логе после возврата с уровня число узлов прежнее, а сирот стало больше. Сравни это с контрольным ожиданием в хабе.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Godot 4 export shows two more orphans after detaching a subtree. Does that mean every detached node lost its parent?",
+    "should_trigger": true
+  },
+  {
+    "query": "После очистки Autoload осталась одна живая копия ресурса. Сверь токены WeakRef с журналом созданий, а не со счётчиками узлов.",
+    "should_trigger": false
+  },
+  {
+    "query": "My Godot debug log samples the node right after queue_free and again from a persistent rig after monitor refresh. Which row can stand for the settled scene?",
+    "should_trigger": true
+  },
+  {
+    "query": "В отчёте экспорта Godot есть ремап PNG, но нет исходника. Достаточно ли списка файлов для разрешения текстуры спрайта?",
+    "should_trigger": false
+  },
+  {
+    "query": "The second Godot capture returned an empty payload for the old pawn. Can the surviving camera's exported counters tell me whether the pawn was freed?",
+    "should_trigger": true
+  },
+  {
+    "query": "The Godot Monitors export and the observer JSON disagree for one frame after a scene swap. Is the later plateau a better baseline for the node counts?",
+    "should_trigger": true
+  },
+  {
+    "query": "The debug report has time-stamped state transitions for a Godot lift. Which event leads from Waiting to Descending?",
+    "should_trigger": false
+  },
+  {
+    "query": "Does a cached source path prove our duplicated Godot theme is still alive? The only evidence is a pair of resource probe CSVs.",
+    "should_trigger": false
+  },
+  {
+    "query": "Two Godot snapshots use the name Cart, but the spawn journal shows different generations. Which global monitor changes are still comparable?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь, совпал ли скачок MEMORY_STATIC со сменой видимости тестового Node3D в готовом отчёте и сохранился ли он после повторного цикла.",
+    "should_trigger": true
+  },
+  {
+    "query": "В JSON отладочной сцены memory_bytes.static равен null. Сравни доступные поля Node3D и счётчики @tree, не подставляя ноль.",
+    "should_trigger": true
+  },
+  {
+    "query": "На графике кадров виден пик при смене сцены Godot. Сравни долю интервалов длиннее 33 мс в двух прогонах.",
+    "should_trigger": false
+  },
+  {
+    "query": "Разбери два снимка Godot: у камеры изменился world_y, а visible стал false при скрытом родителе. Что это говорит о положении и видимости в дереве?",
+    "should_trigger": true
+  },
+  {
+    "query": "Узел моего пула убрали из дерева, но is_instance_valid в отчёте ещё истинен. Отдели это состояние от удаления и оцени изменение orphan_count.",
+    "should_trigger": true
+  },
+  {
+    "query": "My Godot scene has a stale ExtResource path after the folder move. Which UID does the exported lookup table select?",
+    "should_trigger": false
   }
 ]

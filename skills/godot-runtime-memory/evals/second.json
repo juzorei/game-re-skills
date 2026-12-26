@@ -1,0 +1,106 @@
+{
+  "request": "Did the old courier survive the scene switch? Read the deletion notes alongside the valid observer payloads, choose the correct before/after samples and report only the monitor deltas they support. The replacement uses the same node name.",
+  "inputs": {
+    "context": "Synthetic Godot 4.3 local debug report from my own Compatibility build Pier-3. Persistent beacon:g2 is a Node3D in the same lobby. Generation IDs are unique within session dock. Sample 4 is warm. Sample 5 is in the same frame as queue_free; monitor refresh is pending. Sample 6 is after deferred work and two stable node monitor reads. null denotes unavailable static bytes.",
+    "samples": [
+      {
+        "engine": "godot",
+        "session": "dock",
+        "sample": 4,
+        "memory_bytes": {
+          "static": 7340032
+        },
+        "objects": [
+          {
+            "id": "beacon:g2",
+            "fields": {
+              "world_y": 8,
+              "visible": true
+            }
+          },
+          {
+            "id": "@tree",
+            "fields": {
+              "nodes": 30,
+              "orphans": 2
+            }
+          }
+        ]
+      },
+      {
+        "engine": "godot",
+        "session": "dock",
+        "sample": 5,
+        "memory_bytes": {
+          "static": 8388608
+        },
+        "objects": [
+          {
+            "id": "beacon:g2",
+            "fields": {
+              "world_y": 8,
+              "visible": true
+            }
+          },
+          {
+            "id": "@tree",
+            "fields": {
+              "nodes": 31,
+              "orphans": 2
+            }
+          }
+        ]
+      },
+      {
+        "engine": "godot",
+        "session": "dock",
+        "sample": 6,
+        "memory_bytes": {
+          "static": null
+        },
+        "objects": [
+          {
+            "id": "beacon:g2",
+            "fields": {
+              "world_y": 7.5,
+              "visible": true
+            }
+          },
+          {
+            "id": "@tree",
+            "fields": {
+              "nodes": 30,
+              "orphans": 1
+            }
+          }
+        ]
+      }
+    ],
+    "lifecycle": [
+      {
+        "sample": 4,
+        "Courier:g1": "valid, in tree"
+      },
+      {
+        "sample": 5,
+        "Courier:g1": "valid, queued for deletion; capture returned empty",
+        "Courier:g2": "valid, in tree"
+      },
+      {
+        "sample": 6,
+        "Courier:g1": "is_instance_valid=false",
+        "Courier:g2": "valid, in tree"
+      }
+    ]
+  },
+  "expected": [
+    "Use dock samples 4 and 6 for the settled comparison, not 5. At 5 the old courier is valid but queued; the empty payload is not a count or a completed deletion.",
+    "The independent check says Courier:g1 is invalid by 6. Courier:g2 is a different lifetime, not proof the old instance survived.",
+    "beacon:g2 changes from 8 to 7.5 (world_y -0.5) and stays visible in the tree. @tree nodes change 30 -> 30 (0); orphans 2 -> 1 (-1).",
+    "The settled static byte change is unknown. The interim 8388608 reading cannot replace null at 6. A refreshed settled byte reading and a repeated idle comparison are missing."
+  ],
+  "limits": [
+    "The observations do not time the deletion more precisely or identify which orphan left. An invalid node does not prove all related resources were released.",
+    "No comparable final memory total, second return or control is provided; no trend or leak follows."
+  ]
+}
