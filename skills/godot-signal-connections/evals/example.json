@@ -1,0 +1,35 @@
+{
+  "request": "After renaming a button and a callback, compare each saved connection in this format-3 scene with the API export. Cite lines and distinguish missing nodes from missing names.",
+  "inputs": {
+    "api.json": {
+      ".": {
+        "signals": [],
+        "methods": [
+          "_play",
+          "_refresh"
+        ]
+      },
+      "Play": {
+        "signals": [
+          "pressed"
+        ],
+        "methods": []
+      },
+      "Clock": {
+        "signals": [
+          "timeout"
+        ],
+        "methods": []
+      }
+    },
+    "panel.tscn": "[gd_scene format=3]\n\n[node name=\"Panel\" type=\"Control\"]\n\n[node name=\"Play\" type=\"Button\" parent=\".\"]\ntext = \"Go\"\n\n[node name=\"Clock\" type=\"Timer\" parent=\".\"]\n\n[connection signal=\"pressed\" from=\"Play\" to=\".\" method=\"_play\"]\n[connection signal=\"timeout\" from=\"Clock\" to=\".\" method=\"_tick\" flags=3]\n[connection signal=\"pressed\" from=\"OldPlay\" to=\".\" method=\"_play\"]\n"
+  },
+  "expected": [
+    "Line 10 connects Play.pressed to _play on the root and has no listed issue.",
+    "Line 11 connects Clock.timeout to _tick on the root. The method is not listed; flags is 3. The sender signal exists.",
+    "Line 12 names absent node OldPlay as sender; the root method _play is listed."
+  ],
+  "limits": [
+    "Member lists do not prove argument compatibility or emission. An unlisted method is not definitive proof of its absence."
+  ]
+}

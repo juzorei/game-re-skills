@@ -1,0 +1,21 @@
+{
+  ".": {
+    "signals": [],
+    "methods": [
+      "_play",
+      "_refresh"
+    ]
+  },
+  "Play": {
+    "signals": [
+      "pressed"
+    ],
+    "methods": []
+  },
+  "Clock": {
+    "signals": [
+      "timeout"
+    ],
+    "methods": []
+  }
+}

@@ -96,6 +96,7 @@
         "./skills/unreal-cook-comparison",
         "./skills/unreal-data-table-migration",
         "./skills/godot-export-remaps",
+        "./skills/godot-signal-connections",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

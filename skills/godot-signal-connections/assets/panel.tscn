@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[node name="Panel" type="Control"]
+
+[node name="Play" type="Button" parent="."]
+text = "Go"
+
+[node name="Clock" type="Timer" parent="."]
+
+[connection signal="pressed" from="Play" to="." method="_play"]
+[connection signal="timeout" from="Clock" to="." method="_tick" flags=3]
+[connection signal="pressed" from="OldPlay" to="." method="_play"]

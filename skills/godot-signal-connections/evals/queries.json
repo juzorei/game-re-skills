@@ -1,0 +1,82 @@
+[
+  {
+    "query": "The Godot Play button was renamed. Can you check saved pressed connections in panel.tscn against the exported node tree and method list?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Godot scene still calls _on_timer_done after a refactor. Which connection lines name a method missing from the receiver API?",
+    "should_trigger": true
+  },
+  {
+    "query": "Find repeated from, signal, to and method tuples in this Godot 4 scene. Preserve their flags and the first declaration line.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a Godot format-3 scene and an API export missing the root node. Distinguish unverified callbacks from definitely absent node paths.",
+    "should_trigger": true
+  },
+  {
+    "query": "Two nested panels both have a child called Start. Check which sender path the saved Godot signal actually points at.",
+    "should_trigger": true
+  },
+  {
+    "query": "A Godot Timer connection points to the root with to=\".\". Verify timeout on the sender separately from the method on the root.",
+    "should_trigger": true
+  },
+  {
+    "query": "Переименовали кнопку в Godot, и связь pressed осталась на старом пути. Найди строку в .tscn по сохранённым соединениям.",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь по спискам методов и сигналов узлов Godot, почему у связи timeout не находится обработчик. Скрипты не запускай.",
+    "should_trigger": true
+  },
+  {
+    "query": "В сцене Godot два одинаковых подключения с разными flags. Покажи первое объявление и повтор, не делай вывод о двойном вызове.",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть текстовая сцена Godot и неполная выгрузка API. Где вообще отсутствует узел-получатель, а где просто неизвестны его методы?",
+    "should_trigger": true
+  },
+  {
+    "query": "Вынесли кнопку внутрь Toolbar в Godot. Сверь пути from и to в секциях connection с новым деревом узлов.",
+    "should_trigger": true
+  },
+  {
+    "query": "В нашем .tscn сигнал moved записан у одного узла, а метод _moved у другого. Сверь каждую сторону по отдельности с экспортом имён.",
+    "should_trigger": true
+  },
+  {
+    "query": "In this Godot scene, which ExtResource ID refers to the old script UID? I need to fix a broken resource reference.",
+    "should_trigger": false
+  },
+  {
+    "query": "Trace which GDScript connect() call runs twice at runtime; no saved connections are involved.",
+    "should_trigger": false
+  },
+  {
+    "query": "Godot exported Player.tscn.remap. Check that the converted .scn it names is in the preset inventory.",
+    "should_trigger": false
+  },
+  {
+    "query": "Design a new event bus for Godot and generate scripts to connect all subscribers dynamically.",
+    "should_trigger": false
+  },
+  {
+    "query": "По профилю кадра Godot выясни, сколько миллисекунд занимает обработчик сигнала при каждом вызове.",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь, удерживает ли кэш Godot ресурс после выгрузки сцены, по снимкам слабых ссылок.",
+    "should_trigger": false
+  },
+  {
+    "query": "В проекте Godot перестали срабатывать клавиши. Сравни два раздела InputMap в project.godot, а не сигналы сцены.",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть только два описания методов GDScript. Совместимы ли типы аргументов после изменения сигнатуры, без списка подключений?",
+    "should_trigger": false
+  }
+]

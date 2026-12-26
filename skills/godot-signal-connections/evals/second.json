@@ -1,0 +1,27 @@
+{
+  "request": "The root API export was omitted after repairing the button path. Check for repeated endpoints and explain which issues remain observable.",
+  "inputs": {
+    "api.json": {
+      "Play": {
+        "signals": [
+          "pressed"
+        ],
+        "methods": []
+      },
+      "Clock": {
+        "signals": [
+          "timeout"
+        ],
+        "methods": []
+      }
+    },
+    "panel.tscn": "[gd_scene format=3]\n\n[node name=\"Panel\" type=\"Control\"]\n\n[node name=\"Play\" type=\"Button\" parent=\".\"]\ntext = \"Go\"\n\n[node name=\"Clock\" type=\"Timer\" parent=\".\"]\n\n[connection signal=\"pressed\" from=\"Play\" to=\".\" method=\"_play\"]\n[connection signal=\"timeout\" from=\"Clock\" to=\".\" method=\"_tick\" flags=3]\n[connection signal=\"pressed\" from=\"Play\" to=\".\" method=\"_play\"]\n"
+  },
+  "expected": [
+    "All three connections have a declared receiver node but unknown receiver API. No missing method can be established from the omitted list.",
+    "Line 12 repeats line 10: Play, pressed, root, _play. Its duplicate_of is 10. Clock.timeout at line 11 is a different wire."
+  ],
+  "limits": [
+    "The repeated endpoint tuple is evidence of repeated declarations, not proof that _play runs twice."
+  ]
+}

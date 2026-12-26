@@ -89,6 +89,7 @@ body:
         - unreal-cook-comparison
         - unreal-data-table-migration
         - godot-export-remaps
+        - godot-signal-connections
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
