@@ -1,0 +1,65 @@
+{
+  "request": "Using absolute tolerance 0.00001, distinguish harmless float drift, all-zero influences and negative or excessive weights in this export.",
+  "inputs": {
+    "cuff.json": {
+      "joints": [
+        2,
+        8
+      ],
+      "weightEncoding": "FLOAT",
+      "vertices": [
+        {
+          "JOINTS_0": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "WEIGHTS_0": [
+            0.500002,
+            0.5,
+            0,
+            0
+          ]
+        },
+        {
+          "JOINTS_0": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "WEIGHTS_0": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "JOINTS_0": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "WEIGHTS_0": [
+            -0.2,
+            1.2,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Vertex 0 is about 1.000002, within tolerance.",
+    "Vertex 1 has zero total and fails the sum check. Vertex 2 totals one but -0.2 and 1.2 violate the allowed range.",
+    "Report affected vertices [1,2]. Repeated zero padding is not a repeated positive influence."
+  ],
+  "limits": [
+    "This threshold is a local review policy, not a universal glTF tolerance.",
+    "Do not redistribute or clamp the supplied values."
+  ]
+}

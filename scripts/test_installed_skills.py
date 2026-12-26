@@ -57,6 +57,7 @@ EXAMPLES = {
     "savegame_migration_validation": ("status", "consistent"),
     "sensor_data_calibration": ("max_abs_error", 0.5),
     "shader_interface_analysis": ("compatible", False),
+    "skin_weight_validation": ("vertices.1.total", 254),
     "sprite_atlas_bounds": ("overlaps.0.area", 4),
     "sqlite_save_inspector": ("foreign_key_check.violations", 1),
     "texture_color_space": ("uses.1.status", 'unexpected_decode'),

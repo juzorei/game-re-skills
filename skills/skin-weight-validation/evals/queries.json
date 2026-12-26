@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Does the sum of my glTF UNORM8 weights need to reach 255 per set or across both WEIGHTS arrays?",
+    "should_trigger": true
+  },
+  {
+    "query": "У вершины есть JOINTS_1 и WEIGHTS_1. Найди повторные ненулевые влияния между двумя наборами.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you find which vertex points past the five entries in this skin's joints palette?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь, почему после квантования в 16 бит у части вершин сумма весов равна 65534.",
+    "should_trigger": true
+  },
+  {
+    "query": "My decoded glTF vertices include all-zero bone weights. List their row numbers and distinguish bad totals from bad indices.",
+    "should_trigger": true
+  },
+  {
+    "query": "В JOINTS_0 лежит 4, а в skin.joints на этом месте узел 31. Как проверить ссылки по всей сетке?",
+    "should_trigger": true
+  },
+  {
+    "query": "The normalized export has -0.2 and 1.2 on the same vertex but still totals one. Flag range errors separately.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сверь парность и длину четырёхкомпонентных массивов индексов костей и весов для примитива glTF.",
+    "should_trigger": true
+  },
+  {
+    "query": "Please audit the raw unsigned byte weights without rounding them to percentages; the sleeve has five active influences.",
+    "should_trigger": true
+  },
+  {
+    "query": "В нулевом по весу слоте индекс сустава за пределами палитры. Покажи такие места отдельно от дубликатов.",
+    "should_trigger": true
+  },
+  {
+    "query": "Are these tiny float sum deviations meaningful? Use the decoded influence rows for my skinned primitive.",
+    "should_trigger": true
+  },
+  {
+    "query": "В выгрузке кожи пропущен набор WEIGHTS_0, но есть второй набор. Можно ли надёжно проверить сумму по вершинам?",
+    "should_trigger": true
+  },
+  {
+    "query": "The morph animation sampler has more scalar weights than key times. Does CUBICSPLINE account for that?",
+    "should_trigger": false
+  },
+  {
+    "query": "Найди неправильное соответствие костей кисти между двумя скелетами по цепочке родителей.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you paint smoother shoulder weights and export a corrected armature?",
+    "should_trigger": false
+  },
+  {
+    "query": "По индексному буферу и POSITION рассчитай габариты меша без учёта скиннинга.",
+    "should_trigger": false
+  },
+  {
+    "query": "Are these inverse bind matrices transposed relative to the rest pose transforms?",
+    "should_trigger": false
+  },
+  {
+    "query": "Определи длительность клипа glTF и порядок ключей вращения запястья.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you decode interleaved sparse accessors from this raw GLB and produce a CSV of all attributes?",
+    "should_trigger": false
+  },
+  {
+    "query": "Как распределить бюджет костей по LOD, чтобы ускорить вершинный шейдер на мобильном устройстве?",
+    "should_trigger": false
+  }
+]

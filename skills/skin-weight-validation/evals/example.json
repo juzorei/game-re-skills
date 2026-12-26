@@ -1,0 +1,78 @@
+{
+  "request": "Review these raw normalized-byte skin weights. Is the second influence set spare padding, and which vertices need attention?",
+  "inputs": {
+    "sleeve.json": {
+      "joints": [
+        10,
+        18,
+        22,
+        29,
+        31
+      ],
+      "weightEncoding": "UNORM8",
+      "vertices": [
+        {
+          "JOINTS_0": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "WEIGHTS_0": [
+            80,
+            70,
+            60,
+            40
+          ],
+          "JOINTS_1": [
+            4,
+            0,
+            0,
+            0
+          ],
+          "WEIGHTS_1": [
+            5,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "JOINTS_0": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "WEIGHTS_0": [
+            120,
+            60,
+            40,
+            20
+          ],
+          "JOINTS_1": [
+            1,
+            9,
+            0,
+            0
+          ],
+          "WEIGHTS_1": [
+            10,
+            4,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Use the five-entry joints list as a palette. Vertex 0 has five positive lanes, reaching 250 + 5 = 255; index 4 resolves to node 31.",
+    "Vertex 1 totals 254, not 255. Palette index 1, corresponding to node 18, appears twice with positive weights 60 and 10.",
+    "JOINTS_1[1] is 9, beyond the palette. Only vertex 1 is affected; list sum, joint_range and duplicate_joint."
+  ],
+  "limits": [
+    "Do not normalize each set independently or discard the second set.",
+    "No evidence identifies the cause of a visible deformation."
+  ]
+}

@@ -95,6 +95,7 @@ body:
         - ktx2-level-index
         - sprite-atlas-bounds
         - texture-color-space
+        - skin-weight-validation
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
