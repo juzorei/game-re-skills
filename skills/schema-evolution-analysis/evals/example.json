@@ -1,0 +1,35 @@
+{
+  "request": "Can our offline terrain preset survive an upgrade, rollback and no-edit resave? Build the four writer-to-reader cases for the full domains, including both same-version controls. Give separate verdicts for acceptance, interpreted meaning and preservation of explicit keys. Evaluate the supplied examples.",
+  "inputs": {
+    "common": "Synthetic JSON objects only. Required biome is either sand or ice. No null values in writer outputs. Both writers emit every object their version permits. Compare values, not JSON key order. No version dispatch.",
+    "v1": "Writer emits only biome. Reader requires a valid biome, ignores unknown keys and always displays fog off. A no-edit save writes only biome.",
+    "v2": "Writer optionally includes fog, a boolean. Reader accepts exactly biome plus optional boolean fog. Missing fog means off. A no-edit save preserves every present key and value, including explicit false, and does not fill omissions.",
+    "witnesses": [
+      {
+        "biome": "sand"
+      },
+      {
+        "biome": "sand",
+        "fog": false
+      },
+      {
+        "biome": "ice",
+        "fog": true
+      },
+      {
+        "biome": "ice",
+        "fog": null
+      }
+    ]
+  },
+  "expected": [
+    "v1 to v1 and v2 to v2 accept the full respective writer domains, preserve meaning and retain all explicitly written keys on no-edit saves.",
+    "v1 to v2 passes all three: objects have only biome, v2 interprets absent fog as off, and keeps it absent. The sand-only witness works in both directions.",
+    "v2 to v1 accepts every v2 writer output, since fog is ignored, but fails universal meaning and rewrite preservation. Ice with fog true is displayed as off and resaved as {\"biome\":\"ice\"}.",
+    "Sand with explicit false displays identically but is resaved as {\"biome\":\"sand\"}, losing presence. Null is forbidden by both writers; v1 can ignore it on read but it is not evidence against inclusion."
+  ],
+  "limits": [
+    "An accepting reader need not preserve semantics or explicit defaults.",
+    "The conclusions depend on the stated resave behavior, not merely on JSON validation."
+  ]
+}

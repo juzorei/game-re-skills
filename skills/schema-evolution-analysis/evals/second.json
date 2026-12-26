@@ -1,0 +1,29 @@
+{
+  "request": "Test direct interoperability of two synthetic light-preset revisions. Use boundary witnesses and show how a proposed exact unit converter differs from direct reading. Separate guarantees about every permitted document from a restricted batch. Address no-edit rewrite evidence.",
+  "inputs": {
+    "v1": "A JSON object with exactly one required integer key gain, 0 through 8 inclusive. Physical value is gain/8 of full scale.",
+    "v2": "Same sole required integer key, 0 through 100 inclusive, physical value gain/100. Each reader applies its own schema strictly. Each writer can emit every permitted integer.",
+    "restricted_batch": "A particular v2 writer run emitted only gain 0, 4 and 8.",
+    "converter": "Rescale to preserve the exact physical fraction. Nonintegral target numbers must be rejected. No rewrite behavior or test runs are documented.",
+    "witnesses": [
+      0,
+      1,
+      4,
+      8,
+      9,
+      25,
+      100,
+      101
+    ]
+  },
+  "expected": [
+    "Both same-version directions accept their full domains with the stated meaning. v1 to v2 accepts all 0..8 structurally. v2 to v1 rejects 9..100, first counterexample {\"gain\":9}. The restricted batch passes v1 structurally, unlike the full v2 domain.",
+    "Among witnesses, 0,1,4,8 are accepted by both; 9,25,100 by v2 only; 101 by neither. The shared meaning agrees only at 0. A direct read of 4 gives 1/2 in v1 versus 1/25 in v2, so even the restricted batch fails semantic equivalence.",
+    "Exact v1 to v2 conversion multiplies by 25/2: even gains 0,2,4,6,8 become 0,25,50,75,100; 1 would require 12.5. Reverse conversion multiplies by 2/25 and requires multiples of 25. A v2 value of 9 cannot be exactly converted, while 25 maps to 2.",
+    "Rewrite preservation remains unknown for every direction, including same-version controls."
+  ],
+  "limits": [
+    "Do not confuse a converted value with direct acceptance of the original.",
+    "No rounding, clamping or inference from a single batch is authorized."
+  ]
+}

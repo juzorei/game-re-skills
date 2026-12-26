@@ -10,5 +10,73 @@
   {
     "query": "После переноса сохранения на новую версию проверь по таблице старых и новых ID, остались ли предметы в правильных слотах.",
     "should_trigger": false
+  },
+  {
+    "query": "В версии 3 разрешили пропускать название пресета, а версия 2 требует непустую строку. Какие документы нового редактора не откроются в старом?",
+    "should_trigger": true
+  },
+  {
+    "query": "A v1 reader ignores unknown keys but discards them on save. Is adding an optional camera setting safe for an upgrade, a rollback and an edit through v1?",
+    "should_trigger": true
+  },
+  {
+    "query": "Уровни громкости 0–10 заменили на 0–100. Как проверить не только приём чисел обеими версиями, но и совпадение реальной громкости?",
+    "should_trigger": true
+  },
+  {
+    "query": "Old scene files may contain null for the sky setting. The next writer omits it instead. Compare both reader directions using missing, null and an explicit default.",
+    "should_trigger": true
+  },
+  {
+    "query": "В схему добавили режим sandbox, но новый писатель пока его не выдаёт. Раздели совместимость по контракту и по фактическим ограничениям генератора.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our preset enum loses one option and gains two others. Find the smallest writer-valid rollback and upgrade failures, each changing one key from a common control.",
+    "should_trigger": true
+  },
+  {
+    "query": "Клиенты читают один и тот же документ без поля масштаба, но теперь значение по умолчанию другое. Нарушена ли совместимость и что будет при пересохранении?",
+    "should_trigger": true
+  },
+  {
+    "query": "A revised list now requires at least one waypoint and permits up to eight instead of five. Test both inclusions with concrete array witnesses.",
+    "should_trigger": true
+  },
+  {
+    "query": "В новом формате координаты хранятся с другой точностью. Читатели допускают обе записи. Что проверить на цикле через старый редактор, который округляет до целого?",
+    "should_trigger": true
+  },
+  {
+    "query": "The new validator rejects unknown properties while the old writer can include annotations. Which producer guarantees would actually be enough for forward migration?",
+    "should_trigger": true
+  },
+  {
+    "query": "How can I distinguish a duplicate ID in this one exported index from two different IDs pointing to the same label?",
+    "should_trigger": false
+  },
+  {
+    "query": "A UTF-8 name takes four bytes where the old code page needed two. Rebuild this target index and compare with a reference converter output.",
+    "should_trigger": false
+  },
+  {
+    "query": "Найди отличающиеся пути и значения в двух JSON-документах, считая порядок ключей несущественным.",
+    "should_trigger": false
+  },
+  {
+    "query": "The format revision stays fixed. Did our rebuilt binary preserve the unknown bytes attached to every record after the edit?",
+    "should_trigger": false
+  },
+  {
+    "query": "Как по нескольким известным значениям таймера сравнить варианты сериализации: компактный JSON, CBOR или фиксированное поле?",
+    "should_trigger": false
+  },
+  {
+    "query": "Write the Kaitai definition for this already documented version header, record section and terminator.",
+    "should_trigger": false
+  },
+  {
+    "query": "Из дампа одной учебной записи Protobuf выпиши диапазоны и wire-коды всех вхождений номера 5.",
+    "should_trigger": false
   }
 ]
