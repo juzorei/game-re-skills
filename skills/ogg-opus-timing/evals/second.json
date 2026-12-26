@@ -1,0 +1,31 @@
+{
+  "request": "Can a final trim explain these granules for a complete zero-origin Opus export? Identify the first conflict and say whether a duration can be certified.",
+  "inputs": {
+    "source": "Single serial, OpusHead and OpusTags on pages 0 and 1, granules zero, pre-skip 312. CRCs and page sequence checked.",
+    "audio": [
+      {
+        "page": 2,
+        "complete_packet_tocs": [
+          "f8"
+        ],
+        "granule": 960
+      },
+      {
+        "page": 3,
+        "complete_packet_tocs": [
+          "f8"
+        ],
+        "granule": 900,
+        "eos": true
+      }
+    ]
+  },
+  "expected": [
+    "Each f8 packet contributes 960 samples. Page 2 agrees with the 960 cumulative count; page 3 gives a nominal total of 1920.",
+    "The final granule 900 precedes the previous completed boundary 960. A trim of 1020 would exceed the 960 samples available on the final page.",
+    "Reject the timing profile at page 3 rather than publishing 588 playable samples from blind subtraction."
+  ],
+  "limits": [
+    "This evidence does not locate the cause or justify replacing the granule. A complete original timeline is needed for a duration."
+  ]
+}

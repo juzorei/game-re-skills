@@ -33,6 +33,7 @@ EXAMPLES = {
     "mesh_format_analysis": ("referenced_vertices", 3),
     "mod_file_conflicts": ("conflicts.0.path", "ui/map.dds"),
     "native_dependency_analysis": ("missing_from_package", ["libink.so.2"]),
+    "opus_page_clock": ("playable_samples", 1488),
     "png_chunk_ledger": ("chunks.3.header", 67),
     "protobuf_wire_analysis": ("fields.1.offset", 3),
     "renderdoc_frame_analysis": ("last_change_event", 20),

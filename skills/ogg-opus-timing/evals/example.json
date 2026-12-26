@@ -1,0 +1,47 @@
+{
+  "request": "Reconcile packet completions, pre-skip and the EOS granule. Report nominal and playable per-channel samples and seconds, without decoding.",
+  "inputs": {
+    "profile": "Complete zero-origin Ogg Opus v1 family 0, stereo. Same serial, consecutive pages, valid CRCs, first two pages contain the two required headers at granule zero.",
+    "pre_skip": 120,
+    "input_rate_hint": 32000,
+    "audio_pages": [
+      {
+        "seq": 2,
+        "laces": [
+          255
+        ],
+        "granule": -1,
+        "packet_prefix": "f8"
+      },
+      {
+        "seq": 3,
+        "continued": true,
+        "laces": [
+          3,
+          2
+        ],
+        "granule": 1440,
+        "new_packet_prefix": "f0"
+      },
+      {
+        "seq": 4,
+        "eos": true,
+        "laces": [
+          3
+        ],
+        "granule": 2250,
+        "packet_prefix": "f8"
+      }
+    ],
+    "control": "The editor exported 2130 playable frames per channel at 48000 Hz."
+  },
+  "expected": [
+    "Page 2 has no completion. Its 255 lace continues into the first three bytes of page 3, consistent with granule -1 and the continuation flag.",
+    "Page 3 completes two packets. Their TOCs f8 and f0 represent 960 and 480 samples. The first nonnegative audio granule agrees with 1440.",
+    "Page 4 adds 960 samples for a nominal 2400. EOS 2250 trims 150 samples. Subtract pre-skip 120 from 2250 once to obtain 2130.",
+    "The editor count agrees. Duration is 2130 / 48000 = 0.044375 seconds; do not multiply by two for stereo or divide by 32000."
+  ],
+  "limits": [
+    "This uses the supplied zero origin and header records. TOC durations do not establish successful decoding or audible content."
+  ]
+}

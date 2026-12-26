@@ -84,6 +84,7 @@
         "./skills/hardware-register-map",
         "./skills/riff-wave-chunks",
         "./skills/png-chunk-layout",
+        "./skills/ogg-opus-timing",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

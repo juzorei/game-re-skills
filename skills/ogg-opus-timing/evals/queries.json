@@ -1,0 +1,82 @@
+[
+  {
+    "query": "OpusHead says 44100 but the last Ogg granule is 48312. Which rate controls the duration after a 312-sample skip?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сопоставь прогресс аудиоплеера с временными метками субтитров и предложи сдвиг фраз.",
+    "should_trigger": false
+  },
+  {
+    "query": "У меня короткий .opus, на последней странице меньше отсчётов, чем по TOC. Сколько обрезано в конце?",
+    "should_trigger": true
+  },
+  {
+    "query": "Walk the Ogg page sequence for pause.opus and compare completed packet durations to the audio granules.",
+    "should_trigger": true
+  },
+  {
+    "query": "My Ogg file is Vorbis. Calculate playback length from its identification header and final granule.",
+    "should_trigger": false
+  },
+  {
+    "query": "The editor counted 1920 samples before trimming. Can you separate pre-skip, final padding and playable samples from this Opus file?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь длительность моего моно Opus по заголовку и EOS, не декодируя звук и не используя битрейт.",
+    "should_trigger": true
+  },
+  {
+    "query": "List only artist and album fields from the OpusTags comments, with no timing analysis.",
+    "should_trigger": false
+  },
+  {
+    "query": "Пересчитай длительность обычного PCM WAV из размера data и числа каналов.",
+    "should_trigger": false
+  },
+  {
+    "query": "В выгрузке Ogg Opus страница с гранулой минус один заканчивается lace 255. Когда учитывать этот пакет?",
+    "should_trigger": true
+  },
+  {
+    "query": "A single Opus packet spans two pages and ends with a zero lace. Does the first page advance the sample clock?",
+    "should_trigger": true
+  },
+  {
+    "query": "Перекодируй мой звуковой эффект в Opus с ограничением 64 кбит/с.",
+    "should_trigger": false
+  },
+  {
+    "query": "Редактор показывает 31 мс, а сумма пакетов Opus даёт 40. Сверь гранулы и начальный пропуск.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you check whether my Opus page timestamps support starting at zero, using TOC durations as the control?",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a capture of raw Opus RTP timestamps, not an Ogg stream. Estimate packet jitter.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сколько отсчётов на канал в моём Ogg Opus после удаления задержки кодера и обрезки последнего пакета?",
+    "should_trigger": true
+  },
+  {
+    "query": "Measure the loudness difference between the decoded left and right channels in this clip.",
+    "should_trigger": false
+  },
+  {
+    "query": "For this stereo .opus, should I double the page granule when converting it to seconds? Show the count from the file.",
+    "should_trigger": true
+  },
+  {
+    "query": "Дай сравнение размеров файлов .opus в двух ZIP по центральным каталогам.",
+    "should_trigger": false
+  },
+  {
+    "query": "В конце локального Opus нет страницы EOS. Можно ли дать точную длительность с учётом конечной обрезки?",
+    "should_trigger": true
+  }
+]
