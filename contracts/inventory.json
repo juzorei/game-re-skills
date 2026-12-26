@@ -1,0 +1,13 @@
+{
+  "schema": "re-inventory/v1",
+  "build": "empty map fixture",
+  "artifacts": [
+    {
+      "path": "data/map.bin",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644",
+      "mtime": 0
+    }
+  ]
+}

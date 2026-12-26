@@ -1,0 +1,7 @@
+{
+  "schema": "re-metrics/v1",
+  "metrics": [
+    {"name": "frame.p99", "unit": "ms", "value": 21.5},
+    {"name": "frames", "unit": "count", "value": 120}
+  ]
+}

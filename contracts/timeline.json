@@ -1,0 +1,9 @@
+{
+  "schema": "re-timeline/v1",
+  "unit": "us",
+  "events": [
+    {"time": 0, "label": "load"},
+    {"time": 2340, "label": "spawn"},
+    {"time": 2380, "label": "present"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "re-evidence/v1",
+  "schema_version": "1.0",
+  "skill": "binary-record-layout",
+  "sources": {"pair": "Two records occupy 16 bytes after the header."},
+  "findings": [
+    {
+      "id": "layout",
+      "claim": "An eight-byte stride fits these two records.",
+      "status": "inferred",
+      "evidence": ["pair"],
+      "next_check": "Predict the length of a held-out three-record section."
+    }
+  ]
+}

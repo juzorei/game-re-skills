@@ -1,0 +1,8 @@
+{
+  "schema": "re-graph/v1",
+  "nodes": ["hub", "level", "sky"],
+  "edges": [
+    {"from": "hub", "to": "level", "kind": "soft"},
+    {"from": "level", "to": "sky", "kind": "hard"}
+  ]
+}
