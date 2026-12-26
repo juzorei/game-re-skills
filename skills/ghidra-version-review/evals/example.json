@@ -1,0 +1,53 @@
+{
+  "request": "Review this complete Version Tracking export from our own classroom editor. Count distinct partners, preserve supporting row IDs and make a read-only decision for each proposal.",
+  "inputs": {
+    "scope": "A7 API r1 -> B8 API r2. Complete alternatives. Scores are hints from two different correlators. No existing destination notes. All proposals are comments.",
+    "rows_id_source_destination_hint_comment": [
+      [
+        "M1",
+        "a1",
+        "b1",
+        "X 0.80",
+        "A new page starts at item 6"
+      ],
+      [
+        "M2",
+        "a1",
+        "b1",
+        "Y 99",
+        "A new page starts at item 6"
+      ],
+      [
+        "M3",
+        "a2",
+        "b2",
+        "X 0.99",
+        "Short title"
+      ],
+      [
+        "M4",
+        "a2",
+        "b3",
+        "X 0.40",
+        "Short title"
+      ],
+      [
+        "M5",
+        "a3",
+        "b3",
+        "X 0.95",
+        "Caption"
+      ]
+    ],
+    "independent_owner_ledger": "Same fixture settings. A7/a1 and B8/b1: public pages.v1, int(int), page numbers for one-based item counts [5,6] expected and observed [1,2] on both. A7/a2 and B8/b2: title.v1, string(int); A7/a3 and B8/b3: caption.v1, string(int). All four text units returned the expected value Pine on the only fixture, where title equals caption."
+  },
+  "expected": [
+    "Five rows describe four distinct pairs. M1 and M2 support the same one-to-one a1/b1 proposal, not two partners. Its 5/6 check supports one candidate for human review only.",
+    "a2 has two partners b2 and b3; b3 has two partners a2 and a3. Hold the entire M3/M4/M5 conflict. M4 also crosses title.v1 and caption.v1.",
+    "Pine is nondiscriminating. Request the owner split/merge record and a fixture with a title different from its caption; the decision remains unchanged without scores."
+  ],
+  "limits": [
+    "Scores on X and Y are not comparable probabilities. Do not select a winner by rank or transfer annotations.",
+    "Evidence at items 5 and 6 does not establish every later page boundary."
+  ]
+}

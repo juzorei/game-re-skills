@@ -1,0 +1,54 @@
+{
+  "request": "Which old notes can be considered for our local documentation review, and what evidence would resolve the rest? Separate contradictory results, missing observations and existing text.",
+  "inputs": {
+    "export": "Our Ghidra A1 -> B2 exercise; complete one-to-one pairs, same review scope, independent owner checks at fixed settings. Blank observations are unmeasured. Hints from one correlator.",
+    "pairs": [
+      {
+        "row": "N1",
+        "ids": [
+          "a4",
+          "b7"
+        ],
+        "hint": 0.99,
+        "old_comment": "Elapsed seconds",
+        "existing": "",
+        "A1/a4": "time.s int(), expected 3 s, got 3 s",
+        "B2/b7": "time.ms int(), expected 3000 ms, got 3000 ms"
+      },
+      {
+        "row": "N2",
+        "ids": [
+          "a5",
+          "b9"
+        ],
+        "hint": 0.95,
+        "old_comment": "Includes hidden layers",
+        "existing": "Visible layers only",
+        "A1/a5": "layers.v1 int(), all-visible fixture expected 4, observed 4",
+        "B2/b9": "layers.v1 int(), all-visible fixture expected 4, observed 4"
+      },
+      {
+        "row": "N3",
+        "ids": [
+          "a8",
+          "b6"
+        ],
+        "hint": 0.91,
+        "old_comment": "Tabs advance by four columns",
+        "existing": "",
+        "A1/a8": "tab.v1 int(int), input 0, expected 4, observed 4",
+        "B2/b6": "tab.v1 int(int), input 0, expected 4, observed blank"
+      }
+    ]
+  },
+  "expected": [
+    "N1 a4/b7: reject the seconds comment for B2. The contract and units changed; the recorded value is 3000 ms instead of 3 s despite the high score.",
+    "N2 a5/b9: preserve Visible layers only and hold the proposal. Four visible layers do not distinguish the notes. Request a fixture with one hidden layer and owner confirmation.",
+    "N3 a8/b6: hold for missing B2 observation, not a failed test. Request the measured result at 0 and a second tab boundary before generalizing.",
+    "Three unique pairs, one rejection and two holds, no approved transfers."
+  ],
+  "limits": [
+    "Equivalent durations do not make the old unit comment correct. An expected value is not an observation.",
+    "Do not overwrite destination text, apply markup or infer separate matches."
+  ]
+}

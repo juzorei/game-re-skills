@@ -10,5 +10,73 @@
   {
     "query": "В двух JSON-инвентарях моих сборок сопоставь файлы по путям и проверь, где изменились только метаданные.",
     "should_trigger": false
+  },
+  {
+    "query": "Two correlators in our saved Ghidra export reported the same source and destination. Do these rows count as competing partners when reviewing the proposed note?",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня выгрузка Version Tracking для двух собственных учебных сборок, но только первые совпадения. Можно ли по ней подтвердить уникальность пары для переноса имени?",
+    "should_trigger": true
+  },
+  {
+    "query": "The highest-scoring row in my local annotation table changed seconds to milliseconds. Should the old unit comment survive our independent fixture checks?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь предложения по комментариям из отчёта Ghidra моей утилиты: тест на границе диапазона есть только у старой версии, у новой ячейка пустая.",
+    "should_trigger": true
+  },
+  {
+    "query": "My class project has two old IDs pointing at the same new unit. Which annotation decisions must stay pending even if one match has a much better score?",
+    "should_trigger": true
+  },
+  {
+    "query": "В нашем экспорте соответствий новая заметка говорит «видимые строки», а старая — «все». Какой пример запросить, если в приложенных проверках группы раскрыты?",
+    "should_trigger": true
+  },
+  {
+    "query": "Review the proposed name and the proposed boundary comment separately for this one Version Tracking pair from our local builds. The old API check covers only ordinary inputs.",
+    "should_trigger": true
+  },
+  {
+    "query": "В таблице сопоставления наших версий A и B есть независимые результаты тестов, но номера элементов совпадают в разных сборках. Сверь предложения с учётом версии.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can our saved Ghidra review sheet support any comments if the test ledger simply repeats the proposed labels rather than independent observations?",
+    "should_trigger": true
+  },
+  {
+    "query": "Из отчётов двух версий учебного редактора составь список спорных аннотаций, где один старый элемент разветвляется, а одна из новых целей занята ещё и другой парой.",
+    "should_trigger": true
+  },
+  {
+    "query": "The printed pseudocode for our lesson has a strict cutoff. Which original test vectors contradict it, and what does the holdout predict?",
+    "should_trigger": false
+  },
+  {
+    "query": "Какие поля публичного типа нашей ELF-библиотеки сдвинулись по сравнению с предыдущим релизом, судя по сохранённому abidiff?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our old and new .NET catalogs differ by two method declarations. Compare exact PublicAPI lines without guessing renames.",
+    "should_trigger": false
+  },
+  {
+    "query": "По локальному журналу addr2line и нашему архиву build ID проверь соответствие имён кадрам стека одной сборки.",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare our offline level editor's two localization tables. Which renamed-looking keys also changed their placeholder counts?",
+    "should_trigger": false
+  },
+  {
+    "query": "После смены пресета у моей учебной программы другой размер obj. Вычисли эффект по журналам двух контролируемых серий.",
+    "should_trigger": false
+  },
+  {
+    "query": "Use the exported upgrade map for our save schema to check which old data fields have no destination in the new file format.",
+    "should_trigger": false
   }
 ]
