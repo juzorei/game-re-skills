@@ -10,5 +10,73 @@
   {
     "query": "When should the weak reference to the duplicated resource expire?",
     "should_trigger": false
+  },
+  {
+    "query": "Сцена выгружена, но в логе Godot слабая ссылка на копию Theme всё ещё разрешается. Проверь, пережила ли она очистку истории.",
+    "should_trigger": false
+  },
+  {
+    "query": "У меня экспорт GameObject с тегами YAML. Где находится .meta, которому принадлежит GUID скрипта?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our saved Godot monitors show 12 extra orphans after leaving the menu. Did the tracked camera change position or visibility too?",
+    "should_trigger": false
+  },
+  {
+    "query": "In my Godot export the same quoted ID appears in a .tscn and a nested .tres. Which file's declaration supplies the label font?",
+    "should_trigger": true
+  },
+  {
+    "query": "We moved the menu three directories deeper. Should the res:// font path in this scene listing resolve from the menu folder or project.godot?",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух сборках одной сцены разный состав выходных файлов. Отметь в манифестах отличия только по времени и размеру, без разбора ссылок.",
+    "should_trigger": false
+  },
+  {
+    "query": "How many distinct copies of this resource do the Godot creation and weak probe journals actually track?",
+    "should_trigger": false
+  },
+  {
+    "query": "Почему старый путь к теме отсутствует в списке файлов, а UID из отчёта ведёт на существующий .tres? Отдели резервный путь от идентичности ресурса.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our level's .tscn uses res://Props/Gate.tscn but the project inventory spells the folder props. Is that enough to explain the Linux-only failure?",
+    "should_trigger": true
+  },
+  {
+    "query": "В отчёте Godot для material указан SubResource(\"3\"), а в сцене только ext_resource с id=\"3\". Найдётся ли ссылка?",
+    "should_trigger": true
+  },
+  {
+    "query": "В сводке старой сцены Godot встречаются числовые ID с пропусками. Укажи конкретное свойство без объявления, если оно есть.",
+    "should_trigger": true
+  },
+  {
+    "query": "В файле темы из экспорта Godot два объявления внешнего ресурса с одним локальным id. Какой значок из-за этого определяется неоднозначно?",
+    "should_trigger": true
+  },
+  {
+    "query": "The project report contains translated labels from the Godot scene. Check which locale dropped the {coins} placeholder.",
+    "should_trigger": false
+  },
+  {
+    "query": "По списку загруженных модов найди, какой из них перекрывает res://ui/Menu.tscn при текущем порядке установки.",
+    "should_trigger": false
+  },
+  {
+    "query": "I followed a Godot PackedScene reference back to the starting scene. Can you show the cycle without losing the original referring property?",
+    "should_trigger": true
+  },
+  {
+    "query": "The exported Godot remap table points two textures at different .ctex targets. Which dependency is missing from the staged inventory?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь, где реально используется ExtResource в этой текстовой сцене: в отчёт попали ещё комментарий, строковый литерал и NodePath.",
+    "should_trigger": true
   }
 ]

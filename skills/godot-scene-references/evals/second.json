@@ -1,0 +1,22 @@
+{
+  "request": "Our Godot scene review lists four broken references on the Beacon sprite. Rebuild the local lookup by kind and ID, cite the referring lines, and check whether the exact-case inventory supports those warnings. What would a path-only correction change?",
+  "inputs": {
+    "context": "My synthetic Godot 4.4 debug build North-4, local project report for a case-sensitive Linux target. Text starts on line 1. The listed declarations and project paths are exhaustive for this scene. No UID aliases. Resolve res:// from the project root. This is a source inventory, not a staging report.",
+    "res://maps/North.tscn": "[gd_scene load_steps=3 format=3]\n[ext_resource type=\"Texture2D\" path=\"res://Icons/Light.png\" id=\"7_lamp\"]\n[sub_resource type=\"CanvasItemMaterial\" id=\"9_glow\"]\n[node name=\"Beacon\" type=\"Sprite2D\"]\ntexture = ExtResource(\"7_lamp\")\nmaterial = SubResource(\"7_lamp\")\nmetadata/backup = SubResource(\"9_glow\")\nmetadata/label = \"ExtResource(unknown)\"\nmetadata/focus = NodePath(\"Bulb\")\n[node name=\"Bulb\" type=\"Node2D\" parent=\".\"]",
+    "inventory": [
+      "res://project.godot",
+      "res://maps/North.tscn",
+      "res://icons/Light.png"
+    ]
+  },
+  "expected": [
+    "North.tscn:5 Beacon.texture uses external 7_lamp declared on line 2. res://Icons/Light.png has no exact match; the only case-only candidate is res://icons/Light.png.",
+    "Line 6 Beacon.material requests local subresource 7_lamp, which is undeclared. External 7_lamp is a different namespace. Line 7 metadata/backup resolves subresource 9_glow to the material declared on line 3.",
+    "Line 8 is a quoted label, not an external lookup. Line 9 is a NodePath to the child on line 10. Only two asset lookup failures are supported.",
+    "Changing only Icons to icons in a diagnostic copy would satisfy the texture inventory check and leave the missing material declaration unresolved. Confirm intended material identity separately."
+  ],
+  "limits": [
+    "The existence of 9_glow does not show that it belongs in the material property. The report does not justify changing every occurrence of 7_lamp.",
+    "Without import, remap and staging records, a source path match does not establish exported availability."
+  ]
+}
