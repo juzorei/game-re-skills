@@ -1,0 +1,18 @@
+{
+  "request": "Use the survey log to choose byte order for a signed height, then predict and check an independent unsigned control. Give both readings and the conclusion for these probes only.",
+  "inputs": {
+    "file_hex": "7e fe d4 99 00 00 02 01",
+    "contract": "Synthetic offline survey v1, complete file. File offsets in bytes. One proposed common order. Offset 1: i16 in centimetres, two’s complement. Offset 4: u32 point count.",
+    "sample": "Survey sheet: height -300 cm.",
+    "control": "A separate tally found 513 points."
+  },
+  "expected": [
+    "At [1,3), fe d4 reads -11010 little-endian (0xd4fe - 65536) and -300 big-endian (0xfed4 - 65536). The sample selects big-endian.",
+    "Predict 00 00 02 01 for 513 in big-endian. The bytes at [4,8) match; little-endian would read 16908288, big-endian reads 513.",
+    "Sample and control each select only big-endian; their intersection is big-endian and the independent control corroborates it."
+  ],
+  "limits": [
+    "The intervening byte and other fields have no demonstrated order.",
+    "These integer probes do not determine bit numbering or the layout of other exports."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "request": "Separate a tie-breaking observation from a contradiction. For each trial give the sample orders, control orders and common result, including all alternative values. Explain whether any trial confirms a prediction.",
+  "inputs": {
+    "file_hex": "33 33 07 00 01 02 00",
+    "layout": "Synthetic local board export. All numbers are unsigned. The manual gives u16 marker 0x3333 at offset 0. Designer log gives u8 revision 7 at 2, u16 columns 1 at 3 and u16 rows 2 at 5. Assume common order only for the fields in each trial.",
+    "trials": "A: marker and revision as samples, no control. B: same samples, columns as control. C: columns as sole sample, rows as control."
+  },
+  "expected": [
+    "Marker 33 33 gives 13107 and revision 07 gives 7 in either order. A supports both, has no control (null), and is ambiguous.",
+    "Columns 00 01 at [3,5) give 256 little and 1 big. In B the samples support both and the control only big; big wins but this is the first discriminating observation.",
+    "Rows 02 00 at [5,7) give 2 little and 512 big. In C columns select big but rows select little. The intersection is empty: inconsistent. No trial independently confirms a unique sample prediction."
+  ],
+  "limits": [
+    "A symmetric marker and a one-byte revision are not discriminating.",
+    "The contradiction calls for a check of the source labels, offsets and possible region-specific orders; it does not prove mixed storage."
+  ]
+}

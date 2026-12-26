@@ -10,5 +10,73 @@
   {
     "query": "Порядок байтов уже известен. Раздели это 16-битное слово на флаги и знаковое поле, покажи незанятые биты.",
     "should_trigger": false
+  },
+  {
+    "query": "У файла рельефа знак высоты задан: i16 по смещению 8 должен быть −300. Сравни чтение в обоих порядках и проверь его по независимой отметке.",
+    "should_trigger": true
+  },
+  {
+    "query": "The event count is known to be 513 at byte 6, width two. What byte sequence should I expect for the separate 32-bit duration if the same order holds?",
+    "should_trigger": true
+  },
+  {
+    "query": "Все известные поля равны нулю, кроме номера версии в одном байте. Достаточно ли этого, чтобы выбрать между LE и BE?",
+    "should_trigger": true
+  },
+  {
+    "query": "One documented u16 in the header supports little endian but the payload count only fits big endian. Can a single order explain this export?",
+    "should_trigger": true
+  },
+  {
+    "query": "В журнале нашего редактора есть точный 64-битный номер кадра. Сверь оба варианта чтения восьми байт по заданному смещению без перевода в float.",
+    "should_trigger": true
+  },
+  {
+    "query": "I used a symmetric tag to pick the order and an asymmetric row count as a check. Is that actually independent confirmation?",
+    "should_trigger": true
+  },
+  {
+    "query": "Два известных числа получены из перекрывающихся участков заголовка. Можно ли считать второе контрольной пробой порядка байтов?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our test file stores ff fe at offset 3 as a signed short. Which reading agrees with the editor value of -2, and what would falsify it?",
+    "should_trigger": true
+  },
+  {
+    "query": "Разработчик указал u32 по смещению 16 и значение 720. Если оба прочтения отличаются от 720, стоит ли выбирать более близкое?",
+    "should_trigger": true
+  },
+  {
+    "query": "The exporter log lists a frame count and a separately measured byte length. Show the two order hypotheses for each before intersecting the results.",
+    "should_trigger": true
+  },
+  {
+    "query": "Given only three varying table sizes, locate the count and infer the stride of the rows.",
+    "should_trigger": false
+  },
+  {
+    "query": "Величина записана как IEEE 754. Выясни масштаб координаты по известным меткам расстояния на плане.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our file is definitely big endian. For a packed 24-bit word, does the field diagram count from the high bit or the low bit?",
+    "should_trigger": false
+  },
+  {
+    "query": "Какой из вариантов CBOR и MessagePack объясняет переход таймера через 127 вместе с текстовой меткой?",
+    "should_trigger": false
+  },
+  {
+    "query": "Inspect the GIF screen descriptor and tell me whether the advertised global palette fits this file.",
+    "should_trigger": false
+  },
+  {
+    "query": "Префикс u16le уже подтверждён. Проверь, включает ли он два собственных байта в длину записи.",
+    "should_trigger": false
+  },
+  {
+    "query": "Draft a bounded Kaitai reader for this documented big-endian block and show where its footer begins.",
+    "should_trigger": false
   }
 ]
