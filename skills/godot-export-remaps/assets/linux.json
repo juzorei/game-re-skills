@@ -1,0 +1,13 @@
+{
+  "preset": "Linux QA",
+  "sources": [
+    "res://ui/Menu.tscn",
+    "res://ui/Badge.tscn"
+  ],
+  "files": [
+    "res://ui/Menu.tscn.remap",
+    "res://ui/Badge.tscn.remap",
+    "res://.godot/exported/menu-81.scn",
+    "res://.godot/exported/Badge-09.scn"
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Our Linux Godot export has Menu.tscn.remap but not Menu.tscn. Does the path in the sidecar point to a listed converted scene?",
+    "should_trigger": true
+  },
+  {
+    "query": "Check these Godot .remap texts against the final preset inventory. Which routes fail on the sidecar itself rather than the payload?",
+    "should_trigger": true
+  },
+  {
+    "query": "The export lists Level.SCN with different case from a Godot remap target. Report exact matches and possible spelling differences separately.",
+    "should_trigger": true
+  },
+  {
+    "query": "An artist sent us a loose .remap file and a list of shipped res:// paths. Can we tell whether both the sidecar and its target shipped?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our converted scene is present under .godot/exported, yet I cannot find a matching source.tscn.remap entry. Check the one-hop route in this file list.",
+    "should_trigger": true
+  },
+  {
+    "query": "The build report only lists changed files for a Godot patch. Can I conclude from these remap entries that their targets are missing from the full export?",
+    "should_trigger": true
+  },
+  {
+    "query": "В экспортированной игре Godot вместо сцены лежит файл .tscn.remap. По списку файлов проверь, есть ли ресурс из строки path.",
+    "should_trigger": true
+  },
+  {
+    "query": "В пресете Linux путь из перенаправления Godot отличается от имени .scn одной заглавной буквой. Покажи точное несовпадение.",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть копии двух файлов .remap из нашей сборки Godot. Сопоставь исходные пути с целевыми и укажи первый пропуск для каждого.",
+    "should_trigger": true
+  },
+  {
+    "query": "В инвентаре экспорта Godot осталась исходная .tres, но в её .remap прописан другой файл. Проверь именно этот адрес, а не оригинал.",
+    "should_trigger": true
+  },
+  {
+    "query": "У нас сгенерированный ресурс попал в список экспорта, а перенаправление к нему, кажется, нет. Какой шаг цепочки Godot не подтверждён?",
+    "should_trigger": true
+  },
+  {
+    "query": "Файл сцены отсутствует в списке поставки Godot, но сконвертированная версия есть. Достаточно ли приложенного .remap для проверки имён?",
+    "should_trigger": true
+  },
+  {
+    "query": "Godot says ExtResource id 3 is missing in my .tscn. Check the local declarations and fallback UID paths.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which texture variant will Godot choose from path.s3tc and path.etc2 in this .import file for my mobile feature tags?",
+    "should_trigger": false
+  },
+  {
+    "query": "Check the persisted pressed signal in the exported scene for a receiver path that changed after a rename.",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare Godot Resource weak references and cache hits across scene unloads to find retained copies.",
+    "should_trigger": false
+  },
+  {
+    "query": "Найди устаревший UID внешнего ресурса в исходной сцене Godot после переноса .tres в другую папку.",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть список файлов двух экспортов Godot с SHA-256. Проверь воспроизводимость сборок, без разрешения перенаправлений.",
+    "should_trigger": false
+  },
+  {
+    "query": "Нужно проверить фильтры включения в export_presets.cfg и составить список исходных файлов для следующего экспорта, без .remap.",
+    "should_trigger": false
+  },
+  {
+    "query": "В Godot по разным локалям выбираются разные переводы текстур. Разбери настройки локализации проекта, не файлы экспорта.",
+    "should_trigger": false
+  }
+]

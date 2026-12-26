@@ -1,0 +1,26 @@
+{
+  "request": "The build machine retained both sidecar copies, but the preset listing changed. Which lookup fails first for each scene? Does a listed original or payload fix it?",
+  "inputs": {
+    "linux.json": {
+      "preset": "Linux QA",
+      "sources": [
+        "res://ui/Menu.tscn",
+        "res://ui/Badge.tscn"
+      ],
+      "files": [
+        "res://ui/Menu.tscn",
+        "res://ui/Menu.tscn.remap",
+        "res://.godot/exported/badge-09.scn"
+      ]
+    },
+    "Menu.tscn.remap": "[remap]\n\npath=\"res://.godot/exported/menu-81.scn\"\n",
+    "Badge.tscn.remap": "[remap]\n\npath=\"res://.godot/exported/badge-09.scn\"\n"
+  },
+  "expected": [
+    "Menu has an original and a listed sidecar but lacks its declared target. Report target_absent.",
+    "Badge has the precise converted target listed but no res://ui/Badge.tscn.remap entry. Report sidecar_absent first."
+  ],
+  "limits": [
+    "Neither an original nor a loose sidecar copy proves that Godot will choose a fallback or load the scene."
+  ]
+}

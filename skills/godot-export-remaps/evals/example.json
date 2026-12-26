@@ -1,0 +1,27 @@
+{
+  "request": "Two source scenes are absent from our Linux listing. Check both supplied sidecars and name the first failed lookup without changing paths.",
+  "inputs": {
+    "linux.json": {
+      "preset": "Linux QA",
+      "sources": [
+        "res://ui/Menu.tscn",
+        "res://ui/Badge.tscn"
+      ],
+      "files": [
+        "res://ui/Menu.tscn.remap",
+        "res://ui/Badge.tscn.remap",
+        "res://.godot/exported/menu-81.scn",
+        "res://.godot/exported/Badge-09.scn"
+      ]
+    },
+    "Menu.tscn.remap": "[remap]\n\npath=\"res://.godot/exported/menu-81.scn\"\n",
+    "Badge.tscn.remap": "[remap]\n\npath=\"res://.godot/exported/badge-09.scn\"\n"
+  },
+  "expected": [
+    "Menu has an exact sidecar and an exact res://.godot/exported/menu-81.scn target; the absent original alone is not a failed route.",
+    "Badge has an exact sidecar but the target requests badge-09.scn. Only Badge-09.scn is listed. Its status is target_case_only."
+  ],
+  "limits": [
+    "A matching name is not proof of deserialization or loader success. The candidate with different case is not an exact match."
+  ]
+}
