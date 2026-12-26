@@ -372,9 +372,10 @@ def test_decoder_does_not_even_attempt_external_io(tmp_path):
     # An ordinary "invalid URI" result alone would also pass if opening a file failed.
     # Install the irreversible audit hook only in a fresh interpreter, after imports.
     probe = '''
-import runpy, sys
+import codecs, runpy, sys
 decode = runpy.run_path(sys.argv[1])["decode_channel"]
-b"".decode("utf-8-sig")
+# Empty input can skip codec lookup on some Python patch releases.
+codecs.lookup("utf-8-sig")
 raw = sys.stdin.buffer.read()
 def no_io(event, args):
     if event == "open" or event.startswith("socket."):
