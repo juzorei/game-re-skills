@@ -1,0 +1,20 @@
+{
+  "request": "Audit two no-edit rebuilds of a synthetic roster against one original. Separate decoded meaning, ownership of extension bytes and byte identity. Give all maximal raw difference intervals and a strict verdict for each.",
+  "inputs": {
+    "format": "Offline R1. All complete hex strings begin with 52 then count n as u8, n rows of (unique ID u8, level u8, opaque u8), then one opaque trailer byte. Require exact length 3+3*n. Row order has no semantic meaning; ID-to-level and each ID’s own extension must survive. Strict no-edit requires byte identity. Use zero-based half-open ranges.",
+    "original": "52 02 09 03 aa 04 08 bb ef",
+    "sorted": "52 02 04 08 bb 09 03 aa ef",
+    "swapped_extensions": "52 02 04 08 aa 09 03 bb ef",
+    "provenance": "Supplied outputs of separate no-edit trials from original, not live writer runs."
+  },
+  "expected": [
+    "All lengths are 9, both keys are unique, and each decode yields 9 to 3 and 4 to 8. All trailers are ef at [8,9). Both trials preserve semantics.",
+    "Original extensions at row +2 are 09:aa at 4 and 04:bb at 7. Sorted moves bb to 4 and aa to 7 with their keys, so ownership passes. Raw difference [2,8) covers six bytes.",
+    "Swapped_extensions keeps offsets 4 and 7 unchanged but now associates aa with 04 and bb with 09. Opaque ownership fails. Differences are [2,4) and [5,7).",
+    "Neither candidate is byte-identical or passes strict no-edit."
+  ],
+  "limits": [
+    "A matching multiset of opaque bytes does not prove preservation by owner.",
+    "These verdicts audit supplied outputs only; no writer run or edit behavior is established."
+  ]
+}

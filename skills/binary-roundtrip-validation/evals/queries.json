@@ -10,5 +10,73 @@
   {
     "query": "The section layout is known. Write a Kaitai .ksy reader that stops before the footer and rejects a truncated final record.",
     "should_trigger": false
+  },
+  {
+    "query": "После чтения и повторной записи без правок блоки поменялись местами. Для нашей схемы порядок неважен, но можно ли считать запись побайтно точной?",
+    "should_trigger": true
+  },
+  {
+    "query": "My no-op writer returns an identical file, but so does my edit test. How can I tell whether the requested new row value ever made it to disk?",
+    "should_trigger": true
+  },
+  {
+    "query": "В пересобранном каталоге все цены на месте, а в двух служебных байтах на каждую запись теперь нули. Раздели проверку значений и сохранности неизвестных данных.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our serializer sorted rows and kept the same set of extension bytes. Did those bytes stay with the correct keys when we reopened the result?",
+    "should_trigger": true
+  },
+  {
+    "query": "Укажи допустимые смещения до проверки результата: меняю только номер цвета в одной записи, хвост и заголовок должны сохраниться.",
+    "should_trigger": true
+  },
+  {
+    "query": "The rebuilt export has two rows with the same ID. Should the fresh-reader comparison call the semantic map equal or mark it unavailable?",
+    "should_trigger": true
+  },
+  {
+    "query": "Переоткрытие файла успешно, но после холостой записи пропадает последний байт. Проверь по контракту длину, значения и сам факт сохранности хвоста.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have the original and two outputs of my map writer, one with a requested edit. Give separate verdicts on structure, meaning and exact bytes for each trial.",
+    "should_trigger": true
+  },
+  {
+    "query": "Редактор при повторном сохранении всегда ставит новый счётчик. Как показать сырой diff и отдельно результат по принятому правилу нормализации?",
+    "should_trigger": true
+  },
+  {
+    "query": "The second rewrite stabilizes but the first rewrite changed some bytes. Does that satisfy a lossless no-edit policy for our tile table?",
+    "should_trigger": true
+  },
+  {
+    "query": "Покажи, какие позиции отличаются в двух независимых выгрузках разных уровней. Привязки к одному циклу записи нет.",
+    "should_trigger": false
+  },
+  {
+    "query": "How many bytes per prop does this undocumented table add as the count grows from three to eight?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни требования двух версий формата к отсутствующему полю и значениям по умолчанию, без файлов от конвертера.",
+    "should_trigger": false
+  },
+  {
+    "query": "Migrate a documented Latin-1 name pool to UTF-8, recalculate its byte offsets and identify names that exceed the new cap.",
+    "should_trigger": false
+  },
+  {
+    "query": "Нарисуй по таблице границ, какие части файла пока не описаны и где две секции пересекаются.",
+    "should_trigger": false
+  },
+  {
+    "query": "Do the changes in these two decoded scene trees represent renames or node moves? Neither tree came from a reserializer.",
+    "should_trigger": false
+  },
+  {
+    "query": "По известным размерам блоков выясни, где начинается каталог данных и считаются ли промежутки выравнивания.",
+    "should_trigger": false
   }
 ]

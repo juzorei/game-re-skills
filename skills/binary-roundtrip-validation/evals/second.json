@@ -1,0 +1,23 @@
+{
+  "request": "Predeclare the allowed bytes for the requested edit and check every supplied result independently. Give decoded values, raw changed intervals, structural and opaque status and the strict edit verdict. Distinguish ignored edits from invalid output.",
+  "inputs": {
+    "format": "Synthetic offline gauge table G2, whole hex per file. Magic 47, count u8, then count unique rows (ID u8, reading u16le, opaque u8); opaque trailer of two bytes. Exact EOF at 4+4*count. Keep row order. Half-open offsets from 0. An invalid structure makes semantic and opaque checks unavailable.",
+    "source": "47 02 05 01 00 a0 07 ff 00 b1 cc dd",
+    "operation": "For each separate rebuild from source, set ID 7 to 256; allow only that reading to change. No canonicalization.",
+    "A": "47 02 05 01 00 a0 07 00 01 b1 cc dd",
+    "B": "47 02 05 01 00 a0 07 ff 00 b1 cc dd",
+    "C": "47 02 05 01 00 a0 07 00 01 b1 cc",
+    "D": "47 02 05 01 00 a0 07 00 01 b1 cc 00"
+  },
+  "expected": [
+    "Source length 12; readings 5:1 and 7:255. Permit [7,9) only: ff 00 must become 00 01. Preserve a0 at 5, b1 at 9, cc dd at [10,12).",
+    "A is 12 bytes and valid. Only [7,9) differs. Readings 5:1, 7:256 and opaque bytes match the target. It alone passes.",
+    "B is 12 bytes and valid, no differences and opaque bytes preserved, but 7 remains 255 and 5 remains 1. The ignored edit fails.",
+    "C is 11 bytes: differences [7,9) and missing [11,12). Reject for length; semantic and opaque checks unavailable.",
+    "D is 12 bytes and valid, readings 5:1 and 7:256. Differences [7,9) and [11,12) include an unauthorized trailer change dd to 00. Opaque and strict checks fail."
+  ],
+  "limits": [
+    "A strict successful edit need not equal the source byte for byte.",
+    "These vectors do not demonstrate a lossless no-op or the purpose of the trailer."
+  ]
+}
