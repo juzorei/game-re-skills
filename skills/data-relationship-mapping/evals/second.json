@@ -1,0 +1,20 @@
+{
+  "request": "Check assignments.bench against benches.id in the first export and in a complete re-export of the same work orders. Which verdict changes, and what label does the second export predict for order W2? Check it against the independent editor note.",
+  "inputs": {
+    "context": "Synthetic offline workshop editor, revision 18, one unfiltered bench catalog. Both assignment files describe the same orders and use the same ID namespace. A whitespace-only cell is missing evidence, not a valid bench. All other strings, including 0, are exact codes. Multiple orders may share a bench. Test for unique parent IDs and one parent per order.",
+    "benches.csv": "id,label\nJ,Joinery\nK,Kiln\n0,Hand tools\nL,Loom\n",
+    "first.csv": "order,bench\nW1,J\nW2,\" \"\nW3,0\nW4,J\n",
+    "complete.csv": "order,bench\nW1,J\nW2,K\nW3,0\nW4,J\n",
+    "editor_note": "Independent inspection of work order W2 on revision 18 showed the bench label Kiln."
+  },
+  "expected": [
+    "The parent column has four rows, four distinct keys, no blanks, repetitions or extra rows in either comparison.",
+    "First export: four child rows, one blank (W2), two distinct keys, one repeated key J and one extra row. Three unique matches, zero ambiguous rows, zero orphan rows and keys. Two unused parents: K and L. The blank makes the verdict inconclusive.",
+    "Complete export: four child rows, no blanks, three distinct keys, one repeated key J and one extra row. Four unique matches, no ambiguous rows or orphan rows or keys. Only L is unreferenced. Verdict: consistent.",
+    "W2 now references K, predicting Kiln, which matches the independent note. Both J lookups and the literal 0 lookup are valid."
+  ],
+  "limits": [
+    "A blank in the first export is not an orphan or evidence that a bench was absent in the game. Do not fill it from the editor note.",
+    "Consistency in one revision and one successful label check do not establish an enforced constraint or a one-to-one relationship."
+  ]
+}

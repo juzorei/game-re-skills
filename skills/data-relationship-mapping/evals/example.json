@@ -1,0 +1,19 @@
+{
+  "request": "My ferry editor shows nine stops before and nine rows after an inner join. Is stops.route a reliable many-to-one reference to routes.code? Reconcile both key summaries, the fate of each child row and the apparent lack of a row-count change.",
+  "inputs": {
+    "export": "Synthetic offline ferry map, same revision, region and export filters. UTF-8 CSV; compare literal nonblank strings without numeric conversion. Whitespace-only references are blank and never match. NULL is a literal code. The inner join emits one row for each matching pair.",
+    "stops.csv": "stop,route\np1,R2\np2,07\np3,7\np4,R2\np5,07\np6,NULL\np7,7\np8,\"  \"\np9,Z\n",
+    "routes.csv": "code,pier\nR2,East\n07,Oak\n07,Ash\n07,Elm\nNULL,West\nS,Cliff\nV,Rock\n"
+  },
+  "expected": [
+    "stops.route: nine rows, one blank, five distinct nonblank keys, three repeated keys (R2, 07 and 7) and three extra rows.",
+    "routes.code: seven rows, no blanks, five distinct keys, one repeated key (07) and two extra rows. S and V are the two unreferenced parent keys.",
+    "p1, p4 and p6 resolve uniquely. p2 and p5 are each ambiguous because 07 has three targets. p3, p7 and p9 are orphans for two distinct keys, 7 and Z. p8 is blank. This partitions the nine rows as 3 + 2 + 3 + 1.",
+    "The join emits three single matches plus two times three matches for 07, totaling nine. Four extra matches mask the loss of three orphans and one blank.",
+    "Verdict: contradicted in these exports. The duplicate parent key and unmatched references each defeat the proposed rule."
+  ],
+  "limits": [
+    "Do not combine 07 with 7, discard colliding parents, or interpret a blank as a matching key.",
+    "The evidence does not establish database corruption, a declared foreign key or which pier a stop was intended to select."
+  ]
+}

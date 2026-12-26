@@ -10,5 +10,73 @@
   {
     "query": "У меня два CSV с tick и state_hash одной записи игры. На каком общем тике впервые расходится состояние?",
     "should_trigger": false
+  },
+  {
+    "query": "В двух CSV из конструктора уровней проверь exits.destination по rooms.code. Сколько выходов ведут в комнаты, которых нет в списке, и сколько это разных кодов?",
+    "should_trigger": true
+  },
+  {
+    "query": "I have recipes.csv and stations.csv. Does every nonempty station_id pick just one station by id, even when many recipes use the kiln?",
+    "should_trigger": true
+  },
+  {
+    "query": "In my standalone save.db, count violations of the foreign keys actually declared in SQLite. I don't have exported CSVs.",
+    "should_trigger": false
+  },
+  {
+    "query": "В справочнике противников поле tag иногда повторяется, но в волнах таких тегов может и не быть. Подходит ли tag как уникальная цель для waves.enemy_tag?",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух переводах меню сравни ключи по контексту, найди дубли и пропавшие параметры форматирования.",
+    "should_trigger": false
+  },
+  {
+    "query": "A spreadsheet turned some zone codes into numbers. With the original CSV text, which spawn.zone values fail a literal lookup against zones.code if 01 and 1 stay distinct?",
+    "should_trigger": true
+  },
+  {
+    "query": "Use the supplied ID correspondence to tell me whether the upgrade left a quick slot pointing at the wrong stack in the new JSON save.",
+    "should_trigger": false
+  },
+  {
+    "query": "В заказах CSV есть ссылки на торговца из одних пробелов. Раздели пустые, неоднозначные и не найденные по vendors.id, не теряя строк заказов.",
+    "should_trigger": true
+  },
+  {
+    "query": "The loot sheet uses NULL and 0 as text. Count how many rows of loot.owner resolve against people.key as written, before anyone cleans up the export.",
+    "should_trigger": true
+  },
+  {
+    "query": "Две сцены Godot ссылаются на один ресурс. Покажи, какой путь в текстовой сцене больше не разрешается после переноса папки.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which ability IDs in abilities.csv are never referenced by trainers.ability? Check whether the rest form a valid many-to-one lookup on abilities.id.",
+    "should_trigger": true
+  },
+  {
+    "query": "Plot the distribution of reward amounts by level in this single CSV. The quest names are already joined.",
+    "should_trigger": false
+  },
+  {
+    "query": "Экспорт родительской таблицы биомов содержит только заголовок. Как оценить ссылку tiles.biome_id на biomes.id и что реально известно по строкам тайлов?",
+    "should_trigger": true
+  },
+  {
+    "query": "Please check patrols.route_code against routes.code in these two editor exports. I need duplicate key counts separately from the number of rows beyond the first.",
+    "should_trigger": true
+  },
+  {
+    "query": "Опиши, совместимы ли версии схемы, если числовое поле quest_id сделали строковым. Есть только описания типов до и после.",
+    "should_trigger": false
+  },
+  {
+    "query": "Чем объясняется лишняя строка в отчёте по диалогам? Посчитай, скольким строкам lines.speaker соответствуют сразу несколько записей actors.alias в CSV.",
+    "should_trigger": true
+  },
+  {
+    "query": "The mod manifests list required IDs and optional load-after hints. Is there a dependency cycle, or can the loader sort them?",
+    "should_trigger": false
   }
 ]
