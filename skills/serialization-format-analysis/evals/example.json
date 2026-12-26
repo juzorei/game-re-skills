@@ -1,0 +1,45 @@
+{
+  "request": "Identify the encoding of our workshop distance labels and the physical step consistent with the controls. Predict the held-out bytes before comparing them. Explain each width transition and check the extra-byte variant.",
+  "inputs": {
+    "framing": "Synthetic offline editor. One complete unframed pair [unsigned count, UTF-8 text] per hex string. Candidate scale is a constant number of centimetres per count with zero intercept. No text normalization.",
+    "profiles": "MessagePack: 92 pair, 0..127 encoded directly, cc then u8 through 255, cd then u16be through 65535; short strings use a0 plus byte length. CBOR: 82 pair, preferred unsigned and definite text. Fixed: u16le count, u8 text byte count, then text. All must consume the region.",
+    "controls": [
+      {
+        "cm": 0,
+        "text": "",
+        "hex": "92 00 a0"
+      },
+      {
+        "cm": 635,
+        "text": "x",
+        "hex": "92 7f a1 78"
+      },
+      {
+        "cm": 640,
+        "text": "x",
+        "hex": "92 cc 80 a1 78"
+      },
+      {
+        "cm": 1275,
+        "text": "x",
+        "hex": "92 cc ff a1 78"
+      }
+    ],
+    "holdout": {
+      "cm": 1280,
+      "text": "é",
+      "hex": "92 cd 01 00 a2 c3 a9"
+    },
+    "variant": "Append 00 to the holdout."
+  },
+  "expected": [
+    "The 92 pair and a0/a1 strings fit MessagePack. CBOR needs 82 at 0; the zero control in fixed form would be 00 00 00 rather than 92 00 a0.",
+    "Counts 0,127,128,255 give 0,635,640,1275 cm: 5 cm/count, consistent at zero. The 127 to 128 transition changes 7f to cc 80, moving the text marker from offset 2 to 3. Controls consume 3,4,5,5 bytes.",
+    "1280/5 = 256 requires cd 01 00. U+00E9 is two UTF-8 bytes c3 a9, so predict 92 cd 01 00 a2 c3 a9. The seven bytes match, with marker at 4 and body [5,7).",
+    "The eight-byte variant leaves [7,8) outside the value. Reject exact consumption."
+  ],
+  "limits": [
+    "A constant scale on this grid does not establish how a distance of 638 cm is quantized.",
+    "No claim extends to other producers or arbitrary serialization profiles."
+  ]
+}

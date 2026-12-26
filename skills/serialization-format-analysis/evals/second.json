@@ -1,0 +1,21 @@
+{
+  "request": "An offline title exporter has literal and escaped text modes. Test each entire byte region against the literal compact JSON profile and against general UTF-8 JSON. Compare scalar sequences and predict the missing literal vector and its length. Account for the damaged copy.",
+  "inputs": {
+    "contract": "Synthetic one-value regions starting at byte zero. The typed value is a JSON array [unsigned integer, string]. Literal profile: decimal number, UTF-8, no whitespace, no optional escapes, no normalization. General JSON also permits Unicode escapes. Require complete consumption and strict UTF-8.",
+    "A_hex": "5b 37 2c 22 c3 a9 22 5d",
+    "B_hex": "5b 37 2c 22 5c 75 30 30 65 39 22 5d",
+    "C_hex": "5b 37 2c 22 65 cc 81 22 5d",
+    "D_hex": "5b 37 2c 22 c3 22 5d",
+    "holdout": "Use integer 70 and a single U+03A9 as the label; UTF-8 for U+03A9 is ce a9."
+  },
+  "expected": [
+    "A is 8 bytes, literal and general JSON, yielding 7 and U+00E9. B is 12 bytes with six ASCII bytes [4,10) spelling a Unicode escape for U+00E9. It has the same typed value but fails the literal profile at byte 4.",
+    "C is 9 bytes, valid under both profiles. Its label at [4,7) is U+0065 U+0301, two scalars versus one in A and B. It is not scalar-identical to them.",
+    "D is 7 bytes; the sequence starting at offset 4 (c3) lacks a valid continuation because offset 5 is 22. Both profiles fail strict UTF-8 before string comparison.",
+    "The literal holdout is 5b 37 30 2c 22 ce a9 22 5d, 9 bytes. The two-digit number moves label content to [5,7)."
+  ],
+  "limits": [
+    "Do not treat a nonliteral but valid JSON escape as corruption.",
+    "Visual similarity does not permit normalization. These bytes do not specify any physical unit for the integer."
+  ]
+}

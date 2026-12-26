@@ -10,5 +10,73 @@
   {
     "query": "По первым байтам переименованного файла проверь, похож ли его заголовок на PNG или RIFF/WAVE.",
     "should_trigger": false
+  },
+  {
+    "query": "На границе 255 и 256 у пары «номер, подпись» перед текстом появляется лишний байт. Объясняет ли это правило коротких целых MessagePack или CBOR?",
+    "should_trigger": true
+  },
+  {
+    "query": "My editor records a speed and a unit string. With two known speeds and an empty string, can we distinguish a typed array from a little-endian short and a byte length?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сериализатор выдал 00 для отдельного нуля. Хватит ли этого, чтобы отличить CBOR от MessagePack, и какое следующее значение их разделит?",
+    "should_trigger": true
+  },
+  {
+    "query": "The numeric marker stays fixed but my label expands from one byte to three when I switch to decomposed text. Which length rule predicts the full serialized pair?",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух представлениях одной пары JSON по-разному записана буква с акцентом. Это разные данные или отличается только экранирование при сериализации?",
+    "should_trigger": true
+  },
+  {
+    "query": "Known distances in metres become unsigned counts in a compact binary tuple. Find the scale from zero and two controls, then predict the complete bytes for a held-out distance.",
+    "should_trigger": true
+  },
+  {
+    "query": "После внешнего заголовка идёт ровно одно значение. Сравни полное потребление байтов для предполагаемых массива MessagePack и записи с фиксированным префиксом.",
+    "should_trigger": true
+  },
+  {
+    "query": "A CBOR text marker asks for two bytes and only the first UTF-8 byte remains. Does the candidate still explain the complete value region?",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть подпись из одного символа вне BMP и значение 24. Какие байты ожидаются у CBOR и у схемы u16 плюс длина UTF-8? Сверь с независимым экспортом.",
+    "should_trigger": true
+  },
+  {
+    "query": "The settings export sometimes omits a key and sometimes writes null. Compare the actual compact JSON encodings and tell me which logical values each control can establish.",
+    "should_trigger": true
+  },
+  {
+    "query": "У файла без расширения есть сигнатура GIF87a. Подтверждается ли она полями логического экрана?",
+    "should_trigger": false
+  },
+  {
+    "query": "Can the prior reader accept every document the new schema allows after an enum was removed and an optional key added?",
+    "should_trigger": false
+  },
+  {
+    "query": "Укажи диапазоны полей в одном учебном сообщении Protobuf. Значения, единицы измерения и имена полей не нужны.",
+    "should_trigger": false
+  },
+  {
+    "query": "The schema already fixes every field. Generate a .ksy parser that bounds the repeated entries and validates the trailing bytes.",
+    "should_trigger": false
+  },
+  {
+    "query": "В трёх файлах известны размеры таблицы и количество строк. Каким будет шаг записи и где хранятся ID?",
+    "should_trigger": false
+  },
+  {
+    "query": "How do I migrate this documented single-byte text column to UTF-8 and recompute the following offsets without altering the adjacent flags?",
+    "should_trigger": false
+  },
+  {
+    "query": "Two known u16 and u32 fields have documented positions. Which byte order matches the independent counts?",
+    "should_trigger": false
   }
 ]
