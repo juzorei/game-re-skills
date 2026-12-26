@@ -1,0 +1,17 @@
+{
+  "request": "Check two size hypotheses on a synthetic offline brush table and produce the winning record and body ledger. Show the first contradiction in the alternative and in each independent negative control. Keep all offsets absolute and half-open.",
+  "inputs": {
+    "file_hex": "50 54 01 06 00 00 00 a1 a2 04 00 00 00 06 00 00 00 b1 b2 ee ff",
+    "contract": "PT1 directory gives section [3,19) and three records. The only record header is a four-byte unsigned little-endian length; no tags or alignment. It counts either the whole record or just the opaque payload. Bytes [19,21) are outside the table. Require exact section consumption.",
+    "controls": "I: set byte 9 to 03. II: keep the original bytes but use section [3,18). III: keep the original bytes and section but require two records instead of three."
+  },
+  "expected": [
+    "The 21-byte file has a 16-byte section. Inclusive lengths 6,4,6 give records [3,9), [9,13), [13,19), with bodies [7,9), [13,13), [17,19). Three prefixes take 12 bytes and bodies 2+0+2=4, exactly 16.",
+    "Payload-only would first advance to 13, skipping the empty record. At 13 the declaration 6 needs end 23 from payload start 17, beyond 19. Reject at record start 13.",
+    "I fails at 9: inclusive length 3 is less than prefix width 4. II fails at 13 because the last record needs 19 but the declared end is 18. III walks to 19 successfully but observes 3 rather than 2 records, so fails the count assertion."
+  ],
+  "limits": [
+    "A control with a shorter section cannot borrow even an available byte outside it.",
+    "These sizes say nothing about payload meaning or other prefix widths."
+  ]
+}

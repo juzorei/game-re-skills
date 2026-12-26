@@ -1,0 +1,19 @@
+{
+  "request": "Which unit lets the cursor consume this synthetic title section exactly? Compare UTF-8 scalar counts and byte counts for payload lengths. Give every record range, including the empty one. Explain both the shortened section and an ASCII-only control.",
+  "inputs": {
+    "hex": "aa 02 65 cc 81 00 01 f0 90 90 b7 01 5a ee",
+    "contract": "Offline title export v5. Directory marks section [1,13) with four records, outside bytes aa and ee. Each record begins with a u8 count excluding that byte, immediately followed by strict UTF-8 text, no terminator or padding. The count is either bytes or Unicode scalar values. No normalization. Use zero-based half-open decoded byte offsets.",
+    "short": "Use the same bytes with the section ending at 10 instead of 13.",
+    "ascii_control": "Independent whole table 02 41 42 00, bounds [0,4), two records."
+  },
+  "expected": [
+    "Scalar lengths 2,0,1,1 yield [1,5) with body [2,5) (U+0065 and U+0301), [5,6) with empty body [6,6), [6,11) with body [7,11) (U+10437) and [11,13) with body [12,13) (Z).",
+    "Four prefixes plus 3+0+4+1 body bytes occupy 12 = 13-1. The combining sequence counts as two scalars, while the four-byte character counts as one.",
+    "Byte mode would end the first body at 4, splitting the combining mark. The next prefix at 4 is 81 hex = 129, demanding end 134 from 5. That framing fails, even without validating text.",
+    "The short scalar walk fails on the record starting at 6: [7,10) has only three of the four required bytes. The ASCII control fits both rules with records [0,3) and [3,4), so it cannot discriminate."
+  ],
+  "limits": [
+    "Do not count grapheme clusters or UTF-16 units as Unicode scalars.",
+    "The ASCII-only control and a successful prefix walk alone do not determine a universal format."
+  ]
+}

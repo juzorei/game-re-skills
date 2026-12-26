@@ -10,5 +10,73 @@
   {
     "query": "В двух выгрузках таблицы с одинаковыми по размеру строками по общему размеру и числу строк найди фиксированный шаг и смещение количества.",
     "should_trigger": false
+  },
+  {
+    "query": "Таблица начинается с байта 6 и заканчивается перед маркером END. Пройди по однобайтным длинам и проверь, что пустая запись не останавливает цикл.",
+    "should_trigger": true
+  },
+  {
+    "query": "The record length is a four-byte little-endian number. Our parser skips too far after the first entry. Compare whole-record and body-only byte counts.",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня есть известное число записей и конечное смещение секции. Почему чтение ровно этого числа префиксов оставляет три байта?",
+    "should_trigger": true
+  },
+  {
+    "query": "A title is encoded as e plus a combining acute. Does counting Unicode scalars instead of UTF-8 bytes put the cursor on the next known length?",
+    "should_trigger": true
+  },
+  {
+    "query": "Под конец выделенного диапазона остался один байт от двухбайтового префикса. Как указать точку сбоя, если в самом файле дальше ещё есть данные?",
+    "should_trigger": true
+  },
+  {
+    "query": "Every body in the control export is ASCII. Can a successful walk distinguish byte counts from code points, and which sample would separate the two?",
+    "should_trigger": true
+  },
+  {
+    "query": "В каждой записи указан размер вместе с четырёхбайтовым заголовком длины. Допустимо ли значение 3 и где оборвать проход по таблице?",
+    "should_trigger": true
+  },
+  {
+    "query": "There are two zero lengths back to back in this bounded list. Show their prefix and payload spans before reading the final nonempty item.",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь гипотезу, что префикс u16be задаёт число кодовых точек в UTF-8: последняя подпись состоит из одного четырёхбайтового символа.",
+    "should_trigger": true
+  },
+  {
+    "query": "My local label export uses a simple u8 byte count. Mark the first record that would borrow bytes beyond the declared section, even though the file has a footer.",
+    "should_trigger": true
+  },
+  {
+    "query": "The names live in a pool with numeric IDs, offsets and shared suffixes. Resolve the sign references and flag invalid indices.",
+    "should_trigger": false
+  },
+  {
+    "query": "В заголовках блоков стоят четыре буквы тега и размер, а после тела идёт выравнивание. Как найти следующий блок?",
+    "should_trigger": false
+  },
+  {
+    "query": "This unframed Protobuf lesson has a multibyte LEN varint. Which field exceeds the message boundary?",
+    "should_trigger": false
+  },
+  {
+    "query": "По готовому отчёту с началом и концом записей нарисуй символьную карту пустот в файле.",
+    "should_trigger": false
+  },
+  {
+    "query": "Please turn this already verified record contract into a bounded Kaitai Struct specification with rejection fixtures.",
+    "should_trigger": false
+  },
+  {
+    "query": "Выгрузку с однобайтовой длиной переносим из старой кодовой страницы в UTF-8. Какие строки после перекодировки перестанут помещаться?",
+    "should_trigger": false
+  },
+  {
+    "query": "Check whether the writer kept the original extension bytes and trailer after a single requested name edit.",
+    "should_trigger": false
   }
 ]
