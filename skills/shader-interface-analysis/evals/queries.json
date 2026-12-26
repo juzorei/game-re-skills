@@ -10,5 +10,73 @@
   {
     "query": "Проверь, верно ли указан байтовый offset позиции в экспортированном вершинном буфере со stride 32.",
     "should_trigger": false
+  },
+  {
+    "query": "The fragment wants a signed int and the vertex stage sends a uint. Does equal width make the ID slot compatible in our strict Vulkan profile?",
+    "should_trigger": true
+  },
+  {
+    "query": "Is the position attribute in the exported vertex buffer really a little-endian float3 eight bytes into each record?",
+    "should_trigger": false
+  },
+  {
+    "query": "В отчёте сборки Unity один и тот же шейдер указан в двух группах. Проверь фактическую упакованную копию по GUID.",
+    "should_trigger": false
+  },
+  {
+    "query": "Does the material's serialized shader GUID still resolve in this Unity project inventory after moving the shader file?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our Vulkan compiler stripped every varying name. Can you still pair these vertex outputs with fragment inputs by the decorations in the report?",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня на Location 4 лежат два vec2 с Component 0 и 2. По таблице компилятора проверь, нет ли пересечения внутри стадии.",
+    "should_trigger": true
+  },
+  {
+    "query": "По выгрузке Pixel History найди первую отрисовку, которая поменяла только альфа-канал, и сверь её write mask.",
+    "should_trigger": false
+  },
+  {
+    "query": "My Vulkan reflection export lists set 1 binding 3 twice. Compare descriptor types and resource counts against the pipeline layout.",
+    "should_trigger": false
+  },
+  {
+    "query": "I see a vec4 output feeding a vec3 input in the compiled pair. How does the strict comparison differ from the maintenance4 exception?",
+    "should_trigger": true
+  },
+  {
+    "query": "In the exported varyings list, a three-lane float starts at component 2. Should I report an unmatched input or reject the row first?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сопоставь строки двух стадий отладочного варианта Shadow. Вход фрагментного шейдера начинается с компонента 1, а выход вершины — с 0.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our reflection log has two scalar outputs next to each other. Can they satisfy a single two-lane fragment declaration at the first slot?",
+    "should_trigger": true
+  },
+  {
+    "query": "Для конвейера Vulkan в отчёте между vertex и fragment отмечен geometry. Достаточно ли двух крайних таблиц для вердикта о совместимости?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сборка шейдеров пометила лишний выход на location 7. Это само по себе ломает стык вершинной и фрагментной стадий?",
+    "should_trigger": true
+  },
+  {
+    "query": "We have two frame time CSVs with and without the shader variant. Did hitch frequency change after warm-up?",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь в отчёте glTF, почему поворот сустава записан как VEC4 и хватает ли элементов на все ключи.",
+    "should_trigger": false
+  },
+  {
+    "query": "У варианта Wet нет producer для fog в таблице рефлексии, зато он есть у Dry. Проверь, какие строки относятся к паре из отчёта сборки.",
+    "should_trigger": true
   }
 ]

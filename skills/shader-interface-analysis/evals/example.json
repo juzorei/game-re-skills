@@ -1,0 +1,17 @@
+{
+  "request": "The linker note blames the varying rename in the Cloth pass. Compare the compiled vertex outputs and fragment inputs by starting slot, cite CSV lines, and separate harmless differences from unmet requirements. Is a rename sufficient?",
+  "inputs": {
+    "context": "Local synthetic compiler report for my Vulkan debug build Cloth-9, entries VMain -> FMain, both with DYE=1. Direct monolithic pair, no intermediate stages, maintenance4 disabled. Complete standalone 32-bit user variables only, flat integer inputs, exact matching, line 1 is the header.",
+    "reflection.csv": "stage,location,component,scalar,lanes,name\nvert_out,2,0,f32,2,uvMain\nvert_out,2,2,f32,2,uvDetail\nvert_out,4,0,u32,1,layer\nvert_out,8,0,f32,1,fade\nfrag_in,2,0,f32,2,coord\nfrag_in,2,2,f32,2,\nfrag_in,4,0,i32,1,layer\nfrag_in,8,1,f32,1,fade\n"
+  },
+  "expected": [
+    "At 2.0 (lines 2/6) and 2.2 (3/7), f32x2 matches f32x2. The two ranges [0,2) and [2,4) are adjacent, not overlapping. A renamed or stripped label is irrelevant.",
+    "At 4.0 (4/8), u32x1 versus i32x1 is a type_mismatch despite identical labels and widths.",
+    "At 8.0 (line 5), f32x1 is unused_output. At 8.1 (line 9), the f32x1 input has missing_output. Only the latter is an unmet consumer requirement.",
+    "The table is usable but compatible=false. Renaming alone cannot fix either requirement. A control listing with both layer types u32 and both fade declarations at 8.0 would have four matches."
+  ],
+  "limits": [
+    "No resource bindings or vertex memory layout are tested. Interface matching cannot establish runtime values, full pipeline validity or output color.",
+    "The evidence does not determine which signedness or component the material author intended."
+  ]
+}
