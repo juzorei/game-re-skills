@@ -88,6 +88,7 @@
         "./skills/zip-entry-inventory",
         "./skills/binary-offset-tables",
         "./skills/binary-alignment-inference",
+        "./skills/fixed-point-calibration",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

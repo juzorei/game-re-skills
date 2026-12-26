@@ -81,6 +81,7 @@ body:
         - zip-entry-inventory
         - binary-offset-tables
         - binary-alignment-inference
+        - fixed-point-calibration
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

@@ -1,0 +1,32 @@
+{
+  "request": "Keep all models passing an inclusive absolute tolerance. Can these editor observations determine signedness? Propose a further high-bit control and give both predictions.",
+  "inputs": {
+    "source": "Displayed units are degrees. Use exact decimal values, no bias.",
+    "width": 8,
+    "fractions": [
+      1,
+      2
+    ],
+    "tolerance": "0.1",
+    "fit": [
+      [
+        2,
+        "1.1"
+      ]
+    ],
+    "check": [
+      [
+        1,
+        "0.4"
+      ]
+    ]
+  },
+  "expected": [
+    "With one fractional bit, 2 predicts 1.0 and the fit error is exactly +0.1, which passes. Two fractional bits predict 0.5 and fail by 0.6.",
+    "For the held-out word 1, both sign choices with one fractional bit predict 0.5. Residual -0.1 is on the inclusive boundary.",
+    "The result is ambiguous: both words have a clear high bit of zero. For word 254, unsigned predicts 127 degrees and signed predicts -1 degree."
+  ],
+  "limits": [
+    "Do not select a sign without an independent high-bit reading. Do not turn this into a floating gain or offset fit."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "request": "Find the binary point and sign interpretation for this field. Show all fit matches and observed-minus-predicted control residuals in metres, not just a Q label.",
+  "inputs": {
+    "source": "Editor reports metres; words already assembled as unsigned bit patterns. No offset or free gain.",
+    "width": 16,
+    "fractions": [
+      4,
+      8,
+      12
+    ],
+    "tolerance": "0",
+    "fit": [
+      [
+        384,
+        "1.5"
+      ],
+      [
+        128,
+        "0.5"
+      ]
+    ],
+    "check": [
+      [
+        65472,
+        "-0.25"
+      ]
+    ]
+  },
+  "expected": [
+    "Only eight fractional bits fit both positive examples: 384/256=1.5 and 128/256=0.5. Signed and unsigned are both exact fit matches.",
+    "Unsigned predicts 255.75 metres for 65472, residual -256. Signed subtracts 65536 to obtain -64, predicting -0.25 and residual zero.",
+    "The only survivor is signed 16-bit with eight fractional bits. Reverse coding -0.25 × 256 modulo 65536 gives 65472."
+  ],
+  "limits": [
+    "The fit does not determine byte order, rounding policy or saturation. A Q label alone may not specify how the sign bit is counted."
+  ]
+}

@@ -28,6 +28,7 @@ EXAMPLES = {
     "compression_format_analysis": ("output_bytes", 5),
     "data_relationship_mapping": ("child.distinct_keys", 3),
     "dotnet_api_diff": ("removed", ["method instance System.Int32 Trail.Grid.Tile::Cost(System.Int32)"]),
+    "fixed_word_scale": ("survivors.0.fraction_bits", 8),
     "frame_time_regression": ("baseline.p99_ms", 20),
     "gltf_animation_analysis": ("elements_per_key", 6),
     "indexed_offset_spans": ("slot_to_span.0", 2),

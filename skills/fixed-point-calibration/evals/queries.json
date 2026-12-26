@@ -1,0 +1,82 @@
+[
+  {
+    "query": "My signed velocity might be Q8.8 or Q12.4. Use these 16-bit words and editor values, then check a negative reading separately.",
+    "should_trigger": true
+  },
+  {
+    "query": "По трём точкам на плане найди поворот, отражение и масштаб мировых координат.",
+    "should_trigger": false
+  },
+  {
+    "query": "Для поля скорости 0xffc0 редактор показывает минус 0,25. Сравни знаковую и беззнаковую трактовки при восьми дробных битах.",
+    "should_trigger": true
+  },
+  {
+    "query": "The raw word 384 displays as 1.5. Which binary point fits the other observations within 0.01, without a bias?",
+    "should_trigger": true
+  },
+  {
+    "query": "Fit a free gain and nonzero offset for the temperature sensor, then compute the held-out RMS error.",
+    "should_trigger": false
+  },
+  {
+    "query": "My calibration rows never set the high bit. Can they actually distinguish unsigned from two's complement at the same scale?",
+    "should_trigger": true
+  },
+  {
+    "query": "У нас кандидаты деления на 16 и на 256. Покажи точные невязки на отложенных значениях без подгонки коэффициента.",
+    "should_trigger": true
+  },
+  {
+    "query": "Determine whether these four bytes store a little-endian or big-endian 32-bit integer using known item counts.",
+    "should_trigger": false
+  },
+  {
+    "query": "Разбери знак, порядок и мантиссу числа IEEE 754 одинарной точности.",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь число дробных разрядов по сырым целым и показаниям редактора. Последнее слово оставь для независимого контроля.",
+    "should_trigger": true
+  },
+  {
+    "query": "For an unsigned 12-bit pattern from a sprite transform, test whether the fixed-point sign bit should be interpreted before scaling.",
+    "should_trigger": true
+  },
+  {
+    "query": "Найди период опроса датчика по временным меткам и пропущенные интервалы в журнале.",
+    "should_trigger": false
+  },
+  {
+    "query": "Чтение в редакторе округлено до сотых. Проверь форматы с фиксированной точкой при допуске 0,005 и сохрани все подходящие варианты.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you score fractional widths 6 through 10 for my exported physics field using exact decimal comparisons, not floats?",
+    "should_trigger": true
+  },
+  {
+    "query": "The scale is given in the manual. Which mask extracts the five flag bits adjacent to that field?",
+    "should_trigger": false
+  },
+  {
+    "query": "После перевода старшего бита в дополнительный код цифры высоты меняются. Проверь гипотезу с шагом 1/32 по контрольному экспорту.",
+    "should_trigger": true
+  },
+  {
+    "query": "Convert a known PCM byte rate to frames per second and verify the WAV block alignment.",
+    "should_trigger": false
+  },
+  {
+    "query": "The docs call this Q15 but don't define whether sign is included. Return explicit word width, sign and fractional bits from my samples.",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть готовые десятичные координаты. Сравни отклонения траекторий по кадрам двух повторов.",
+    "should_trigger": false
+  },
+  {
+    "query": "Ни одна степень двойки не совпала с отрицательным контрольным показанием. Покажи, где расходится прогноз для каждого прошедшего калибровку варианта.",
+    "should_trigger": true
+  }
+]
