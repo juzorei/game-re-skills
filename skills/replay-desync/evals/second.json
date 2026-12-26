@@ -1,0 +1,20 @@
+{
+  "request": "Two comparison reports both say zero mismatches. Is that equally informative? Compare reference against odd and then reference against aligned, independently. Give windows, gaps per side, shared counts, last matches and the meaning of any null results. What extra sample would make the first comparison informative?",
+  "inputs": {
+    "conditions": "Synthetic offline rail replay. The three CSV exports use the same initial snapshot, input tape, seed, build, rule set, post-step state encoding and simulation tick origin and rate. No tick resets. Only sampling schedules differ. Use literal state strings at equal tick numbers; the reference is always on the left.",
+    "reference.csv": "tick,state\n100,idle\n102,go\n104,go\n106,stop\n",
+    "odd.csv": "tick,state\n101,idle\n103,go\n105,stop\n",
+    "aligned.csv": "tick,state\n102,go\n104,go\n106,stop\n108,idle\n"
+  },
+  "expected": [
+    "Reference versus odd: window [100,106]. Reference lacks 101, 103 and 105; odd lacks 100, 102, 104 and 106, all singleton gaps. Zero shared ticks, so no observations are comparable and last_match_before is null.",
+    "Reference versus aligned: window [100,108]. Left gaps are [101,101], [103,103], [105,105], [107,108]. Right gaps are [100,101], [103,103], [105,105], [107,107].",
+    "The second pair agrees at all three shared ticks: 102 (go), 104 (go), 106 (stop). The last shared match is 106. There is no observed mismatch in this pair.",
+    "Both pairs have zero mismatched shared ticks, empty mismatch ranges and null first_observed_difference, earlier_gap and first_match_after. Only the second pair supplies actual agreement.",
+    "One additional recorded odd-run observation at a reference tick, for instance 104, would permit a first direct comparison against go."
+  ],
+  "limits": [
+    "Do not align nearest rows, shift the odd tick axis, or treat two absent observations as agreement.",
+    "Zero mismatches does not prove identical simulations or rule out changes between samples. A null earlier_gap without a mismatch does not mean gap-free data."
+  ]
+}

@@ -10,5 +10,73 @@
   {
     "query": "Compare the p95 and worst frame times of two captures.",
     "should_trigger": false
+  },
+  {
+    "query": "At which tick do my two ghost runs first show different checkpoint IDs? The exporter skipped samples on the left, so please align by tick instead of line number.",
+    "should_trigger": true
+  },
+  {
+    "query": "Из одного лога по ходам составь таблицу переходов квеста и найди события, которые приводят к двум разным состояниям из одного исходного.",
+    "should_trigger": false
+  },
+  {
+    "query": "В обоих CSV значения позиции опять равны к концу заезда. Покажи, с какого общего такта это впервые видно после расхождения.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have the saved inventories just before and after one move. Which JSON paths changed besides the clock?",
+    "should_trigger": false
+  },
+  {
+    "query": "Same map, starting snapshot and input tape. Compare the selected phase column across these two exports, including whether there was a hole before the first visible split.",
+    "should_trigger": true
+  },
+  {
+    "query": "В эталонном повторе отсчёт заканчивается раньше, чем в тестовом. Перечисли недостающие интервалы с каждой стороны и не принимай хвост за разные состояния.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни покадровые замеры двух прогонов и найди, где серия кадров превысила бюджет 16 мс, хотя медиана почти не изменилась.",
+    "should_trigger": false
+  },
+  {
+    "query": "One trace samples even simulation ticks and the other odd ones. Do we have any comparable states at all, or just gaps?",
+    "should_trigger": true
+  },
+  {
+    "query": "Plot the transitions my puzzle lever actually took from each state. There's one CSV with a run ID and the event applied at each tick.",
+    "should_trigger": false
+  },
+  {
+    "query": "После тика 88 расходятся несколько строк подряд, но 91 пропущен в обеих выгрузках. Сколько отдельных интервалов несовпадения получится по данным?",
+    "should_trigger": true
+  },
+  {
+    "query": "My baseline uses padded tick numbers. Compare the two replay CSVs using numeric ticks but keep leading zeros in the state labels significant.",
+    "should_trigger": true
+  },
+  {
+    "query": "На экране повтор дёргается. По одной захваченной сцене рендера найди проход, в котором исчезает модель машины.",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь выгрузки одной партии до и после изменения физики. Нужны последний совпадающий тик до первого различия и оба наблюдаемых значения velocity_code.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our playback tool quits at tick 600. Which error in the local text log actually led to the import abort?",
+    "should_trigger": false
+  },
+  {
+    "query": "The exporter wrote tick 007 twice on one side. Can the two traces still support an earliest mismatch report, or should I regenerate one file?",
+    "should_trigger": true
+  },
+  {
+    "query": "По двум снимкам отладчика одной сессии покажи разницу в полях видимых объектов. Номеров тактов в снимках нет.",
+    "should_trigger": false
+  },
+  {
+    "query": "Вручную вижу, что все общие тики реплеев совпадают. Проверь это по колонке state и покажи, какие участки остались без сравнения.",
+    "should_trigger": true
   }
 ]

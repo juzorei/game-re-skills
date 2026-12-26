@@ -1,0 +1,18 @@
+{
+  "request": "The cart seems to rejoin the route and then split off again. Compare the two traces on phase only. Show the earliest observed split with both values, previous and next matching ticks, all mismatch intervals, and what the missing samples prevent us from saying.",
+  "inputs": {
+    "setup": "Synthetic offline cart replay. Same build, map, seed, starting snapshot, input sequence, mods and rules. Both exporters use the same tick origin, 30 Hz simulation and post-step sampling with no resets. Compare numeric ticks and exact case-sensitive phase strings, including leading zeros. Render frame is not authoritative. Ranges are inclusive.",
+    "left.csv": "tick,phase,frame\n018,A,31\n019,B,32\n020,03,35\n021,C,36\n023,D,40\n024,E,41\n025,F,42\n",
+    "right.csv": "phase,tick,frame\nA,18,45\n3,20,48\nX,21,49\nY,23,50\nE,24,52\nZ,25,54\nG,26,55\n"
+  },
+  "expected": [
+    "The union window is [18,26]. Left lacks [22,22] and [26,26]; right lacks [19,19] and [22,22]. The six shared ticks are 18, 20, 21, 23, 24 and 25.",
+    "The last preceding match is 18 (A). The earliest observed mismatch is tick 20, left 03 versus right 3. Padded numeric ticks align, but the selected strings differ.",
+    "earlier_gap is true because the right side lacks tick 19. A difference might have appeared there. Request the right-side phase at 19 to resolve that gap.",
+    "Four of six shared ticks mismatch, in [20,21], [23,23] and [25,25]. The missing tick 22 breaks the first interval; the first later observed match is tick 24 (E), followed by F versus Z at 25."
+  ],
+  "limits": [
+    "Tick 20 is not a proven first divergence of the whole simulation or its cause. A phase match at 24 is not evidence that all state recovered.",
+    "Neither the shared hole at 22 nor the unmatched tail at 26 counts as a match or a mismatch. Do not shift rows or compare render frames."
+  ]
+}
