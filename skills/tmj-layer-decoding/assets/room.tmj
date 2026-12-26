@@ -1,0 +1,48 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "tiledversion": "1.10.2",
+  "orientation": "orthogonal",
+  "infinite": false,
+  "width": 3,
+  "height": 2,
+  "tilewidth": 16,
+  "tileheight": 16,
+  "tilesets": [
+    {
+      "firstgid": 1,
+      "source": "outside.tsj"
+    }
+  ],
+  "layers": [
+    {
+      "type": "tilelayer",
+      "id": 3,
+      "name": "Floor",
+      "width": 3,
+      "height": 2,
+      "x": 0,
+      "y": 0,
+      "encoding": "base64",
+      "compression": "zlib",
+      "data": "eJxjZIAAJgaGBk4gzQXE3EAMAAe4AKI="
+    },
+    {
+      "type": "tilelayer",
+      "id": 4,
+      "name": "Reference",
+      "width": 3,
+      "height": 2,
+      "x": 0,
+      "y": 0,
+      "data": [
+        1,
+        0,
+        2147483650,
+        9,
+        10,
+        11
+      ]
+    }
+  ]
+}

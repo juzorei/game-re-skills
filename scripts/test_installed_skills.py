@@ -34,6 +34,7 @@ EXAMPLES = {
     "compression_format_analysis": ("output_bytes", 5),
     "data_relationship_mapping": ("child.distinct_keys", 3),
     "dds_mip_layout": ("levels.2.offset", 192),
+    "decode_tmj_blocks": ("layers.0.blocks.0.rows.0.2", 2147483650),
     "diff_texture_imports": ("textures.0.changes.maxTextureSize.1", 1024),
     "display_cadence": ("longest_alternation.intervals", 4),
     "dotnet_api_diff": ("removed", ["method instance System.Int32 Trail.Grid.Tile::Cost(System.Int32)"]),

@@ -1,0 +1,62 @@
+{
+  "request": "Read the finite TMJ layers with at most 262144 cells in total. Compare their raw row-major words, check the decoded byte counts and locate index 3, without opening the external tileset or interpreting any tile IDs.",
+  "inputs": {
+    "room.tmj": {
+      "type": "map",
+      "version": "1.10",
+      "tiledversion": "1.10.2",
+      "orientation": "orthogonal",
+      "infinite": false,
+      "width": 3,
+      "height": 2,
+      "tilewidth": 16,
+      "tileheight": 16,
+      "tilesets": [
+        {
+          "firstgid": 1,
+          "source": "outside.tsj"
+        }
+      ],
+      "layers": [
+        {
+          "type": "tilelayer",
+          "id": 3,
+          "name": "Floor",
+          "width": 3,
+          "height": 2,
+          "x": 0,
+          "y": 0,
+          "encoding": "base64",
+          "compression": "zlib",
+          "data": "eJxjZIAAJgaGBk4gzQXE3EAMAAe4AKI="
+        },
+        {
+          "type": "tilelayer",
+          "id": 4,
+          "name": "Reference",
+          "width": 3,
+          "height": 2,
+          "x": 0,
+          "y": 0,
+          "data": [
+            1,
+            0,
+            2147483650,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Layer 3 uses base64 with zlib; layer 4 is a numeric array. Each rectangle starts at (0,0), is 3 by 2, and accounts for 24 bytes or six words.",
+    "Both produce rows [1,0,2147483650] and [9,10,11]. The total is 12 cells or 48 decoded bytes across both representations.",
+    "Zero-based index 3 lies at (0,1) and contains 9. The third word stays unsigned and unmasked."
+  ],
+  "limits": [
+    "Do not follow outside.tsj, map flags to transforms, infer a local tile ID or claim pixel placement.",
+    "The decoded byte total is not the compressed file size or total process memory."
+  ]
+}

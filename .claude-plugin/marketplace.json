@@ -117,6 +117,7 @@
         "./skills/localization-placeholders",
         "./skills/gettext-catalog-review",
         "./skills/ini-precedence-analysis",
+        "./skills/tmj-layer-decoding",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

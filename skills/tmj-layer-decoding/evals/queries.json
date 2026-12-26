@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Lay out the base64 zlib tile layer from this Tiled JSON map into rows, keeping every word unsigned. The width appears off by one.",
+    "should_trigger": true
+  },
+  {
+    "query": "В бесконечной карте TMJ чанки начинаются с отрицательных координат. Покажи строки каждого блока, не заполняя промежутки нулями.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you compare the plain numeric array with the gzip representation of the same Tiled layer without resolving the tilesets?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь, что в слое Tiled после распаковки ровно четыре байта на ячейку. Не распаковывай больше, чем допускает прямоугольник.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have an uncompressed base64 layer in room.tmj. Which little-endian raw value lands in row two, column one?",
+    "should_trigger": true
+  },
+  {
+    "query": "В массиве data у tilelayer ширина 17, высота 10. Разложи числа по строкам и проверь, хватает ли элементов.",
+    "should_trigger": true
+  },
+  {
+    "query": "Does this saved TMJ contain overlapping chunk rectangles in the same layer? Keep chunks from different layers separate.",
+    "should_trigger": true
+  },
+  {
+    "query": "Внутри группы Tiled есть слой с gzip в chunks. Проверь, не прибавил ли я startx дважды к началу чанка.",
+    "should_trigger": true
+  },
+  {
+    "query": "My TMJ loader accepts a second gzip member after the tile data. Check whether this export contains exactly one complete stream.",
+    "should_trigger": true
+  },
+  {
+    "query": "В карте Tiled base64 выглядит целым, но zlib обрывается. Проверь, можно ли получить матрицу без частичного вывода.",
+    "should_trigger": true
+  },
+  {
+    "query": "How many cell bytes are declared across the tile layers in this JSON map, and can we decode them under a fixed aggregate limit?",
+    "should_trigger": true
+  },
+  {
+    "query": "Разверни числовой слой .tmj в сетку, сохраняя старшие биты без трактовки. Нужны исходные значения граничных ячеек.",
+    "should_trigger": true
+  },
+  {
+    "query": "The tile word is 2147483650. Which flip flags are set and what is its local tile ID for this firstgid?",
+    "should_trigger": false
+  },
+  {
+    "query": "По таблице firstgid в Tiled определи, из какого тайлсета берётся номер 82, и найди локальный индекс.",
+    "should_trigger": false
+  },
+  {
+    "query": "Convert the Tiled map's object positions into world-space pixel coordinates with the isometric camera transform.",
+    "should_trigger": false
+  },
+  {
+    "query": "Разбери XML-файл TMX с тегами tile и собери из него новый JSON-экспорт.",
+    "should_trigger": false
+  },
+  {
+    "query": "Check whether the sprite atlas rectangles inside this TSJ exceed the image bounds, including trimmed borders.",
+    "should_trigger": false
+  },
+  {
+    "query": "Что означают биты поворота для шестиугольной карты Tiled? Массив уже декодирован, нужны только флаги.",
+    "should_trigger": false
+  },
+  {
+    "query": "Recover the compression algorithm of an unknown binary save with no map metadata or declared wrapper.",
+    "should_trigger": false
+  },
+  {
+    "query": "Построй навигационный граф по объектам столкновений карты и выбери кратчайший маршрут между воротами.",
+    "should_trigger": false
+  }
+]
