@@ -104,6 +104,7 @@ body:
         - dotnet-gc-pauses
         - frame-pacing-analysis
         - async-load-waterfall
+        - crash-bucket-comparison
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

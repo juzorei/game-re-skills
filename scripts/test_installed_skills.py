@@ -25,6 +25,7 @@ EXAMPLES = {
     "binary_endianness_analysis": ("result", "little"),
     "binary_format_identification": ("candidate", "PNG"),
     "binary_structure_visualizer": ("diagram", "AAAA..BBBB!!CC.."),
+    "bucket_exposure": ("buckets.1.delta_per_10k", -1),
     "check_evidence": ("unresolved", ["layout"]),
     "check_export_sidecars": ("routes.1.status", 'target_case_only'),
     "compare_cooked_packages": ("reassigned.1.gained.0", 3),

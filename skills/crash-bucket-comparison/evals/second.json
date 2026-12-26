@@ -1,0 +1,41 @@
+{
+  "request": "Our next lab build has one fewer input crash. Did its rate move in the same direction? Explain the explicit zero bucket as well.",
+  "inputs": {
+    "source": "assets/shorter.json",
+    "context": "Matched aggregate lab windows with 100 then 50 eligible sessions and complete category counts. Direction is candidate minus baseline. Report events per 10000 sessions.",
+    "document": {
+      "profile": "bucket-exposure/v1",
+      "baseline": {
+        "build": "A7",
+        "cohort": "lab-win",
+        "grouping": "reason-v3",
+        "complete": true,
+        "sessions": 100,
+        "counts": {
+          "input": 3,
+          "ui": 0
+        }
+      },
+      "candidate": {
+        "build": "A8",
+        "cohort": "lab-win",
+        "grouping": "reason-v3",
+        "complete": true,
+        "sessions": 50,
+        "counts": {
+          "input": 2,
+          "ui": 0
+        }
+      }
+    }
+  },
+  "expected": [
+    "Input falls from 3 events to 2 but the rate rises from 300 to 400 per 10000 sessions, delta +100.",
+    "The ui bucket has zero events on both sides, state neither and flat rate. Total rates equal input rates.",
+    "Exposure halves; 2 times 100 exceeds 3 times 50, confirming the positive direction."
+  ],
+  "limits": [
+    "The small counts do not establish reproducibility or significance.",
+    "No event-to-session linkage exists; do not infer crash-free session percentages."
+  ]
+}

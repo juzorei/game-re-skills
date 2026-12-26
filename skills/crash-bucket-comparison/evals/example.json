@@ -1,0 +1,43 @@
+{
+  "request": "Our new build produced more crash reports. Using the two complete lab tallies, compare exposure-adjusted rates, identify one-sided categories and reconcile the overall change.",
+  "inputs": {
+    "source": "assets/releases.json",
+    "context": "Synthetic offline QA totals only. A7 then A8, same cohort, grouping, reporting policy and window. Each event belongs to exactly one bucket; absent keys are zero. Compare events per 10000 eligible sessions.",
+    "document": {
+      "profile": "bucket-exposure/v1",
+      "baseline": {
+        "build": "A7",
+        "cohort": "lab-win",
+        "grouping": "reason-v3",
+        "complete": true,
+        "sessions": 10000,
+        "counts": {
+          "boot": 4,
+          "cloth": 2,
+          "save": 5
+        }
+      },
+      "candidate": {
+        "build": "A8",
+        "cohort": "lab-win",
+        "grouping": "reason-v3",
+        "complete": true,
+        "sessions": 20000,
+        "counts": {
+          "boot": 6,
+          "audio": 4,
+          "save": 10
+        }
+      }
+    }
+  },
+  "expected": [
+    "Counts rise from 11 to 20 while exposure rises from 10000 to 20000. Rates move 11 to 10 per 10000 sessions, delta -1.",
+    "Audio is candidate only at +2; cloth is baseline only at -2. Boot rises 4 to 6 reports yet falls 4 to 3 per 10000. Save remains 5 per 10000.",
+    "The four deltas +2, -1, -2 and 0 add to -1, agreeing with the total."
+  ],
+  "limits": [
+    "One-sided observations do not establish a new defect or a fix.",
+    "Event rates are not affected-session percentages, proof of causation or significance tests."
+  ]
+}

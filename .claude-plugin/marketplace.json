@@ -111,6 +111,7 @@
         "./skills/dotnet-gc-pauses",
         "./skills/frame-pacing-analysis",
         "./skills/async-load-waterfall",
+        "./skills/crash-bucket-comparison",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

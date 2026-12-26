@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Our second QA build has twice as many sessions and more crash reports. Compare the complete bucket counts per 10,000 sessions before calling it worse.",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть две полные сводки сбоев нашей игры по одинаковым категориям и число сессий. Какие частоты выросли, хотя самих отчётов стало меньше?",
+    "should_trigger": true
+  },
+  {
+    "query": "Match the aggregate crash category keys from our two offline releases. Which positive buckets occur on only one side, and what are their normalized deltas?",
+    "should_trigger": true
+  },
+  {
+    "query": "В сборке B больше падений при запуске, но и тестовых запусков больше. Сравни частоту на десять тысяч сессий по каждой корзине и в целом.",
+    "should_trigger": true
+  },
+  {
+    "query": "The crash dashboard export says save went from five to ten reports. Check whether its event rate stayed flat after accounting for different session totals.",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух сводных файлах учёта сбоев поменялась версия правил группировки. Можно ли сопоставлять одноимённые категории и считать дельту по сессиям?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our complete crash tallies have one explicit zero category and one absent key. How do those differ from a bucket with new positive reports?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь итог по двум агрегатам QA: совпадает ли сумма изменений частот с разницей общих показателей аварий на сессию?",
+    "should_trigger": true
+  },
+  {
+    "query": "I have comparable build-level crash counts only, with no incident rows. Reverse baseline and candidate and see which rate changes switch direction.",
+    "should_trigger": true
+  },
+  {
+    "query": "В одной таблице сбоев выгрузили только десять верхних категорий. Оцени, можно ли считать остальные нулями при сравнении двух сборок с разным числом сессий.",
+    "should_trigger": true
+  },
+  {
+    "query": "We counted three input crashes in 100 test sessions and two in 50. Use the complete aggregate maps to explain which build had the higher rate.",
+    "should_trigger": true
+  },
+  {
+    "query": "Падения категории cloth исчезли из полной сводки следующего билда. Покажи изменение на 10 000 сессий и объясни, доказывает ли это исправление.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our game crashed on startup once. Can you reconstruct the failure timeline from the saved mod-loader text log?",
+    "should_trigger": false
+  },
+  {
+    "query": "У нас стек исключения Java после R8 и файл mapping.txt от этой сборки. Восстанови исходные имена методов.",
+    "should_trigger": false
+  },
+  {
+    "query": "Here is one native stack from our Linux release and its matching symbol file. Which source location does the top frame correspond to?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни размеры двух APK по разделам и выдели вклад новых библиотек, статистики аварий нет.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our report contains the number of unique sessions with a crash, not event counts. Compute the crash-free session percentage for one release.",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть только статистика длительности кадров по версиям. Проверь, не выросла ли доля кадров дольше 16 мс после обновления.",
+    "should_trigger": false
+  },
+  {
+    "query": "I have a collection of ungrouped exception strings. Design new grouping rules from their contents before we collect any aggregate totals.",
+    "should_trigger": false
+  },
+  {
+    "query": "По одной сборке известны только события загрузки уровней и их длительности. Найди задержку между готовностью задачи и фактическим стартом.",
+    "should_trigger": false
+  }
+]

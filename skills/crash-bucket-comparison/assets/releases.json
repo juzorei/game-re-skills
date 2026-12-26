@@ -1,0 +1,27 @@
+{
+  "profile": "bucket-exposure/v1",
+  "baseline": {
+    "build": "A7",
+    "cohort": "lab-win",
+    "grouping": "reason-v3",
+    "complete": true,
+    "sessions": 10000,
+    "counts": {
+      "boot": 4,
+      "cloth": 2,
+      "save": 5
+    }
+  },
+  "candidate": {
+    "build": "A8",
+    "cohort": "lab-win",
+    "grouping": "reason-v3",
+    "complete": true,
+    "sessions": 20000,
+    "counts": {
+      "boot": 6,
+      "audio": 4,
+      "save": 10
+    }
+  }
+}
