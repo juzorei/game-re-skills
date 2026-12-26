@@ -10,5 +10,73 @@
   {
     "query": "Нужно только определить, где лежат строки и какие смещения на них ссылаются в недокументированной таблице, без перехода на новую схему.",
     "should_trigger": false
+  },
+  {
+    "query": "Переходим с Windows-1252 на UTF-8, а ссылки в каталоге даны от начала пула в байтах. Пересчитай их и сравни результат с независимым экспортом.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our conversion from UTF-8 to a fixed Latin-1 label slot fails on a snowman and on a long ASCII word. Which is a codec loss and which is a capacity problem?",
+    "should_trigger": true
+  },
+  {
+    "query": "В старой схеме пустое имя и отсутствие имени кодируются по-разному. Проверь, что при переносе в новый формат это различие не исчезло.",
+    "should_trigger": true
+  },
+  {
+    "query": "The old map writer counts Shift JIS payload bytes. What changes in our UTF-8 target lengths and offsets, and how do I validate them against a separate reference file?",
+    "should_trigger": true
+  },
+  {
+    "query": "В исходном справочнике после текста идут непрозрачные байты цвета. Сравни их по ID до и после смены кодировки подписей, а не по абсолютным адресам.",
+    "should_trigger": true
+  },
+  {
+    "query": "A CP1251 record contains an undefined byte. Where should our migration stop, and how do we document it without silently inserting replacement text?",
+    "should_trigger": true
+  },
+  {
+    "query": "Тестовая строка помещалась в однобайтную длину до перекодировки. Проверь предельный случай для UTF-8 и назови первую запись, которую нельзя перенести без потери.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you audit a legacy preset converter that normalizes combining accents? Our new contract changes encoding only and requires the original scalar sequence.",
+    "should_trigger": true
+  },
+  {
+    "query": "Старые записи хранят имя с нулём внутри и явной длиной, а новый формат завершает текст по NUL. Какие записи не удастся перенести однозначно?",
+    "should_trigger": true
+  },
+  {
+    "query": "The migrated labels convert back to the original bytes under two different code pages. How can I validate the specified one with a known non-ASCII label and an independent target vector?",
+    "should_trigger": true
+  },
+  {
+    "query": "My undocumented text pool has a decoded offset index but no known encoding. Work out the codec and length units from the editor labels.",
+    "should_trigger": false
+  },
+  {
+    "query": "В старой и новой JSON-схемах изменили множество режимов. Докажи по контрпримеру для чтения в каждую сторону, нужен ли переходник.",
+    "should_trigger": false
+  },
+  {
+    "query": "A no-op rewrite in the same binary revision reorders IDs. Check whether extension bytes followed their original owners.",
+    "should_trigger": false
+  },
+  {
+    "query": "Переводы уже выгружены в Unicode. Найди отсутствующие плейсхолдеры и несогласованные ключи в двух языках.",
+    "should_trigger": false
+  },
+  {
+    "query": "The same timer value has four candidate serialized representations. Which encoding fits these unframed bytes?",
+    "should_trigger": false
+  },
+  {
+    "query": "На выходе миграции инвентаря проверь соответствие игровых предметов слотам по таблице замен ID. Формат файлов и кодировка не менялись.",
+    "should_trigger": false
+  },
+  {
+    "query": "Where does the next length-prefixed record start in this single table if a size includes its own two-byte header?",
+    "should_trigger": false
   }
 ]

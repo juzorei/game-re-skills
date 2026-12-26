@@ -1,0 +1,34 @@
+{
+  "request": "Classify the outcomes of this synthetic label downgrade. Compute exact target records for eligible cases and compare the submitted bytes. Identify the first failing step and location for each other case. Keep all inputs independent.",
+  "inputs": {
+    "old": "Offline v3 file is one record: ID u8, payload byte length u8, then exactly that many strict UTF-8 bytes. No terminator or normalization. ID is opaque. Require framing before decoding.",
+    "new": "Legacy v1 file: same ID u8, used length u8, then exactly three storage bytes. Strict Windows-1252 content, followed by zero fill up to three bytes. Length excludes fill. No replacement, clipping or normalization.",
+    "cases_hex": {
+      "price": "09 04 e2 82 ac 21",
+      "empty": "0a 00",
+      "snow": "0b 03 e2 98 83",
+      "wide": "0c 04 41 42 43 44",
+      "cut": "0d 03 c3 a9"
+    },
+    "independent_target_hex": {
+      "price": "09 02 80 21 00",
+      "empty": "0a 00 00 00 00"
+    },
+    "candidate_hex": {
+      "price": "09 02 3f 21 00",
+      "empty": "0a 00 00 00 00"
+    },
+    "designer_note": "The first label must contain U+20AC then U+0021. Snow is U+2603."
+  },
+  "expected": [
+    "Price occupies 6 source bytes. The payload [2,6) becomes 80 21 with length 2 and one fill byte. Expected 09 02 80 21 00 matches the reference. Candidate replaces the euro at offset 2 with 3f, U+003F, so fails despite matching framing.",
+    "Empty becomes 0a 00 00 00 00, length zero and three fill bytes. Candidate passes. Reversing both references by used length restores the two original records, not their fill.",
+    "Snow decodes at [2,5) to U+2603, not representable in Windows-1252. Stop on encoding, not length.",
+    "Wide encodes to 41 42 43 44, four bytes for three slots. The fourth byte at source offset 5 would be lost. Reject for capacity.",
+    "Cut declares 3 payload bytes at offset 1, needs end 5 but EOF is 4. Reject before conversion even though the two available bytes form one scalar."
+  ],
+  "limits": [
+    "No target can be approved for a failed record without an explicit schema or loss-policy change.",
+    "A byte-for-byte match for the empty label cannot validate general conversion."
+  ]
+}

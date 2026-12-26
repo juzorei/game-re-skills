@@ -1,0 +1,29 @@
+{
+  "request": "Audit an offline label migration against the independent target. Compute the target bytes and index from the source, then report what an independent target reader sees in the candidate and whether lossless reversal is supported.",
+  "inputs": {
+    "layout": "Synthetic v1 and v2 both start with a u8 count, that many u8 offsets relative to the first pool byte, then one zero-terminated string per entry in order without gaps. Offsets must point to the exact starts. No embedded NUL, no BOM, no normalization. v1 is strict Windows-1252, v2 strict UTF-8. Use zero-based file offsets.",
+    "source_hex": "03 00 02 03 e9 00 00 80 21 00",
+    "designer_scalars": [
+      [
+        "U+00E9"
+      ],
+      [],
+      [
+        "U+20AC",
+        "U+0021"
+      ]
+    ],
+    "independent_v2_hex": "03 00 03 04 c3 a9 00 00 e2 82 ac 21 00",
+    "candidate_v2_hex": "03 00 02 03 c3 a9 00 00 e2 82 ac 21 00"
+  },
+  "expected": [
+    "Source size 10, pool starts at 4. Strings including terminators occupy [4,6), [6,7), [7,10): U+00E9, empty, U+20AC followed by U+0021. Source offsets are 0,2,3.",
+    "UTF-8 expands e9 to c3 a9 and 80 to e2 82 ac. Target ranges including terminators are [4,7), [7,8), [8,13). Correct offsets are 0,3,4; complete target 03 00 03 04 c3 a9 00 00 e2 82 ac 21 00 matches the independent 13-byte reference.",
+    "Candidate length and pool bytes match, but index [2,4) is stale. Offset 2 points at file byte 6, the first terminator, not the empty record start 7. Offset 3 points to byte 7, decoding empty instead of the final label. Reject the candidate.",
+    "Strict reversal of the reference with rebuilt offsets yields the exact 10 source bytes. This does not validate the candidate index."
+  ],
+  "limits": [
+    "An observed empty string at the wrong address is not a valid preserved record.",
+    "The reference supports these labels only; do not infer other code pages from successful reversal."
+  ]
+}
