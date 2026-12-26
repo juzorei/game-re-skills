@@ -1,0 +1,37 @@
+{
+  "unity": "2022.3.21f1",
+  "platform": "Android",
+  "revision": "art7",
+  "textures": [
+    {
+      "guid": "a41de015dfc74aceb3dcbfce09710012",
+      "path": "Assets/UI/Badge.png",
+      "sRGBTexture": true,
+      "mipmapEnabled": false,
+      "defaults": {
+        "maxTextureSize": 2048,
+        "format": "Automatic"
+      },
+      "platformSettings": {
+        "overridden": false,
+        "maxTextureSize": 1024,
+        "format": "ASTC_6x6"
+      }
+    },
+    {
+      "guid": "bf8ae025992546acb7dc1c42cbec4970",
+      "path": "Assets/UI/Map.png",
+      "sRGBTexture": true,
+      "mipmapEnabled": false,
+      "defaults": {
+        "maxTextureSize": 2048,
+        "format": "Automatic"
+      },
+      "platformSettings": {
+        "overridden": false,
+        "maxTextureSize": 512,
+        "format": "ASTC_6x6"
+      }
+    }
+  ]
+}

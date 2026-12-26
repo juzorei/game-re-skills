@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Our Unity Android texture snapshot has overridden=false but the stored maxTextureSize dropped to 512. Does the selected cap actually change?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare these TextureImporter exports for the same GUID before and after moving UI art into a different folder. Did the format switch?",
+    "should_trigger": true
+  },
+  {
+    "query": "We enabled an iPhone texture override this week. Which sprites now request ASTC rather than the default Automatic format?",
+    "should_trigger": true
+  },
+  {
+    "query": "Check the Unity texture settings diff by GUID. Separate sRGBTexture and mipmapEnabled edits from target-specific size changes.",
+    "should_trigger": true
+  },
+  {
+    "query": "A Unity artist changed the defaults on several textures with active platform records. Which changes are masked on Android?",
+    "should_trigger": true
+  },
+  {
+    "query": "The texture in Assets/Menu kept its path but got a new GUID between these importer snapshots. Should we count that as a settings edit?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сверь две выгрузки TextureImporter для Android: какие лимиты размера реально выбраны, а какие записаны в отключённых настройках?",
+    "should_trigger": true
+  },
+  {
+    "query": "После переноса иконок Unity GUID остались прежними. Отдели перемещения от переключения формата импорта текстур.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни настройки текстур Unity для iPhone: раньше записи платформы не было, теперь есть запись с выключенным overridden.",
+    "should_trigger": true
+  },
+  {
+    "query": "Включили генерацию мипмапов у части ассетов Unity. По снимкам импортёра покажи, где вместе с этим поменялся sRGBTexture.",
+    "should_trigger": true
+  },
+  {
+    "query": "В одной ревизии для фона выбран Automatic, в другой активирован ASTC_6x6. Объясни разницу по выгрузкам, не вычисляя расход памяти.",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь, допустимо ли сравнивать эти экспорты настроек импорта Unity: один подписан Android, а другой Standalone.",
+    "should_trigger": true
+  },
+  {
+    "query": "Given the width, height and BC7 mip count in this DDS header, compute the payload offsets in the file.",
+    "should_trigger": false
+  },
+  {
+    "query": "Inspect the decoded PNG pixels and compare the gamma curve with a linear reference ramp. No Unity metadata is available.",
+    "should_trigger": false
+  },
+  {
+    "query": "Use the Unity player BuildReport files to explain how much StreamingAssets grew between release builds.",
+    "should_trigger": false
+  },
+  {
+    "query": "Find the duplicate GUID owners in these Unity .meta files; my editor reports a broken texture link.",
+    "should_trigger": false
+  },
+  {
+    "query": "У префаба Unity вариант сбросил ссылку на текстуру. Найди слой с записью objectReference в истории свойств.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни параметры импорта аудиоклипов Unity: где поменялись частота дискретизации и Vorbis quality?",
+    "should_trigger": false
+  },
+  {
+    "query": "По захвату кадра проверь, какой формат текстуры был реально привязан на вход шейдера, без данных импортёра.",
+    "should_trigger": false
+  },
+  {
+    "query": "В Unity Addressables текстура попала сразу в три бандла. Посчитай повторно упакованные байты по отчёту Build Layout.",
+    "should_trigger": false
+  }
+]

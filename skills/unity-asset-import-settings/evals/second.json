@@ -1,0 +1,82 @@
+{
+  "request": "Our follow-up Android snapshot has a missing platform record and a changed default cap. Which differences still apply to each texture?",
+  "inputs": {
+    "art8.json": {
+      "unity": "2022.3.21f1",
+      "platform": "Android",
+      "revision": "art8",
+      "textures": [
+        {
+          "guid": "bf8ae025992546acb7dc1c42cbec4970",
+          "path": "Assets/UI/Map.png",
+          "sRGBTexture": true,
+          "mipmapEnabled": false,
+          "defaults": {
+            "maxTextureSize": 2048,
+            "format": "Automatic"
+          },
+          "platformSettings": {
+            "overridden": false,
+            "maxTextureSize": 256,
+            "format": "ASTC_6x6"
+          }
+        },
+        {
+          "guid": "a41de015dfc74aceb3dcbfce09710012",
+          "path": "Assets/HUD/Badge.png",
+          "sRGBTexture": true,
+          "mipmapEnabled": false,
+          "defaults": {
+            "maxTextureSize": 2048,
+            "format": "Automatic"
+          },
+          "platformSettings": {
+            "overridden": true,
+            "maxTextureSize": 1024,
+            "format": "ASTC_6x6"
+          }
+        }
+      ]
+    },
+    "art9.json": {
+      "unity": "2022.3.21f1",
+      "platform": "Android",
+      "revision": "art9",
+      "textures": [
+        {
+          "guid": "bf8ae025992546acb7dc1c42cbec4970",
+          "path": "Assets/UI/Map.png",
+          "sRGBTexture": false,
+          "mipmapEnabled": false,
+          "defaults": {
+            "maxTextureSize": 2048,
+            "format": "Automatic"
+          },
+          "platformSettings": null
+        },
+        {
+          "guid": "a41de015dfc74aceb3dcbfce09710012",
+          "path": "Assets/HUD/Badge.png",
+          "sRGBTexture": true,
+          "mipmapEnabled": true,
+          "defaults": {
+            "maxTextureSize": 4096,
+            "format": "Automatic"
+          },
+          "platformSettings": {
+            "overridden": true,
+            "maxTextureSize": 1024,
+            "format": "ASTC_6x6"
+          }
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Badge retains the active platform override, so its default cap edit to 4096 does not change the selected cap of 1024. Only mipmapEnabled changes from false to true.",
+    "Map selects defaults with either a disabled or absent platform record. Only sRGBTexture changes from true to false. Both GUIDs have effective changes."
+  ],
+  "limits": [
+    "Neither global flag establishes resulting pixel appearance or the size of a generated mip chain."
+  ]
+}

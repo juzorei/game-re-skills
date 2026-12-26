@@ -1,0 +1,87 @@
+{
+  "request": "Our Android texture review shows two edits and a folder move. Which edits change the selected requests and which are dormant?",
+  "inputs": {
+    "art7.json": {
+      "unity": "2022.3.21f1",
+      "platform": "Android",
+      "revision": "art7",
+      "textures": [
+        {
+          "guid": "a41de015dfc74aceb3dcbfce09710012",
+          "path": "Assets/UI/Badge.png",
+          "sRGBTexture": true,
+          "mipmapEnabled": false,
+          "defaults": {
+            "maxTextureSize": 2048,
+            "format": "Automatic"
+          },
+          "platformSettings": {
+            "overridden": false,
+            "maxTextureSize": 1024,
+            "format": "ASTC_6x6"
+          }
+        },
+        {
+          "guid": "bf8ae025992546acb7dc1c42cbec4970",
+          "path": "Assets/UI/Map.png",
+          "sRGBTexture": true,
+          "mipmapEnabled": false,
+          "defaults": {
+            "maxTextureSize": 2048,
+            "format": "Automatic"
+          },
+          "platformSettings": {
+            "overridden": false,
+            "maxTextureSize": 512,
+            "format": "ASTC_6x6"
+          }
+        }
+      ]
+    },
+    "art8.json": {
+      "unity": "2022.3.21f1",
+      "platform": "Android",
+      "revision": "art8",
+      "textures": [
+        {
+          "guid": "bf8ae025992546acb7dc1c42cbec4970",
+          "path": "Assets/UI/Map.png",
+          "sRGBTexture": true,
+          "mipmapEnabled": false,
+          "defaults": {
+            "maxTextureSize": 2048,
+            "format": "Automatic"
+          },
+          "platformSettings": {
+            "overridden": false,
+            "maxTextureSize": 256,
+            "format": "ASTC_6x6"
+          }
+        },
+        {
+          "guid": "a41de015dfc74aceb3dcbfce09710012",
+          "path": "Assets/HUD/Badge.png",
+          "sRGBTexture": true,
+          "mipmapEnabled": false,
+          "defaults": {
+            "maxTextureSize": 2048,
+            "format": "Automatic"
+          },
+          "platformSettings": {
+            "overridden": true,
+            "maxTextureSize": 1024,
+            "format": "ASTC_6x6"
+          }
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Badge retains its GUID across the UI to HUD move. Defaults yield 2048 and Automatic before; the enabled Android override requests 1024 and ASTC_6x6 after.",
+    "Map keeps both overrides disabled. The stored 512 to 256 edit is dormant; defaults still request 2048 and Automatic.",
+    "One matched texture changes effective requests. Neither global flag changes."
+  ],
+  "limits": [
+    "This is not an output dimension, device format, compression or memory measurement."
+  ]
+}
