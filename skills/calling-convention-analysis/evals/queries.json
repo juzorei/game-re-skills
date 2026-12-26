@@ -10,5 +10,73 @@
   {
     "query": "По отчёту компилятора моей структуры объясни, почему в массиве записей шаг 12 байт, а в формате файла 7. Сигнатур функций здесь нет.",
     "should_trigger": false
+  },
+  {
+    "query": "In the attached summaries for my Windows x64 lab, the first real-valued parameter is third in the prototype. Should the compiler report XMM0 or XMM2?",
+    "should_trigger": true
+  },
+  {
+    "query": "По отчёту нашей DLL результат обозначен RAX:i32, а в сводке клиента просто RAX. Достаточно ли этого, чтобы подтвердить разрядность возвращаемого int?",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a fixed C declaration and two normalized Windows ABI tables. Mark the first position where our test client disagrees with the library, including the result.",
+    "should_trigger": true
+  },
+  {
+    "query": "Под Windows x64 моя функция принимает int, float, double и ещё два int. Проверь таблицу позиций по заголовку: последний параметр в отчёте вызывающей стороны пропущен.",
+    "should_trigger": true
+  },
+  {
+    "query": "Do the matching slot labels in our classroom compiler reports mean anything if one report says only x86-64 and omits the platform convention?",
+    "should_trigger": true
+  },
+  {
+    "query": "У двух клиентов моей учебной библиотеки совпадают сводки компилятора, но оба использовали прошлый заголовок. Сопоставь их с сегодняшней декларацией и отчётом DLL.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our scalar Windows function returns double. The owner reports agree on parameters and differ only on the result class. Which one fits the documented convention?",
+    "should_trigger": true
+  },
+  {
+    "query": "Разбери сводки библиотечной границы нашей сборки MSVC: может ли второй аргумент занять RDX, если первым идёт float, а вторым int?",
+    "should_trigger": true
+  },
+  {
+    "query": "The compiler report supplied for our free function is marked special convention, while the client's header assumes the Windows x64 default. Is a slot-by-slot approval justified?",
+    "should_trigger": true
+  },
+  {
+    "query": "Для школьного проекта сравни мою сигнатуру и две выгрузки по соглашению вызова: почему подпись C linkage сама по себе не решает спор о ширине аргумента?",
+    "should_trigger": true
+  },
+  {
+    "query": "Which fields of the public struct changed offsets between our two Linux releases according to the type-aware abidiff export?",
+    "should_trigger": false
+  },
+  {
+    "query": "В двух версиях нашего C# SDK найди перегрузки, у которых изменился режим параметра ref или out в публичной сигнатуре.",
+    "should_trigger": false
+  },
+  {
+    "query": "My Java caller listing uses invokestatic. Check whether the selected multi-release class still has a method with that descriptor.",
+    "should_trigger": false
+  },
+  {
+    "query": "У нас только отчёт PE о типе машины и классе заголовка. Проверь, что для ARM64 собрали нативную DLL.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our two compile-only blocks use different optimization presets. Is the object size shift larger than the within-block spread?",
+    "should_trigger": false
+  },
+  {
+    "query": "В отчёте GLSL нашей учебной сцены проверь, согласованы ли типы параметров на входе и выходе соседних стадий.",
+    "should_trigger": false
+  },
+  {
+    "query": "The C++ declaration and its file schema disagree on row size. Can you account for the tail padding in the native array?",
+    "should_trigger": false
   }
 ]

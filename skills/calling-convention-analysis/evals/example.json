@@ -1,0 +1,33 @@
+{
+  "request": "Prepare a positional compatibility ledger for our teaching DLL. Test each supplied compiler report against the header, not just against the other report.",
+  "inputs": {
+    "target": "Both summaries: MSVC 19.40, Windows x64 default convention, same header H6, fixed free function, external C linkage; normalized public boundary reports.",
+    "H6": "double blend(float tint, int count, double gain, int layer, float opacity);",
+    "contract": "For positions 1..4, use integer slots RCX, RDX, R8, R9 or floating slots XMM0..XMM3 at the same ordinal. Later values use stack. Floating result uses XMM0. int i32, float f32, double f64.",
+    "library": [
+      "XMM0:f32",
+      "RDX:i32",
+      "XMM2:f64",
+      "R9:i32",
+      "stack:f32",
+      "result XMM0:f64"
+    ],
+    "client": [
+      "XMM0:f32",
+      "RDX:i32",
+      "XMM1:f64",
+      "R9:i32",
+      "stack:f32",
+      "result XMM0:f32"
+    ]
+  },
+  "expected": [
+    "H6 predicts 1 tint XMM0:f32, 2 count RDX:i32, 3 gain XMM2:f64, 4 layer R9:i32, 5 opacity stack:f32, result XMM0:f64.",
+    "All six library rows agree. Client rows 1, 2, 4 and 5 agree. The first contradiction is 3: XMM1 instead of XMM2, although the width agrees.",
+    "The client result is f32 rather than f64 in the right location. Request clean public boundary reports and confirmation of the effective H6 declaration on both sides."
+  ],
+  "limits": [
+    "Value width is not slot capacity. A matching return location does not resolve the size conflict.",
+    "Do not diagnose a particular compiler fault or infer what a program would return."
+  ]
+}
