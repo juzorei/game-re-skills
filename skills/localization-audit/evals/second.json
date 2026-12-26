@@ -1,0 +1,109 @@
+{
+  "request": "Which prompts in my Australian English catalog are usable locally, which fall back and which stay broken? Trace each winner by context and row, check the markup and named argument contracts, and give separate coverage fractions for native presence, usable native and usable effective text.",
+  "inputs": {
+    "policy": "Synthetic offline UI build 23. Rows are [context, key, text], numbered from 1 within each catalog. The source is en-US. Resolve each case-sensitive (context, key) by taking the first present row in en-AU, en-GB, en-US order. An empty or broken value stops lookup. Use the eight source pairs as the denominator.",
+    "grammar": "A usable row is nonempty, has the same named arguments as the source in any order, and preserves all required balanced <b> and </b> tag pairs. Double braces {{ and }} are literal braces and do not create an argument. There are no other tags or escapes.",
+    "en-US": [
+      [
+        "bag",
+        "open",
+        "<b>Open {item}</b>"
+      ],
+      [
+        "gate",
+        "open",
+        "Open gate {id}"
+      ],
+      [
+        "bag",
+        "give",
+        "Give {item} to {name}"
+      ],
+      [
+        "bag",
+        "price",
+        "{cost} coins"
+      ],
+      [
+        "gate",
+        "help",
+        "<b>Pull lever</b>"
+      ],
+      [
+        "gate",
+        "exit",
+        "Leave"
+      ],
+      [
+        "bag",
+        "discard",
+        "Discard {item}"
+      ],
+      [
+        "gate",
+        "code",
+        "Enter {{code}} for {name}"
+      ]
+    ],
+    "en-AU": [
+      [
+        "bag",
+        "give",
+        "For {name}: {item}"
+      ],
+      [
+        "bag",
+        "open",
+        "<b>Open {item}</b>"
+      ],
+      [
+        "bag",
+        "price",
+        "{coins} coins"
+      ],
+      [
+        "gate",
+        "help",
+        "<b>Pull lever"
+      ],
+      [
+        "gate",
+        "exit",
+        ""
+      ],
+      [
+        "gate",
+        "code",
+        "For {name} enter {{code}}"
+      ]
+    ],
+    "en-GB": [
+      [
+        "gate",
+        "open",
+        "Open gate {id}"
+      ],
+      [
+        "bag",
+        "price",
+        "{cost} coins"
+      ],
+      [
+        "gate",
+        "exit",
+        "Leave"
+      ]
+    ]
+  },
+  "expected": [
+    "The two open keys are distinct: bag/open (source 1) uses en-AU row 2 with item and balanced bold tags; gate/open (source 2) is absent locally and uses en-GB row 1 with id.",
+    "bag/give (source 3) uses en-AU row 1 and validly reorders name and item. gate/code (source 8) uses en-AU row 6; only name is an argument, since {{code}} is literal.",
+    "bag/price (source 4) uses en-AU row 3, missing cost and introducing coins. gate/help (source 5) uses en-AU row 4 with an unclosed bold tag. gate/exit (source 6) uses the explicit empty en-AU row 5.",
+    "Those three present but unusable rows do not fall back, even though en-GB has a valid price at row 2 and exit at row 3. bag/discard is absent from both regional catalogs and uses en-US row 7.",
+    "Native presence: 6/8. Usable native: 3/8 (bag/open, bag/give, gate/code). Usable including the two fallback rows: 5/8."
+  ],
+  "limits": [
+    "Do not merge keys across contexts, count fallback as native, or silently substitute another layer for a broken present row.",
+    "These checks establish contract compatibility under this lookup policy, not Australian wording quality, visual fit or actual runtime behavior."
+  ]
+}

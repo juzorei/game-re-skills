@@ -10,5 +10,76 @@
   {
     "query": "Find where the string table starts in my binary export.",
     "should_trigger": false
+  },
+  {
+    "query": "В немецком меню вместо текста виден ui.buy. Сверь уже разобранные каталоги, учитывая пространство имён и цепочку de-AT, de, en.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you locate the offset table and tell whether this exported text block uses UTF-8 or UTF-16?",
+    "should_trigger": false
+  },
+  {
+    "query": "We switched the English quest hint from one argument to two but kept its key. Which Italian entries still match the old contract?",
+    "should_trigger": true,
+    "alternatives": [
+      "localization-placeholders"
+    ]
+  },
+  {
+    "query": "В польских сообщениях о добыче проверь ветки ICU для разных количеств. Нужны ли там те же категории, что и в английском оригинале?",
+    "should_trigger": true
+  },
+  {
+    "query": "Составь естественный перевод пяти реплик на испанский в стиле старого капитана. Проверять таблицы не нужно.",
+    "should_trigger": false
+  },
+  {
+    "query": "Are any .NET placeholders actually missing in this decoded French patch, or are the doubled braces just literal text?",
+    "should_trigger": true
+  },
+  {
+    "query": "The language packs both ship strings/ui.json. According to their manifest priorities, which file should the loader use?",
+    "should_trigger": false
+  },
+  {
+    "query": "После склейки двух пакетов перевода одна кнопка стала пустой. Найди повторы ключа до свёртки строк и определи, какое значение реально выбирает загрузчик.",
+    "should_trigger": true
+  },
+  {
+    "query": "Check the translated item tips for unclosed color tags and lost button glyph tokens. I included the supported markup and both locale exports.",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь по CSV, для каждого ли dialogue.speaker_id есть единственная строка в справочнике актёров. Сами реплики не важны.",
+    "should_trigger": false
+  },
+  {
+    "query": "В субтитрах имя и число поменялись местами, а в одной строке имя повторили. Где действительно нарушен контракт именованных подстановок?",
+    "should_trigger": true
+  },
+  {
+    "query": "Pick a wider font and redesign the compact shop panel so the approved long labels fit at 720p.",
+    "should_trigger": false
+  },
+  {
+    "query": "I need separate percentages for rows supplied by the Brazilian Portuguese team and usable strings after fallback. Treat present but blank translations according to the attached policy.",
+    "should_trigger": true
+  },
+  {
+    "query": "По журналу импорта шрифтов выясни, какой файл помешал редактору собрать атлас символов и почему он прервал запуск.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сопоставь английские и турецкие строки цены. Не потерялись ли аргументы ширины и точности в %*.*f и не приняли ли %% за параметр?",
+    "should_trigger": true
+  },
+  {
+    "query": "The key open appears under both inventory and doors. Match by context and flag obsolete subtitles separately from missing entries.",
+    "should_trigger": true
+  },
+  {
+    "query": "Вычисли смещения и длины русских фраз в двоичном экспорте по таблице указателей и нулевым разделителям.",
+    "should_trigger": false
   }
 ]
