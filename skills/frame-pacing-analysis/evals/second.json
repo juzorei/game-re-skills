@@ -1,0 +1,43 @@
+{
+  "request": "The pacing check said every frame passed. Can this saved stream still finish late, and is the pattern alternation or steady drift?",
+  "inputs": {
+    "source": "assets/drift.json",
+    "context": "Synthetic complete display sequence from our own build. Anchor the target at the first timestamp. A signed error on either tolerance boundary is in band.",
+    "document": {
+      "profile": "display-cadence/v1",
+      "period_ns": 10000000,
+      "tolerance_ns": 1000000,
+      "frames": [
+        {
+          "sequence": 41,
+          "display_ns": 9850000000000000
+        },
+        {
+          "sequence": 42,
+          "display_ns": 9850000011000000
+        },
+        {
+          "sequence": 43,
+          "display_ns": 9850000022000000
+        },
+        {
+          "sequence": 44,
+          "display_ns": 9850000033000000
+        },
+        {
+          "sequence": 45,
+          "display_ns": 9850000044000000
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Four intervals of 11000000 ns each exceed the target by exactly 1000000 ns and are all in band.",
+    "No adjacent opposite deviations occur: zero reversals and no alternating range.",
+    "Phase grows by 1 ms each interval, finishing at +4 ms because 44 ms elapsed rather than 40 ms."
+  ],
+  "limits": [
+    "Do not call the boundary intervals misses or report a reversal.",
+    "This offset against a declared period does not establish a physical display fault."
+  ]
+}

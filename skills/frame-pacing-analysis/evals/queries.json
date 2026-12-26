@@ -1,0 +1,82 @@
+[
+  {
+    "query": "One saved display stream alternates between 14 and 6 ms even though average FPS is fine. Where does the longest alternating stretch end?",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть одна последовательность фактических показов кадров нашей игры в наносекундах. Посчитай накопленный сдвиг относительно периода 10 мс.",
+    "should_trigger": true
+  },
+  {
+    "query": "Use the consecutive display ordinals and timestamps in my offline run to count long-to-short and short-to-long reversals outside a fixed tolerance.",
+    "should_trigger": true
+  },
+  {
+    "query": "В панораме заметна дрожь при стабильном среднем FPS. По меткам вывода одного прогона покажи, где интервалы идут то длиннее, то короче цели.",
+    "should_trigger": true
+  },
+  {
+    "query": "Every displayed interval in this recording is within ±1 ms. Can the stream still finish late relative to the first frame and the fixed schedule?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь по сохранённым actualPresentTime, сведённым к порядковым номерам вывода, возвращается ли фаза к нулю после короткого кадра.",
+    "should_trigger": true
+  },
+  {
+    "query": "My display timestamps are larger than 2^53 nanoseconds. Calculate the signed interval errors around a fixed target without losing the last nanosecond.",
+    "should_trigger": true
+  },
+  {
+    "query": "В одном экспорте display_ns пропущен номер показа. Можно ли считать чередование непрерывным, или это разрыв данных?",
+    "should_trigger": true
+  },
+  {
+    "query": "Does an on-band display interval interrupt the long-short streak in our saved 100 Hz run? Give the ending frame numbers, not percentile ranks.",
+    "should_trigger": true
+  },
+  {
+    "query": "У нас допуск ровно миллион наносекунд. Разметь интервалы по обе стороны границы и сверь конечный сдвиг с первой и последней метками показа.",
+    "should_trigger": true
+  },
+  {
+    "query": "The final frame is back on schedule after a pan. Did the displayed frames briefly surge ahead or lag behind in this one chronological trace?",
+    "should_trigger": true
+  },
+  {
+    "query": "При фиксированном периоде получились две равные серии чередований в одном ряду показов. Найди первую и посчитай общее число смен знака вне допуска.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the p95, p99 and over-budget share between these baseline and candidate frame_ms CSVs from the same scene.",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть две выгрузки PresentMon до и после патча. По MsBetweenPresents оцени регрессию и найди самые длинные серии пропусков бюджета.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our game varies its target interval on every frame under VRR. Fit a time-varying refresh model instead of a fixed schedule.",
+    "should_trigger": false
+  },
+  {
+    "query": "У меня только средний FPS за минуту, без временных меток. Восстанови реальный порядок длинных и коротких кадров.",
+    "should_trigger": false
+  },
+  {
+    "query": "I have ordered CPU frame starts, not display timestamps. Measure the simulation thread throughput during the replay.",
+    "should_trigger": false
+  },
+  {
+    "query": "В трассе Chrome хочу узнать суммарную длительность вложенных B/E и X на потоке рендера, а не ритм вывода.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you measure input-to-photon latency by matching button times to photodiode pulses in two recorded channels?",
+    "should_trigger": false
+  },
+  {
+    "query": "Даны тайминги отдельных проходов GPU и частота очереди. Найди самый дорогой проход, показ кадров не записывался.",
+    "should_trigger": false
+  }
+]

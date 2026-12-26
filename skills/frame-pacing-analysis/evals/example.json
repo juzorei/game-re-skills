@@ -1,0 +1,55 @@
+{
+  "request": "Our test pan looks uneven despite a near-target average. Locate any long-short pattern in this one display sequence, then reconcile its final phase against the endpoints.",
+  "inputs": {
+    "source": "assets/oscillation.json",
+    "context": "One complete synthetic display stream with an integer 10 ms schedule and inclusive ±1 ms band. Label an interval by the ending sequence; a reversal needs adjacent opposite out-of-band signs.",
+    "document": {
+      "profile": "display-cadence/v1",
+      "period_ns": 10000000,
+      "tolerance_ns": 1000000,
+      "frames": [
+        {
+          "sequence": 41,
+          "display_ns": 9850000000000000
+        },
+        {
+          "sequence": 42,
+          "display_ns": 9850000010000000
+        },
+        {
+          "sequence": 43,
+          "display_ns": 9850000024000000
+        },
+        {
+          "sequence": 44,
+          "display_ns": 9850000030000000
+        },
+        {
+          "sequence": 45,
+          "display_ns": 9850000044000000
+        },
+        {
+          "sequence": 46,
+          "display_ns": 9850000050000000
+        },
+        {
+          "sequence": 47,
+          "display_ns": 9850000060000000
+        },
+        {
+          "sequence": 48,
+          "display_ns": 9850000071000000
+        }
+      ]
+    }
+  },
+  "expected": [
+    "The seven intervals are 10, 14, 6, 14, 6, 10 and 11 ms. Three are on band, two long and two short.",
+    "Four alternating intervals end at sequences 43 through 46, with three reversals. Phase reaches +4 ms and returns to zero at 46.",
+    "Final phase is +1000000 ns: 71 ms observed minus seven target periods of 10 ms."
+  ],
+  "limits": [
+    "Do not infer dropped frames or assign a CPU or GPU cause.",
+    "This is evidence for one fixed schedule, not a build-to-build regression."
+  ]
+}

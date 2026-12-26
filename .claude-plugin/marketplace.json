@@ -109,6 +109,7 @@
         "./skills/speedscope-profile-analysis",
         "./skills/chrome-trace-spans",
         "./skills/dotnet-gc-pauses",
+        "./skills/frame-pacing-analysis",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",
