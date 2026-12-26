@@ -59,6 +59,7 @@ EXAMPLES = {
     "shader_interface_analysis": ("compatible", False),
     "sprite_atlas_bounds": ("overlaps.0.area", 4),
     "sqlite_save_inspector": ("foreign_key_check.violations", 1),
+    "texture_color_space": ("uses.1.status", 'unexpected_decode'),
     "trace_prefab_layers": ("properties.0.status", 'restored'),
     "unity_addressables_analysis": ("duplicate_implicit_assets.0.total_serialized_bytes", 8448),
     "unity_memory_retention": ("cycles", [0, 1, 2, 3]),

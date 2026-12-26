@@ -1,0 +1,89 @@
+{
+  "request": "Another export includes the shader conversion flags for all four uses. Is the emissive UNORM view the error, or is another slot decoded twice?",
+  "inputs": {
+    "coat.gltf": {
+      "asset": {
+        "version": "2.0"
+      },
+      "images": [
+        {
+          "uri": "coat.png"
+        },
+        {
+          "uri": "normal.png"
+        }
+      ],
+      "textures": [
+        {
+          "source": 0
+        },
+        {
+          "source": 1
+        },
+        {
+          "source": 0
+        }
+      ],
+      "materials": [
+        {
+          "pbrMetallicRoughness": {
+            "baseColorTexture": {
+              "index": 0
+            },
+            "metallicRoughnessTexture": {
+              "index": 2
+            }
+          },
+          "normalTexture": {
+            "index": 1
+          },
+          "emissiveTexture": {
+            "index": 0
+          }
+        }
+      ]
+    },
+    "review.json": {
+      "document": "coat.gltf",
+      "views": [
+        {
+          "material": 0,
+          "slot": "baseColorTexture",
+          "texture": 0,
+          "format": "VK_FORMAT_R8G8B8A8_SRGB",
+          "manualDecode": true
+        },
+        {
+          "material": 0,
+          "slot": "metallicRoughnessTexture",
+          "texture": 2,
+          "format": "VK_FORMAT_R8G8B8A8_UNORM",
+          "manualDecode": false
+        },
+        {
+          "material": 0,
+          "slot": "normalTexture",
+          "texture": 1,
+          "format": "VK_FORMAT_R8G8B8A8_UNORM",
+          "manualDecode": false
+        },
+        {
+          "material": 0,
+          "slot": "emissiveTexture",
+          "texture": 0,
+          "format": "VK_FORMAT_R8G8B8A8_UNORM",
+          "manualDecode": true
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Base color combines SRGB sampling with manualDecode true: two conversions and double_decode.",
+    "Emissive combines UNORM with a manual decode, which counts as one and is consistent under the stated model.",
+    "Normal and metallic/roughness have zero decodes as expected, while image 0 still has mixed roles."
+  ],
+  "limits": [
+    "The helper counts documented RGB conversions only.",
+    "A single manual conversion does not demonstrate correct filtering, transfer math or source encoding."
+  ]
+}

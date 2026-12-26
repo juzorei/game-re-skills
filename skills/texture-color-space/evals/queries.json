@@ -1,0 +1,82 @@
+[
+  {
+    "query": "My glTF material samples a metallicRoughnessTexture through an SRGB view. Which channels would be misinterpreted?",
+    "should_trigger": true
+  },
+  {
+    "query": "В glTF одна картинка назначена на цвет и на шероховатость через разные текстуры. Сверь роли с выгрузкой форматов.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you find an accidental second sRGB decode in our exported Vulkan base color bindings and manual flags?",
+    "should_trigger": true
+  },
+  {
+    "query": "У normalTexture стоит VK_FORMAT_R8G8B8A8_SRGB, хотя это данные. Проверь соответствие материалу из glTF.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our emissive map uses UNORM and an explicit conversion. Does the recorded decode count match the glTF role?",
+    "should_trigger": true
+  },
+  {
+    "query": "В таблице представлений нет записи emissive, но есть baseColor с тем же индексом. Можно ли заключить, что декодирование верное?",
+    "should_trigger": true
+  },
+  {
+    "query": "Please trace texture index 2 back to its image and list which glTF uses require linear sampling.",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь, не применили ли гамма-коррекцию к occlusionTexture по сохранённым флагам шейдера и формату view.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a material JSON and per-slot view export. Which base colors are sampled without any sRGB conversion?",
+    "should_trigger": true
+  },
+  {
+    "query": "Один image в glTF используется несколькими материалами. Найди смешанные назначения цвета и данных, не читая PNG.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can the normal map and albedo both use the same UNORM view if only albedo has a manual decode? Here are the material slots.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сопоставь индексы glTF с выгрузкой Vulkan и отдели двойное декодирование RGB от пропущенных наблюдений.",
+    "should_trigger": true
+  },
+  {
+    "query": "Please convert this PNG from Adobe RGB to sRGB and embed the correct ICC profile.",
+    "should_trigger": false
+  },
+  {
+    "query": "По фотографии экрана откалибруй гамму и белую точку моего монитора.",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare the vertex and fragment shader interface locations for this exported pipeline.",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь, как изменился флаг sRGBTexture между двумя Unity .meta, у меня нет материалов glTF.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which draw last changed the stored pixel after blending and the color write mask?",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь расположение mip-уровней в DDS с кодом BC1_UNORM_SRGB, нужны только смещения.",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain why the HDR tone mapper clips highlights in the final swapchain output.",
+    "should_trigger": false
+  },
+  {
+    "query": "Определи по гистограмме без материалов и привязок, какие текстуры содержат нормали.",
+    "should_trigger": false
+  }
+]

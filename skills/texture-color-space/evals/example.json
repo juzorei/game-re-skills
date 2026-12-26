@@ -1,0 +1,82 @@
+{
+  "request": "Trace the coat material through texture and image indices. Which sampled uses disagree with their glTF roles, and which cannot be checked?",
+  "inputs": {
+    "coat.gltf": {
+      "asset": {
+        "version": "2.0"
+      },
+      "images": [
+        {
+          "uri": "coat.png"
+        },
+        {
+          "uri": "normal.png"
+        }
+      ],
+      "textures": [
+        {
+          "source": 0
+        },
+        {
+          "source": 1
+        },
+        {
+          "source": 0
+        }
+      ],
+      "materials": [
+        {
+          "pbrMetallicRoughness": {
+            "baseColorTexture": {
+              "index": 0
+            },
+            "metallicRoughnessTexture": {
+              "index": 2
+            }
+          },
+          "normalTexture": {
+            "index": 1
+          },
+          "emissiveTexture": {
+            "index": 0
+          }
+        }
+      ]
+    },
+    "views.json": {
+      "document": "coat.gltf",
+      "views": [
+        {
+          "material": 0,
+          "slot": "baseColorTexture",
+          "texture": 0,
+          "format": "VK_FORMAT_R8G8B8A8_SRGB",
+          "manualDecode": false
+        },
+        {
+          "material": 0,
+          "slot": "metallicRoughnessTexture",
+          "texture": 2,
+          "format": "VK_FORMAT_R8G8B8A8_SRGB",
+          "manualDecode": false
+        },
+        {
+          "material": 0,
+          "slot": "normalTexture",
+          "texture": 1,
+          "format": "VK_FORMAT_R8G8B8A8_UNORM",
+          "manualDecode": false
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Base color uses texture 0 and metallic/roughness uses texture 2, both pointing to image 0. Report mixed_images [0].",
+    "Base color has one RGB decode as expected. Metallic/roughness has one instead of zero, so mark unexpected_decode for linear data.",
+    "Normal uses image 1 with zero decodes and is consistent. Emissive has no observation: its count is null and status unknown."
+  ],
+  "limits": [
+    "A shared image does not force shared view behavior. Do not impute emissive state from base color.",
+    "Do not report an sRGB conversion of opacity or claim a screenshot cause."
+  ]
+}

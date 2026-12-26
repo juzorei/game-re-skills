@@ -94,6 +94,7 @@ body:
         - dds-mip-layout
         - ktx2-level-index
         - sprite-atlas-bounds
+        - texture-color-space
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
