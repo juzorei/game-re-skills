@@ -1,0 +1,5 @@
+#nullable enable
+Trail.Grid.Tile
+Trail.Grid.Tile.Cost() -> int
+Trail.Grid.Tile.Cost(int steps) -> long
+Trail.Grid.Tile.Name.get -> string!

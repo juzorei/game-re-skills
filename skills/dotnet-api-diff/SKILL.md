@@ -1,6 +1,6 @@
 ---
 name: dotnet-api-diff
-description: Compare two canonical public .NET API signature exports from your own local builds. Use for "did our SDK drop a public overload?", "which public signatures were added or removed?" or "did the return type change between releases?" Keep exact signatures and target frameworks distinct. Not for extracting assemblies, comparing method bodies, resolving references or certifying binary compatibility.
+description: Compare two public .NET API exports from your own local builds, using canonical JSON or simple PublicAPI.Shipped.txt baselines. Use for "did our SDK drop a public overload?", "which public signatures were added or removed?" or "did the return type change between releases?" Keep exact signatures and target frameworks distinct. Not for extracting assemblies, comparing method bodies, resolving references or certifying binary compatibility.
 ---
 
 # Compare public .NET signature sets
@@ -8,7 +8,7 @@ description: Compare two canonical public .NET API signature exports from your o
 ## Scope
 Use this for single-player or offline games, modding, interoperability, and private servers the user runs. Don't help bypass or hide from anti-cheat (EAC, BattlEye, Vanguard, VAC) or cheat in online multiplayer; say so plainly and offer the offline part if there is one.
 
-Use canonical text exports from the user's own local builds. Never load, execute or decompile an assembly, inspect a process or work around protections, DRM or licensing. The helper consumes JSON only.
+Use only text reports from the user's own local builds. Never load, execute or decompile an assembly, inspect a process or work around protections, DRM or licensing. The helper reads only the two supplied files. It does not run analyzers or resolve names on disk. JSON is the default; use the explicit text mode below for shipped baselines.
 
 ## Decide whether the exports are comparable
 
@@ -33,7 +33,23 @@ python -I -B scripts/dotnet_api_diff.py assets/before.json assets/after.json
 
 On exit `0`, read one JSON object on stdout. Differences are successful observations. Invalid JSON, duplicate keys or signatures, mismatched assembly, target or profile, or unreadable files give exit `2` and a diagnostic on stderr, never a partial diff.
 
-## Worked release check
+## Optional: `PublicAPI.Shipped.txt` snapshots
+
+Use two complete shipped baselines from [Microsoft.CodeAnalysis.PublicApiAnalyzers](https://www.nuget.org/packages/Microsoft.CodeAnalysis.PublicApiAnalyzers) (see [Roslyn's shipped file](https://github.com/dotnet/roslyn/blob/main/src/Compilers/Core/Portable/PublicAPI.Shipped.txt) for the upstream convention). These are declared contracts, not proof of what an assembly exports. Confirm assembly, framework, visibility and analyzer version separately; they are not encoded in these lists. Do not combine an unshipped delta with a shipped snapshot.
+
+```bash
+python -I -B scripts/dotnet_api_diff.py --format publicapi assets/before.PublicAPI.Shipped.txt assets/after.PublicAPI.Shipped.txt
+```
+
+The [old](assets/before.PublicAPI.Shipped.txt) and [new](assets/after.PublicAPI.Shipped.txt) synthetic files use this limited subset:
+
+- UTF-8 (optional BOM), ignoring empty lines. Only `#nullable enable` is allowed, once as the first nonempty line. Both files must agree on its presence; `nullable` is `enable` or `unspecified`, never an inferred setting.
+- Require at least one unique printable, unpadded declaration. Accept dotted ASCII identifiers such as `N.C`, or a dotted member with optional `(parameters)` followed by ` -> ` and a result. A member can start with one of `static `, `abstract `, `virtual ` or `override `. Parameter and result text are opaque. Compare entire lines exactly, including names, spaces and nullability marks.
+- No generic declaration names, comments, `*REMOVED*`, leading `~`, other directives or multiline declarations. This checks line shape, not C# syntax. For unsupported rows, use complete canonical JSON exports instead of deleting rows.
+
+Expect `Trail.Grid.Tile.Cost(int steps) -> int` removed, the `long` form and `Trail.Grid.Tile.Name.get -> string!` added, and two unchanged lines. Check that the nullable directive is not counted as a declaration. Invalid text gives exit `2` on stderr only.
+
+## Worked JSON release check
 
 Expect these fields alongside the assembly, target and profile:
 

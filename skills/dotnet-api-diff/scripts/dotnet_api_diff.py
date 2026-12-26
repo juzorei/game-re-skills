@@ -2,10 +2,16 @@
 
 import argparse
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
 CONTEXT = ("assembly", "target", "profile")
+IDENTIFIER = r"[A-Za-z_][A-Za-z_0-9]*"
+QUALIFIED = rf"{IDENTIFIER}(?:\.{IDENTIFIER})+"
+SHIPPED_ROW = re.compile(
+    rf"{QUALIFIED}|(?:static |abstract |virtual |override )?{QUALIFIED}(?:\(.*\))? -> \S.*"
+)
 
 
 @dataclass(frozen=True)
@@ -36,14 +42,36 @@ def text(value: object, key: str) -> str:
     return value
 
 
-def read_surface(path: Path) -> Surface:
-    """Load the export envelope; the producer owns canonicalization and visibility."""
+def parse_shipped(contents: str) -> Surface:
+    """Recognize a narrow PublicAPI.Shipped.txt shape, not the C# type grammar."""
+    signatures: set[str] = set()
+    nullable = "unspecified"
+    for number, line in enumerate(contents.split("\n"), 1):
+        if not line:
+            continue
+        if line == "#nullable enable" and not signatures and nullable == "unspecified":
+            nullable = "enable"
+            continue
+        text(line, f"line {number}")
+        if not SHIPPED_ROW.fullmatch(line):
+            raise ValueError(f"line {number}: unsupported PublicAPI.Shipped.txt row")
+        if line in signatures:
+            raise ValueError(f"line {number}: duplicate signature")
+        signatures.add(line)
+    if not signatures:
+        raise ValueError("no shipped declarations")
+    return Surface({"format": "publicapi", "nullable": nullable}, frozenset(signatures))
+
+
+def read_surface(path: Path, *, publicapi: bool = False) -> Surface:
+    """Load the export; the producer owns canonicalization and visibility."""
     try:
         if not path.is_file():
             raise ValueError("expected a regular file")
-        doc = json.loads(
-            path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys
-        )
+        contents = path.read_text(encoding="utf-8-sig")
+        if publicapi:
+            return parse_shipped(contents)
+        doc = json.loads(contents, object_pairs_hook=unique_keys)
         if not isinstance(doc, dict) or set(doc) != {*CONTEXT, "signatures"}:
             raise ValueError("expected assembly, target, profile and signatures")
         context = {key: text(doc[key], key) for key in CONTEXT}
@@ -62,8 +90,8 @@ def read_surface(path: Path) -> Surface:
 
 def compare(before: Surface, after: Surface) -> dict[str, object]:
     """Compare contracts in the old-to-new direction without guessing renames."""
-    for key in CONTEXT:
-        if before.context[key] != after.context[key]:
+    for key in before.context:
+        if before.context[key] != after.context.get(key):
             raise ValueError(f"incomparable {key}: expected {before.context[key]!r}")
     old, new = before.signatures, after.signatures
     return {
@@ -77,11 +105,15 @@ def compare(before: Surface, after: Surface) -> dict[str, object]:
 def main() -> None:
     """Return JSON for comparable inputs; reserve exit 2 for invalid comparisons."""
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--format", choices=("json", "publicapi"), default="json",
+                        help="both inputs: JSON or PublicAPI.Shipped.txt snapshots")
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     args = parser.parse_args()
+    publicapi = args.format == "publicapi"
     try:
-        old, new = read_surface(args.before), read_surface(args.after)
+        old = read_surface(args.before, publicapi=publicapi)
+        new = read_surface(args.after, publicapi=publicapi)
     except ValueError as exc:
         parser.error(str(exc))
     try:
