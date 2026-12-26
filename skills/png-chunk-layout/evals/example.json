@@ -1,0 +1,17 @@
+{
+  "request": "Check the static PNG layout and stored CRCs, give payload coordinates for each IDAT and reconcile the image-data total with the file length.",
+  "inputs": {
+    "source": "Complete synthetic static PNG; hex from byte zero, no wrapper.",
+    "hex": "89 50 4e 47 0d 0a 1a 0a 00 00 00 0d 49 48 44 52 00 00 00 02 00 00 00 01 01 03 00 00 00 ce ec ed c9 00 00 00 06 50 4c 54 45 00 00 00 ff ff ff a5 d9 9f dd 00 00 00 04 49 44 41 54 78 9c 63 70 ae 74 67 b8 00 00 00 06 49 44 41 54 00 00 00 42 00 41 42 33 31 68 00 00 00 00 49 45 4e 44 ae 42 60 82",
+    "editor": "Indexed, 2 by 1, two palette entries."
+  },
+  "expected": [
+    "The signature occupies eight bytes. IHDR starts at 8, has 13 payload bytes and declares width 2, height 1, depth 1, type 3. PLTE starts at 33 with two RGB triples, fitting the index depth and editor record.",
+    "Two adjacent IDAT headers are at 51 and 67. The payloads [59,63) and [75,81) total ten bytes of one stream.",
+    "CRC-32 over each type plus payload agrees with ceecedc9, a5d99fdd, ae7467b8, 42333168 and ae426082 respectively.",
+    "IEND at 85 has length zero. Eight signature bytes plus five 12-byte envelopes plus 29 payload bytes give 97 bytes with no tail."
+  ],
+  "limits": [
+    "No inflation or rendering is needed. Chunk CRC agreement does not prove that the image data decodes correctly."
+  ]
+}

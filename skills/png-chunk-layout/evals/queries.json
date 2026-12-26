@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Our sprite exporter split IDAT into three chunks. List their file ranges and total compressed bytes without decoding the image.",
+    "should_trigger": true
+  },
+  {
+    "query": "Извлеки RGBA пиксели из иконки и нарисуй их увеличенными на сетке.",
+    "should_trigger": false
+  },
+  {
+    "query": "У меня палитровый PNG глубины 2. Проверь, допустимы ли пять цветов в PLTE и где он стоит.",
+    "should_trigger": true
+  },
+  {
+    "query": "The icon header looks fine but a later chunk CRC disagrees. Which bytes are included for that chunk?",
+    "should_trigger": true
+  },
+  {
+    "query": "I only have the first 33 bytes of a .dat export. Is that enough to identify a possible PNG?",
+    "should_trigger": false
+  },
+  {
+    "query": "Does this local PNG have extra bytes after the empty IEND? Give me the last verified chunk boundary.",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь последовательность IHDR, PLTE и IDAT в выгрузке тайла и выпиши позиции CRC.",
+    "should_trigger": true
+  },
+  {
+    "query": "I separated a zlib stream already; test a bounded inflate and tell me its output size.",
+    "should_trigger": false
+  },
+  {
+    "query": "В моём APNG посчитай длительности кадров по fcTL и собери анимацию для превью.",
+    "should_trigger": false
+  },
+  {
+    "query": "В PNG между двумя IDAT появился tEXt. Можно ли считать оба куска одним непрерывным потоком по правилам формата?",
+    "should_trigger": true
+  },
+  {
+    "query": "My grayscale PNG has a palette chunk. Check whether that fits color type 0 before I blame the pixel reader.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни два PNG побайтно и отдели изменения при повторном экспорте от изменений после редактирования.",
+    "should_trigger": false
+  },
+  {
+    "query": "У последнего чанка PNG длина нулевая. Покажи, где всё равно должны быть тип и четыре байта CRC.",
+    "should_trigger": true
+  },
+  {
+    "query": "A private ancillary block moved the data offsets in menu.png. Walk its length and show the next real header.",
+    "should_trigger": true
+  },
+  {
+    "query": "Which sprite atlas UV coordinates should I use for my 32-pixel tile?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни размер моего PNG с суммой оболочек чанков и полезных данных. Откуда лишние 12 байтов?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you translate the text labels stored in my PNG metadata into Italian, preserving placeholders?",
+    "should_trigger": false
+  },
+  {
+    "query": "The palette is missing before IDAT in an indexed tile. Can you check the full static PNG structure, not just its signature?",
+    "should_trigger": true
+  },
+  {
+    "query": "Подбери алгоритм уменьшения палитры и пересохрани спрайт в 16 цветов.",
+    "should_trigger": false
+  },
+  {
+    "query": "Разметь статичный PNG до IEND без распаковки, проверь допустимую пару глубины и типа цвета.",
+    "should_trigger": true
+  }
+]

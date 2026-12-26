@@ -83,6 +83,7 @@
         "./skills/sensor-data-calibration",
         "./skills/hardware-register-map",
         "./skills/riff-wave-chunks",
+        "./skills/png-chunk-layout",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

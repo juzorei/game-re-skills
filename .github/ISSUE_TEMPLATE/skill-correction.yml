@@ -76,6 +76,7 @@ body:
         - sensor-data-calibration
         - hardware-register-map
         - riff-wave-chunks
+        - png-chunk-layout
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

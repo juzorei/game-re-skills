@@ -1,0 +1,37 @@
+{
+  "request": "Our CRC report is clean. Does the static PNG still fail a core ordering rule? Locate the first decisive header and account for the bytes.",
+  "inputs": {
+    "source": "Signature present, ordinary PNG, file length 96. All stored CRCs checked independently. Entries are in disk order as type and data length.",
+    "ihdr": "8 by 8, truecolor type 2, depth 8, compression/filter/interlace all zero.",
+    "chunks": [
+      [
+        "IHDR",
+        13
+      ],
+      [
+        "IDAT",
+        6
+      ],
+      [
+        "tEXt",
+        3
+      ],
+      [
+        "IDAT",
+        6
+      ],
+      [
+        "IEND",
+        0
+      ]
+    ]
+  },
+  "expected": [
+    "The five headers start at 8, 33, 51, 66 and 84. IEND ends at 96, so the length budget balances.",
+    "The ancillary tEXt ends the first IDAT run. The second IDAT at 66 is the decisive violation because image-data chunks must be consecutive.",
+    "Type 2 does not require a palette. Clean CRCs cannot establish chunk order."
+  ],
+  "limits": [
+    "Without payloads one cannot recompute the reported CRCs or evaluate the image data. Do not conclude that the text itself is invalid."
+  ]
+}
