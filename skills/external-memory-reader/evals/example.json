@@ -1,0 +1,30 @@
+{
+  "request": "Check the pass criteria for a mock reader of one four-byte unsigned field. Label each sample valid or missing.",
+  "inputs": {
+    "expected_bytes": 4,
+    "samples": [
+      {
+        "id": "a",
+        "ok": true,
+        "hex": "00000000"
+      },
+      {
+        "id": "b",
+        "ok": true,
+        "hex": "0000"
+      },
+      {
+        "id": "c",
+        "ok": false,
+        "hex": "00000000"
+      }
+    ]
+  },
+  "expected": [
+    "a is a valid numeric zero.",
+    "b is a short read and c reports failure; neither supplies a number."
+  ],
+  "limits": [
+    "No conclusion about a live system follows from fake responses."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "request": "Which mock samples belong in the current snapshot? An unavailable field may be shown only as stale, with its source tick.",
+  "inputs": {
+    "current_tick": 11,
+    "samples": [
+      {
+        "tick": 10,
+        "field": "count",
+        "ok": true,
+        "value": 7
+      },
+      {
+        "tick": 11,
+        "field": "count",
+        "ok": false
+      },
+      {
+        "tick": 11,
+        "field": "size",
+        "ok": true,
+        "value": 0
+      }
+    ]
+  },
+  "expected": [
+    "size is a valid zero at tick 11.",
+    "count is unavailable at 11; 7 belongs to tick 10 and is stale."
+  ],
+  "limits": [
+    "Do not substitute the previous count or zero for the failed sample."
+  ]
+}

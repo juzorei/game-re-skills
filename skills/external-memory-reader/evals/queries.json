@@ -10,5 +10,74 @@
   {
     "query": "Which memory counters are exposed by the Godot Performance API?",
     "should_trigger": false
+  },
+  {
+    "query": "In my fake snapshot reader, should a missing field invalidate an unrelated successful sample?",
+    "should_trigger": true
+  },
+  {
+    "query": "Подскажи ожидания теста: макет чтения вернул четыре нулевых байта без ошибки. Это то же самое, что отказ?",
+    "should_trigger": true
+  },
+  {
+    "query": "How do I test that a mock reader never combines values from different snapshot IDs?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверяю формат отчёта тестового считывателя: сохранять ли старый результат как новый при ошибке очередного кадра?",
+    "should_trigger": true
+  },
+  {
+    "query": "What should my reader test record if the mock backend throws before supplying bytes?",
+    "should_trigger": true
+  },
+  {
+    "query": "Чем отличаются пустой ответ и короткий ответ фиктивного считывателя при ожидании восьми байт?",
+    "should_trigger": true
+  },
+  {
+    "query": "My sample log carries a timestamp and a validity flag per field. Can an older mock value be called current?",
+    "should_trigger": true
+  },
+  {
+    "query": "В заглушке считывателя длина буфера верна, но стоит признак ошибки. Какое ожидание для теста корректно?",
+    "should_trigger": true
+  },
+  {
+    "query": "The fake backend returns one malformed field. Can we still report the good fields with their own statuses?",
+    "should_trigger": true
+  },
+  {
+    "query": "Как в тесте снимка показать, что последнее известное значение устарело, а не стало нулём?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare my two final JSON snapshots by object ID, not reader behavior.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сколько ресурсов Godot осталось живо после выгрузки сцены по журналу слабых ссылок?",
+    "should_trigger": false
+  },
+  {
+    "query": "How many distinct launches are in this saved pointer-chain evidence table?",
+    "should_trigger": false
+  },
+  {
+    "query": "Почему у моего файла две возможные длины записи?",
+    "should_trigger": false
+  },
+  {
+    "query": "Graph the high pulses of this digital capture.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни распределения интервалов кадров в этих CSV.",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть нули в отчёте, но пока неизвестно, что измерялось. Это нормально?",
+    "should_trigger": false,
+    "expected": "clarify"
   }
 ]
