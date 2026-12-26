@@ -384,7 +384,8 @@ def main() -> None:
         help="input format (default: layout)",
     )
     parser.add_argument(
-        "--group", choices=GROUPS, help="binary-change-map group (default: changed)"
+        "--group", action="append", choices=GROUPS,
+        help="one binary-change-map group (default: changed)",
     )
     parser.add_argument(
         "--include-tail",
@@ -392,8 +393,11 @@ def main() -> None:
         help="add the selected comparison's unpaired suffix as a separate range",
     )
     args = parser.parse_args()
+    if args.group and len(args.group) > 1:
+        parser.error("specify --group only once")
+    group = args.group[0] if args.group else None
     try:
-        size, regions = read_map(args.map, args.format, args.group, args.include_tail)
+        size, regions = read_map(args.map, args.format, group, args.include_tail)
         report = draw(size, regions)
     except (OSError, ValueError, RecursionError) as exc:
         parser.error(str(exc))

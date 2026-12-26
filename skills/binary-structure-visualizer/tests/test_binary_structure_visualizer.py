@@ -203,6 +203,10 @@ def test_select_one_change_group_without_double_counting(
         assert report["legend"]["C"] == "tail_after"
 
 
+def test_repeated_group_option_is_rejected(tmp_path: Path) -> None:
+    reject(tmp_path, example("changes"), "--format", CHANGES, "--group", "candidates", "--group", "ambiguous")
+
+
 def test_independent_action_and_control_suffixes(tmp_path: Path) -> None:
     doc = example("changes")
     doc.update(
