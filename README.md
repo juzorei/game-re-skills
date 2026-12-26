@@ -265,7 +265,7 @@ pip install game-re-sigtool
 
 ## Check skill selection and answers
 
-Each of the 74 skills has three prompts in `evals/queries.json`: one target in English, one in Russian and a related request that should **not** select that skill. From a repository checkout, generate all 222 prompts without labels:
+Each skill has English and Russian prompts in `evals/queries.json`, including related requests that should **not** select that skill. From a repository checkout, export the prompts without labels:
 
 ```bash
 python -I scripts/evaluate_routing.py > prompts.json
@@ -275,7 +275,7 @@ Record each choice in a copy called `decisions.json`. Set `choice` to a skill na
 
 `targets.correct` counts exact target selections. `near_misses.avoided` counts cases where the agent avoided one specific wrong skill, including abstentions. It does not prove the alternative was right. `unscored` counts omitted prompts.
 
-To check the **answer**, use one of ten tasks such as [map calibration](skills/coordinate-system-calibration/evals/example.json). Give the agent only `request` and `inputs`, then compare its reply against `expected` and `limits`. See [how to interpret the scores](CONTRIBUTING.md#evaluating-skills).
+To check the **answer**, use a worked task such as [map calibration](skills/coordinate-system-calibration/evals/example.json). Give the agent only `request` and `inputs`, then compare its reply against `expected` and `limits`. See [how to interpret the scores](CONTRIBUTING.md#evaluating-skills).
 
 ## More from this portfolio
 
