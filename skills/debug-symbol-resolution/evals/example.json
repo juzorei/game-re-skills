@@ -1,0 +1,70 @@
+{
+  "request": "Produce an ordered source-confidence table for our synthetic ELF crash, keeping inline records attached to the physical frames. Which locations survive identity and source checks?",
+  "inputs": {
+    "context": "Our Linux x86-64 lab build r12. Producer confirms ELF link-time virtual PCs. All IDs are complete. Archived GNU addr2line -f -C -i results, ordered innermost first.",
+    "modules_crash_image_debug": {
+      "pen": [
+        "a12300b1",
+        "a12300b1",
+        "a12300b1"
+      ],
+      "ink": [
+        "b100c0a2",
+        "b100c0a2",
+        "b100c0a3"
+      ]
+    },
+    "stack": [
+      [
+        0,
+        "pen",
+        "0x120"
+      ],
+      [
+        1,
+        "ink",
+        "0x120"
+      ],
+      [
+        2,
+        "pen",
+        "0x150"
+      ],
+      [
+        3,
+        "pen",
+        "0x160"
+      ]
+    ],
+    "transcript_module_debugid_pc": {
+      "pen a12300b1 0x120": [
+        "Clamp at clamp.cc:8",
+        "Draw at pen.cc:47"
+      ],
+      "ink b100c0a3 0x120": [
+        "Mix at ink.cc:20"
+      ],
+      "pen a12300b1 0x150": [
+        "Flush at ??:0"
+      ],
+      "pen a12300b1 0x160": [
+        "Show at main.cc:31"
+      ]
+    },
+    "independent_r12_line_index": [
+      "clamp.cc:8 Clamp",
+      "pen.cc:47 Draw invokes Clamp",
+      "main.cc:31 Show"
+    ]
+  },
+  "expected": [
+    "Frame 0, pen 0x120: a12300b1 agrees across all three sources. Clamp at clamp.cc:8 in Draw at pen.cc:47 is one physical frame with two inline-chain entries; both match r12.",
+    "Frame 1, ink 0x120: reject Mix and ink.cc:20. Crash and image b100c0a2 disagree with debug b100c0a3. Request matching ink records.",
+    "Frame 2, pen 0x150: Flush only; ??:0 is not a source location. Request line information for this build. Frame 3, pen 0x160: Show at main.cc:31 is verified against r12.",
+    "Four physical frames: two resolved to source, one function only and one rejected for identity."
+  ],
+  "limits": [
+    "A PC shared by different modules is not a join key by itself. Do not count the inlined function as another stack frame.",
+    "No resolved location establishes the cause of the crash."
+  ]
+}

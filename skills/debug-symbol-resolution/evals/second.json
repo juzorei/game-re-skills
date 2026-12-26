@@ -1,0 +1,66 @@
+{
+  "request": "Decide whether any proposed line can be quoted for this archived teaching stack. Identify the smallest missing evidence per frame without adjusting the coordinates.",
+  "inputs": {
+    "release": "Local Linux AArch64 editor K3. Crash, image and debug-note IDs below are full IDs, listed in that order; no alternate files.",
+    "records": [
+      {
+        "index": 0,
+        "module": "view",
+        "ids": [
+          "eefe11",
+          "eefe11",
+          "eefe11"
+        ],
+        "targets": [
+          "AArch64",
+          "AArch64",
+          "AArch64"
+        ],
+        "coordinate": "0x44, file offset only",
+        "candidate": "view eefe11 link-time PC 0x44 -> Focus view.cc:15"
+      },
+      {
+        "index": 1,
+        "module": "ui",
+        "ids": [
+          "aaaa99",
+          "aaaa99",
+          "aaaa99"
+        ],
+        "targets": [
+          "AArch64",
+          "AArch64",
+          "x86-64"
+        ],
+        "coordinate": "0x58, ELF link-time virtual PC",
+        "candidate": "ui aaaa99 link-time PC 0x58 -> Show ui.cc:19"
+      },
+      {
+        "index": 2,
+        "module": "app",
+        "ids": [
+          "ff1020",
+          "ff1020",
+          "ff1020"
+        ],
+        "targets": [
+          "AArch64",
+          "AArch64",
+          "AArch64"
+        ],
+        "coordinate": "0x80, ELF link-time virtual PC",
+        "candidate": "app ff1020 link-time PC 0x80 -> Pump app.cc:32"
+      }
+    ],
+    "provenance": "Candidate lines from saved addr2line output. Independent K3 source index: Pump spans app.cc:30-34."
+  },
+  "expected": [
+    "Frame 0 view: the eefe11 identities match but a file offset is not documented as a link-time PC. Withhold Focus and request the producer-normalized PC and matching transcript.",
+    "Frame 1 ui: despite aaaa99 matching, x86-64 symbols disagree with AArch64. Reject Show and request the same-ID, same-target debug record and lookup.",
+    "Frame 2 app: ff1020 and AArch64 match throughout and the coordinate is verified. Pump app.cc:32 lies in the independent range 30-34. Only this frame has a supported line."
+  ],
+  "limits": [
+    "Do not guess a load base, adjust offsets or treat a line-range match alone as identity evidence.",
+    "Two unresolved frames must remain in their original positions; they do not prove missing functions."
+  ]
+}

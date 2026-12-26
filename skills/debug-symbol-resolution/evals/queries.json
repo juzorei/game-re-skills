@@ -10,5 +10,73 @@
   {
     "query": "Есть только имена экспортов старой и новой библиотеки: можно ли по ним подтвердить совместимость публичных структур?",
     "should_trigger": false
+  },
+  {
+    "query": "Two of our ELF modules have the same recorded link-time PC. Can you join the saved addr2line rows to the correct stack frames using our release ledger?",
+    "should_trigger": true
+  },
+  {
+    "query": "Файл символов из учебного архива отличается от GNU build ID отчёта последней цифрой. Можно ли оставить предложенную строку grid.cc:42 в разборе падения?",
+    "should_trigger": true
+  },
+  {
+    "query": "The symbolizer log for our puzzle editor names a function but gives ??:0. How should that entry count in the source coverage table?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сохранился стек нашей Linux-демки и три файла заметок о сборке. Какая из двух одноимённых debug-выгрузок подходит по полной идентичности и архитектуре?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our lab crash exporter labels some frames as file offsets, others as normalized ELF virtual PCs. Which saved line lookups are trustworthy as given?",
+    "should_trigger": true
+  },
+  {
+    "query": "В одном кадре нашего стека addr2line -i перечислил три функции. Покажи вложенность и посчитай физические кадры по исходной нумерации.",
+    "should_trigger": true
+  },
+  {
+    "query": "For a build of our own map viewer, the stack and debug file IDs agree but the archived image is from a different revision. Should I retain its line mapping?",
+    "should_trigger": true
+  },
+  {
+    "query": "Источник координат в старом отчёте нашей утилиты не подписан. Какие сведения запросить у команды сборки перед сверкой с локальной таблицей строк ELF?",
+    "should_trigger": true
+  },
+  {
+    "query": "Here are the saved ELF symbolizer and source-index exports for our level editor. Does the line assigned to frame 2 agree with the pinned revision?",
+    "should_trigger": true
+  },
+  {
+    "query": "В журнале нашей нативной Linux-сборки один модуль без build ID, у остальных все три идентификатора есть. Сделай таблицу проверенных и пропущенных кадров.",
+    "should_trigger": true
+  },
+  {
+    "query": "Which Kotlin overload is supported by our Android mapping and the saved verbose Retrace output for SourceFile:8?",
+    "should_trigger": false
+  },
+  {
+    "query": "В отчёте ELF нашей библиотеки есть e_machine и EI_CLASS. Сверь заявленную архитектуру с этими полями, стека нет.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our two library releases have matching C exports but different record sizes. Does the old allocation still satisfy the new ABI?",
+    "should_trigger": false
+  },
+  {
+    "query": "Нужно разобрать структуру исключений нашего Java-приложения по журналу: какие записи относятся к одному и тому же запуску после перезапуска редактора?",
+    "should_trigger": false
+  },
+  {
+    "query": "From the package list for our Linux build, which exact DT_NEEDED names are missing and which are platform obligations?",
+    "should_trigger": false
+  },
+  {
+    "query": "В таблице соответствий двух выпусков нашей утилиты два старых комментария предлагаются для одной новой записи. Реши, что оставить на рассмотрении.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our compiler reports a different debug object length for each working folder. Are the within-folder preset deltas consistent across runs?",
+    "should_trigger": false
   }
 ]
