@@ -10,5 +10,73 @@
   {
     "query": "I have no logs; can you order these packages by their dependency manifests?",
     "should_trigger": false
+  },
+  {
+    "query": "Лог редактора обрывается после импорта зимней карты. Что успело завершиться, а что можно только предположить про вылет?",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть две покадровые трассы симуляции с колонками tick и state. В каком интервале значения не совпадают?",
+    "should_trigger": false
+  },
+  {
+    "query": "Two launches share one log file. The first ended normally; can you isolate the failed one and explain why the save picker never appeared?",
+    "should_trigger": true
+  },
+  {
+    "query": "В удачном и неудачном запусках одинаковая жалоба на звук. Сопоставь этапы по журналам и найди первое различие, связанное с пропавшей сценой.",
+    "should_trigger": true
+  },
+  {
+    "query": "The import log already identified a missing prefab. Trace that fileID and GUID through my exported Unity YAML files to find the broken reference.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our importer prints a multiline exception followed by hundreds of skipped tiles. Tie the nested cause to its job and group the follow-up warnings by tile set.",
+    "should_trigger": true
+  },
+  {
+    "query": "Два пакета рисуют одну иконку. По спискам виртуальных путей и приоритетам скажи, чья версия должна отображаться.",
+    "should_trigger": false
+  },
+  {
+    "query": "После обновления загрузчик печатает одну и ту же ошибку с разными отметками времени. Сгруппируй сообщения по коду и ресурсу, оставь номера первого и последнего.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you resolve these native stack addresses to source lines using the matching local symbols? The failed phase is already known.",
+    "should_trigger": false
+  },
+  {
+    "query": "A worker reports a failed bake after the main thread says it cancelled the preview. Reconstruct what the exported log supports without sorting the buffered messages into a new order.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сценарий обучения завершается чёрным экраном. По журналу найди последний успешный шаг и предложи одну проверку, которая могла бы опровергнуть твою версию.",
+    "should_trigger": true
+  },
+  {
+    "query": "В журнале уже указано, что сломан шаблон награды. Проверь все параметры printf в русской таблице относительно английской.",
+    "should_trigger": false
+  },
+  {
+    "query": "The crash report says only 'level failed'. Which earlier message in this local startup transcript is tied to the same level ID rather than an unrelated warning?",
+    "should_trigger": true
+  },
+  {
+    "query": "После загрузки сцены выросло поле allocated. Вычисли разницу по двум готовым JSON-снимкам моего проекта и перечисли появившиеся объекты.",
+    "should_trigger": false
+  },
+  {
+    "query": "Разбери фрагменты основного и ротированного лога. Можно ли связать отказ открытия слота с предыдущим запуском, если номера сеансов разные?",
+    "should_trigger": true
+  },
+  {
+    "query": "Please turn the attached offline mod loader transcript into a short timeline for a bug report. Separate the first failed operation from retries and the final shutdown summary.",
+    "should_trigger": true
+  },
+  {
+    "query": "Which frame in this symbolized Android exception stack is the first call from my game's package rather than the platform libraries?",
+    "should_trigger": false
   }
 ]

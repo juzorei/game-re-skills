@@ -1,0 +1,19 @@
+{
+  "request": "The slot picker returned to the menu instead of opening slot amber. A teammate blames repeated disk errors. Reconstruct the affected request across rotation, group retries without merging unrelated work, and say what the logs establish about the cancellation. Give line evidence and a test that distinguishes a deadline from the disk theory.",
+  "inputs": {
+    "context": "Synthetic offline game 5.3, loader 1.4, profile solo. The logger confirms part.1 rolls directly into part.2 within the same launch R. The files start at line 1 independently. Request IDs are unique within R; thumbnails are optional and run independently of slot reads. The loader sets a 500 ms slot deadline measured from the begin line. No other traces or disk measurements are available.",
+    "part.1": "00.000 [main] START run=R build=5.3 profile=solo\n00.050 [menu] INFO slot list ready\n00.100 [thumb] ERROR E_IO read preview/blue req=T4 attempt=1\n00.110 [slot] INFO begin amber req=L7\n00.150 [thumb] ERROR E_IO read preview/blue req=T4 attempt=2\n00.210 [slot] INFO header accepted amber req=L7\n00.240 [thumb] ERROR E_IO read preview/red req=T5 attempt=1\n00.300 [main] ROTATE run=R",
+    "part.2": "00.310 [main] CONTINUE run=R\n00.320 [thumb] ERROR E_IO read preview/blue req=T4 attempt=3\n00.330 [thumb] INFO placeholder ready req=T4\n00.610 [slot] WARN deadline elapsed req=L7 waiting=world\n00.610 [slot] ERROR cancelled amber req=L7 reason=deadline\n00.620 [menu] INFO returned to picker req=L7\n00.700 [world] INFO result discarded req=L7 reason=cancelled\n01.000 [main] END run=R"
+  },
+  "expected": [
+    "Launch R runs from part.1:1 through part.2:8. part.1:8 and part.2:1 explicitly join the rotation, not two launches. The picker was ready at part.1:2.",
+    "The preview/blue read errors for T4 form one group of three at part.1:3, part.1:5 and part.2:2, followed by a placeholder at part.2:3. The preview/red T5 error is a separate singleton at part.1:7.",
+    "Amber request L7 begins at part.1:4 (00.110) and accepts the header at part.1:6, its last recorded successful step before cancellation.",
+    "At part.2:4 the deadline expires waiting for world at 00.610, exactly 500 ms after begin. The cancellation explicitly names that deadline at part.2:5. The picker returns at line 6; the result discarded at line 7 is downstream, not the trigger.",
+    "A matched offline test changing only the deadline to 1000 ms predicts no cancellation at 500 ms if the configured deadline governs L7, even with the same preview retries. Cancellation at 500 ms despite a confirmed longer effective deadline would contradict that explanation."
+  ],
+  "limits": [
+    "No E_IO line is tied to amber or L7. The evidence neither connects the thumbnail errors to cancellation nor identifies why the world step was late.",
+    "A discarded result does not establish that the world was valid or that a longer deadline would guarantee a successful load. This excerpt records a return to the menu, not a crash."
+  ]
+}
