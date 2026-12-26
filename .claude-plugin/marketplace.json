@@ -85,6 +85,7 @@
         "./skills/riff-wave-chunks",
         "./skills/png-chunk-layout",
         "./skills/ogg-opus-timing",
+        "./skills/zip-entry-inventory",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

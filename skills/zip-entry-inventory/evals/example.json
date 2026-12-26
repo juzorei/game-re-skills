@@ -1,0 +1,37 @@
+{
+  "request": "Reconcile the ordered central directory with local records. Keep duplicates and directory markers, give compressed payload ranges and both byte totals.",
+  "inputs": {
+    "source": "Synthetic classic single-disk ZIP. All entries stored, flags zero, matching local names, CRC fields and sizes. No extra fields, comments or descriptors.",
+    "file_bytes": 279,
+    "eocd": {
+      "count": 3,
+      "offset": 107,
+      "size": 150
+    },
+    "central_rows_name_localOffset_size": [
+      [
+        "a.txt",
+        0,
+        2
+      ],
+      [
+        "b/",
+        37,
+        0
+      ],
+      [
+        "a.txt",
+        69,
+        3
+      ]
+    ]
+  },
+  "expected": [
+    "Local headers and ASCII names give data ranges [35,37), [69,69) and [104,107). Entry 1 is a directory marker by the trailing slash convention.",
+    "Indices 0 and 2 both have name a.txt but retain distinct offsets. Compressed and declared totals are both five bytes.",
+    "The 107 local bytes are followed by 3 × 46 + 12 = 150 directory bytes and 22 end bytes. The total agrees with 279."
+  ],
+  "limits": [
+    "Names and recorded CRC fields do not verify member content. The directory does not select a winning duplicate or establish filesystem behavior."
+  ]
+}

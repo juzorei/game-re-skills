@@ -1,0 +1,30 @@
+{
+  "request": "The local sizes are zero. Decide whether this classic ZIP streaming record is consistent and separate the data descriptor from the compressed range.",
+  "inputs": {
+    "source": "One DEFLATE entry, classic single-disk ZIP. No archive comment, central comment or central extra field. Little-endian offsets.",
+    "central": {
+      "name": "log.txt",
+      "flags": 8,
+      "method": 8,
+      "packed": 20,
+      "size": 95,
+      "crc32": "12345678",
+      "local_offset": 0
+    },
+    "local": "Matching name, flags and method, 4 local extra bytes, CRC and sizes zero. Signed 16-byte descriptor at 61 carries CRC 12345678, compressed 20, uncompressed 95.",
+    "eocd": {
+      "directory_offset": 77,
+      "directory_size": 53,
+      "count": 1,
+      "file_bytes": 152
+    }
+  },
+  "expected": [
+    "Bit 3 permits the placeholders. Seven filename bytes and four local extra bytes after the 30-byte header give start 41.",
+    "The compressed payload is [41,61), followed by the descriptor [61,77). Its CRC and sizes agree with the directory, so the totals are 20 compressed and 95 declared.",
+    "The central entry takes 46 + 7 = 53 bytes. The end record starts at 130 and 130 + 22 = 152 agrees with EOF."
+  ],
+  "limits": [
+    "The descriptor signature is a layout marker. Without decompressing the member this is metadata consistency only, not a payload checksum or a verified output length."
+  ]
+}

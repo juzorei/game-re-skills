@@ -1,0 +1,82 @@
+[
+  {
+    "query": "The packaging UI shows one atlas.txt but my ZIP manifest lists two. Show both directory indices and byte ranges without extraction.",
+    "should_trigger": true
+  },
+  {
+    "query": "Распакуй ZIP в папку проекта и замени старые текстуры новыми.",
+    "should_trigger": false
+  },
+  {
+    "query": "Посчитай заявленный и сжатый объём записей локального ZIP, не распаковывая содержимое.",
+    "should_trigger": true
+  },
+  {
+    "query": "Map the central directory of my mod bundle to local header offsets. Keep directory entries in the result.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare two Android APK builds for changed activities, permissions and native libraries from my reports.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which entries in assets.zip are stored and which use DEFLATE? Include their exact original names in archive order.",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня ZIP с комментарием в конце. Проверь, где начинается центральный каталог и сколько записей в нём.",
+    "should_trigger": true
+  },
+  {
+    "query": "I already exported two path and digest manifests. Which build artifacts changed, ignoring timestamps?",
+    "should_trigger": false
+  },
+  {
+    "query": "Установлены два мода с одинаковыми путями. Определи победителя по приоритету загрузки из CSV.",
+    "should_trigger": false
+  },
+  {
+    "query": "В локальном заголовке ZIP стоят нули и бит 3. Сверь размеры из каталога и дескриптора после данных.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our archive has two records called ui/menu.xml. Are the local payload offsets actually different?",
+    "should_trigger": true
+  },
+  {
+    "query": "Составь список файлов из архива tar и объясни поля владельца и режима доступа.",
+    "should_trigger": false
+  },
+  {
+    "query": "Покажи имена записей ZIP с учётом флага UTF-8 и найди точные повторы без нормализации путей.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you list the recorded CRC labels and declared sizes from this single-disk ZIP? Don't read files through a decompressor.",
+    "should_trigger": true
+  },
+  {
+    "query": "Verify the actual decompressed contents of this gzip file under a one-megabyte output cap.",
+    "should_trigger": false
+  },
+  {
+    "query": "Размер распакованных файлов из манифеста не совпадает с суммой в ZIP. Посчитай все записи, включая одноимённые.",
+    "should_trigger": true
+  },
+  {
+    "query": "How should I choose compression levels for packaging my texture folder into a smaller ZIP?",
+    "should_trigger": false
+  },
+  {
+    "query": "The local extra field is longer than the central one. Find the correct start and end of the compressed entry in my archive.",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня только список имён файлов из разных пакетов. Построй порядок установки модов по зависимостям.",
+    "should_trigger": false
+  },
+  {
+    "query": "Определи, какой диапазон занимает содержимое каждого файла в ZIP и где начинается следующий локальный заголовок.",
+    "should_trigger": true
+  }
+]

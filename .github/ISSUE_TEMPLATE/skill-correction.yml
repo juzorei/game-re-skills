@@ -78,6 +78,7 @@ body:
         - riff-wave-chunks
         - png-chunk-layout
         - ogg-opus-timing
+        - zip-entry-inventory
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
