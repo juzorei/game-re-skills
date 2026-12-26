@@ -10,5 +10,73 @@
   {
     "query": "Do the names at these offsets use byte counts or character counts?",
     "should_trigger": false
+  },
+  {
+    "query": "В оглавлении пакета смещения мелкие и попадают в саму шапку. Проверь, не нужно ли их отсчитывать от конца каталога.",
+    "should_trigger": true
+  },
+  {
+    "query": "My nested scenery blocks start two bytes into the file. Are the child headers aligned relative to the parent or to file zero?",
+    "should_trigger": true
+  },
+  {
+    "query": "Между двумя соседними тегами встретился пустой блок. Разметь заголовки и данные так, чтобы курсор всё равно продвинулся.",
+    "should_trigger": true
+  },
+  {
+    "query": "A four-letter section name also occurs inside a payload. Use the length fields to decide which copies really begin chunks.",
+    "should_trigger": true
+  },
+  {
+    "query": "В индексе две записи указывают ровно на одни данные, а третья перекрывает их частично. Отсортируй секции физически, сохранив исходные номера.",
+    "should_trigger": true
+  },
+  {
+    "query": "The archive directory claims 24 entries of eight bytes. Does the directory itself fit before the first payload, and where is the first impossible boundary?",
+    "should_trigger": true
+  },
+  {
+    "query": "В повторной выгрузке выросла одна секция. Предскажи адрес следующего заголовка при округлении размера до восьми и проверь по второму файлу.",
+    "should_trigger": true
+  },
+  {
+    "query": "Is the last chunk actually cut short, or did this export just lose final alignment bytes? I have the tagged lengths and both file sizes.",
+    "should_trigger": true
+  },
+  {
+    "query": "Нужно разложить контейнер на заголовок, каталог, полезные области и зазоры, не разбирая сами ресурсы. Сойдётся ли итоговый размер?",
+    "should_trigger": true
+  },
+  {
+    "query": "The importer loses sync immediately after a zero-size NOTE block. Walk the next three headers under both inclusive and payload-only size rules.",
+    "should_trigger": true
+  },
+  {
+    "query": "Границы секций уже утверждены. Построй по готовому списку компактную диаграмму с легендой и точным числом непокрытых байт.",
+    "should_trigger": false
+  },
+  {
+    "query": "A bounded table of item rows grows by 12 bytes per item. Infer the key and price columns using these known values.",
+    "should_trigger": false
+  },
+  {
+    "query": "Внутри уже выделенного блока имён проверь три записи с префиксом u16le без тегов. Считаются байты или символы?",
+    "should_trigger": false
+  },
+  {
+    "query": "The first 12 bytes of this renamed export include RIFF. Can you identify the form type from the header alone?",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь один поток gzip из отдельного файла и сообщи, совпала ли заявленная длина после распаковки в памяти.",
+    "should_trigger": false
+  },
+  {
+    "query": "Give me a same-offset diff of these two complete files and split out any suffix present only in the longer one.",
+    "should_trigger": false
+  },
+  {
+    "query": "По готовой спецификации секции составь .ksy со вложенным потоком ровно на указанное число байт.",
+    "should_trigger": false
   }
 ]

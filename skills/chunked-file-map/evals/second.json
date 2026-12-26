@@ -1,0 +1,19 @@
+{
+  "request": "Map this local synthetic chunk stream, choosing a consistent size and alignment rule. Show how the empty chunk and a tag inside a payload affect the walk. Distinguish the two shorter section variants and balance the full file in decimal half-open ranges.",
+  "inputs": {
+    "file_hex": "53 01 41 41 02 11 22 00 00 00 42 42 00 00 43 43 04 41 41 33 44 00 fe ff",
+    "envelope": "S1: fixed two-byte outer header and two-byte footer fe ff. The parent section is all bytes between them. It has exactly three chunks tagged AA, BB, CC in that order. Each header is two ASCII tag bytes then one unsigned size byte, counting either the body alone or header plus body. Payload is opaque.",
+    "alignment": "After each body, including the last, round the position up to a multiple of four relative either to file zero or to the parent start. Padding must be zero. First chunk begins at parent start.",
+    "variants": "Retain the footer in both cases. P omits only the last section byte. Q omits the last two section bytes. Section end is determined by the new footer start."
+  },
+  "expected": [
+    "File length 24: header [0,2), parent [2,22), footer [22,24). The first size 2 is smaller than a three-byte header, ruling out inclusive lengths. AA body ends at 7; file alignment gives 8, which is not BB, whereas parent alignment gives 10.",
+    "AA 41 41 02: header [2,5), body [5,7), padding [7,10). BB 42 42 00: header [10,13), empty body [13,13), padding [13,14).",
+    "CC 43 43 04: header [14,17), body [17,21), padding [21,22). The AA bytes at [17,19) are inside that body. 2 + 9 header bytes + 6 body bytes + 5 pad bytes + 2 = 24.",
+    "P ends its section at 21, so the CC payload fits but required alignment to 22 fails. Q ends at 20, short one payload byte before alignment; the footer cannot supply it."
+  ],
+  "limits": [
+    "This rule is established only among the supplied S1 candidates.",
+    "No chunk contents or nested structure follow from a tag-shaped body fragment."
+  ]
+}
