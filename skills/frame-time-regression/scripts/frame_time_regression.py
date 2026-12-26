@@ -4,7 +4,19 @@ import argparse
 import csv
 import json
 import math
+import re
 from pathlib import Path
+
+# PresentMon 1.x used a lower-case 'ms' prefix. Require the chosen spelling
+# in both files; display residence and Present() cadence are not substitutes.
+METRICS = {
+    "MsBetweenPresents": "presented",
+    "msBetweenPresents": "presented",
+    "MsBetweenDisplayChange": "displayed",
+    "msBetweenDisplayChange": "displayed",
+    "DisplayedTime": "displayed",
+    "FrameTime": "cpu",
+}
 
 
 def milliseconds(text: str, field: str) -> float:
@@ -52,6 +64,109 @@ def read_capture(path: Path) -> tuple[tuple[str, str], list[float]]:
     except (OSError, ValueError, csv.Error) as exc:
         raise ValueError(f"{path}: {exc}") from exc
     return context, frames
+
+
+def stream_ids(pid: str, address: str) -> tuple[int, int]:
+    """Compare numeric identifiers even when hex case or padding differs."""
+    if not re.fullmatch(r"[0-9]{1,10}", pid) or int(pid) >= 2**32:
+        raise ValueError("expected a decimal 32-bit PID")
+    if re.fullmatch(r"0[xX][0-9a-fA-F]{1,16}", address):
+        chain = int(address, 16)
+    elif re.fullmatch(r"[0-9]{1,20}", address) and int(address) < 2**64:
+        chain = int(address)
+    else:
+        raise ValueError("expected a decimal or 0x-prefixed 64-bit swapchain address")
+    return int(pid), chain
+
+
+def metric_sample(row: dict[str, str], metric: str) -> float | None:
+    """Only display metrics can exclude an explicitly undisplayed frame."""
+    dropped = row.get("Dropped")
+    if dropped not in (None, "0", "1"):
+        raise ValueError("Dropped must be 0 or 1")
+    value = row[metric]
+    if METRICS[metric] == "displayed":
+        if dropped == "1":
+            if value != "NA" and not re.fullmatch(r"0+(?:\.0+)?", value):
+                raise ValueError(f"Dropped=1 conflicts with {metric}={value!r}")
+            return None
+        if dropped is None and metric == "DisplayedTime" and value == "NA":
+            return None
+    if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?", value):
+        raise ValueError(f"expected a duration in {metric}, got {value!r}")
+    return milliseconds(value, metric)
+
+
+def read_presentmon(
+    path: Path, application: str, stream: list[str], metric: str
+) -> tuple[dict[str, object], list[float]]:
+    """Validate stream keys before selecting one application's swap chain."""
+    frames = []
+    other = excluded = 0
+    frame_type = None
+    try:
+        pid, chain = stream_ids(*stream)
+        if not pid or not chain:
+            raise ValueError("select a nonzero PID and swapchain address")
+        if not path.is_file():
+            raise ValueError("expected a local PresentMon CSV file")
+        with path.open(encoding="utf-8-sig", newline="") as source:
+            rows = csv.reader(source, strict=True)
+            header = next(rows, [])
+            required = ("Application", "ProcessID", "SwapChainAddress", metric)
+            if (
+                len({key.casefold() for key in header}) != len(header)
+                or any(not key.strip() or not key.isprintable() for key in header)
+                or not set(required).issubset(header)
+            ):
+                raise ValueError(
+                    f"expected unique columns including {', '.join(required)}"
+                )
+            for fields in rows:
+                if len(fields) != len(header):
+                    raise ValueError(
+                        f"line {rows.line_num}: expected {len(header)} fields"
+                    )
+                row = dict(zip(header, fields))
+                try:
+                    app = row["Application"]
+                    if not app.strip() or not app.isprintable():
+                        raise ValueError("invalid Application")
+                    ids = stream_ids(row["ProcessID"], row["SwapChainAddress"])
+                    if app != application or ids != (pid, chain):
+                        other += 1
+                        continue
+                    if "FrameType" in row:
+                        kind = row["FrameType"]
+                        if (
+                            not kind.strip()
+                            or not kind.isprintable()
+                            or frame_type not in (None, kind)
+                        ):
+                            raise ValueError(
+                                "expected one nonempty FrameType per stream"
+                            )
+                        frame_type = kind
+                    sample = metric_sample(row, metric)
+                except ValueError as exc:
+                    raise ValueError(f"line {rows.line_num}: {exc}") from exc
+                if sample is None:
+                    excluded += 1
+                else:
+                    frames.append(sample)
+        if not frames:
+            raise ValueError(
+                f"no usable {metric} samples for {application}, PID {pid}, {chain:#x}"
+            )
+    except (OSError, ValueError, csv.Error) as exc:
+        raise ValueError(f"{path}: {exc}") from exc
+    return {
+        "process_id": pid,
+        "swapchain": hex(chain),
+        "frame_type": frame_type,
+        "other_rows": other,
+        "excluded_not_displayed": excluded,
+    }, frames
 
 
 def summarize(frames: list[float], budget: float) -> dict[str, float]:
@@ -109,6 +224,45 @@ def compare(
     other, after = read_capture(candidate)
     if context != other:
         raise ValueError(f"scene/profile mismatch: {context} vs {other}")
+    return {
+        "scene": context[0],
+        "profile": context[1],
+        **compare_samples(before, after, budget, details),
+    }
+
+
+def compare_presentmon(args: argparse.Namespace, budget: float) -> dict[str, object]:
+    """Use the same metric and executable, but independent run-local IDs."""
+    if (
+        not args.application.strip()
+        or not args.application.isprintable()
+        or args.application == "<unknown>"
+    ):
+        raise ValueError("--application requires a known process name")
+    a, before = read_presentmon(
+        args.baseline, args.application, args.baseline_stream, args.metric
+    )
+    b, after = read_presentmon(
+        args.candidate, args.application, args.candidate_stream, args.metric
+    )
+    if a["frame_type"] != b["frame_type"]:
+        raise ValueError(f"FrameType mismatch: {a['frame_type']} vs {b['frame_type']}")
+    return {
+        "presentmon": {
+            "application": args.application,
+            "metric": args.metric,
+            "basis": METRICS[args.metric],
+            "baseline": a,
+            "candidate": b,
+        },
+        **compare_samples(before, after, budget, args.details),
+    }
+
+
+def compare_samples(
+    before: list[float], after: list[float], budget: float, details: bool
+) -> dict[str, object]:
+    """Compute diagnostics and candidate-minus-baseline deltas for either format."""
     # summarize sorts in place, so collect chronological evidence first.
     timing = {}
     if details:
@@ -123,8 +277,6 @@ def compare(
         b["over_budget_fraction"] - a["over_budget_fraction"]
     )
     report: dict[str, object] = {
-        "scene": context[0],
-        "profile": context[1],
         "budget_ms": budget,
         "baseline": a,
         "candidate": b,
@@ -133,6 +285,15 @@ def compare(
     if details:
         report["details"] = timing
     return report
+
+
+class SelectOnce(argparse.Action):
+    """Do not silently replace a selection with a later flag."""
+
+    def __call__(self, parser, namespace, values, option_string=None) -> None:
+        if getattr(namespace, self.dest) is not None:
+            parser.error(f"specify {option_string} only once")
+        setattr(namespace, self.dest, values)
 
 
 def main() -> None:
@@ -148,10 +309,44 @@ def main() -> None:
         action="store_true",
         help="include peak frames, budget excess and consecutive over-budget runs",
     )
+    parser.add_argument(
+        "--format",
+        choices=("normalized", "presentmon"),
+        action=SelectOnce,
+        help="default: normalized",
+    )
+    pm = parser.add_argument_group("required with --format presentmon only")
+    pm.add_argument(
+        "--metric",
+        action=SelectOnce,
+        choices=METRICS,
+        help="exact millisecond column for both runs",
+    )
+    pm.add_argument(
+        "--application", action=SelectOnce, help="exact Application name for both runs"
+    )
+    pm.add_argument(
+        "--baseline-stream", action=SelectOnce, nargs=2, metavar=("PID", "SWAPCHAIN")
+    )
+    pm.add_argument(
+        "--candidate-stream", action=SelectOnce, nargs=2, metavar=("PID", "SWAPCHAIN")
+    )
     args = parser.parse_args()
+    for option in ("metric", "application", "baseline_stream", "candidate_stream"):
+        flag = "--" + option.replace("_", "-")
+        if getattr(args, option) is None:
+            if args.format == "presentmon":
+                parser.error(f"--format presentmon requires {flag}")
+        elif args.format != "presentmon":
+            parser.error(f"{flag} requires --format presentmon")
     try:
         budget = milliseconds(args.budget_ms, "--budget-ms")
-        report = compare(args.baseline, args.candidate, budget, details=args.details)
+        if args.format == "presentmon":
+            report = compare_presentmon(args, budget)
+        else:
+            report = compare(
+                args.baseline, args.candidate, budget, details=args.details
+            )
     except ValueError as exc:
         parser.error(str(exc))
     print(json.dumps(report, indent=2, allow_nan=False))

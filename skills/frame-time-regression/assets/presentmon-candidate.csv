@@ -1,0 +1,5 @@
+Application,ProcessID,SwapChainAddress,MsBetweenPresents,DisplayedTime
+demo.exe,81,0xBB,12,16
+demo.exe,81,0xCD,40,40
+demo.exe,81,0xBB,28,NA
+demo.exe,81,0xBB,16,32

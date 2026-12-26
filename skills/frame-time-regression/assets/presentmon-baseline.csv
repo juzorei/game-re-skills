@@ -1,0 +1,7 @@
+Application,ProcessID,SwapChainAddress,MsBetweenPresents,DisplayedTime
+demo.exe,42,0x0000aa,10,16
+overlay.exe,22,0x0000aa,65,65
+demo.exe,42,0x0000aa,20,NA
+demo.exe,42,0x0000cc,57,57
+demo.exe,77,0x0000aa,39,39
+demo.exe,42,0x0000aa,12,16
