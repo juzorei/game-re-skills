@@ -10,5 +10,73 @@
   {
     "query": "Найди среднюю частоту по номерам нарастающих фронтов в одноканальном CSV логического анализатора.",
     "should_trigger": false
+  },
+  {
+    "query": "В одном учебном экспорте указан address7, а в другом — адресный октет вместе с R/W. Сверь, относятся ли эти декодированные чтения к одному адресу по описанию.",
+    "should_trigger": true
+  },
+  {
+    "query": "My simulated sensor log already contains complete words. Which bit marks an overrun, and how do I extract the signed sample under this register map?",
+    "should_trigger": false
+  },
+  {
+    "query": "My synthetic SPI decoder labels one frame mode 3 and the worksheet requires mode 0. Should a plausible light count from that row go in the table?",
+    "should_trigger": true
+  },
+  {
+    "query": "Who acknowledges each data octet in this saved two-byte I2C read? The last row ends in ACK instead of the expected NACK.",
+    "should_trigger": true
+  },
+  {
+    "query": "Переведи готовые беззнаковые отсчёты давления в кПа по парам с эталоном и проверь остатки на контрольном опыте.",
+    "should_trigger": false
+  },
+  {
+    "query": "Разбери по паспортному формату две учебные строки MISO: у одной отсутствует конец выбора, у второй — последний октет. Что оставить без значения?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our local lab demo exports the same exercise in decoded SPI and I2C tables. Compare only the complete counts and tell me what a match would actually establish.",
+    "should_trigger": true
+  },
+  {
+    "query": "Calculate the high and low widths of SCL from these saved sample indices. I only need timing, not transaction contents.",
+    "should_trigger": false
+  },
+  {
+    "query": "В выгрузке с готовой разметкой I2C есть повторный START. Подходит ли такая строка под правило об одиночном чтении из методички?",
+    "should_trigger": true
+  },
+  {
+    "query": "По опубликованной раскладке входного HID-отчёта учебного геймпада проверь нулевые биты заполнения.",
+    "should_trigger": false
+  },
+  {
+    "query": "The decoder shows MSB-first words but the mock sensor sheet says low byte first. Which order should I use to combine the two response octets in each SPI frame?",
+    "should_trigger": true
+  },
+  {
+    "query": "У SPI в таблице тренажёра первый байт задержки каждый раз разный. Проверь длины транзакций и укажи, какие позиции брать по спецификации.",
+    "should_trigger": true
+  },
+  {
+    "query": "Turn the already accepted frame IDs and counts into a bar chart grouped by simulated experiment.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can a blank data cell in a decoded I2C export be treated as zero if the address was acknowledged? Mark complete and incomplete rows against the supplied profile.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни две версии таблицы регистров и найди поля, у которых изменились маски или единицы измерения.",
+    "should_trigger": false
+  },
+  {
+    "query": "Декодер учебного стенда сохранил адрес и ACK, но не отметил STOP. Достаточно ли этих данных, чтобы зачесть чтение по нашему формату?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our simulator exported UART text lines. Validate the decimal field count and line terminators against this text-file schema.",
+    "should_trigger": false
   }
 ]

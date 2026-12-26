@@ -1,0 +1,17 @@
+{
+  "request": "Classify each decoded classroom I2C row and explain exactly which NACKs are normal. Compare the two address conventions, show accepted payload positions and give decimal counts only for complete readings.",
+  "inputs": {
+    "profile": "Fictional RainLab R5 revision 1, local synthetic decoder exports. Each row is one isolated read, START and STOP flags must both be 1. Seven-bit address 35 hex, direction R, address ACK required. Receiver ACKs the first data byte and NACKs the second. Two hexadecimal octets, unsigned high byte first. No unit scale. Blank cells are missing.",
+    "decoder": "Fields marked seven contain an already decoded seven-bit address and a separate direction. Fields marked octet include direction in bit 0 (1 read, 0 write) and the address in bits 7:1; direction column then blank. All addresses and data are hex.",
+    "csv": "id,form,start,addr,dir,address_ack,d0,ack0,d1,ack1,stop\nA,seven,1,35,R,ACK,02,ACK,0A,NACK,1\nB,octet,1,6B,,ACK,00,ACK,00,NACK,1\nC,seven,1,35,R,NACK,,,,,1\nD,octet,1,6B,,ACK,02,ACK,0A,ACK,1\nE,seven,1,35,R,ACK,00,ACK,,NACK,1\nF,seven,1,35,R,ACK,02,ACK,0A,NACK,0"
+  },
+  "expected": [
+    "Do not shift seven-bit 35. Octet 6B gives 35 hex after shifting right once and low bit 1 gives R. Both exports refer to the documented address and direction.",
+    "A and B have START, address ACK, data ACK then NACK and STOP. During these reads the controller receives the data and terminates with the final NACK. A: 256*2+10 = 522 counts; B: 00 00 is a measured zero.",
+    "C: address NACK, no data. D: final ACK rather than the required NACK. E: second octet missing despite the NACK label. F: missing STOP evidence despite the expected final NACK. Withhold counts for C through F."
+  ],
+  "limits": [
+    "Do not equate an address refusal or a missing byte with B's zero. No hardware fault or reason for missing boundaries follows from this log.",
+    "These are counts under the R5 profile, not calibrated units or rules for combined transfers."
+  ]
+}

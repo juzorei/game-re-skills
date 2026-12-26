@@ -1,0 +1,18 @@
+{
+  "request": "Reconcile the two saved SPI worksheets against the L4 profile. For each select interval identify the data positions, report a count or the exact exclusion reason, and compare valid counts across the files. Explain what bit order changes about the arithmetic.",
+  "inputs": {
+    "document": "Fictional Lift L4 revision 2 local teaching simulation. One row is one decoded active-low select interval, with both assertion and release observed. Mode 3 (CPOL 1, CPHA 1), MSB-first within each 8-bit word. Exactly four MISO octets in time order: two unspecified latency octets, then LOW, then HIGH of one unsigned 16-bit count. All MISO tokens are hex. No cross-file clock or sample IDs are available.",
+    "file_one": "id,asserted,released,mode,order,bits,miso\nP,1,1,3,MSB,8,AA 01 34 12\nQ,1,1,3,MSB,8,00 00 80\nR,1,0,3,MSB,8,00 00 34 12",
+    "file_two": "id,asserted,released,mode,order,bits,miso\nS,1,1,3,MSB,8,00 FF 34 12\nT,1,1,0,MSB,8,00 FF 34 12\nU,1,1,3,LSB,8,00 FF 34 12\nV,1,1,3,MSB,8,FF FF 00 01"
+  },
+  "expected": [
+    "Select both boundaries and check mode, bit order, word width and length before interpreting. Ignore positions 0 and 1 regardless of value. Positions 2 and 3 give LOW + 256*HIGH. MSB-first is within each decoded octet, not the order of bytes.",
+    "P and S each have complete compatible framing, with 34 then 12 hex: 0x1234 = 4660 counts. V is valid with 00 then 01, giving 256 counts.",
+    "Q has three octets, missing HIGH. R lacks select release. T declares mode 0 instead of 3. U declares LSB-first instead of MSB-first. Report no counts for Q,R,T,U.",
+    "Only P in file one matches S in file two numerically. V has no valid match in file one."
+  ],
+  "limits": [
+    "Do not join Q to another interval, reverse bits to repair U or treat latency bytes as status.",
+    "Matching counts do not establish simultaneity, identity of observations or physical displacement. No I2C acknowledgment rule applies."
+  ]
+}
