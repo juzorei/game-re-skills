@@ -1,0 +1,76 @@
+{
+  "request": "Audit the evented physics profile from our offline build. Did the recursive open add another three microseconds to Integrate? Balance the measured range.",
+  "inputs": {
+    "source": "assets/evented.json",
+    "context": "Use the declared microsecond range, exact frame indices and an outermost-open rule per ID. Count leading and trailing unoccupied intervals.",
+    "document": {
+      "$schema": "https://www.speedscope.app/file-format-schema.json",
+      "shared": {
+        "frames": [
+          {
+            "name": "World"
+          },
+          {
+            "name": "Integrate"
+          },
+          {
+            "name": "Skin"
+          },
+          {
+            "name": "Skin"
+          }
+        ]
+      },
+      "profiles": [
+        {
+          "type": "evented",
+          "name": "Physics",
+          "unit": "microseconds",
+          "startValue": 100,
+          "endValue": 120,
+          "events": [
+            {
+              "type": "O",
+              "at": 102,
+              "frame": 0
+            },
+            {
+              "type": "O",
+              "at": 105,
+              "frame": 1
+            },
+            {
+              "type": "O",
+              "at": 106,
+              "frame": 1
+            },
+            {
+              "type": "C",
+              "at": 109,
+              "frame": 1
+            },
+            {
+              "type": "C",
+              "at": 111,
+              "frame": 1
+            },
+            {
+              "type": "C",
+              "at": 115,
+              "frame": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Integrate runs over [105,111), 6 us self and inclusive. The nested [106,109) is already inside that union.",
+    "World covers 13 us from 102 to 115, including 6 us of Integrate, leaving 7 us self.",
+    "The empty 2 us prefix and 5 us suffix plus 13 us covered equal 20 us; range minus weight is zero."
+  ],
+  "limits": [
+    "Neither empty span establishes that the machine was idle.",
+    "Inclusive weights are not mutually exclusive and must not be added."
+  ]
+}

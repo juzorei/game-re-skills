@@ -1,0 +1,75 @@
+{
+  "request": "Which frame really leads by self weight in our saved main-loop profile? Show how recursion, identical labels and the apparent range mismatch affect the answer.",
+  "inputs": {
+    "source": "assets/sampled.json",
+    "context": "Own offline build S4. Samples are root to leaf in milliseconds. Count each index once per stack for inclusive weight. Preserve equal names as separate IDs.",
+    "document": {
+      "$schema": "https://www.speedscope.app/file-format-schema.json",
+      "shared": {
+        "frames": [
+          {
+            "name": "World"
+          },
+          {
+            "name": "Integrate"
+          },
+          {
+            "name": "Skin"
+          },
+          {
+            "name": "Skin"
+          }
+        ]
+      },
+      "profiles": [
+        {
+          "type": "sampled",
+          "name": "Main",
+          "unit": "milliseconds",
+          "startValue": 10,
+          "endValue": 19.5,
+          "samples": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [],
+            [
+              0
+            ]
+          ],
+          "weights": [
+            2.5,
+            1.5,
+            3,
+            1,
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    }
+  },
+  "expected": [
+    "ID 1 Integrate leads with 4 ms self and 4 ms inclusive; the recursive 1.5 ms stack contributes once.",
+    "Skin IDs 2 and 3 have 3 and 1 ms respectively. World ID 0 has 0.5 ms self and 8.5 ms inclusive.",
+    "Self adds to 8.5 ms, plus 0.5 ms empty gives 9 ms. The 9.5 ms range exceeds total weight by 0.5 ms."
+  ],
+  "limits": [
+    "Do not assign the discrepancy to any frame or merge Skin labels.",
+    "Weighted observations are not invocation counts or proof of CPU saturation."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://www.speedscope.app/file-format-schema.json",
+  "shared": {
+    "frames": [
+      {
+        "name": "World"
+      },
+      {
+        "name": "Integrate"
+      },
+      {
+        "name": "Skin"
+      },
+      {
+        "name": "Skin"
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "type": "evented",
+      "name": "Physics",
+      "unit": "microseconds",
+      "startValue": 100,
+      "endValue": 120,
+      "events": [
+        {
+          "type": "O",
+          "at": 102,
+          "frame": 0
+        },
+        {
+          "type": "O",
+          "at": 105,
+          "frame": 1
+        },
+        {
+          "type": "O",
+          "at": 106,
+          "frame": 1
+        },
+        {
+          "type": "C",
+          "at": 109,
+          "frame": 1
+        },
+        {
+          "type": "C",
+          "at": 111,
+          "frame": 1
+        },
+        {
+          "type": "C",
+          "at": 115,
+          "frame": 0
+        }
+      ]
+    }
+  ]
+}

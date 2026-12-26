@@ -106,6 +106,7 @@
         "./skills/skeleton-retarget-map",
         "./skills/render-pass-dependencies",
         "./skills/gpu-timestamp-intervals",
+        "./skills/speedscope-profile-analysis",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

@@ -1,0 +1,82 @@
+[
+  {
+    "query": "In my saved speedscope JSON, Update is everywhere but rarely at the end of a stack. Which function owns most of the sample weight?",
+    "should_trigger": true
+  },
+  {
+    "query": "В выгрузке speedscope из нашей игры два кадра с именем Tick. Разнеси их по индексам shared.frames и посчитай собственный вес каждого.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you check physics.speedscope.json for recursive Integrate samples? The inclusive number I got is larger than the whole profile.",
+    "should_trigger": true
+  },
+  {
+    "query": "Из своего профиля вывел samples и weights вместе с таблицей кадров. Покажи, как меняется лидер, если считать вес, а не количество строк.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our offline profiler exported an evented speedscope file. How much of the range before the first O and after the final C has no frame?",
+    "should_trigger": true
+  },
+  {
+    "query": "Открытия и закрытия в evented-профиле speedscope не сходятся у меня в таблице. Проверь вложенность и кому достаются интервалы между метками.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have two profiles in a single speedscope export, one in bytes and one in milliseconds. Give me separate self-weight rankings, not a combined chart.",
+    "should_trigger": true
+  },
+  {
+    "query": "В сохранённом speedscope у части выборок стек пустой, хотя вес есть. Сколько осталось без атрибуции и сходится ли сумма с диапазоном?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our bake run has a speedscope sampled profile whose endValue minus startValue disagrees with sum(weights). Reconcile the gap without rescaling the stacks.",
+    "should_trigger": true
+  },
+  {
+    "query": "Почему у Render в моём профиле speedscope много включённого времени, а своего почти нет? Приведи расчёт по индексам дочерних кадров.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you audit the top leaf in this sanitized speedscope export when one heavy stack repeats the same frame three times?",
+    "should_trigger": true
+  },
+  {
+    "query": "После экспорта профиля в формате speedscope индекс кадра 37 виден в samples, а в таблице всего 37 записей. Можно ли вообще верить рейтингу?",
+    "should_trigger": true
+  },
+  {
+    "query": "I saved a Chrome trace with X and nested B/E markers. How much wall time do the intervals cover on the main lane?",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть две CSV с длительностями кадров до и после патча. Сравни хвост распределения и число выходов за бюджет.",
+    "should_trigger": false
+  },
+  {
+    "query": "Here is a folded stacks text file with semicolons and counts. Convert the lines into an SVG flame graph, not a JSON analysis.",
+    "should_trigger": false
+  },
+  {
+    "query": "В логе Android остался обфусцированный стек исключения и mapping.txt. Какая строка нашей игры первой выбросила ошибку?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our Unreal Memory Insights allocation export lists live byte totals by tag. Which allocations survived the second level unload?",
+    "should_trigger": false
+  },
+  {
+    "query": "У меня только картинка из профайлера без исходных выборок. Нарисуй похожую диаграмму для презентации.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you add a profiler to our game loop and record the next five seconds directly from the running editor?",
+    "should_trigger": false
+  },
+  {
+    "query": "В отчёте сборки Unity перечислены размеры текстур. Сколько байт занимают дубли в бандлах, а не стеки вызовов?",
+    "should_trigger": false
+  }
+]

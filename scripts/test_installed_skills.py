@@ -61,6 +61,7 @@ EXAMPLES = {
     "shader_interface_analysis": ("compatible", False),
     "skeleton_retarget_map": ("mismatches.0.actual_target_anchor", 14),
     "skin_weight_validation": ("vertices.1.total", 254),
+    "speedscope_weights": ("profiles.0.frames.0.self", 4),
     "sprite_atlas_bounds": ("overlaps.0.area", 4),
     "sqlite_save_inspector": ("foreign_key_check.violations", 1),
     "texture_color_space": ("uses.1.status", 'unexpected_decode'),

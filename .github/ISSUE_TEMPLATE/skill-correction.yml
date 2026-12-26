@@ -99,6 +99,7 @@ body:
         - skeleton-retarget-map
         - render-pass-dependencies
         - gpu-timestamp-intervals
+        - speedscope-profile-analysis
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
