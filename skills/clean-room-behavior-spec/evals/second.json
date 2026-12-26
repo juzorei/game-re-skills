@@ -1,0 +1,68 @@
+{
+  "request": "Review this draft handoff for a stateful marker panel. Give a bounded transition contract with requirement IDs, the exact conformance trace and a separate source and release decision. Identify a repeatable clarifying case rather than guessing the disputed outcome.",
+  "inputs": {
+    "authorized_sources": "Synthetic local debug build M4, Marker Panel public guide v4 section 1 and the observations below. All actions on one panel are sequential. The sole observable output after each action is a string. Compare it exactly. No other effects are in scope.",
+    "guide": "RESET is always allowed and returns EMPTY. From EMPTY, ADD with a single uppercase letter shows that letter. CLEAR on a displayed letter returns EMPTY. The guide is silent about ADD on an occupied panel and CLEAR on EMPTY.",
+    "observed": {
+      "M1": [
+        [
+          "RESET",
+          "EMPTY"
+        ],
+        [
+          "ADD A",
+          "A"
+        ],
+        [
+          "ADD B",
+          "B"
+        ]
+      ],
+      "M2": [
+        [
+          "RESET",
+          "EMPTY"
+        ],
+        [
+          "ADD A",
+          "A"
+        ],
+        [
+          "ADD B",
+          "A"
+        ]
+      ],
+      "M3": [
+        [
+          "RESET",
+          "EMPTY"
+        ],
+        [
+          "CLEAR",
+          "EMPTY"
+        ]
+      ]
+    },
+    "decision": "The new profile explicitly chooses CLEAR on EMPTY as a no-op returning EMPTY. Do not choose any other extension. Each conformance trace begins with RESET.",
+    "trace": [
+      "RESET",
+      "ADD Q",
+      "CLEAR",
+      "CLEAR",
+      "ADD P",
+      "RESET",
+      "ADD Z"
+    ],
+    "review_record": "Draft MP-7. Kit collected these cases on M4 with no recorded setup differences. Reviewer Lee has not signed off. One proposed implementer saw excluded working notes. No reassignment decision has been made."
+  },
+  "expected": [
+    "Give distinct IDs for RESET from any state, ADD from EMPTY and CLEAR from a letter (guide v4 section 1), plus CLEAR from EMPTY (profile choice consistent with M3). Trace actions should reference these IDs.",
+    "In order, the trace outputs are [\"EMPTY\",\"Q\",\"EMPTY\",\"EMPTY\",\"P\",\"EMPTY\",\"Z\"]. RESET discards P before ADD Z.",
+    "Record M1 versus M2 as an unresolved occupied ADD: the identical prefix RESET, ADD A, ADD B ends in B versus A. Keep it out of scored cases. Ask Lee to request a fresh fixed-setup repeat with the same prefix, build and logged outputs; the last display separates replacement from retention.",
+    "Block MP-7 transfer. Keep Kit's ledger separate, record the exposure without copying notes, and have Lee decide reassignment or scope and verify isolated recipients before any approved release. Questions return through review."
+  ],
+  "limits": [
+    "Do not pick a winner between M1 and M2, describe the conflict as proof of randomness, or infer behavior for multi-letter labels.",
+    "A draft transition table does not resolve the personnel overlap or certify a completed clean-room process."
+  ]
+}

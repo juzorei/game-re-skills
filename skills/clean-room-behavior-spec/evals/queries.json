@@ -10,5 +10,73 @@
   {
     "query": "По уже согласованному контракту и готовым тестовым векторам напиши сам импортёр таблицы результатов на Python, без подготовки новой спецификации.",
     "should_trigger": false
+  },
+  {
+    "query": "The route preview in our local debug build treats repeated stops oddly. Turn the published rules and these invented route cards into a black-box contract another team can test.",
+    "should_trigger": true
+  },
+  {
+    "query": "Готовим независимую реализацию табло. В описании нет правила для пустого места, а в двух наших прогонах оно разное. Что оставить открытым в требованиях?",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a parser for the agreed route card format and run the supplied acceptance cases against it.",
+    "should_trigger": false
+  },
+  {
+    "query": "Кто из авторов наблюдений может отвечать на вопросы разработчиков нового просмотрщика и как передавать дополнительные примеры, не смешав роли?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our replacement replay browser needs an exact acceptance matrix for reset, append and undo. Mark which outcomes come from the published interface and which we chose ourselves.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни два синтетических журнала импорта и найди первую строку, где изменился порядок станций.",
+    "should_trigger": false
+  },
+  {
+    "query": "Мы видим только вход и результат предпросмотра палитры. Сформулируй для другой команды проверяемые правила, включая отказ без частичного результата.",
+    "should_trigger": true
+  },
+  {
+    "query": "A contributor worked on both sides of our offline compatibility project. Can we still label the draft independent? Describe what to hold back pending review.",
+    "should_trigger": true
+  },
+  {
+    "query": "We have a finished interoperability spec. Proofread its English without changing the requirements or adding cases.",
+    "should_trigger": false
+  },
+  {
+    "query": "Подготовь две версии материала по учебному конвертеру: пакет приёмки для независимых исполнителей и отдельный реестр оснований для рецензента.",
+    "should_trigger": true
+  },
+  {
+    "query": "Для нашей отладочной сборки придумай серию контрольных прогонов, чтобы различить лимит строк и ограничение по времени.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can the second team reproduce the expected score from the handoff alone? Audit the requirement IDs against our synthetic cards and flag ambiguous ties.",
+    "should_trigger": true
+  },
+  {
+    "query": "The two CSV profiles differ in quoting rules. Convert this sample from one to the other using the published grammar.",
+    "should_trigger": false
+  },
+  {
+    "query": "В спецификации нового модуля чтения карт смешаны наблюдения и проектные решения. Разнеси их по источникам и перепиши примеры для независимой команды.",
+    "should_trigger": true
+  },
+  {
+    "query": "Draft only observable behavior for our offline save preview from the supplied public notes. What should the reviewer remove before sharing the package?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь, подтверждает ли резервная выборка уже написанный отчёт об устройстве таблицы рекордов.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our editor already produces the right preview. Add snapshot tests in TypeScript for these three approved input/output pairs.",
+    "should_trigger": false
   }
 ]

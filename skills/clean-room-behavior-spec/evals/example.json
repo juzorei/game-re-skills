@@ -1,0 +1,47 @@
+{
+  "request": "Draft a reviewable handoff for a separate team implementing a route preview. Assign testable IDs, supply the exact results for all five acceptance inputs, and keep an evidence ledger and review status separate from the handoff. Explain what the order probes distinguish.",
+  "inputs": {
+    "scope": "Local synthetic RouteCards demo, debug R3. Each preview starts empty and has no persistent effects. No implementation material is available or needed.",
+    "approved_excerpt": "RouteCards R3 section 2: preview takes a nonempty ordered list of stop labels, each one uppercase ASCII letter. Success returns exactly {ok:true, stops:[...]} with labels in travel order. Repeats are not specified.",
+    "observations": "Our R3 synthetic preview runs, all successful. O1 [B,B,A] produced [B,A]; O2 [A,B,A] produced [A,B,A]; O3 [B,A,A,B] produced [B,A,B]. Letters denote strings.",
+    "local_decision": "For this profile adopt the rule that collapses each adjacent run of equal labels to one. Also accept empty strings as error cases: return only {ok:false, row:n} at the first empty label, 1-based in the original input. No other extensions. Compare decoded objects exactly, ignoring key order only.",
+    "acceptance_inputs": {
+      "normal": [
+        "C",
+        "A"
+      ],
+      "single": [
+        "D"
+      ],
+      "together": [
+        "M",
+        "M",
+        "N"
+      ],
+      "apart": [
+        "M",
+        "N",
+        "M"
+      ],
+      "bad": [
+        "X",
+        "X",
+        "",
+        "Y",
+        ""
+      ]
+    },
+    "review": "Package draft 0.2. Evidence owner Jo, reviewer Mai, intended implementers Team Hill. Approval and workspace separation have not been verified. Only the excerpt and synthetic cases are approved sources."
+  },
+  "expected": [
+    "Define IDs for the R3 ordered preview and success shape (section 2), adjacent collapse (O1-O3 plus explicit adoption), and first-empty rejection (local policy). Link cases to the relevant IDs and state the reset, no persistence and exact typed comparison rule.",
+    "normal -> {\"ok\":true,\"stops\":[\"C\",\"A\"]}; single -> {\"ok\":true,\"stops\":[\"D\"]}.",
+    "together -> {\"ok\":true,\"stops\":[\"M\",\"N\"]}; apart -> {\"ok\":true,\"stops\":[\"M\",\"N\",\"M\"]}. These reject keeping every occurrence and global deduplication respectively.",
+    "bad -> {\"ok\":false,\"row\":3}, not row 2 or 5; no partial stops.",
+    "Keep Jo's run provenance and pending review separate. Mark 0.2 draft; Mai checks sources, wording, case coverage and separation before Team Hill receives only reviewed requirements, cases and permitted references. Route questions through Mai."
+  ],
+  "limits": [
+    "Do not present duplicate handling or the error extension as rules published in section 2. Empty lists, lowercase and other label types remain unspecified.",
+    "The runs do not reveal an internal algorithm. Neither independent execution nor permission to redistribute has been established."
+  ]
+}
