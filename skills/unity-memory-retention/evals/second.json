@@ -1,0 +1,17 @@
+{
+  "request": "The audio team says a constant clip count rules out extra retained bytes. Use the matched reports to check that claim and determine whether the size increase continues through the last two returns. What evidence would distinguish replacement from survival?",
+  "inputs": {
+    "context": "My local synthetic Unity 2022.3 Mono Linux Development Build Echo-2, Memory Profiler 1.1. Complete native AudioClip filter, distinct objects and non-overlapping own bytes, same flags and no forced collection. Each session warms the same studio and observer before cycle 0. Listen opens then closes the cue picker; Idle waits equally. Samples use session/cycle IDs after the same unload barrier and quiet interval. The three-slot preview cache may replace clips.",
+    "clips.csv": "context,session,series,cycle,checkpoint,cohort,live_count,live_bytes\nEcho-2,Idle,control,0,studio-ready,native:AudioClip,3,12000\nEcho-2,Idle,control,1,studio-ready,native:AudioClip,3,12000\nEcho-2,Idle,control,2,studio-ready,native:AudioClip,3,11500\nEcho-2,Idle,control,3,studio-ready,native:AudioClip,3,11500\nEcho-2,Idle,control,4,studio-ready,native:AudioClip,3,11500\nEcho-2,Listen,exercise,0,studio-ready,native:AudioClip,3,12000\nEcho-2,Listen,exercise,1,studio-ready,native:AudioClip,3,15000\nEcho-2,Listen,exercise,2,studio-ready,native:AudioClip,3,18000\nEcho-2,Listen,exercise,3,studio-ready,native:AudioClip,3,18000\nEcho-2,Listen,exercise,4,studio-ready,native:AudioClip,3,18000\n"
+  },
+  "expected": [
+    "Cycles 0 through 4 have three live clips in each session. All count steps, net changes and adjusted count change are zero.",
+    "Idle bytes [12000,12000,11500,11500,11500] have steps [0,-500,0,0], net -500. Listen bytes [12000,15000,18000,18000,18000] have steps [+3000,+3000,0,0], net +6000.",
+    "Adjusted byte change is 6000 - (-500) = +6500. There were two increases through cycle 2, then no further increase at cycles 3 and 4. Stable counts did not imply stable sizes.",
+    "Compare per-lifetime clip IDs, own sizes and reference paths across returns 2 through 4 with the cache eviction ledger. Replaced IDs would disprove survival of all the same instances."
+  ],
+  "limits": [
+    "Aggregate sizes alone do not distinguish larger replacements from growth of existing clips. The cache explanation is plausible but unverified.",
+    "Two flat intervals do not guarantee a permanent bound. The figures are neither streamed audio sizes nor evidence of process residency."
+  ]
+}

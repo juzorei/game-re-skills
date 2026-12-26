@@ -1,0 +1,17 @@
+{
+  "request": "The final mesh counts differ by four. Is that the effect of opening the workbench? Calculate the count and byte steps and baseline-adjusted difference for each cohort, then identify the population worth following up.",
+  "inputs": {
+    "context": "Synthetic local Unity Memory Profiler 1.1 report from my 2022.3 Win64 IL2CPP Development Build Forge-8. Independent warmed sessions, identical capture flags, filters, camera, pool and collection policy. Sample key is session plus cycle. Cycle 0 is a settled yard baseline. Later points follow unload completion and a two-second wait after workbench close, or equal idle intervals. Distinct live native Mesh objects and managed Cell instances, own bytes only. The cell pool is allowed to expand once. Temporary meshes should leave by each return.",
+    "yard.csv": "context,session,series,cycle,checkpoint,cohort,live_count,live_bytes\nForge-8,wait8,control,0,yard-settled,native:Mesh,7,7000\nForge-8,wait8,control,1,yard-settled,native:Mesh,8,8000\nForge-8,wait8,control,2,yard-settled,native:Mesh,8,8000\nForge-8,wait8,control,3,yard-settled,native:Mesh,8,8000\nForge-8,wait8,control,0,yard-settled,managed:Cell,4,192\nForge-8,wait8,control,1,yard-settled,managed:Cell,4,192\nForge-8,wait8,control,2,yard-settled,managed:Cell,4,192\nForge-8,wait8,control,3,yard-settled,managed:Cell,4,192\nForge-8,craft8,exercise,0,yard-settled,native:Mesh,9,9000\nForge-8,craft8,exercise,1,yard-settled,native:Mesh,10,10000\nForge-8,craft8,exercise,2,yard-settled,native:Mesh,11,11000\nForge-8,craft8,exercise,3,yard-settled,native:Mesh,12,12000\nForge-8,craft8,exercise,0,yard-settled,managed:Cell,4,192\nForge-8,craft8,exercise,1,yard-settled,managed:Cell,10,480\nForge-8,craft8,exercise,2,yard-settled,managed:Cell,10,480\nForge-8,craft8,exercise,3,yard-settled,managed:Cell,10,480\n"
+  },
+  "expected": [
+    "Both sessions cover cycles 0..3. Mesh counts are wait8 [7,8,8,8] and craft8 [9,10,11,12], steps [+1,0,0] and [+1,+1,+1]. Byte sequences are [7000,8000,8000,8000] and [9000,10000,11000,12000], steps [+1000,0,0] and [+1000,+1000,+1000].",
+    "Mesh growth over control is (12-9)-(8-7)=+2 objects and (12000-9000)-(8000-7000)=+2000 bytes. The final four-object gap includes a two-object starting difference. The second rise at cycle 2 is not mirrored in control.",
+    "Cell counts are [4,4,4,4] versus [4,10,10,10]; bytes [192,192,192,192] versus [192,480,480,480]. Control steps are zero, exercise steps [+6,0,0] and [+288,0,0]. Adjusted changes +6 and +288 bytes are consistent with one expansion.",
+    "Prioritize mesh reference paths at later settled returns and compare with normal eviction boundaries. A later plateau or release would weaken continued accumulation."
+  ],
+  "limits": [
+    "These totals do not name a retaining owner or prove identical objects survived. A pool-like pattern is not proof of reuse.",
+    "Neither self-size series is an allocator or process total; three returns do not prove an unbounded leak."
+  ]
+}

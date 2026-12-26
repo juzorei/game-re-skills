@@ -10,5 +10,73 @@
   {
     "query": "У меня два JSON-снимка одного GameObject в Unity. Сравни active, world_y и reserved до и после возврата в пул.",
     "should_trigger": false
+  },
+  {
+    "query": "У меня только JSON до и после отключения родителя. Сравни activeInHierarchy дочернего объекта и общие счётчики аллокатора Unity.",
+    "should_trigger": false
+  },
+  {
+    "query": "Покажи, с какого возврата в Unity рост managed:Row перестаёт повторяться, и объясни, доказывает ли это повторное использование тех же экземпляров.",
+    "should_trigger": true
+  },
+  {
+    "query": "По журналам загрузки Unity определи первое исключение при переходе из лобби в магазин, не оценивая память.",
+    "should_trigger": false
+  },
+  {
+    "query": "В выгрузке живых объектов Unity нет строки Mesh на третьем цикле. Корректно ли считать когорту пустой при расчёте тренда?",
+    "should_trigger": true
+  },
+  {
+    "query": "Memory Profiler shows a larger retained graph for every window. Can the supplied self-size and instance rows support a non-overlapping return series?",
+    "should_trigger": true
+  },
+  {
+    "query": "В отладочном проекте Godot есть данные WeakRef и кеширования пути. Видна ли в них очистка копий Resource?",
+    "should_trigger": false
+  },
+  {
+    "query": "The object report labels both sessions identically after an export merge. Can the paired Unity cohort calculation still be validated?",
+    "should_trigger": true
+  },
+  {
+    "query": "The native meshes rise for two unloads, then level off for four. How does that fit the stated pool limit in our Memory Profiler notes?",
+    "should_trigger": true
+  },
+  {
+    "query": "Which UE allocation intervals cross our warm bookmark? I have exact start and free times per lifetime from Memory Insights.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which GUID appears as an undeclared texture dependency in both UI bundles in this Addressables build?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our control sampled after scene unload, but the third exercise snapshot was taken before completion. Which retention comparison is compromised?",
+    "should_trigger": true
+  },
+  {
+    "query": "В таблице по возвратам в лобби смешаны нативные текстуры и их управляемые оболочки. Разбери две серии отдельно по числу объектов и байтам.",
+    "should_trigger": true
+  },
+  {
+    "query": "The Unity scene text contains two copies of an object name. Does the component fileID point at the expected document?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни шаги по live_count для AudioClip за пять повторов загрузки. В контрольном сеансе один лишний объект появился сам собой.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Unity frame-time export spans five inventory visits. Compare the p99 opening hitches with those in the previous build.",
+    "should_trigger": false
+  },
+  {
+    "query": "В отчётах Unity количество Sprite неизменно, а их суммарные собственные байты растут на каждом возврате. Что останется после поправки на контроль?",
+    "should_trigger": true
+  },
+  {
+    "query": "My inventory run starts with more managed cells than the idle run. Can you compare growth from each warm baseline instead of the final counts?",
+    "should_trigger": true
   }
 ]
