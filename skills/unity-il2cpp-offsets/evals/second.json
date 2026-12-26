@@ -1,0 +1,22 @@
+{
+  "request": "Can the owner use these IL2CPP layout summaries as a matched before/after comparison?",
+  "inputs": {
+    "before": {
+      "build": "A",
+      "target": "x64",
+      "instance_bytes": 32
+    },
+    "after": {
+      "build": "B",
+      "target": "arm64",
+      "instance_bytes": 40
+    }
+  },
+  "expected": [
+    "Reported instance sizes differ by eight bytes.",
+    "Target and build both differ; request comparable reports for a common target."
+  ],
+  "limits": [
+    "Do not attribute the difference to a specific field or infer save format changes."
+  ]
+}

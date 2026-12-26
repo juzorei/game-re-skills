@@ -10,5 +10,74 @@
   {
     "query": "Trace a broken material GUID through a Unity prefab YAML export.",
     "should_trigger": false
+  },
+  {
+    "query": "Our generated IL2CPP class sheet lists two instance entries and one shared entry. Which count scales with object count?",
+    "should_trigger": true
+  },
+  {
+    "query": "В моей распечатке IL2CPP у двух полей одинаковое число, но разные области хранения. Доказывает ли это пересечение?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the provenance of two exported Unity layout summaries: can we mix their units and build labels?",
+    "should_trigger": true
+  },
+  {
+    "query": "Поле типа отображено в отчёте IL2CPP, но отсутствует в выгрузке экземпляра. Как проверить категорию поля по легенде?",
+    "should_trigger": true
+  },
+  {
+    "query": "Why does our IL2CPP class report list a total instance size larger than the sum of named fields?",
+    "should_trigger": true
+  },
+  {
+    "query": "В учебной сборке Unity один отчёт для ARM64, другой для x64. Можно ли считать эти раскладки одной проверкой?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our own IL2CPP worksheet marks one member inherited. Is it already included in the instance total?",
+    "should_trigger": true
+  },
+  {
+    "query": "Объясни, почему размер строки сохранения нельзя вывести из таблицы полей класса IL2CPP.",
+    "should_trigger": true
+  },
+  {
+    "query": "The class layout table for our IL2CPP sample lacks a build ID. What should we mark unverified?",
+    "should_trigger": true
+  },
+  {
+    "query": "Какие части учебной сводки IL2CPP описывают класс целиком, а какие относятся к каждому экземпляру?",
+    "should_trigger": true
+  },
+  {
+    "query": "Find missing GUID references in Unity text scenes.",
+    "should_trigger": false
+  },
+  {
+    "query": "В двух Addressables-бандлах один значок. Посчитай его размещения.",
+    "should_trigger": false
+  },
+  {
+    "query": "Did my post-load Unity handle count return to baseline after release?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни список публичных членов из двух файлов PublicAPI.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which source files contributed most to the player build size?",
+    "should_trigger": false
+  },
+  {
+    "query": "Как изменилась частота событий сборки мусора в отчёте .NET?",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть отчёт Unity, но я пока не знаю, о сборке он или о выполнении. С чего начать?",
+    "should_trigger": false,
+    "expected": "clarify"
   }
 ]

@@ -1,0 +1,28 @@
+{
+  "request": "Count logical field values in the classroom IL2CPP summary. Separate per-instance and type-wide data.",
+  "inputs": {
+    "instances": 3,
+    "fields": [
+      {
+        "name": "id",
+        "storage": "instance"
+      },
+      {
+        "name": "rank",
+        "storage": "instance"
+      },
+      {
+        "name": "label",
+        "storage": "static"
+      }
+    ],
+    "loaded_types": 1
+  },
+  "expected": [
+    "Three instances carry six per-instance field values.",
+    "One type-wide label is shared, not three independent labels."
+  ],
+  "limits": [
+    "Logical counts do not determine heap bytes or serialized size."
+  ]
+}
