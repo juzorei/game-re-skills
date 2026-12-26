@@ -1,0 +1,68 @@
+{
+  "request": "Review the base declaration of the generic Card type and the apparently missing base of our interface. Trace the nested reference and explain whether the package identity agrees.",
+  "inputs": {
+    "context": "Local lesson pack R3, net8.0, Cards.dll assembly manifest confirmed. Same exporter for all identities [name, assembly version, culture, token]. Only direct AssemblyRef is package-required. Complete package list below.",
+    "definitions_in_Cards": {
+      "4": {
+        "name": "Lab.Card",
+        "extends": "TypeDef:8"
+      },
+      "5": {
+        "name": "Lab.Card`1",
+        "extends": "TypeRef:9"
+      },
+      "6": {
+        "name": "Lab.ILabel",
+        "kind": "interface",
+        "extends": null
+      },
+      "8": {
+        "name": "Lab.Empty",
+        "extends": "TypeRef:9"
+      }
+    },
+    "InterfaceImpl": [
+      "TypeDef:5 implements TypeDef:6"
+    ],
+    "TypeRef": {
+      "9": {
+        "name": "InnerBase",
+        "scope": "TypeRef:7"
+      },
+      "7": {
+        "name": "Deck.Outer",
+        "scope": "AssemblyRef:2"
+      }
+    },
+    "AssemblyRef": {
+      "2": [
+        "Deck",
+        "4.0.0.0",
+        "neutral",
+        null
+      ]
+    },
+    "package": [
+      {
+        "filename": "Deck.dll",
+        "package_version": "4.0.0",
+        "identity": [
+          "Deck",
+          "4.0.0.0",
+          "fr",
+          null
+        ]
+      }
+    ]
+  },
+  "expected": [
+    "Choose Cards.dll TypeDef:5 Lab.Card`1, not the non-generic TypeDef:4 whose immediate base is local Lab.Empty.",
+    "TypeRef:9 InnerBase is nested under TypeRef:7 Deck.Outer, scoped to AssemblyRef:2 Deck 4.0.0.0 neutral/null. Lab.Empty also declares this nested base.",
+    "Lab.ILabel has nil Extends, not a missing class base. The InterfaceImpl edge from Card`1 does not replace its declared base.",
+    "One direct reference, one same-name identity conflict: requested neutral, supplied fr. The assembly versions match but the filename and package version do not settle culture. Request the neutral identity manifest."
+  ],
+  "limits": [
+    "The assembly scope alone does not establish the final defining assembly if the type is forwarded.",
+    "The mismatch does not predict a specific runtime exception."
+  ]
+}

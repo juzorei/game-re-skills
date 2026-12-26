@@ -1,0 +1,98 @@
+{
+  "request": "Build the immediate-base table for our local Sketch teaching assembly, then classify its direct references independently of the number of derived types.",
+  "inputs": {
+    "scope": "Sketch r17, net8.0, module Sketch.dll, HasMetadata and IsAssembly true. All rows local to this module. Identity arrays are name, assembly version, culture, token. Complete direct references and shipped providers. Only System.Runtime is framework policy; all other references require package supply.",
+    "TypeDef_name_extends": {
+      "1": [
+        "Sketch.Board",
+        "TypeRef:1"
+      ],
+      "2": [
+        "Sketch.Canvas",
+        "TypeDef:1"
+      ],
+      "3": [
+        "Sketch.Pencil",
+        "TypeRef:2"
+      ],
+      "4": [
+        "Sketch.Pen",
+        "TypeRef:2"
+      ],
+      "5": [
+        "Sketch.Text",
+        "TypeRef:3"
+      ],
+      "6": [
+        "Sketch.Tools",
+        "TypeSpec:1"
+      ]
+    },
+    "TypeRef_name_scope": {
+      "1": [
+        "System.Object",
+        "AssemblyRef:1"
+      ],
+      "2": [
+        "Ink.Tool",
+        "AssemblyRef:2"
+      ],
+      "3": [
+        "Font.Run",
+        "AssemblyRef:3"
+      ]
+    },
+    "TypeSpec": {
+      "1": "signature omitted"
+    },
+    "AssemblyRef": {
+      "1": [
+        "System.Runtime",
+        "8.0.0.0",
+        "neutral",
+        "b03f5f7f11d50a3a"
+      ],
+      "2": [
+        "Ink",
+        "2.0.0.0",
+        "neutral",
+        null
+      ],
+      "3": [
+        "Font",
+        "3.1.0.0",
+        "neutral",
+        null
+      ],
+      "4": [
+        "Paper",
+        "1.0.0.0",
+        "neutral",
+        null
+      ]
+    },
+    "providers": [
+      [
+        "Ink",
+        "2.0.0.0",
+        "neutral",
+        null
+      ],
+      [
+        "Font",
+        "3.0.0.0",
+        "neutral",
+        null
+      ]
+    ]
+  },
+  "expected": [
+    "Sketch.dll: Board declares System.Object via TypeRef:1; Canvas immediately extends local Sketch.Board via TypeDef:1. Pencil and Pen each declare Ink.Tool via TypeRef:2. Text declares Font.Run via TypeRef:3. Tools has unresolved TypeSpec:1; request its signature.",
+    "Four direct references: Ink 2.0.0.0 neutral/null matches once; Font wants 3.1.0.0 neutral/null but only 3.0.0.0 neutral/null is provided; Paper 1.0.0.0 neutral/null is absent; System.Runtime 8.0.0.0 is framework-unverified.",
+    "Six base rows, one exact, one conflict, one absent and one framework dependency. Paper still counts without appearing in an Extends row. Request target framework evidence separately."
+  ],
+  "limits": [
+    "An assembly identity match does not prove a referenced type is defined there or runtime binding succeeds.",
+    "Do not replace TypeSpec:1 with a neighboring type or report System.Object as the immediate base of Canvas."
+  ]
+}

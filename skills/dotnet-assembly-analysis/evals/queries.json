@@ -10,5 +10,73 @@
   {
     "query": "Сравни выгрузки публичных сигнатур .NET двух версий SDK и перечисли добавленные и удалённые методы.",
     "should_trigger": false
+  },
+  {
+    "query": "Our workshop's .NET metadata shows Extends = nil for one type and InterfaceImpl rows beside it. Does that mean we lost a base assembly?",
+    "should_trigger": true
+  },
+  {
+    "query": "В выгрузке метаданных нашего плагина Extends ведёт к TypeDef:7, а тот к System.Object. Какой класс указывать как непосредственный базовый?",
+    "should_trigger": true
+  },
+  {
+    "query": "The manifest for our C# demo lists the correct DLL name and version, but its culture differs from AssemblyRef. Is this an exact identity match?",
+    "should_trigger": true
+  },
+  {
+    "query": "Для учебного проекта сравни AssemblyRef и поставку по имени, версии, культуре и токену. Ссылки на фреймворк пометь отдельно от недостающих файлов.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you follow a nested TypeRef through its outer type in our exported metadata and name the assembly identity it requests?",
+    "should_trigger": true
+  },
+  {
+    "query": "В таблице типов моей .NET-сборки есть одноимённые классы разной обобщённости. Как по точному имени и строке модуля выбрать нужного предка?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our PE reader reports HasMetadata true and IsAssembly false. Is the attached single-module projection enough to list direct assembly dependencies as a complete package check?",
+    "should_trigger": true
+  },
+  {
+    "query": "Наша сборка ссылается на TypeSpec:3 без расшифровки сигнатуры. Можно ли по соседнему TypeRef назвать аргументы обобщённого базового класса?",
+    "should_trigger": true
+  },
+  {
+    "query": "The local package version is 5.2, but the exported assembly version is 4.0.0.0. Compare that to what our teaching plugin actually references.",
+    "should_trigger": true
+  },
+  {
+    "query": "В одном отчёте нашего .NET-редактора повторяются номера строк TypeDef из разных модулей. Проверь, не смешали ли мы модули при построении таблицы наследования.",
+    "should_trigger": true
+  },
+  {
+    "query": "Does our new public signature snapshot still include the overload with a ref parameter? Both .NET baseline exports are attached.",
+    "should_trigger": false
+  },
+  {
+    "query": "По ведомости нашей нативной DLL для Windows разнеси прямые импорты на системные и те, что обязана поставить команда.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which files in our .NET build package have a mode-only difference according to these two JSON inventories?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни два снимка нашей учебной игры Unity и найди, сколько экземпляров класса картины остаётся после закрытия сцены.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our Java class listing names a superclass and two methods. Can you decode the JVM descriptors used by the old caller?",
+    "should_trigger": false
+  },
+  {
+    "query": "В экспортированной сцене моей демки Unity найди ссылки на компоненты, чьи GUID отсутствуют в приложенном списке метафайлов.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our SDK has a native companion. Does the header export identify a PE32 or PE32+ DLL for its intended process?",
+    "should_trigger": false
   }
 ]
