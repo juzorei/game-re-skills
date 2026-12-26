@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**97 agent skills for offline reverse engineering of games, software, file formats and device measurements.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**98 agent skills for offline reverse engineering of games, software, file formats and device measurements.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -214,6 +214,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | [skin-weight-validation](skills/skin-weight-validation) | Check paired glTF joint and weight sets for palette errors, repeated influences and incorrect vertex totals. |
 | [skeleton-retarget-map](skills/skeleton-retarget-map) | Check proposed bone pairs against both rigs’ mapped ancestors, including skipped helpers and unused joints. |
 | [render-pass-dependencies](skills/render-pass-dependencies) | Trace RAW, WAR and WAW dependencies between exported render passes and compare them with declared graph paths. |
+| [gpu-timestamp-intervals](skills/gpu-timestamp-intervals) | Bound Vulkan GPU timestamp intervals across counter wrap and report ambiguous or unavailable query pairs. |
 
 ### Memory and patch recovery
 
@@ -228,7 +229,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 
 ## Try it without a game
 
-The catalog includes **55 standalone Python helpers** with synthetic inputs and tests. They read local files using Python 3.11+ and the standard library. No packages or game installation required. From a checkout or an unpacked [skills release ZIP](https://github.com/juzorei/game-re-skills/releases), try the replay and runtime examples:
+The catalog includes **56 standalone Python helpers** with synthetic inputs and tests. They read local files using Python 3.11+ and the standard library. No packages or game installation required. From a checkout or an unpacked [skills release ZIP](https://github.com/juzorei/game-re-skills/releases), try the replay and runtime examples:
 
 ```bash
 python -I skills/replay-desync/scripts/replay_desync.py skills/replay-desync/assets/left.csv skills/replay-desync/assets/right.csv

@@ -1,0 +1,41 @@
+{
+  "queue": "graphics:0",
+  "timestampValidBits": 36,
+  "timestampPeriod": 2.5,
+  "maxElapsedTicks": 1000000,
+  "intervals": [
+    {
+      "label": "Depth",
+      "begin": {
+        "value": 68719476730,
+        "available": true
+      },
+      "end": {
+        "value": 10,
+        "available": true
+      }
+    },
+    {
+      "label": "Lighting",
+      "begin": {
+        "value": 100,
+        "available": true
+      },
+      "end": {
+        "value": 300,
+        "available": true
+      }
+    },
+    {
+      "label": "Copy",
+      "begin": {
+        "value": 333,
+        "available": true
+      },
+      "end": {
+        "value": null,
+        "available": false
+      }
+    }
+  ]
+}

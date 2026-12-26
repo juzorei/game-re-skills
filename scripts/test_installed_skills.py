@@ -37,6 +37,7 @@ EXAMPLES = {
     "fixed_word_scale": ("survivors.0.fraction_bits", 8),
     "frame_time_regression": ("baseline.p99_ms", 20),
     "gltf_animation_analysis": ("elements_per_key", 6),
+    "gpu_timestamp_intervals": ("intervals.0.residue_ticks", 16),
     "indexed_offset_spans": ("slot_to_span.0", 2),
     "inspect_scene_signals": ("connections.1.issues.0", 'method_not_listed'),
     "ktx2_level_index": ("levels.0.byteOffset", 256),

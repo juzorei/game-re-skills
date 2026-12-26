@@ -1,0 +1,55 @@
+{
+  "request": "Which GPU query pairs have a unique duration under the given inclusive bound? Explain the counter crossing and the unavailable result.",
+  "inputs": {
+    "wrap.json": {
+      "queue": "graphics:0",
+      "timestampValidBits": 36,
+      "timestampPeriod": 2.5,
+      "maxElapsedTicks": 1000000,
+      "intervals": [
+        {
+          "label": "Depth",
+          "begin": {
+            "value": 68719476730,
+            "available": true
+          },
+          "end": {
+            "value": 10,
+            "available": true
+          }
+        },
+        {
+          "label": "Lighting",
+          "begin": {
+            "value": 100,
+            "available": true
+          },
+          "end": {
+            "value": 300,
+            "available": true
+          }
+        },
+        {
+          "label": "Copy",
+          "begin": {
+            "value": 333,
+            "available": true
+          },
+          "end": {
+            "value": null,
+            "available": false
+          }
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Use a modulus of 68719476736. Depth takes six ticks to zero plus ten more, so residue 16 and duration 40 ns at 2.5 ns per tick.",
+    "Lighting has 200 ticks or 500 ns. Only one candidate fits each million-tick bound.",
+    "Copy has an unavailable end, so no duration and no inferred zero value."
+  ],
+  "limits": [
+    "Do not add the durations to infer frame time or exclusive costs.",
+    "The supplied bound and queue identity must be independently justified."
+  ]
+}

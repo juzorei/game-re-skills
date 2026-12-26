@@ -1,0 +1,19 @@
+{
+  "queue": "async:1",
+  "timestampValidBits": 36,
+  "timestampPeriod": 1.25,
+  "maxElapsedTicks": null,
+  "intervals": [
+    {
+      "label": "Resolve",
+      "begin": {
+        "value": 90,
+        "available": true
+      },
+      "end": {
+        "value": 100,
+        "available": true
+      }
+    }
+  ]
+}

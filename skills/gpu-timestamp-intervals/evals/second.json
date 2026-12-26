@@ -1,0 +1,32 @@
+{
+  "request": "Can a nondecreasing Resolve query pair be converted to one exact duration without an execution envelope?",
+  "inputs": {
+    "uncertain.json": {
+      "queue": "async:1",
+      "timestampValidBits": 36,
+      "timestampPeriod": 1.25,
+      "maxElapsedTicks": null,
+      "intervals": [
+        {
+          "label": "Resolve",
+          "begin": {
+            "value": 90,
+            "available": true
+          },
+          "end": {
+            "value": 100,
+            "available": true
+          }
+        }
+      ]
+    }
+  },
+  "expected": [
+    "The residue is 10 ticks, but 10 and 68719476746 are both possible elapsed tick counts.",
+    "At 1.25 ns per tick, 12.5 ns is only the shortest candidate. Return ambiguous with null candidate count and null elapsed_ns."
+  ],
+  "limits": [
+    "An increasing timestamp is not proof that the counter never wrapped.",
+    "Require an independent elapsed bound and uninterrupted clock before giving one duration."
+  ]
+}

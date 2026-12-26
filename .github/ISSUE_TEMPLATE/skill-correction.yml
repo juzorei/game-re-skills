@@ -98,6 +98,7 @@ body:
         - skin-weight-validation
         - skeleton-retarget-map
         - render-pass-dependencies
+        - gpu-timestamp-intervals
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

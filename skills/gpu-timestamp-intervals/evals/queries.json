@@ -1,0 +1,82 @@
+[
+  {
+    "query": "The end timestamp is 10 but the start is six ticks below a 36-bit GPU roll-over. Can you compute the duration?",
+    "should_trigger": true
+  },
+  {
+    "query": "Выгрузил пары запросов Vulkan с timestampPeriod 2.5. Переведи тики в наносекунды с учётом valid bits.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our availability flag is false on one GPU query endpoint. Which intervals can still be reported?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь, допускает ли верхняя граница в тиках ещё один полный оборот счётчика GPU между запросами.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a positive GPU tick difference but no independent duration bound. Can you explain the ambiguity numerically?",
+    "should_trigger": true
+  },
+  {
+    "query": "Для одной очереди сохранены 64-битные значения запросов. Посчитай переход через ноль без потери младших битов.",
+    "should_trigger": true
+  },
+  {
+    "query": "Does a 200-tick interval fit my independent 16-tick envelope, or should the exported GPU pair be marked inconsistent?",
+    "should_trigger": true
+  },
+  {
+    "query": "В свойствах семейства очередей timestampValidBits равен нулю. Можно ли интерпретировать эти значения времени?",
+    "should_trigger": true
+  },
+  {
+    "query": "Please distinguish missing, ambiguous and unique durations in this offline Vulkan timestamp dump.",
+    "should_trigger": true
+  },
+  {
+    "query": "Метки GPU совпали. Это точно ноль наносекунд или при моём лимите возможен полный цикл?",
+    "should_trigger": true
+  },
+  {
+    "query": "The reported device period is 0.125 ns per tick. Check the decimal duration of these paired depth-pass queries.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сколько вариантов длительности остаётся у запроса Resolve, если известны разрядность GPU и максимальное время интервала?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you line up CPU and GPU clocks from different devices by fitting a calibration transform?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни p99 времени кадров двух сборок, входные данные уже в миллисекундах.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which resource dependency is missing between the lighting and tone mapping passes?",
+    "should_trigger": false
+  },
+  {
+    "query": "По событиям Chrome Trace восстанови длительности вложенных CPU-операций потока загрузки.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you attach to my game, create a Vulkan query pool and start measuring draws live?",
+    "should_trigger": false
+  },
+  {
+    "query": "Оцени задержку от нажатия клавиши до вывода кадра по видео с высокоскоростной камеры.",
+    "should_trigger": false
+  },
+  {
+    "query": "Find the hottest sampled CPU call paths in my speedscope profile.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сопоставь временные метки двух разных очередей с разными доменами и вычисли их перекрытие без калибровки.",
+    "should_trigger": false
+  }
+]
