@@ -1,0 +1,41 @@
+{
+  "request": "Draw passive ASCII byte coverage for this fictional level manifest. Preserve declaration order in the legend, split on all owner changes and account for every byte once. Use ! for multiple owners and . for none.",
+  "inputs": {
+    "origin": "File byte zero. All ends exclusive. Letters start at A. One character per byte.",
+    "layout": {
+      "size": 14,
+      "ranges": [
+        {
+          "name": "Base",
+          "start": 1,
+          "end": 7
+        },
+        {
+          "name": "Shade",
+          "start": 4,
+          "end": 10
+        },
+        {
+          "name": "Mask",
+          "start": 5,
+          "end": 8
+        },
+        {
+          "name": "End",
+          "start": 10,
+          "end": 12
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Legend A Base, B Shade, C Mask, D End. Byte-mode drawing: .AAA!!!!BBDD..",
+    "Gaps [0,1) and [12,14); single owners A [1,4), B [8,10), D [10,12). B and D merely touch.",
+    "Multiple owners: [4,5) AB, [5,7) ABC, [7,8) BC. The two triple-covered bytes count once each.",
+    "3 uncovered + 7 singly covered + 4 multiply covered = 14."
+  ],
+  "limits": [
+    "Do not flatten adjacent ! spans into one owner set.",
+    "No declared overlap proves a defect or identifies actual stored bytes."
+  ]
+}

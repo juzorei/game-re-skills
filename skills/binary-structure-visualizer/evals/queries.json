@@ -10,5 +10,73 @@
   {
     "query": "Нет таблицы секций, только несколько экспортов карты. Помоги найти границы повторяющихся блоков по их заголовкам.",
     "should_trigger": false
+  },
+  {
+    "query": "Диапазоны уже рассчитаны. На одной строке из символов покажи покрытие 24 байт и подпиши, кому принадлежит каждое пересечение.",
+    "should_trigger": true
+  },
+  {
+    "query": "The manifest has three overlapping named intervals. Draw an ASCII legend and split the spans wherever the set of owners changes, even inside a continuous overlap.",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть JSON с готовыми границами префиксных записей. Нанеси их на шкалу всего файла вместе с пустой записью и непокрытым хвостом.",
+    "should_trigger": true
+  },
+  {
+    "query": "Plot just the candidate group from this existing change report. What do the dots mean when the after-only suffix is excluded?",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня файл длиной несколько гигабайт и пять описанных участков. Нужна компактная диаграмма длинами серий, а не символ на каждый байт.",
+    "should_trigger": true
+  },
+  {
+    "query": "Two sections share exactly the same extent while a third starts at their end. Can you draw the coverage and count the shared bytes only once?",
+    "should_trigger": true
+  },
+  {
+    "query": "Отчёт по полям Protobuf готов. Изобрази в тексте все вхождения с повторяющимся номером, не отбрасывая теги и префиксы длины.",
+    "should_trigger": true
+  },
+  {
+    "query": "My range manifest declares 28 sections. I need a printable run view with stable labels for entries after Z and correct gap totals.",
+    "should_trigger": true
+  },
+  {
+    "query": "На бумажной схеме конец секции включён в диапазон. Переведи известные границы в полуоткрытые и начерти ASCII-карту, сохранив порядок легенды.",
+    "should_trigger": true
+  },
+  {
+    "query": "Does this coverage description fit a 90-byte file? Reject out-of-bounds ranges before drawing instead of trimming them to fit.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you compare these two raw atlas files and produce the list of changed byte runs from scratch?",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть только байты одной записи Protobuf. Вычисли номера полей и длины их тел по тегам.",
+    "should_trigger": false
+  },
+  {
+    "query": "The table starts at 14 but the record boundaries are unknown. Does its u16 length include the prefix?",
+    "should_trigger": false
+  },
+  {
+    "query": "По трём образцам экспорта найди расположение числовых колонок и расстояние от строки до строки.",
+    "should_trigger": false
+  },
+  {
+    "query": "Should our container directory offsets be added to the start of the data area or to the file origin? Test both on the raw entries.",
+    "should_trigger": false
+  },
+  {
+    "query": "Определи, на какие надписи ссылаются эти ID, и проверь декодирование каждой строки по её смещению.",
+    "should_trigger": false
+  },
+  {
+    "query": "Review this Kaitai specification so its inner repetition stops before the final marker.",
+    "should_trigger": false
   }
 ]

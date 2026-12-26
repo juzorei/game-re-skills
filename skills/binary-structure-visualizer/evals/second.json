@@ -1,0 +1,41 @@
+{
+  "request": "Give a run-length coverage diagram and totals for this sparse synthetic file. Then assess the proposed replacement declaration independently; do not clip an invalid range or present a partial map.",
+  "inputs": {
+    "conventions": "Zero-based half-open file ranges. Assign A, B, C, D in declaration order, not position order. For files above 128 bytes use symbol*length, . for gaps and ! for multiple owners.",
+    "layout": {
+      "size": 200,
+      "ranges": [
+        {
+          "name": "Footer",
+          "start": 190,
+          "end": 200
+        },
+        {
+          "name": "Index",
+          "start": 8,
+          "end": 16
+        },
+        {
+          "name": "Mirror",
+          "start": 8,
+          "end": 16
+        },
+        {
+          "name": "Tiles",
+          "start": 16,
+          "end": 30
+        }
+      ]
+    },
+    "variant": "Change only Footer.end to 201; size remains 200."
+  },
+  "expected": [
+    "Legend A Footer, B Index, C Mirror, D Tiles. In runs mode: .*8 !*8 D*14 .*160 A*10",
+    "Gaps [0,8) and [30,190) total 168. B and C share exactly [8,16) for 8 overlap bytes. D [16,30) and A [190,200) cover 24 single-owner bytes.",
+    "168 + 8 + 24 = 200. The variant fails at Footer: end 201 exceeds size 200 by one. Reject it without a diagram."
+  ],
+  "limits": [
+    "Run widths are counts, not proportional graphics.",
+    "Neither the gap purpose nor intentional sharing can be inferred from a declaration."
+  ]
+}
