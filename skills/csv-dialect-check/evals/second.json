@@ -1,0 +1,14 @@
+{
+  "request": "A vendor claims fork.csv has three separate columns. Compare the four common delimiter candidates with double-quote escaping and a required header. Is there a unique two-column reading or a verified three-column layout?",
+  "inputs": {
+    "fork.csv": "id,name;price\n1,rope;3\n2,peg;7\n"
+  },
+  "expected": [
+    "Both comma and semicolon yield three logical records including the header, each with exactly two cells and no multiline records.",
+    "Comma gives [\"id\", \"name;price\"]. Semicolon gives [\"id,name\", \"price\"]. Tab and pipe leave a single header cell.",
+    "Keep selected null. Neither candidate independently matches a three-column contract."
+  ],
+  "limits": [
+    "Do not combine two delimiters in one parse, guess by frequency or claim to know the intended header without external evidence."
+  ]
+}

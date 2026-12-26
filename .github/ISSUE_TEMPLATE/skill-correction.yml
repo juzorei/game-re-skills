@@ -106,6 +106,7 @@ body:
         - async-load-waterfall
         - crash-bucket-comparison
         - json-lines-events
+        - csv-dialect-check
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

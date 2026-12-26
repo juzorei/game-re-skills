@@ -1,0 +1,16 @@
+{
+  "request": "Test comma, tab, semicolon and pipe against the entire shop export. Require a distinct nonblank header of at least two fields and doubled double quotes. Which dialect survives, and where do records span lines?",
+  "inputs": {
+    "shop.csv": "﻿id;caption;price\r\n7;\"Ink; blue\";2,50\r\n8;\"Say \"\"go\"\"\r\nnow\";3,00\r\n9;=note;\r\n"
+  },
+  "expected": [
+    "There is a leading UTF-8 BOM. Semicolon is the sole match. The other candidates give a single-column header.",
+    "The header is id, caption, price. Count four logical records including the header, each three cells wide, across five physical lines.",
+    "Record 3 spans lines 3 and 4. The doubled quotes enclose go as literal quotes, and the semicolon inside Ink; blue does not split the caption.",
+    "One data cell is empty: the last price. The decimal commas and =note are literal data."
+  ],
+  "limits": [
+    "This is only a match within the tested profiles. It does not establish the numeric locale or whether the importer interprets formulas.",
+    "Do not execute cells, coerce prices or rewrite line endings in the original file."
+  ]
+}

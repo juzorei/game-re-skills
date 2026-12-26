@@ -52,6 +52,7 @@ EXAMPLES = {
     "opus_page_clock": ("playable_samples", 1488),
     "png_chunk_ledger": ("chunks.3.header", 67),
     "pool_sharing": ("equal_targets.0.2", 24),
+    "probe_csv_dialects": ("matches.0.multiline.0.lines", [3, 4]),
     "protobuf_wire_analysis": ("fields.1.offset", 3),
     "render_pass_dependencies": ("edges.1.order", 'unordered'),
     "renderdoc_frame_analysis": ("last_change_event", 20),

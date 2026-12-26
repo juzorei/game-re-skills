@@ -1,0 +1,82 @@
+[
+  {
+    "query": "The game item CSV imports as one column. Can you test semicolon, tab and comma delimiters on the complete file, not just the first row?",
+    "should_trigger": true
+  },
+  {
+    "query": "У цен десятичная запятая, а в названии бывает точка с запятой. Какой разделитель согласуется со всеми строками shop.csv?",
+    "should_trigger": true
+  },
+  {
+    "query": "Which physical lines make up the third logical row of this quoted CSV? A caption wraps and contains doubled quotes.",
+    "should_trigger": true
+  },
+  {
+    "query": "После выгрузки конфигов в CSV одна строка стала короче заголовка. Проверь ширину при разделителе табуляции и назови первую ошибку.",
+    "should_trigger": true
+  },
+  {
+    "query": "Both commas and semicolons give two columns in this file. Show me both header interpretations instead of picking a winner.",
+    "should_trigger": true
+  },
+  {
+    "query": "В таблице заданий поля разделены вертикальной чертой, но она встречается и в кавычках. Проверь число полей с учётом экранирования.",
+    "should_trigger": true
+  },
+  {
+    "query": "Does the final delimiter on the last line of my inventory export mean an empty cell or a broken row under this CSV dialect?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь UTF-8 BOM и кавычки в диалогах CSV: редактор считает вторую половину реплики новой записью.",
+    "should_trigger": true
+  },
+  {
+    "query": "The first hundred rows look fine. Find the first record that violates our declared comma dialect after a multiline field.",
+    "should_trigger": true
+  },
+  {
+    "query": "В файле разделителем может быть таб или запятая. Отбрось варианты, где повторяется имя столбца или получается одно поле.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can our CSV reader treat a double quote in the middle of an unquoted label as literal under the strict quote profile?",
+    "should_trigger": true
+  },
+  {
+    "query": "В локальном экспорте предметов последняя строка без перевода строки. Получается ли прямоугольная таблица с разделителем точка с запятой?",
+    "should_trigger": true
+  },
+  {
+    "query": "The CSV already parses. Does drops.item_id point at a unique row in items.csv or will the join multiply rewards?",
+    "should_trigger": false
+  },
+  {
+    "query": "В CSV с временем кадра есть редкие выбросы. Сравни p95 и p99 до и после патча.",
+    "should_trigger": false
+  },
+  {
+    "query": "Convert the English and French dialogue sheets into a gettext PO catalog with plural entries.",
+    "should_trigger": false
+  },
+  {
+    "query": "В каждой строке отдельный JSON с полями event и seq. Какие номера пропущены в журнале?",
+    "should_trigger": false
+  },
+  {
+    "query": "What numeric type should I use for the damage column after importing the spreadsheet into a database?",
+    "should_trigger": false
+  },
+  {
+    "query": "Два экспорта таблиц уже разобраны. Какие столбцы были переименованы и как мигрировать старые значения?",
+    "should_trigger": false
+  },
+  {
+    "query": "My CSV uses the documented delimiter. Compare translated printf slots in the two text columns, not the encoding or quoting.",
+    "should_trigger": false
+  },
+  {
+    "query": "Как в Excel построить сводную таблицу количества предметов по типам из уже загруженной книги?",
+    "should_trigger": false
+  }
+]
