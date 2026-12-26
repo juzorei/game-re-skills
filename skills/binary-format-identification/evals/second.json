@@ -1,0 +1,18 @@
+{
+  "request": "Check the WAVE header evidence in these independent local test copies. Distinguish a missing form type, a correct PCM header, a contradictory rate and a declared extent beyond EOF. Use file offsets and do not decode samples.",
+  "inputs": {
+    "base_hex": "52 49 46 46 1c 00 00 00 57 41 56 45 66 6d 74 20 10 00 00 00 01 00 02 00 40 1f 00 00 00 7d 00 00 04 00 10 00",
+    "copies": "A is the base from byte zero; B is its first 8 bytes only; C changes [28,32) to 80 3e 00 00; D changes [4,8) to 24 00 00 00. All are synthetic, no other bytes.",
+    "profile": "RIFF end is 8 + u32le at 4. WAVE at 8, fmt chunk first with size u32le at 16. PCM fields starting at 20: format u16, channels u16, Hz u32, bytes/s u32, frame bytes u16, bits per sample u16, all little-endian."
+  },
+  "expected": [
+    "A: 36 bytes; RIFF end 8+28=36. WAVE at [8,12), fmt header [12,20) and body [20,36) fit. PCM code 1, two channels, 8000 Hz, 16 bits imply 4 bytes/frame and 32000 bytes/s, matching 04 00 and 00 7d 00 00. Header match.",
+    "B: 8 bytes, incomplete RIFF; need [8,12) for the form type before calling it WAVE.",
+    "C: 36 bytes, inconsistent WAVE; 80 3e 00 00 gives 16000 bytes/s instead of 32000.",
+    "D: 36 bytes, incomplete WAVE; declared end 8+36=44 is eight bytes beyond EOF. Request the full extent."
+  ],
+  "limits": [
+    "A does not include a data chunk; the header check cannot establish playable audio.",
+    "Do not infer that any missing bytes were sample data."
+  ]
+}

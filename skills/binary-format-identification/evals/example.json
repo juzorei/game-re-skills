@@ -1,0 +1,18 @@
+{
+  "request": "Classify three synthetic thumbnail copies by the GIF header profile. Show the extent calculation, screen dimensions and the first failed condition for each variant. What would you request for the short copy?",
+  "inputs": {
+    "whole_hex": "47 49 46 38 39 61 2c 01 02 00 81 03 00 00 00 00 ff 00 00 00 ff 00 00 00 ff",
+    "variants": "A is the whole hex. B removes only the last byte. C is A with byte 11 set to 04. Each starts at original byte zero.",
+    "rules": "GIF89a; logical screen header 13 bytes with u16le width and height at 6 and 8. Packed byte at 10: bit 7 means global table; low three bits N mean 2^(N+1) entries of 3 bytes. Background byte at 11 must index that table."
+  },
+  "expected": [
+    "All show GIF89a and 300 by 2 (2c 01 and 02 00). Packed 81 sets the table flag with N=1, giving 4 entries, 12 bytes at [13,25).",
+    "A has size 25 and index 3 is in 0..3: header match, ending exactly at the table boundary.",
+    "B has size 24, so the GIF header profile is incomplete: one palette byte is missing. Request at least the original first 25 bytes.",
+    "C has size 25 but background index 4 is out of range: inconsistent, not a short palette."
+  ],
+  "limits": [
+    "A matching header and table do not prove any image block or trailer exists.",
+    "The inconsistent index does not establish why the file differs."
+  ]
+}

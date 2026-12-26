@@ -10,5 +10,73 @@
   {
     "query": "Я уже знаю, что это контейнер уровней. Построй карту вложенных секций по смещениям и длинам блоков во всём файле.",
     "should_trigger": false
+  },
+  {
+    "query": "Файл превью назван icon.bin, но в начале GIF89a. Проверь размеры логического экрана и хватит ли места под глобальную палитру.",
+    "should_trigger": true
+  },
+  {
+    "query": "Is this a plausible SQLite 3 header? The page-size field reads 00 01 and I have the first hundred bytes plus the export length.",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня сохранились 12 первых байт предполагаемого PNG. Что уже можно подтвердить и сколько ещё нужно для проверки IHDR?",
+    "should_trigger": true
+  },
+  {
+    "query": "The first audio chunk is fmt and the header claims stereo PCM. Do the block alignment and byte rate support the WAVE label?",
+    "should_trigger": true
+  },
+  {
+    "query": "В первых четырёх байтах копии только RIFF, дальше файл обрезан. Можно ли уже подписать его как звук?",
+    "should_trigger": true
+  },
+  {
+    "query": "I renamed a local test thumbnail to .gif but the first chunk says IHDR. Check the PNG dimensions, color type and header check value without rendering.",
+    "should_trigger": true
+  },
+  {
+    "query": "Экспорт кэша начинается со строки SQLite format 3 и нуля, но размер не кратен странице. Как квалифицировать заголовок?",
+    "should_trigger": true
+  },
+  {
+    "query": "This 13-byte GIF87a screen header says the height is zero. Is that a short header or conflicting evidence for the claimed format?",
+    "should_trigger": true
+  },
+  {
+    "query": "В начале учебной копии произвольные четыре байта, потом встречается GIF89a. Насколько убедительно это для определения типа всего файла?",
+    "should_trigger": true
+  },
+  {
+    "query": "The RIFF form type is WAVE, but a LIST chunk comes before fmt. What can a first-chunk-only header probe honestly report?",
+    "should_trigger": true
+  },
+  {
+    "query": "The PNG is already decoded. Compare its RGB values after a linear versus sRGB conversion.",
+    "should_trigger": false
+  },
+  {
+    "query": "Определи по пробной распаковке в памяти, завершён ли один поток zlib и прошла ли проверка его хвоста.",
+    "should_trigger": false
+  },
+  {
+    "query": "Given this confirmed SQLite schema, compare the old and new columns and the effect of an added required field on older exports.",
+    "should_trigger": false
+  },
+  {
+    "query": "Тип звука уже известен. По PCM-отсчётам и частоте вычисли длительность петли в секундах.",
+    "should_trigger": false
+  },
+  {
+    "query": "Find out whether our unsigned timer and UTF-8 caption pair was serialized as CBOR or as MessagePack.",
+    "should_trigger": false
+  },
+  {
+    "query": "В отдельной таблице внутри контейнера известны четыре ID. Где в записях поле количества и какой шаг строк?",
+    "should_trigger": false
+  },
+  {
+    "query": "Plot these already measured WAVE section ranges as a plain text coverage diagram, with all gaps marked.",
+    "should_trigger": false
   }
 ]
