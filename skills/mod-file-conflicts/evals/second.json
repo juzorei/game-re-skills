@@ -1,0 +1,42 @@
+{
+  "request": "Our mount treats destinations as a directory tree. Separate ordinary file overlaps from cases where a file would also need to be a directory. Give every affected descendant and its providers, including contradictions within one package. Which conclusions would survive if this were a flat key store?",
+  "inputs": {
+    "rules": "Synthetic offline game build 3, profile museum. All enabled packs use the same final mount root. Match case exactly, collapse repeated separators and remove dot components. A descendant must begin with the full parent path followed by a slash. Priorities are recorded but file replacement and directory-shadowing rules are undocumented.",
+    "hall.json": {
+      "mod": "Hall",
+      "priority": 2,
+      "files": [
+        "room",
+        "room/east",
+        "rooms/east",
+        "Room/sign"
+      ]
+    },
+    "tiles.json": {
+      "mod": "Tiles",
+      "priority": 6,
+      "files": [
+        "room/east/tile",
+        "room/west"
+      ]
+    },
+    "bells.json": {
+      "mod": "Bells",
+      "priority": 9,
+      "files": [
+        "./room//east/tile",
+        "room/east/bell"
+      ]
+    }
+  },
+  "expected": [
+    "There are seven distinct paths. The only ordinary conflict is room/east/tile: Tiles (room/east/tile) and Bells (./room//east/tile). The winner is unknown (rule_unknown) despite the unequal numeric ranks.",
+    "There are two structural conflict roots. Hall supplies the file room. Its descendants are room/east (Hall), room/east/bell (Bells), room/east/tile (Bells and Tiles) and room/west (Tiles). The first of these conflicts is internal to Hall.",
+    "Hall also supplies the file room/east. Its descendants are room/east/bell (Bells) and room/east/tile (Bells and Tiles). Neither rooms/east nor Room/sign is below room under this policy.",
+    "A flat key comparison retains the seven distinct paths and the one ordinary overlap; it does not impose either file-versus-directory constraint."
+  ],
+  "limits": [
+    "No directory winner can be inferred. The numbers alone do not even specify whether a larger or smaller priority wins file replacement.",
+    "The declarations do not prove how the game resolves the tree or that any load failed. Request the mount policy and a resolution export before naming an effective provider."
+  ]
+}

@@ -10,5 +10,73 @@
   {
     "query": "Find a dependency cycle in this list of required mods.",
     "should_trigger": false
+  },
+  {
+    "query": "В манифестах двух тем один значок записан через обратную косую черту, а другой через ./ и двойной слеш. Это один виртуальный файл? Покажи исходные имена.",
+    "should_trigger": true
+  },
+  {
+    "query": "Both plugins are installed, but only one is enabled. Is the patch's minimum dependency version satisfied?",
+    "should_trigger": false
+  },
+  {
+    "query": "We have three providers for the sky texture, two tied at the top priority. Which overlaps can the loader's largest-number-wins rule actually settle?",
+    "should_trigger": true
+  },
+  {
+    "query": "У одного мода прописано after, у второго before. Проверь, нет ли в обязательном порядке загрузки замкнутой цепочки.",
+    "should_trigger": false
+  },
+  {
+    "query": "Пакеты дают одноимённые rain.wav из разных каталогов. Сверь пути от корня монтирования и отдели реальные совпадения от совпадений имени.",
+    "should_trigger": true
+  },
+  {
+    "query": "A single outfit mod lists Hats/Blue.png twice with different casing. Count it once per logical path and show me any other packs sharing those paths.",
+    "should_trigger": true
+  },
+  {
+    "query": "The mods have different filenames but both edit NPC record 73. Compare the two decoded record patches for conflicting fields.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни списки файлов перед сборкой офлайн-профиля. Какие совпадения добавятся, если загрузчик перестанет различать регистр?",
+    "should_trigger": true
+  },
+  {
+    "query": "В редакторе после переноса папки не находится текстура. Проверь ссылки ресурсов в сцене Godot, где указан старый путь.",
+    "should_trigger": false
+  },
+  {
+    "query": "Here's the destination list for each enabled pack. The loader favors smaller numbers for replacements; which sky and cloud assets have a clear winner per path?",
+    "should_trigger": true
+  },
+  {
+    "query": "My game won't start with these mods. Which operation failed first in the loader log, before it began skipping packages?",
+    "should_trigger": false
+  },
+  {
+    "query": "По трём JSON-манифестам скажи, где не хватает приоритета для выбора файла, а где номер одного из модов вообще не важен, потому что он этот путь не поставляет.",
+    "should_trigger": true
+  },
+  {
+    "query": "In our directory-style mount, could a mod that ships terrain as a file block other packs' terrain/tiles entries? Check for this inside a pack too.",
+    "should_trigger": true
+  },
+  {
+    "query": "Упорядочи дополнения к карте по обязательным зависимостям и только потом учти рекомендации автора о порядке старта.",
+    "should_trigger": false
+  },
+  {
+    "query": "У патча совместимости теперь свой перечень конечных путей. Какие файлы он делит сразу с обоими исходными модами и какие только с одним?",
+    "should_trigger": true
+  },
+  {
+    "query": "Найди в двух локализованных каталогах совпадающие ключи с разным набором подстановок. Пути к файлам тут разные.",
+    "should_trigger": false
+  },
+  {
+    "query": "I only know the plugin startup order. Can you list the overlapping asset declarations from these manifests and say which replacement decisions remain unknown?",
+    "should_trigger": true
   }
 ]

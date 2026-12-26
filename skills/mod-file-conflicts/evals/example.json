@@ -1,0 +1,52 @@
+{
+  "request": "Which artwork is claimed by more than one pack in the winter profile? Report unique paths, original spellings, providers and the predicted replacement or reason it is unresolved. As a cross-check, what would a case-sensitive comparison change?",
+  "inputs": {
+    "mount": "Synthetic offline build 8, profile winter. All four manifests list final relative file destinations under the same flat game root. Treat slashes and backslashes as separators, collapse repeated separators and drop dot components. The loader folds case and the smallest numeric file priority wins. There is no tie-break or default for an unknown rank. A mod counts once per normalized path.",
+    "cedar.json": {
+      "mod": "Cedar",
+      "priority": 8,
+      "files": [
+        "Art\\Icon.png",
+        "./art//icon.png",
+        "art/banner.png",
+        "music/label.txt",
+        "art/cedar.png"
+      ]
+    },
+    "snow.json": {
+      "mod": "Snow",
+      "priority": 3,
+      "files": [
+        "ART/icon.png",
+        "art/banner.png",
+        "art/badge.png"
+      ]
+    },
+    "dawn.json": {
+      "mod": "Dawn",
+      "priority": 3,
+      "files": [
+        "Art/Banner.png",
+        "hud/label.txt"
+      ]
+    },
+    "mist.json": {
+      "mod": "Mist",
+      "files": [
+        "art/badge.png",
+        "art/mist.png"
+      ]
+    }
+  },
+  "expected": [
+    "Case folding produces seven distinct logical paths and three multi-provider overlaps. The two label.txt files live in different directories and do not overlap.",
+    "art/icon.png: Cedar (Art\\Icon.png and ./art//icon.png) is one provider at 8. Snow (ART/icon.png) at 3 is the predicted winner, unique_priority.",
+    "art/banner.png: Cedar and Snow both use art/banner.png; Dawn uses Art/Banner.png. Snow and Dawn share the best rank 3, so the winner is unknown (tie).",
+    "art/badge.png: Snow and Mist both use art/badge.png. Mist has no priority; the winner is unknown (missing_priority).",
+    "With case preserved there are ten paths and two overlaps: art/banner.png (Snow over Cedar) and art/badge.png (still unresolved). The three icon spellings normalize to different case-sensitive paths."
+  ],
+  "limits": [
+    "The supplied priority rule predicts a provider per path, not actual loader resolution or a global winning mod. A loader resolution export would test the predictions.",
+    "Manifests do not establish different file contents, a broken pack or any dependency ordering."
+  ]
+}
