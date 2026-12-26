@@ -1,17 +1,49 @@
-"""Run the first documented example of each helper from a standalone install."""
+"""Run standalone examples from the checkout or a verified SKILLS_TEST_ZIP."""
 
 import json
+import os
 import re
 import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
+import zipfile
+from functools import cache
+from io import BytesIO
 from pathlib import Path
 
 import pytest
 
+import build_bundle
+
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = sorted(p.parent for p in (ROOT / "skills").glob("*/SKILL.md"))
+
+
+@cache
+def _installed_files(config):
+    """Collect parameters once, using only the selected installation's files."""
+    root = ROOT
+    if "SKILLS_TEST_ZIP" in os.environ:
+        # Extract the same immutable bytes that were checked against HEAD.
+        archive = BytesIO(Path(os.environ["SKILLS_TEST_ZIP"]).read_bytes())
+        build_bundle.verify(ROOT, archive, build_bundle.revision(ROOT))
+        installation = tempfile.TemporaryDirectory(prefix="skills-install-")
+        config.add_cleanup(installation.cleanup)
+        root = Path(installation.name)
+        with zipfile.ZipFile(archive) as bundle:
+            bundle.extractall(root)
+    skills = sorted(p.parent for p in (root / "skills").glob("*/SKILL.md"))
+    helpers = sorted((root / "skills").glob("*/scripts/*.py"))
+    return skills, helpers
+
+
+def pytest_generate_tests(metafunc):
+    skills, helpers = _installed_files(metafunc.config)
+    if "skill" in metafunc.fixturenames:
+        metafunc.parametrize("skill", skills, ids=lambda p: p.name)
+    if "script" in metafunc.fixturenames:
+        metafunc.parametrize("script", helpers, ids=lambda p: p.stem)
 
 
 # One distinguishing result per documented command. Full checks live with each skill.
@@ -87,7 +119,6 @@ EXAMPLES = {
 }
 
 
-@pytest.mark.parametrize("skill", SKILLS, ids=lambda p: p.name)
 def test_routing_targets_use_cyrillic_and_latin_scripts(skill):
     cases = json.loads((skill / "evals/queries.json").read_bytes())
     targets = [q["query"] for q in cases if q["should_trigger"]]
@@ -96,24 +127,41 @@ def test_routing_targets_use_cyrillic_and_latin_scripts(skill):
     assert all(skill.name not in q["query"].lower() for q in cases)
 
 
-HELPERS = sorted((ROOT / "skills").glob("*/scripts/*.py"))
+def test_each_expected_command_is_still_installed_once(pytestconfig):
+    _, helpers = _installed_files(pytestconfig)
+    assert sorted(script.stem for script in helpers) == sorted(EXAMPLES)
 
 
-def test_each_expected_command_is_still_installed_once():
-    assert sorted(script.stem for script in HELPERS) == sorted(EXAMPLES)
+def _documented_args(destination, entry):
+    document = (destination / "SKILL.md").read_text(encoding="utf-8")
+    command = re.search(r"^python(?:3)? -I (?:-B )?" + re.escape(entry) + r" (.+)$", document, re.M)
+    assert command, f"Add a single-line example for {entry}"
+    args = shlex.split(command[1])
+    assets = [arg for arg in args if arg.startswith("assets/")]
+    assert assets, f"No example assets for {entry}"
+    for asset in assets:
+        assert (destination / asset).is_file(), f"{entry}: missing asset: {asset}"
+    return args
 
 
-@pytest.mark.parametrize("script", HELPERS, ids=lambda p: p.stem)
+def test_first_documented_example_rejects_missing_asset(tmp_path):
+    (tmp_path / "assets").mkdir()
+    (tmp_path / "assets/present.txt").touch()
+    (tmp_path / "SKILL.md").write_text(
+        "python -I scripts/demo.py assets/present.txt assets/missing.txt\n"
+        "python -I scripts/demo.py assets/present.txt\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(AssertionError, match=r"missing asset: assets/missing\.txt"):
+        _documented_args(tmp_path, "scripts/demo.py")
+
+
 def test_first_documented_example_works_in_isolation(tmp_path, script):
     folder = script.parents[1]
     destination = tmp_path / "Один скилл" / folder.name
     shutil.copytree(folder, destination, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
-    document = (destination / "SKILL.md").read_text(encoding="utf-8")
     entry = "scripts/" + script.name
-    command = re.search(r"^python(?:3)? -I (?:-B )?" + re.escape(entry) + r" (.+)$", document, re.M)
-    assert command, f"Add a single-line example for {entry}"
-    args = shlex.split(command[1])
-    assert any(arg.startswith("assets/") for arg in args)
+    args = _documented_args(destination, entry)
 
     def contents():
         return {p.relative_to(destination): p.read_bytes() for p in destination.rglob("*") if p.is_file()}
