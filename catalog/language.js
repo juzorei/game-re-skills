@@ -4,6 +4,27 @@ function routeLanguage({ hash, search }, supported) {
   return supported.find(value => value.toLowerCase() === code || value.split('-')[0] === code) || 'en';
 }
 
+function workspaceRoute(params) {
+  const view = ['toolkit', 'workbench', 'benchmarks'].includes(params.get('view')) ? params.get('view') : 'catalog';
+  const tool = ['frames', 'strings'].includes(params.get('tool')) ? params.get('tool') : 'saves';
+  return { view, tool, shared: view === 'toolkit' ? params.get('set') || '' : '' };
+}
+
+// Only public navigation state belongs in a URL, never input files or a stored list.
+function workspaceHash(route) {
+  const p = new URLSearchParams({ lang: route.lang });
+  if (route.view === 'catalog') {
+    for (const key of ['q', 'cli', 'category', 'pack', 'skill', 'control']) {
+      if (route[key]) p.set(key, route[key] === true ? '1' : route[key]);
+    }
+  } else {
+    p.set('view', route.view);
+    if (route.view === 'workbench') p.set('tool', route.tool);
+    if (route.view === 'toolkit' && route.shared) p.set('set', route.shared);
+  }
+  return '#' + p.toString();
+}
+
 // Translations change row heights. Track the first visible skill relative to the sticky heading.
 function languageAnchor(buttons, edge) {
   for (const [name, button] of buttons) {

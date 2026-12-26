@@ -237,8 +237,8 @@
   },
   "skills": {
     "savegame-diff": {
-      "description": "Comparer deux sauvegardes JSON et une sauvegarde témoin sans action pour distinguer les changements probablement dus au jeu des mises à jour en arrière-plan.",
-      "input": "Trois sauvegardes JSON : une de référence, une après une action et une témoin sans action.",
+      "description": "Comparer deux sauvegardes JSON. Une sauvegarde témoin facultative aide à repérer les changements en arrière-plan.",
+      "input": "Deux sauvegardes JSON, avant et après une action. Une troisième, sans action, peut servir de témoin.",
       "result": "Les chemins JSON Pointer avec les valeurs initiales, les nouvelles valeurs et celles du témoin.",
       "limit": "Après un tri, un même emplacement de l’inventaire peut contenir un autre objet.",
       "query": "Quels chemins JSON ont changé après mon achat d’une potion, en dehors de ceux qui changent aussi sans action de ma part ?"

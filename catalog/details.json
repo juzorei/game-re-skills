@@ -1,8 +1,8 @@
 {
   "savegame-diff": {
     "input": {
-      "ru": "Три JSON-сохранения: исходное, после одного действия и контрольное без действия.",
-      "en": "Three JSON saves: the baseline, one after an action and an idle control."
+      "ru": "Два JSON-сохранения до и после действия. Для контроля можно добавить третье, без действия.",
+      "en": "Two JSON saves, before and after one action. Optionally add a third save with no action as a control."
     },
     "result": {
       "ru": "Пути JSON Pointer со старыми, новыми и контрольными значениями.",

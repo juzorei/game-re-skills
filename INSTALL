@@ -62,7 +62,30 @@ Ranges start at zero and exclude the end. Offset 2 changed even without
 an action. The three remaining positions are candidates, not proof of a
 field's meaning. The two extra bytes are reported separately.
 
-4. Stay within scope
+4. Select, update or remove skills
+
+For a manual install, keep the release version and the original verified
+ZIP. Before replacing a skill, back up the existing folder outside the
+agent's skills directory, including any local edits. Verify the new release
+as in step 1 and copy the complete replacement folder from a fresh extract.
+Reload the agent and run that skill's documented example. To roll back,
+move the replacement out first, then restore your backup. To uninstall,
+move only the selected skill folder out and reload the agent.
+
+If you use the skills CLI instead, run these from the same project and
+with the same installation scope. These examples target one skill:
+
+    npx skills add juzorei/game-re-skills --skill savegame-diff
+    npx skills list
+    npx skills check
+    npx skills update savegame-diff
+    npx skills remove savegame-diff
+
+Review prompts before applying changes. Do not mix manual replacements
+with a managed install. For a Claude Code plugin, use its plugin manager
+to update or uninstall the plugin as a unit.
+
+5. Stay within scope
 
 Work on local copies you are authorized to use. Keep originals intact.
 These skills cover single-player and offline games, modding, education,

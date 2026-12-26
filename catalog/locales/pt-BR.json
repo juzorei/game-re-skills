@@ -237,8 +237,8 @@
   },
   "skills": {
     "savegame-diff": {
-      "description": "Compare três arquivos de jogo salvo em JSON, um deles de controle, sem nenhuma ação, para separar as prováveis mudanças de jogabilidade das atualizações em segundo plano.",
-      "input": "Três arquivos de jogo salvo em JSON: o de referência, um após uma ação e um de controle em repouso.",
+      "description": "Compare dois arquivos de jogo salvo em JSON. Um controle opcional ajuda a identificar mudanças em segundo plano.",
+      "input": "Dois arquivos JSON, antes e depois de uma ação. Se quiser, adicione um terceiro sem ação como controle.",
       "result": "Caminhos JSON Pointer com os valores originais, atualizados e de controle.",
       "limit": "Após a ordenação, a mesma posição do inventário pode conter outro item.",
       "query": "Quais caminhos JSON mudaram depois que comprei uma poção, descontando as mudanças que também ocorrem em repouso?"

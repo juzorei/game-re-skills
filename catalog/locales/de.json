@@ -237,8 +237,8 @@
   },
   "skills": {
     "savegame-diff": {
-      "description": "Zwei JSON-Spielstände und einen Kontrollspielstand ohne Aktion vergleichen, um wahrscheinliche Folgen der Spieleraktion von Hintergrundänderungen zu trennen.",
-      "input": "Drei JSON-Spielstände: der Ausgangsstand, ein Stand nach einer Aktion und ein Kontrollstand im Leerlauf.",
+      "description": "Zwei JSON-Spielstände vergleichen. Ein optionaler Kontrollspielstand hilft, Hintergrundänderungen zu erkennen.",
+      "input": "Zwei JSON-Spielstände vor und nach einer Aktion, optional ein dritter ohne Aktion als Kontrolle.",
       "result": "Pfade in JSON-Pointer-Notation mit ursprünglichen, aktualisierten und im Kontrolllauf erfassten Werten.",
       "limit": "Nach dem Sortieren kann auf demselben Inventarplatz ein anderer Gegenstand liegen.",
       "query": "Welche JSON-Pfade haben sich nach dem Kauf eines Tranks geändert, wenn man Änderungen ausklammert, die auch im Leerlauf auftreten?"

@@ -8,8 +8,8 @@
         "ru": "Сохранения и форматы данных"
       },
       "description": {
-        "en": "Compare two JSON saves and a no-action control to separate likely gameplay changes from background updates.",
-        "ru": "Сравнить два JSON-сохранения с контрольным сохранением без действий и отделить игровые изменения от фоновых."
+        "en": "Compare two JSON saves. An optional no-action control helps identify background updates.",
+        "ru": "Сравнить два JSON-сохранения. Дополнительное сохранение без действий помогает отделить фоновые изменения."
       },
       "query": {
         "en": "Which JSON paths changed after I bought a potion, apart from changes that also occur at idle?",
@@ -17,8 +17,8 @@
       },
       "cli": true,
       "input": {
-        "ru": "Три JSON-сохранения: исходное, после одного действия и контрольное без действия.",
-        "en": "Three JSON saves: the baseline, one after an action and an idle control."
+        "ru": "Два JSON-сохранения до и после действия. Для контроля можно добавить третье, без действия.",
+        "en": "Two JSON saves, before and after one action. Optionally add a third save with no action as a control."
       },
       "result": {
         "ru": "Пути JSON Pointer со старыми, новыми и контрольными значениями.",

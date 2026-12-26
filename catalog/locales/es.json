@@ -237,8 +237,8 @@
   },
   "skills": {
     "savegame-diff": {
-      "description": "Compara dos partidas guardadas en JSON y una de control sin acciones para distinguir los cambios que probablemente se deban al juego de las actualizaciones en segundo plano.",
-      "input": "Tres partidas guardadas en JSON: la de referencia, una posterior a una acción y otra de control en reposo.",
+      "description": "Compara dos partidas guardadas en JSON. Una partida de control opcional ayuda a distinguir los cambios en segundo plano.",
+      "input": "Dos partidas en JSON, antes y después de una acción. Puedes añadir una tercera sin acciones como control.",
       "result": "Rutas JSON Pointer con los valores originales, actualizados y de control.",
       "limit": "Tras ordenar el inventario, la misma posición puede contener un objeto distinto.",
       "query": "¿Qué rutas JSON cambiaron después de que compré una poción, sin contar los cambios que también se producen en reposo?"

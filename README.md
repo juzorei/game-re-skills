@@ -4,15 +4,21 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**110 agent skills for offline reverse engineering of games, software, file formats and device measurements.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**[Open the interactive catalog](https://juzorei.github.io/game-re-skills/)** · [Download for offline use](https://github.com/juzorei/game-re-skills/raw/refs/heads/main/docs/index.html) · [Install](#install) · [JSON data](docs/catalog.json)
+
+Compare saves, investigate uneven frame times or check translations. Choose from **110 agent skills**, **68 standalone Python tools** and **16 task paths** for offline game data, file formats, software compatibility and measurements. Each card explains the inputs, the result and what the evidence cannot establish.
+
+### Try one coin, no game required
+
+[Compare two JSON saves](https://juzorei.github.io/game-re-skills/#skill=savegame-diff) with an optional third save taken without picking up the coin. From a checkout or the extracted [skills ZIP](https://github.com/juzorei/game-re-skills/releases/latest), run this with Python 3.11+:
 
 ```bash
-npx skills add juzorei/game-re-skills
+python -I skills/savegame-diff/scripts/savegame_diff.py skills/savegame-diff/assets/before.json skills/savegame-diff/assets/after.json --control skills/savegame-diff/assets/idle.json
 ```
 
-Works with Claude Code, Codex, Cursor, ZCode and other agents that support skills. [Other installation methods](#install) · [Scope](#scope)
+`/player/coins` goes from **7 to 8** and stays at 7 in the control. `/elapsed` changes in both runs, so the pickup alone cannot explain it. Omit `--control` and its file to compare just two saves.
 
-**[Browse the catalog](https://juzorei.github.io/game-re-skills/)** · [Download for offline use](https://github.com/juzorei/game-re-skills/raw/refs/heads/main/docs/index.html) · [JSON data](docs/catalog.json) · [Manual installation](INSTALL)
+To install only this skill, use `npx skills add juzorei/game-re-skills --skill savegame-diff`. For Claude Code, Codex, Cursor, ZCode and other compatible agents, see [installation methods](#install) and [scope](#scope).
 
 The catalog opens in English. Use the language menu for Russian, Spanish, Brazilian Portuguese, German, French, Simplified Chinese or Japanese. Search works across all eight languages. Filter to the 68 skills with a Python helper or follow one of 16 task paths. Each card shows the input, result, limitations, example prompt and a command to install just that skill. Try **Which bytes changed?** and switch on **Control** to see why four differences leave only three candidates. To work offline, save `index.html` and open it in a browser. No server is required.
 
@@ -29,11 +35,14 @@ The catalog opens in English. Use the language menu for Russian, Spanish, Brazil
 
 ## Skills
 
+<details>
+<summary>Browse all 110 skills by category</summary>
+
 ### Saves and data formats
 
 | Skill | Use it when |
 |---|---|
-| [savegame-diff](skills/savegame-diff) | Compare two JSON saves and a no-action control to separate likely gameplay changes from background updates. |
+| [savegame-diff](skills/savegame-diff) | Compare two JSON saves. An optional no-action control helps identify background updates. |
 | [binary-record-layout](skills/binary-record-layout) | Infer the stride, byte order and fields of a repeated table, then test a held-out row. |
 | [chunked-file-map](skills/chunked-file-map) | Account for block headers, payload ranges, alignment and gaps in a plain file. |
 | [string-table-analysis](skills/string-table-analysis) | Trace IDs to text, test length units and distinguish bad offsets from missing IDs. |
@@ -250,6 +259,8 @@ The catalog opens in English. Use the language menu for Russian, Spanish, Brazil
 | [unity-il2cpp-offsets](skills/unity-il2cpp-offsets) | Unity IL2CPP game: dump `GameAssembly.dll` + `global-metadata.dat`, read `dump.cs`, and find static instances. |
 | [external-memory-reader](skills/external-memory-reader) | You have offsets and want a read-only Python reader that is fast, testable without the game, and doesn't return silent zeros. |
 | [game-patch-recovery](skills/game-patch-recovery) | The game updated and your mod, reader or trainer broke. Find what moved and fix it. |
+
+</details>
 
 ## Try it without a game
 
