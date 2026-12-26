@@ -1,0 +1,72 @@
+game-re-skills — manual installation
+====================================
+
+1. Verify the release ZIP
+
+Use game-re-skills-X.Y.Z.zip and the separate SHA256SUMS file from the same
+trusted skills release. Keep them side by side. SHA256SUMS is not inside
+the ZIP. The automatically generated source archives are different files.
+
+Before extracting or running anything, check the ZIP in that directory:
+
+    sha256sum -c SHA256SUMS
+
+On macOS, use shasum -a 256 -c SHA256SUMS. In PowerShell, replace X.Y.Z
+with the actual version and run:
+
+    Get-FileHash -Algorithm SHA256 .\game-re-skills-X.Y.Z.zip
+
+Compare the entire hash with the line for that filename in SHA256SUMS
+(letter case does not matter). Stop if the entry is missing or the hashes
+differ. A matching checksum verifies the file against the list, not who
+published it.
+
+The skills ZIP contains skills/, .claude-plugin/marketplace.json, LICENSE,
+SCOPE.md and this INSTALL file. The offline catalog (docs/index.html) and
+repository tools are in the source checkout. The separate sigtool CLI is
+not included and is not required for the example below.
+
+2. Install one skill
+
+Extract the verified ZIP into a new, empty directory. Read SCOPE.md and
+review the skill's SKILL.md and any scripts before use. Choose your agent's
+skills directory, for example ~/.agents/skills/ or ~/.claude/skills/.
+
+Copy the entire skills/binary-change-map/ folder into that directory.
+Keep its name and all subdirectories. Do not copy just SKILL.md or merge
+it into an older installation. For example, you should now have:
+
+    ~/.agents/skills/binary-change-map/SKILL.md
+    ~/.agents/skills/binary-change-map/scripts/binary_change_map.py
+    ~/.agents/skills/binary-change-map/assets/before.dat
+
+Reload your agent's skills or start a new session. You do not need any
+other skill folders for this example.
+
+3. Check the standalone example
+
+Use Python 3.11+ with the standard library. No game, agent or third-party
+package is needed for this check. From the installed binary-change-map
+folder, run the following command on one line. Substitute python3 or the
+Windows py launcher for python if needed.
+
+    python -I -B scripts/binary_change_map.py assets/before.dat assets/after.dat --control assets/idle.dat
+
+Expect exit status 0 and a JSON object containing these values:
+
+    "candidates": [[1, 2], [3, 4], [7, 8]]
+    "ambiguous": [[2, 3]]
+    "tail": {"only_in": "after", "range": [8, 10]}
+
+Ranges start at zero and exclude the end. Offset 2 changed even without
+an action. The three remaining positions are candidates, not proof of a
+field's meaning. The two extra bytes are reported separately.
+
+4. Stay within scope
+
+Work on local copies you are authorized to use. Keep originals intact.
+These skills cover single-player and offline games, modding, education,
+interoperability and private servers you run. They do not cover bypassing
+anti-cheat, DRM or licensing, cheating online or redistributing game files.
+Use only synthetic examples in public reports. Never share dumps, private
+logs, personal data or secrets.
