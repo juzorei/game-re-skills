@@ -1,0 +1,20 @@
+{
+  "request": "The editor frames our entire marker cloud, but the selected draw is much smaller. Verify the proposed records and indices from the hex report, calculate both local boxes and identify the source of the difference. Show one byte-range check against the editor.",
+  "inputs": {
+    "context": "My local debug mesh exporter, synthetic draw Marker-8. One headerless position stream, binding offset 0. No instancing, skinning, restart or transforms. The index list is sliced to the draw and has base vertex 0. Hex rows concatenate in order.",
+    "layout": "Little-endian float32 XYZ in metres at offset 4, stride 20 including opaque bytes, little-endian u16 triangle list. All offsets in bytes.",
+    "vertices.hex": "0b 00 00 00 00 00 00 c0 00 00 00 00 00 00 80 3f 63 00 00 00\n0c 00 00 00 00 00 40 40 00 00 00 00 00 00 80 3f 63 00 00 00\n0d 00 00 00 00 00 40 40 00 00 80 40 00 00 80 3f 63 00 00 00\n0e 00 00 00 00 00 00 c0 00 00 80 40 00 00 80 3f 63 00 00 00\n0f 00 00 00 00 00 10 41 00 00 c0 c0 00 00 e0 40 63 00 00 00",
+    "indices.hex": "00 00 01 00 02 00 02 00 03 00 00 00",
+    "editor_selection": "Five vertices in the stream. Vertex 3 is at (-2,4,1) m. The draw should be a rectangle on z=1."
+  },
+  "expected": [
+    "100 bytes / 20 = 5 complete records. Offset 4 + 12 = 16 fits. Positions start at 4,24,44,64,84 and the last ends at 96 exclusive; four bytes of the final record remain.",
+    "Vertex 3 occupies [64,76) and decodes to (-2,4,1), matching the independent note. All five positions are finite.",
+    "The 12 index bytes give six u16 values [0,1,2,2,3,0], two triples, min 0, max 3 and four distinct vertices. All are within [0,5).",
+    "bounds_all is [[-2,-6,1],[9,4,7]] m. bounds_indexed is [[-2,0,1],[3,4,1]] m. Only unreferenced vertex 4 at (9,-6,7) extends the box."
+  ],
+  "limits": [
+    "The boxes are local, not screen or world bounds. Triangle count is not a visibility test.",
+    "The checks support the proposed layout, not the meaning of the opaque words or a claim that vertex 4 is accidental."
+  ]
+}

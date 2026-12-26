@@ -1,0 +1,18 @@
+{
+  "request": "Our importer accepts the first face of this draw and then stops. Is the problem a truncated record or a bad reference? Locate the first failure in both index ordinals and byte offsets and state what to check in the export notes before changing anything.",
+  "inputs": {
+    "context": "Synthetic local geometry worksheet from my debug build Sail-2. The complete headerless streams are given below; all numbers are little-endian. Start at byte 0 in each stream. Zero-based u32 indices, base vertex 0, no restart, single triangle list, no other submesh in this selection.",
+    "position_layout": "float32 XYZ at offset 0, stride 12 bytes, local centimetres. The editor lists four vertices and two face records.",
+    "vertices.hex": "00 00 00 00 00 00 00 00 00 00 00 00\n00 00 00 40 00 00 00 00 00 00 00 00\n00 00 00 40 00 00 00 40 00 00 00 00\n00 00 00 00 00 00 00 40 00 00 00 00",
+    "indices.hex": "00 00 00 00 01 00 00 00 02 00 00 00 02 00 00 00 04 00 00 00 00 00 00 00"
+  },
+  "expected": [
+    "48 vertex bytes contain four 12-byte records. The last XYZ spans [36,48). The 24 index bytes are six whole u32 entries, a multiple of three as expected.",
+    "Decoded triples are (0,1,2) and (2,4,0). Zero-based index ordinal 4 at [16,20) of the index stream references vertex ID 4, outside [0,4). It is the middle element of the second face.",
+    "Reject this draw before reporting bounds. Cross-check the face list, selected vertex range and base-vertex note for Sail-2 against the original export."
+  ],
+  "limits": [
+    "Neither vertex 3 nor any other substitute is established as the intended endpoint. Do not silently rebase or drop the second face.",
+    "Record completeness does not prove whether the index, the selection or the exporter metadata was wrong."
+  ]
+}

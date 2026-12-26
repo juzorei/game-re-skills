@@ -10,5 +10,73 @@
   {
     "query": "Есть CSV-таблица с точками в двух системах координат. Определи перестановку осей и масштаб между ними.",
     "should_trigger": false
+  },
+  {
+    "query": "Which Unity bundles contain the mesh source GUID as an implicit dependency according to our Build Layout summary?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сверь fileID импортированной сетки в YAML сцены со списком подобъектов из Unity. После переименования поле пустует.",
+    "should_trigger": false
+  },
+  {
+    "query": "The debug mesh report includes a nonzero base vertex. Is the supplied raw index span already suitable for a zero-based bounds check?",
+    "should_trigger": true
+  },
+  {
+    "query": "Для поверхности заданы шаг 32 и смещение 16. Сверь координаты третьей записи little-endian с контрольной точкой из редактора.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our terrain went black at draw 74. Match that pixel's stored color to the exported depth and blend state.",
+    "should_trigger": false
+  },
+  {
+    "query": "Границы модели из редактора меньше вычисленных по XYZ. Покажи, какая вершина не попала ни в один треугольник нашего экспорта.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can a POSITION at byte 12 fit our 20-byte records? The drawing tool says the whole buffer length divides evenly.",
+    "should_trigger": true
+  },
+  {
+    "query": "В hex-отчёте по сетке последняя тройка индексов 3, 1, 3. Проверь допустимость повторов и отдельно посчитай задействованные вершины.",
+    "should_trigger": true
+  },
+  {
+    "query": "По двум hex-таблицам проверь, даёт ли заявленный формат float3 корректную локальную рамку без учёта скиннинга.",
+    "should_trigger": true
+  },
+  {
+    "query": "В отчёте описаны байтовые интервалы секций модели, но нет самих вершин. Нарисуй карту перекрытий и дыр между секциями.",
+    "should_trigger": false
+  },
+  {
+    "query": "The vertex positions are already decoded. Fit a unit conversion and axis mapping to our three pairs of marker coordinates.",
+    "should_trigger": false
+  },
+  {
+    "query": "Почему у scale в glTF на каждую метку времени в отчёте приходится три вектора, хотя масштаб один?",
+    "should_trigger": false
+  },
+  {
+    "query": "The vertex and fragment stages use different types for the normal at location 2. Compare the two compiled interface tables.",
+    "should_trigger": false
+  },
+  {
+    "query": "После распаковки нашей тестовой геометрии один float равен NaN, но индекс на него не ссылается. Можно ли принять весь буфер позиций?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our debug export lists 80 vertex bytes at stride 20. Where should the final float3 end if the first eight bytes in each record hold other attributes?",
+    "should_trigger": true
+  },
+  {
+    "query": "The last uint32 in my sliced index list equals the vertex count. Which entry and which vertex ID should I cite in the exporter bug?",
+    "should_trigger": true
+  },
+  {
+    "query": "I have six complete little-endian u16 indices and one trailing byte in the triangle export. Is that a valid second face or a truncated stream?",
+    "should_trigger": true
   }
 ]
