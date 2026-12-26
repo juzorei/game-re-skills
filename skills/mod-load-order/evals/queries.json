@@ -10,5 +10,73 @@
   {
     "query": "Which mods both supply the exact same UI texture path?",
     "should_trigger": false
+  },
+  {
+    "query": "Загрузчик пишет, что для мода «Маяки» не хватает библиотеки, хотя она установлена. Сверь активный профиль, ID и минимальную версию из манифеста.",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух списках файлов найди одинаковые пути с учётом регистра. У какого мода выше приоритет замены текстур?",
+    "should_trigger": false
+  },
+  {
+    "query": "My profile lists a dozen blocked add-ons, but I think only two form the loop. Show a closed chain with manifest line numbers and separate its downstream dependents.",
+    "should_trigger": true
+  },
+  {
+    "query": "Подскажи допустимый порядок старта плагинов по before и after. Среди независимых оставь первым тот, который раньше стоял в моём списке.",
+    "should_trigger": true
+  },
+  {
+    "query": "The dependency check succeeded, but the game still stops on the loading screen. Read this log and find the first failed resource operation.",
+    "should_trigger": false
+  },
+  {
+    "query": "Does the installed 1.10 scenery library meet MapPins' minimum of 1.9 under the loader's numeric version rules? Check the active dependency tree before sorting.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни таблицы экипировки после перехода сохранения на новую версию мода. У меня есть отдельное соответствие старых и новых ID стопок.",
+    "should_trigger": false
+  },
+  {
+    "query": "Авторы двух дополнений рекомендуют разный порядок, а обязательные ограничения выполнимы. Какую мягкую рекомендацию придётся отбросить и почему?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our loader treats requires as a presence check only. Can the weather pack initialize before its library if the other hard constraints are respected?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the exported asset dependency graph with the cooked package list. Which referenced textures never made it into the offline build?",
+    "should_trigger": false
+  },
+  {
+    "query": "После слияния профилей два включённых пакета объявляют один ID. Можно ли уверенно разрешить зависимости и предложить полную последовательность запуска?",
+    "should_trigger": true
+  },
+  {
+    "query": "Обе версии патча меняют одни и те же строки квеста. Какие переводы потеряли именованные параметры по сравнению с оригиналом?",
+    "should_trigger": false
+  },
+  {
+    "query": "Can a different plugin order fix this profile, or is the explicit incompatibility between the two enabled lighting mods already a blocker?",
+    "should_trigger": true
+  },
+  {
+    "query": "Check if two mods claim the same directory as both a file and a parent of other files. The mount is hierarchical.",
+    "should_trigger": false
+  },
+  {
+    "query": "Хочу понять, как изменится порядок подключения карт, если необязательный набор значков выключен. Вот список активных модов и правила загрузчика.",
+    "should_trigger": true
+  },
+  {
+    "query": "A content patch lists itself under load_after. Is that a real mandatory cycle, and which other packages can still be placed independently?",
+    "should_trigger": true
+  },
+  {
+    "query": "Подсчитай по двум CSV, сколько строк описания модов ссылаются на отсутствующие категории. Порядок подключения уже проверен.",
+    "should_trigger": false
   }
 ]

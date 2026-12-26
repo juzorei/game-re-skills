@@ -1,0 +1,50 @@
+{
+  "request": "The loader marks nearly the entire harbor profile as blocked. Separate the actual hard loop from plugins waiting on it, classify each requirement problem with manifest evidence, and tell me whether rearranging the saved order alone can fix this. If possible, show a verified order for the unaffected subset.",
+  "inputs": {
+    "context": "Synthetic offline Dock Loader 5, desktop build 12. The saved order is precisely the enabled IDs, earliest first. The installed list is complete and unique. All packages support this build. Compare major.minor as integer pairs. A requires rule demands an enabled provider meeting the minimum and puts it earlier. Every before and after rule is hard. There are no hints or other rules. For ties prefer the earlier saved position.",
+    "saved_order": [
+      "Beacon",
+      "Paint",
+      "Port",
+      "Chart",
+      "Buoy",
+      "Tides",
+      "Pier",
+      "Base",
+      "Fog"
+    ],
+    "installed": {
+      "Base": "2.9",
+      "Beacon": "1.0",
+      "Paint": "1.0",
+      "Port": "1.0",
+      "Chart": "1.0",
+      "Buoy": "1.0",
+      "Tides": "1.0",
+      "Pier": "1.0",
+      "Fog": "1.0",
+      "Lens": "3.0"
+    },
+    "manifests": [
+      "Port:4 after Pier",
+      "Pier:8 after Tides",
+      "Tides:3 after Port",
+      "Beacon:5 requires Port >= 1.0",
+      "Chart:7 requires Base >= 2.10",
+      "Buoy:2 requires Lens >= 2.0",
+      "Fog:6 requires Mist >= 1.0",
+      "Paint:9 after Base"
+    ]
+  },
+  "expected": [
+    "The mandatory cycle is Port -> Tides (Tides:3) -> Pier (Pier:8) -> Port (Port:4). Beacon:5 adds Port -> Beacon: the version is sufficient but Beacon waits on the cycle and is not part of it.",
+    "Chart:7 has an incompatible enabled Base: 2.9 is less than 2.10. Buoy:2 needs Lens, installed at 3.0 but disabled. Fog:6 needs Mist, which is not installed.",
+    "The saved order puts Port before Pier, Beacon before Port, Paint before Base and Chart before Base. The last pair also fails the independent minimum-version requirement.",
+    "No verified full order exists. Rearranging cannot satisfy a hard cycle, enable Lens, supply Mist or change the Base version.",
+    "For the unaffected subset only, Base then Paint satisfies Paint:9. Exclude the three cycle members, Beacon and the three consumers with unsatisfied requirements."
+  ],
+  "limits": [
+    "A downstream dependency does not imply cycle membership. Do not count Lens as missing or treat an installed but disabled provider as active.",
+    "The subset is not an activation recommendation or a full working profile. No file override or observed runtime load sequence follows from the manifests."
+  ]
+}
