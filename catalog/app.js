@@ -490,7 +490,7 @@
     $('stepWhy').textContent = step ? local(step.why) : '';
     $('description').classList.toggle('show-summary', Boolean(step || state.q));
     $('source').href = `https://github.com/${repo}/blob/main/skills/${encodeURIComponent(name)}/SKILL.md`;
-    $('command').replaceChildren(el('span', '', `npx skills add ${repo}`), ' ', el('span', '', `--skill ${name}`));
+    $('command').replaceChildren('npx skills add ', el('span', '', repo), ' ', el('span', '', `--skill ${name}`));
     resetCopy($('copyCommand'));
     resetCopy($('copyPrompt'));
     renderGraph();
@@ -525,11 +525,15 @@
   }
 
   function updateResults(patch, push = true) {
+    const next = { ...state, ...patch, skill: '', control: false };
+    if (push && routeHash(next) !== routeHash(state)) {
+      saveRoute(false, { listY: window.scrollY, panelY: results.scrollTop });
+    }
     routeWarning = '';
     returnTo = null;
-    state = { ...state, ...patch, skill: '', control: false };
+    state = next;
     render();
-    saveRoute(push);
+    saveRoute(push, {});
     details.scrollTop = results.scrollTop = 0;
     if (phone.matches && results.getBoundingClientRect().top < 0) window.scrollTo(0, window.scrollY + results.getBoundingClientRect().top);
     announce(`${t('found')}: ${rows.length}`);
@@ -618,6 +622,9 @@
       focus($('skillName'));
     } else if (wasOpen) {
       restoreList(history.state?.row ? history.state : returnTo);
+    } else if (history.state?.listY != null) {
+      if (phone.matches) window.scrollTo(0, history.state.listY);
+      else results.scrollTop = history.state.panelY;
     } else {
       results.scrollTop = 0;
       if (state.skill) reveal(rowButtons.get(state.skill));

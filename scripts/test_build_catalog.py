@@ -37,6 +37,17 @@ def test_example_tracks_the_offline_fixture():
     assert [i for i, (x, y) in enumerate(zip(demo['before'], demo['idle'])) if x != y] == [2, 5]
 
 
+def test_public_examples_are_positive_training_prompts_only():
+    from evaluate_routing import load_cases
+
+    cards = site.collect()['skills']
+    folders = {s['name']: site.ROOT / 'skills' / s['name'] for s in cards}
+    allowed = {(c.name, c.query) for c in load_cases(folders, 'train', 1).values() if c.positive}
+    examples = {(s['name'], q) for s in cards for q in s['query'].values()}
+    assert len(examples) == 2 * len(cards)
+    assert len(examples - allowed) == 0
+
+
 def test_the_bundled_data_cannot_break_out_of_its_script():
     data = {'payload': '</script><img src=x> & Привет'}
     html = site.render(data)

@@ -11,6 +11,7 @@ if __name__ == '__main__' and sys.flags.isolated:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import validate_skills as validator
+from evaluate_routing import load_cases
 
 ROOT = validator.ROOT
 WEB = ROOT / 'catalog'
@@ -70,22 +71,26 @@ def collect():
         raise ValueError('; '.join(problems))
     if set(details) != names:
         raise ValueError(f'card metadata mismatch: {sorted(names ^ set(details))}')
+    folders = {name: ROOT / 'skills' / name for name in names}
+    prompts = {name: {} for name in names}
+    training = load_cases(folders, 'train', 1)
+    for case in sorted(training.values(), key=lambda c: (len(c.query), c.query)):
+        if case.positive:
+            lang = 'ru' if re.search('[А-Яа-яЁё]', case.query) else 'en'
+            prompts[case.name].setdefault(lang, case.query)
     skills = []
     for name in validator.catalog_entries('README.md'):
-        folder = ROOT / 'skills' / name
+        folder = folders[name]
         meta = validator.frontmatter((folder / 'SKILL.md').read_text(encoding='utf-8'))
         if not validator.NAME_RE.fullmatch(name) or not meta or meta['name'] != name:
             raise ValueError(f'invalid skill: {name}')
-        queries = {}
-        for item in validator.check_queries(folder / 'evals/queries.json'):
-            if item['should_trigger'] is True:
-                lang = 'ru' if re.search('[А-Яа-яЁё]', item['query']) else 'en'
-                queries.setdefault(lang, item['query'])
+        if set(prompts[name]) != set(LANGUAGES):
+            raise ValueError(f'{name}: need a positive training prompt in both languages')
         skills.append({
             'name': name,
             'category': {lang: guide[name][0] for lang, guide in guides.items()},
             'description': {lang: guide[name][1] for lang, guide in guides.items()},
-            'query': bilingual(queries),
+            'query': {lang: prompts[name][lang] for lang in LANGUAGES},
             'cli': any((folder / 'scripts').glob('*.py')),
             **{key: bilingual(details[name][key]) for key in ('input', 'result', 'limit')},
         })

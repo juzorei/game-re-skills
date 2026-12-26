@@ -12,8 +12,8 @@
         "ru": "Сравнить два JSON-сохранения с контрольным сохранением без действий и отделить игровые изменения от фоновых."
       },
       "query": {
-        "ru": "Сопоставь предметы по ID в двух сохранениях JSON и отсей изменения, которые есть в контрольном сохранении.",
-        "en": "Which JSON paths changed after I bought a potion, apart from changes that also occur at idle?"
+        "en": "Which JSON paths changed after I bought a potion, apart from changes that also occur at idle?",
+        "ru": "Сопоставь предметы по ID в двух сохранениях JSON и отсей изменения, которые есть в контрольном сохранении."
       },
       "cli": true,
       "input": {
@@ -40,8 +40,8 @@
         "ru": "Определить размер записи, порядок байтов и поля таблицы. Проверить гипотезу на отдельной записи."
       },
       "query": {
-        "ru": "Из четырёх записей известны ID и цена. Как проверить шаг строк и предсказать пятую?",
-        "en": "Does this plain export store rows consecutively, or could the columns live in separate arrays?"
+        "en": "Does this plain export store rows consecutively, or could the columns live in separate arrays?",
+        "ru": "Из четырёх записей известны ID и цена. Как проверить шаг строк и предсказать пятую?"
       },
       "cli": false,
       "input": {
@@ -68,8 +68,8 @@
         "ru": "Составить карту блоков файла с заголовками, границами данных, выравниванием и промежутками."
       },
       "query": {
-        "ru": "В начале каждого блока есть тег и длина. Учитывает ли длина заголовок и где следующий блок?",
-        "en": "Account for the alignment bytes between these tagged chunks before interpreting their payloads."
+        "en": "A four-letter section name also occurs inside a payload. Use the length fields to decide which copies really begin chunks.",
+        "ru": "В начале каждого блока есть тег и длина. Учитывает ли длина заголовок и где следующий блок?"
       },
       "cli": false,
       "input": {
@@ -96,8 +96,8 @@
         "ru": "Сопоставить ID со строками, определить единицы длины и отличить неверное смещение от отсутствующего ID."
       },
       "query": {
-        "ru": "Во французском экспорте имена съезжают после первого é. В чём измеряются смещения строк?",
-        "en": "Map these text IDs through the offset table and distinguish an absent name from an out-of-bounds pointer."
+        "en": "Map these text IDs through the offset table and distinguish an absent name from an out-of-bounds pointer.",
+        "ru": "В таблице перевода указатель попал на второй байт буквы UTF-8. Найди точную позицию ошибки и отдели её от выхода за границу пула."
       },
       "cli": false,
       "input": {
@@ -124,8 +124,8 @@
         "ru": "Найти причину потери скрипта, материала или спрайта в Unity по GUID и локальному fileID."
       },
       "query": {
-        "ru": "В текстовом префабе пропала ссылка на материал. Проверь пару GUID и fileID по выгрузке проекта.",
-        "en": "I have the Unity scene YAML and .meta files. Which serialized reference lost its target after the move?"
+        "en": "I have the Unity scene YAML and .meta files. Which serialized reference lost its target after the move?",
+        "ru": "Сверь по строкам YAML поле m_GameObject и обратный список компонентов. В отчёте инспектора Unity на одном из них Missing."
       },
       "cli": false,
       "input": {
@@ -152,8 +152,8 @@
         "ru": "Проследить путь пакета Unreal от графа зависимостей до списков подготовки и упаковки сборки."
       },
       "query": {
-        "ru": "Карта открывается в редакторе UE, но в пакете нет материала. Где оборвалась цепочка cook и staging?",
-        "en": "Use our exported package graph and staging manifest to trace why a soft reference is unavailable in the build."
+        "en": "Use our exported package graph and staging manifest to trace why a soft reference is unavailable in the build.",
+        "ru": "Карта открывается в редакторе UE, но в пакете нет материала. Где оборвалась цепочка cook и staging?"
       },
       "cli": false,
       "input": {
@@ -180,8 +180,8 @@
         "ru": "Найти битые ссылки в .tscn и .tres, несовпадение регистра путей и устаревшие UID."
       },
       "query": {
-        "ru": "После переименования папки сцена Godot открывается не везде. Сверь пути и UID в tscn и tres.",
-        "en": "Trace the missing external resource from this Godot scene through the supplied project inventory."
+        "en": "In my Godot export the same quoted ID appears in a .tscn and a nested .tres. Which file's declaration supplies the label font?",
+        "ru": "В сводке старой сцены Godot встречаются числовые ID с пропусками. Укажи конкретное свойство без объявления, если оно есть."
       },
       "cli": false,
       "input": {
@@ -208,8 +208,8 @@
         "ru": "Найти пропуски перевода, ошибки в плейсхолдерах и формах числа, подстановку другого языка."
       },
       "query": {
-        "ru": "Сопоставь ключи русской и английской локализаций: где сломаны подстановки или множественное число?",
-        "en": "Are these untranslated messages caused by missing keys, empty values or fallback? Check the two locale tables."
+        "en": "Are any .NET placeholders actually missing in this decoded French patch, or are the doubled braces just literal text?",
+        "ru": "В немецком меню вместо текста виден ui.buy. Сверь уже разобранные каталоги, учитывая пространство имён и цепочку de-AT, de, en."
       },
       "cli": false,
       "input": {
@@ -236,8 +236,8 @@
         "ru": "Найти моды, которые поставляют один и тот же файл, и проверить, известен ли приоритет."
       },
       "query": {
-        "ru": "Один мод кладёт файл ui/map, другой — ui/map/tile. Найди такие пересечения в манифестах.",
-        "en": "Which files would collide on a case-insensitive mod mount, and do we know the winner?"
+        "en": "Which files would collide on a case-insensitive mod mount, and do we know the winner?",
+        "ru": "Один мод кладёт файл ui/map, другой — ui/map/tile. Найди такие пересечения в манифестах."
       },
       "cli": true,
       "input": {
@@ -264,8 +264,8 @@
         "ru": "Отличить нехватку зависимостей от цикла и проверить допустимый порядок загрузки."
       },
       "query": {
-        "ru": "Два мода требуют загрузки друг перед другом. Покажи цикл и отдельно перечисли отсутствующие зависимости.",
-        "en": "Given required mods and before/after rules, is there any valid loading order for this profile?"
+        "en": "Given required mods and before/after rules, is there any valid loading order for this profile?",
+        "ru": "Два мода требуют загрузки друг перед другом. Покажи цикл и отдельно перечисли отсутствующие зависимости."
       },
       "cli": false,
       "input": {
@@ -292,8 +292,8 @@
         "ru": "Найти в журнале первую подтверждённую причину сбоя и показать, какие строки связывают её с симптомом."
       },
       "query": {
-        "ru": "В журнале запуска сотни ошибок. Какая первая подтверждённая причина остановки загрузки?",
-        "en": "Trace the earliest actionable failure across these two offline game startup logs and cite the supporting lines."
+        "en": "Our importer prints a multiline exception followed by hundreds of skipped tiles. Tie the nested cause to its job and group the follow-up warnings by tile set.",
+        "ru": "В удачном и неудачном запусках одинаковая жалоба на звук. Сопоставь этапы по журналам и найди первое различие, связанное с пропавшей сценой."
       },
       "cli": false,
       "input": {
@@ -320,8 +320,8 @@
         "ru": "Найти первое наблюдаемое расхождение на общих тиках, не приняв пропуск записи за рассинхронизацию."
       },
       "query": {
-        "ru": "В двух реплеях пропущены разные тики. Найди первое наблюдаемое расхождение и следующие совпадения.",
-        "en": "Do these sparse simulation traces show one mismatch or a run of mismatched shared ticks?"
+        "en": "Do these sparse simulation traces show one mismatch or a run of mismatched shared ticks?",
+        "ru": "В двух реплеях пропущены разные тики. Найди первое наблюдаемое расхождение и следующие совпадения."
       },
       "cli": true,
       "input": {
@@ -348,8 +348,8 @@
         "ru": "Сравнить медиану, p95, p99 и долю кадров сверх бюджета по двум сопоставимым CSV."
       },
       "query": {
-        "ru": "После патча один кадр завис на четверть секунды, но p99 прежний. Сравни эти два замера.",
-        "en": "Count consecutive stalls and time over the 16 ms budget in my baseline and candidate CSVs."
+        "en": "The reference CSV is tagged cave/high but the new one says cave/medium. Can we call this a performance improvement, or do we need a different pair?",
+        "ru": "После патча один кадр завис на четверть секунды, но p99 прежний. Сравни эти два замера."
       },
       "cli": true,
       "input": {
@@ -376,8 +376,8 @@
         "ru": "Пересчитать мировые координаты в координаты карты и измерить погрешность на независимых ориентирах."
       },
       "query": {
-        "ru": "Сверь координаты трёх маяков в мире и на миникарте, а четвёртый оставь для проверки.",
-        "en": "Fit a world-to-map transform from landmarks and tell me whether a flipped axis explains the residual error."
+        "en": "Four anchors sit on the same straight road in our exported level. Can I tell which side of the map the hill belongs on from those alone?",
+        "ru": "На выгрузке этажа есть две отметки лифта на разной высоте. Как выбрать между плоскостями XY и XZ и проверить проекцию на схеме?"
       },
       "cli": false,
       "input": {
@@ -404,8 +404,8 @@
         "ru": "Прочитать состояние GameObject на C# и отличить используемую память Unity от зарезервированной."
       },
       "query": {
-        "ru": "Как в собственной отладочной сцене Unity сохранить поля известного GameObject и счётчики памяти в JSON?",
-        "en": "Use the Unity Profiler API in my development build to export allocated and reserved memory at a checkpoint."
+        "en": "Use the Unity Profiler API in my development build to export allocated and reserved memory at a checkpoint.",
+        "ru": "Проверь по готовому отчёту Unity, совпадает ли world_y с показанием позиции в мире или с локальной координатой под родителем."
       },
       "cli": false,
       "input": {
@@ -432,8 +432,8 @@
         "ru": "Прочитать состояние Actor в UE5 на C++ и сопоставить его с физической памятью всего процесса."
       },
       "query": {
-        "ru": "Как в своём UE5-проекте снять состояние известного Actor и общий счётчик памяти процесса?",
-        "en": "Show how my development build can export a checkpoint for an Actor it already owns, without attributing global memory to it."
+        "en": "Show how my development build can export a checkpoint for an Actor it already owns, without attributing global memory to it.",
+        "ru": "Как в своём UE5-проекте снять состояние известного Actor и общий счётчик памяти процесса?"
       },
       "cli": false,
       "input": {
@@ -460,8 +460,8 @@
         "ru": "Снять показатели Node3D, памяти и количества узлов в дереве и вне его при смене сцены."
       },
       "query": {
-        "ru": "В своей сцене Godot хочу записать координаты Node3D, число узлов и память для двух контрольных точек.",
-        "en": "Use Godot's built-in monitors to export node and orphan counts alongside a tracked node's state."
+        "en": "Use Godot's built-in monitors to export node and orphan counts alongside a tracked node's state.",
+        "ru": "В своей сцене Godot хочу записать координаты Node3D, число узлов и память для двух контрольных точек."
       },
       "cli": false,
       "input": {
@@ -488,8 +488,8 @@
         "ru": "Сравнить два JSON-снимка одной сессии по ID объектов, значениям полей и счётчикам памяти в байтах."
       },
       "query": {
-        "ru": "В двух JSON-снимках одной сессии сравни поля объектов по ID и доступные счётчики памяти.",
-        "en": "Did this tracked crate disappear or just change fields between these two exported checkpoints?"
+        "en": "Did this tracked crate disappear or just change fields between these two exported checkpoints?",
+        "ru": "В двух JSON-снимках одной сессии сравни поля объектов по ID и доступные счётчики памяти."
       },
       "cli": true,
       "input": {
@@ -516,8 +516,8 @@
         "ru": "Распознать заголовки PNG, GIF, WAVE и SQLite по сигнатурам, полям и границам файла, не полагаясь на расширение."
       },
       "query": {
-        "ru": "Редактор мода выгрузил значок как tile.dat. Проверь по первым байтам, похож ли он на PNG или GIF, и объясни, какие поля это подтверждают.",
-        "en": "A local audio export starts with RIFF, but I only have part of the file. Can its header establish WAVE, and does the declared size fit the copy?"
+        "en": "The first audio chunk is fmt and the header claims stereo PCM. Do the block alignment and byte rate support the WAVE label?",
+        "ru": "У меня сохранились 12 первых байт предполагаемого PNG. Что уже можно подтвердить и сколько ещё нужно для проверки IHDR?"
       },
       "cli": true,
       "input": {
@@ -544,8 +544,8 @@
         "ru": "Сравнить байты двух файлов по одинаковым смещениям, отметить пересечения с контрольными изменениями и отдельно показать непарные хвосты."
       },
       "query": {
-        "ru": "После смены цвета в офлайн-редакторе получил before.dat и red.dat, а idle.dat сохранил без действий. Покажи диапазоны изменившихся байтов и отметь, где поменялся и контроль.",
-        "en": "My second level export is 16 bytes longer. Compare v1.dat and v2.dat at the same offsets and list the extra tail separately from the changed ranges."
+        "en": "The idle export stops two bytes early. Which differing offsets are untested rather than confirmed stable?",
+        "ru": "Таблица стала короче. Отдели исчезнувший конец исходника от замен в общей части и посчитай байты в каждой группе."
       },
       "cli": true,
       "input": {
@@ -572,8 +572,8 @@
         "ru": "Разобрать числовые поля в заданном отрезке байтов и проверить порядок байтов, нумерацию битов и возможное заполнение по ручным эталонам."
       },
       "query": {
-        "ru": "В файле карты по смещению 0x20 лежит двухбайтовое слово little-endian. С младшего бита идут 3 бита режима, 4 бита знаковой поправки и 5 бит счётчика. Прочитай их и покажи остаток.",
-        "en": "The exporter calls the top bit of a 32-bit big-endian word bit 0. At offset 12, read bits 5 through 13 as an unsigned number and check whether the gaps around it are zero."
+        "en": "Can a zero word decide which end the bit labels start at? Suggest a second packed counter value that would resolve it.",
+        "ru": "Читаю маску переходов из восьми байт. Посчитай старшие 11 разрядов как знаковое число и проверь оставшиеся 53 бита без округления."
       },
       "cli": true,
       "input": {
@@ -600,8 +600,8 @@
         "ru": "Описать записи переменной длины в ограниченной секции Kaitai Struct и проверить схему на корректных и повреждённых выгрузках."
       },
       "query": {
-        "ru": "Известно, что в экспорте маркеров после u16 идёт ровно столько байт записей tag/len/data, затем END. Составь .ksy и покажи, что повреждённая последняя запись не съест хвост.",
-        "en": "My Kaitai parser repeats entries into the next section. Review where size belongs and give me a valid empty section and a truncated-record counterexample."
+        "en": "Draft a Kaitai type for our fixed revision and validate the byte cap before the entry substream is allocated. Include an over-limit fixture.",
+        "ru": "Мой .ksy принимает файл с лишним байтом после END. Где проверить точное исчерпание внешнего контейнера, если тот же тип бывает вложенным?"
       },
       "cli": false,
       "input": {
@@ -628,8 +628,8 @@
         "ru": "Проверить, сохранились ли значения полей, точные байты и неизвестные участки после повторной сериализации выгрузки."
       },
       "query": {
-        "ru": "Экспортировал таблицу предметов, прочитал её и сохранил заново без правок. Количества совпали, но hex отличается. Как отличить пересортировку строк от потери неизвестных байтов?",
-        "en": "I asked the writer to change item 42 from 3 to 259. Compare the rebuilt file with the original and the intended edit, including untouched row extensions and the trailer."
+        "en": "The second rewrite stabilizes but the first rewrite changed some bytes. Does that satisfy a lossless no-edit policy for our tile table?",
+        "ru": "В пересобранном каталоге все цены на месте, а в двух служебных байтах на каждую запись теперь нули. Раздели проверку значений и сохранности неизвестных данных."
       },
       "cli": false,
       "input": {
@@ -656,8 +656,8 @@
         "ru": "Получить список таблиц в офлайн-снимке сохранения SQLite и отдельно проверить целостность базы и внешние ключи."
       },
       "query": {
-        "ru": "Игра штатно выгрузила локальную копию slot.db без сопутствующих файлов. Какие в ней таблицы и есть ли ошибки целостности? Данные персонажа не выводи.",
-        "en": "Our offline SQLite save backup passes integrity_check. Can you check for violations of declared foreign keys without dumping the records?"
+        "en": "Both snapshot files have eight pages, but their page sizes differ. Compare logical bytes, file length and reusable space, and note added or removed tables.",
+        "ru": "Игра штатно выгрузила локальную копию slot.db без сопутствующих файлов. Какие в ней таблицы и есть ли ошибки целостности? Данные персонажа не выводи."
       },
       "cli": true,
       "input": {
@@ -684,8 +684,8 @@
         "ru": "Разметить номера полей, типы wire и границы байтов в учебном примере Protobuf, не угадывая содержимое полей LEN."
       },
       "query": {
-        "ru": "У меня учебный файл sample.hex с одним сообщением Protobuf из моего локального сериализатора. Покажи номера полей, типы wire и смещения в байтах.",
-        "en": "Our offline test serializer wrote one unframed .pb file. Can you check whether the length prefix of the second field runs past the end, without interpreting its payload?"
+        "en": "I know this is one unframed Protobuf fixture. Is the last I64 field missing a byte, and where should the reader report the error?",
+        "ru": "В моём синтетическом сообщении дважды встречается тег 12 в hex. Покажи оба вхождения по порядку и длины их тел без догадок о типе поля."
       },
       "cli": true,
       "input": {
@@ -712,8 +712,8 @@
         "ru": "Проверить предполагаемую связь двух CSV-таблиц, подсчитав повторы ключей, неоднозначные совпадения и ссылки без цели."
       },
       "query": {
-        "ru": "Выгрузил из редактора квесты и награды в CSV. Проверь, ссылается ли rewards.quest_id на quests.id, и посчитай ссылки без цели.",
-        "en": "Joining my local drops.csv to items.csv on item_code = code increases the row count. How many drops have multiple possible parent rows, and is the parent key unique?"
+        "en": "The loot sheet uses NULL and 0 as text. Count how many rows of loot.owner resolve against people.key as written, before anyone cleans up the export.",
+        "ru": "Выгрузил из редактора квесты и награды в CSV. Проверь, ссылается ли rewards.quest_id на quests.id, и посчитай ссылки без цели."
       },
       "cli": true,
       "input": {
@@ -740,8 +740,8 @@
         "ru": "Спланировать офлайн-эксперимент с контролями, различить конкурирующие гипотезы и проверить прогноз в новом прогоне."
       },
       "query": {
-        "ru": "В моей одиночной головоломке маяк загорается после трёх нажатий примерно на четвёртом тике. Как проверить, важны время, число нажатий или оба условия?",
-        "en": "The workshop export changes after I toggle a recipe, but the clock also advances. Design a small set of reset runs with a no-action control and predictions that distinguish the two causes."
+        "en": "In my offline editor the cost jumps when I add a tile and cross a row boundary. How do we vary those independently with reset fixtures?",
+        "ru": "В обоих вариантах к концу прогона счёт совпадает. Где поставить промежуточный замер и какой контроль отличит задержку от накопления очков?"
       },
       "cli": false,
       "input": {
@@ -768,8 +768,8 @@
         "ru": "Проверить обоснование выводов и отделить независимые проверки от открытых вопросов."
       },
       "query": {
-        "ru": "В отчёте написано, что поля уже подтверждены. На какие образцы он опирается и что ещё не доказано?",
-        "en": "Can I cite my training sample as independent confirmation of this layout? Check my findings file."
+        "en": "Can I cite my training sample as independent confirmation of this layout? Check my findings file.",
+        "ru": "В отчёте написано, что поля уже подтверждены. На какие образцы он опирается и что ещё не доказано?"
       },
       "cli": true,
       "input": {
@@ -796,8 +796,8 @@
         "ru": "Подсчитать наблюдаемые переходы состояний в офлайн-CSV и отметить противоречивые исходы, не соединяя наблюдения через пропуски."
       },
       "query": {
-        "ru": "В door.csv есть run,tick,state,event, состояние записано после действия. Собери таблицу переходов двери и покажи, где use в закрытом состоянии дал разные результаты.",
-        "en": "My offline NPC log interleaves three runs and skips a few ticks. Count the observed patrol and wait transitions, including self-loops, and cite a witness for each."
+        "en": "My fishing minigame records a state after each button event. Which inputs actually took the line from taut to slack, and how often?",
+        "ru": "Глянь лог костра по тактам. Сколько раз wait оставил огонь гореть и где впервые видно такое зацикливание?"
       },
       "cli": true,
       "input": {
@@ -824,8 +824,8 @@
         "ru": "Составить функциональную спецификацию совместимости по открытой документации и синтетическим наблюдениям, разделив роли и задав приёмочные примеры."
       },
       "query": {
-        "ru": "Независимая команда будет писать просмотрщик результатов гонки. Есть открытое описание CSV и наши синтетические наблюдения при равных временах. Подготовь функциональные требования и примеры для передачи без исходников.",
-        "en": "We need a clean-room handoff for an offline map import preview. Separate documented rules from behavior seen in invented fixtures, spell out who can review what and add acceptance cases for missing labels."
+        "en": "Can the second team reproduce the expected score from the handoff alone? Audit the requirement IDs against our synthetic cards and flag ambiguous ties.",
+        "ru": "Кто из авторов наблюдений может отвечать на вопросы разработчиков нового просмотрщика и как передавать дополнительные примеры, не смешав роли?"
       },
       "cli": false,
       "input": {
@@ -852,8 +852,8 @@
         "ru": "Сверить тип, разрядность и архитектуру библиотек PE, ELF и Mach-O в локальных сборках с целевой платформой."
       },
       "query": {
-        "ru": "Сверь заголовки нативных библиотек из наших сборок Windows и Linux: не положили ли мы 32-битную DLL в пакет x64 и ту ли архитектуру выбрали для ARM64?",
-        "en": "The build manifest calls our macOS library universal. Do these exported thin headers actually include an arm64 dylib alongside x86-64?"
+        "en": "The build manifest calls our macOS library universal. Do these exported thin headers actually include an arm64 dylib alongside x86-64?",
+        "ru": "В выписке из нашего ELF-файла e_type равен 3. Хватит ли этого, чтобы записать его именно в раздел библиотек, если роль в манифесте не указана?"
       },
       "cli": false,
       "input": {
@@ -880,8 +880,8 @@
         "ru": "Сверить список нативных зависимостей с составом пакета и отличить пропущенные библиотеки от непроверенных системных."
       },
       "query": {
-        "ru": "Сборка под Linux требует libink.so.2, а в поставке вижу только libink.so.1. Проверь по двум выгрузкам, что мы забыли упаковать и что должна предоставить ОС.",
-        "en": "Our Windows plugin has a direct import list and I have the release manifest. Which required DLL names are absent, and which providers are still unknown?"
+        "en": "Our Windows plugin has a direct import list and I have the release manifest. Which required DLL names are absent, and which providers are still unknown?",
+        "ru": "В описи нашей Windows-сборки имя DLL отличается от импорта только регистром. Сравни имена буквально и объясни, какой вывод о загрузке делать рано."
       },
       "cli": true,
       "input": {
@@ -908,8 +908,8 @@
         "ru": "Сравнить ABI двух версий ELF-библиотеки и на контрольном изменении типа проверить, что действительно видит abidiff."
       },
       "query": {
-        "ru": "Мы расширили поле публичной структуры, но после strip abidiff показывает ноль. Можно ли по этому отчёту считать старых клиентов совместимыми?",
-        "en": "Our two Linux SDK builds export the same C names. Use the supplied layout reports to check whether a caller allocating the old record still meets the new ABI."
+        "en": "Can we ship our new libpalette.so to users who still have the old editor? The saved ELF comparison lost paint@PAL_1 but gained paint@@PAL_2.",
+        "ru": "Мы расширили поле публичной структуры, но после strip abidiff показывает ноль. Можно ли по этому отчёту считать старых клиентов совместимыми?"
       },
       "cli": false,
       "input": {
@@ -936,8 +936,8 @@
         "ru": "Сверить идентификаторы сборки и восстановить сохранённый стек ELF по локальным символам, сохранив встроенные и неразрешённые кадры."
       },
       "query": {
-        "ru": "В отчёте о падении нашего Linux-редактора есть стек и build ID. Сверь их с локальными отладочными файлами и отметь, каким строкам исходников можно доверять.",
-        "en": "My archived addr2line transcript shows two inline entries for one frame and question marks on the next. Can you reconcile it with our saved build manifest without running the app?"
+        "en": "Here are the saved ELF symbolizer and source-index exports for our level editor. Does the line assigned to frame 2 agree with the pinned revision?",
+        "ru": "Источник координат в старом отчёте нашей утилиты не подписан. Какие сведения запросить у команды сборки перед сверкой с локальной таблицей строк ELF?"
       },
       "cli": false,
       "input": {
@@ -964,8 +964,8 @@
         "ru": "Сверить предоставленные соответствия версий Ghidra с тестами автора и отложить неоднозначные или конфликтующие аннотации."
       },
       "query": {
-        "ru": "Я выгрузил из Ghidra таблицу соответствий двух версий своей утилиты для тайлов. У одного элемента две пары. Проверь, какие комментарии подтверждают мои тесты, и оставь спорные без переноса.",
-        "en": "My own editor has an A-to-B Version Tracking export and a separate API test ledger. Which proposed names conflict with existing notes even though their match scores are high?"
+        "en": "Can our saved Ghidra review sheet support any comments if the test ledger simply repeats the proposed labels rather than independent observations?",
+        "ru": "Проверь предложения по комментариям из отчёта Ghidra моей утилиты: тест на границе диапазона есть только у старой версии, у новой ячейка пустая."
       },
       "cli": false,
       "input": {
@@ -992,8 +992,8 @@
         "ru": "Проверить учебный псевдокод по исходным тестам и раздельно оценить трактовки типов и граничных условий."
       },
       "query": {
-        "ru": "В учебном псевдокоде моей функции наград есть signed8 и условие > 100. На руках исходные тесты на 99, 100, 127 и 128. Покажи, на каких примерах расходятся трактовки.",
-        "en": "Here is a pseudocode listing from my classroom project and the original expected outputs. Does an inclusive cutoff explain every wrong label, or is the numeric interpretation also inconsistent?"
+        "en": "Our pseudocode and independent test data agree on every even score. What is the smallest odd score that would distinguish truncation from rounding up?",
+        "ru": "Есть псевдокод и эталонные ответы моей игры на числах 7, 8 и 9. Проверь отдельно строгость сравнения и преобразование входа, не переписывая функцию."
       },
       "cli": false,
       "input": {
@@ -1020,8 +1020,8 @@
         "ru": "Определить выравнивание и шаг структуры C++ по отчёту своего компилятора и сопоставить их с независимым форматом файла."
       },
       "query": {
-        "ru": "Свой компилятор показал size 12 для TileRow, хотя в моём файле поля занимают 7 байт. По дампу раскладки объясни промежутки и шаг массива.",
-        "en": "Here are my standard-layout C++ declaration, compiler layout excerpt and two little-endian export rows. Which bytes are ABI padding and where does the second file record begin?"
+        "en": "I have a standard-layout declaration and the owner's field offsets but no target or packing note. Which gap calculations are observations and which are provisional?",
+        "ru": "Где начинаются элементы массива моей структуры с alignas(16)? В отчёте есть границы всех полей и итоговый размер, формат на диске не задавался."
       },
       "cli": false,
       "input": {
@@ -1048,8 +1048,8 @@
         "ru": "Сверить сигнатуру простой библиотеки и предоставленные отчёты компилятора обеих сторон вызова с документированным ABI платформы."
       },
       "query": {
-        "ru": "Для своей учебной библиотеки под Windows x64 дал сигнатуру и отчёты клиента и библиотеки. Оба указывают XMM1 для второго аргумента, но в одном стоит float вместо double. Совместимы ли описания?",
-        "en": "Review the supplied compiler summaries for my five-argument C-linkage function against the documented default x64 ABI. Should the fourth float and the fifth integer occupy the positions shown?"
+        "en": "Do the matching slot labels in our classroom compiler reports mean anything if one report says only x86-64 and omits the platform convention?",
+        "ru": "Разбери сводки библиотечной границы нашей сборки MSVC: может ли второй аргумент занять RDX, если первым идёт float, а вторым int?"
       },
       "cli": false,
       "input": {
@@ -1076,8 +1076,8 @@
         "ru": "Сравнить контрольные сборки одного своего исходника и отделить измеренный эффект настройки компилятора от фонового разброса."
       },
       "query": {
-        "ru": "Собираю свой reward.cpp с /Od и /O2. Как построить контрольные прогоны, чтобы отличить эффект пресета от разницы рабочих каталогов и корректно сравнить размер obj?",
-        "en": "I have compiler summaries from four clean runs of the same small library source. Check the within-preset spread and tell me what the size delta actually establishes."
+        "en": "In our one-file compiler lab, /O2 produced a larger .obj on both repeat runs. Can the attached measurements support a claim about speed or just size?",
+        "ru": "Объектник в нашей демке стал меньше, но одна проверка constexpr не прошла. По протоколу реши, какие серии надо отбросить и почему."
       },
       "cli": false,
       "input": {
@@ -1104,8 +1104,8 @@
         "ru": "Сравнить два инвентаря сборок по путям, хешам и метаданным, отделив пропавшие файлы от изменений содержимого или времени."
       },
       "query": {
-        "ru": "У меня есть два JSON-инвентаря собственных сборок редактора. Раздели новые, пропавшие и изменившиеся файлы, отдельно покажи, где поменялся только mtime.",
-        "en": "Compare my two exported package manifests. One map has the same size but a new SHA-256, and a launcher changed mode. Which differences affect the reported content?"
+        "en": "Please check the self-comparison and reverse comparison of these two package inventories. Our report counts the same removed note as a confirmed rename.",
+        "ru": "В отчётах по нашему пакету у одной карты поменялись и хеш, и время. В какую категорию её отнести, чтобы не учитывать дважды?"
       },
       "cli": true,
       "input": {
@@ -1132,8 +1132,8 @@
         "ru": "Проследить базовые типы по метаданным .NET и сверить ссылки на сборки с составом локальной поставки."
       },
       "query": {
-        "ru": "Выгрузил таблицы TypeDef, TypeRef и AssemblyRef нашего редактора. Какой базовый класс у Editor.Polygon и есть ли в пакете запрошенная версия сборки?",
-        "en": "Our plugin metadata refers to a local base type, a framework type and a TypeSpec. Which references can be resolved from this package inventory without loading the assembly?"
+        "en": "Our workshop's .NET metadata shows Extends = nil for one type and InterfaceImpl rows beside it. Does that mean we lost a base assembly?",
+        "ru": "В выгрузке метаданных нашего плагина Extends ведёт к TypeDef:7, а тот к System.Object. Какой класс указывать как непосредственный базовый?"
       },
       "cli": false,
       "input": {
@@ -1160,8 +1160,8 @@
         "ru": "Сравнить выгрузки канонических сигнатур публичного API .NET, сохранив различия между перегрузками, добавлениями и удалениями."
       },
       "query": {
-        "ru": "Есть две JSON-выгрузки публичного API нашего SDK для net8.0. Удалилась ли перегрузка Cost(int) или изменился только её возвращаемый тип?",
-        "en": "Compare last week's public signature snapshot to this release candidate for our C# editor library. List the added properties and any missing overloads without guessing renames."
+        "en": "Please reconcile our JSON public surface counts before and after adding a generic overload, then check that swapping snapshots reverses the diff.",
+        "ru": "У нас в снимках C# остались два метода с именем Open. Сравни полные строки по типам и порядку параметров, а не по количеству имён."
       },
       "cli": true,
       "input": {
@@ -1188,8 +1188,8 @@
         "ru": "Сравнить число и объём живых объектов Unity после повторных возвратов и в контрольной серии после прогрева, отличив продолжающийся рост от плато."
       },
       "query": {
-        "ru": "В моём Unity-проекте после закрытия магазина растёт число Texture2D. Есть CSV из Memory Profiler для четырёх возвратов в хаб и отдельного прогона без магазина. Сравни динамику после прогрева.",
-        "en": "Our IL2CPP player's inventory pool jumps in size once. Can you check the exported managed object counts and bytes over six matched unload cycles and tell me what would disprove retention?"
+        "en": "The native meshes rise for two unloads, then level off for four. How does that fit the stated pool limit in our Memory Profiler notes?",
+        "ru": "В выгрузке живых объектов Unity нет строки Mesh на третьем цикле. Корректно ли считать когорту пустой при расчёте тренда?"
       },
       "cli": true,
       "input": {
@@ -1216,8 +1216,8 @@
         "ru": "Найти неявные зависимости, попавшие в несколько бандлов Unity Addressables, и сверить их размеры по выгрузке одной сборки."
       },
       "query": {
-        "ru": "В Build Layout моей сборки Unity одна иконка встречается у нескольких владельцев. По выгрузке проверь, в каких бандлах она реально упакована как неявная зависимость.",
-        "en": "Addressables Analyze flags a shared material in our content build. Can you check the exported GUID placements and explain what to remeasure before moving it to a shared group?"
+        "en": "Our normalized bundle CSV has a repeated line with a different serialized size. Can I trust the total for that GUID?",
+        "ru": "Разные бандлы Addressables содержат Badge.png из разных папок. Проверь по GUID, действительно ли это одна и та же зависимость."
       },
       "cli": true,
       "input": {
@@ -1244,8 +1244,8 @@
         "ru": "Сопоставить интервалы жизни аллокаций из UE5 Memory Insights при возвратах на карту и отделить оставшиеся блоки от временных выделений и изменений в контроле."
       },
       "query": {
-        "ru": "После выгрузки уровня в моей игре на UE5 в теге UI остаются аллокации. Есть выгрузка Memory Insights со временем выделения и освобождения, метки возврата и контрольный прогон. Какие блоки ещё живы?",
-        "en": "Our Unreal trace export shows 6 KiB of new live allocations at the final hub bookmark but net growth is smaller. Reconcile the two numbers by allocation site using the exported lifetimes."
+        "en": "Can you break out the two allocation sites under the Streaming tag and check the reported active block list at the third hub marker?",
+        "ru": "Во время перехода между картами Unreal был пик временных выделений. Отдели по таблице alloc_us и free_us оборот памяти от блоков на двух закладках."
       },
       "cli": false,
       "input": {
@@ -1272,8 +1272,8 @@
         "ru": "По выгрузкам слабых ссылок и состояния кеша Godot после возвратов в сцену отличить живые копии Resource от закешированного источника."
       },
       "query": {
-        "ru": "В моём проекте Godot 4 после закрытия окна тема всё ещё в кеше. По CSV с WeakRef для копий темы проверь, какие экземпляры пережили смену сцены и очистку истории.",
-        "en": "Our Autoload keeps an undo stack of duplicated Resources. Compare the exported probe history with the control run and tell me whether the copies outlive eviction even though node counts stay flat."
+        "en": "Our two Godot sessions reuse the token brush-1. Can you track its weak results separately across the idle and undo runs in this worksheet?",
+        "ru": "Сравни по журналу WeakRef, выбывает ли самая старая тема при добавлении третьей записи в историю с лимитом два."
       },
       "cli": false,
       "input": {
@@ -1300,8 +1300,8 @@
         "ru": "Сопоставить изменения цвета пикселя с экспортированным состоянием конвейера RenderDoc в кадре своего приложения."
       },
       "query": {
-        "ru": "В сохранённом кадре моего рендерера фрагмент на EID 33 прошёл тесты, а цвет остался прежним. Сопоставь историю пикселя и экспорт состояния конвейера.",
-        "en": "I transcribed the RenderDoc observations for one pixel of my own test app. Which event last changed the color, and where is the pipeline state missing?"
+        "en": "EID 61 ends blue and EID 64 starts green in our saved Pixel History. Is that just the event numbering, or are we missing a transition?",
+        "ru": "Для цвета в точке (17, 41) сравни состояние смешивания у двух прошедших отрисовок и скажи, какая из них изменила результат к EID 90."
       },
       "cli": true,
       "input": {
@@ -1328,8 +1328,8 @@
         "ru": "Сверить выходы вершинного и входы фрагментного шейдера Vulkan по расположению, компоненту и типу в таблице рефлексии."
       },
       "query": {
-        "ru": "В таблице рефлексии моих Vulkan-шейдеров у tint на location 1 выход vec3, а вход vec4. Есть ли ещё несовпадения между стадиями?",
-        "en": "Here are the published reflection rows for my Vulkan material. Do renamed varyings still match, and which vertex outputs have no fragment consumer?"
+        "en": "In the exported varyings list, a three-lane float starts at component 2. Should I report an unmatched input or reject the row first?",
+        "ru": "Сборка шейдеров пометила лишний выход на location 7. Это само по себе ломает стык вершинной и фрагментной стадий?"
       },
       "cli": true,
       "input": {
@@ -1356,8 +1356,8 @@
         "ru": "Проверить шаг вершин, смещение позиции и индексы в экспортированных буферах меша и сравнить границы всей геометрии и выбранных треугольников."
       },
       "query": {
-        "ru": "Выгрузил vertices.dat и indices.dat из своего редактора. Проверь позиции float3 со stride 24 и offset 8 и найди индексы uint16 за пределами буфера.",
-        "en": "My exported triangle list only references part of the mesh. Can you compare its local bounds with the full vertex buffer and check the u32 indices?"
+        "en": "The last uint32 in my sliced index list equals the vertex count. Which entry and which vertex ID should I cite in the exporter bug?",
+        "ru": "По двум hex-таблицам проверь, даёт ли заявленный формат float3 корректную локальную рамку без учёта скиннинга."
       },
       "cli": true,
       "input": {
@@ -1384,8 +1384,8 @@
         "ru": "Проверить времена ключей и число выходных элементов декодированной анимации glTF с учётом касательных и весов морфинга."
       },
       "query": {
-        "ru": "Мой экспортёр glTF выдал два времени и 12 скаляров для CUBICSPLINE с двумя морф-целями. Правильно ли сгруппированы значения и касательные?",
-        "en": "My decoded STEP channel has a repeated timestamp. Can you check the timeline and whether each scale key has exactly one VEC3 output?"
+        "en": "My GLB audit lists a FLOAT time accessor ending two bytes into the BIN padding. Can those bytes belong to the selected animation sampler?",
+        "ru": "В отчёте по glTF у поворота 4 ключа и 16 чисел. Сколько элементов должен объявить output, если interpolation не задан?"
       },
       "cli": true,
       "input": {
@@ -1412,8 +1412,8 @@
         "ru": "По листингам javap определите, какой класс выбирается из multi-release JAR, и сверьте дескрипторы вызовов и поведение в разных версиях Java."
       },
       "query": {
-        "ru": "Наш плагин по-разному считает номер полосы на Java 16 и 17. По манифесту, списку записей JAR и трём листингам javap определи, какой Bucket.class выбирается и что получится для −1.",
-        "en": "I have the javap output from our old caller and the Java 21 deployment JAR. Does the selected class still expose the static descriptor the caller invokes?"
+        "en": "I have the javap output from our old caller and the Java 21 deployment JAR. Does the selected class still expose the static descriptor the caller invokes?",
+        "ru": "В манифесте учебного JAR нет Multi-Release: true. Какая из двух распечаток одного класса относится к обычному запуску на Java 21?"
       },
       "cli": false,
       "input": {
@@ -1440,8 +1440,8 @@
         "ru": "Сравните состав APK по путям и ABI, отделив изменение размера пакета в байтах от оценки объёма скачивания."
       },
       "query": {
-        "ru": "В двух выгрузках APK Analyzer для нашей offlineRelease сам APK вырос, а Download Size уменьшился. Сверь DEX, ресурсы и библиотеки по ABI и объясни расхождение.",
-        "en": "I exported file inventories for the same Android feature split from builds 41 and 42. Which files appeared or shrank, and how much raw growth belongs to x86_64?"
+        "en": "Both demo APKs have precise raw lengths but the second download estimate is blank. What can I put in our release size table?",
+        "ru": "Выгрузки моего APK показывают уменьшение оценки загрузки, но параметры оценщика различаются. Какие дельты можно оставить в отчёте по сборкам?"
       },
       "cli": true,
       "input": {
@@ -1468,8 +1468,8 @@
         "ru": "Сверьте стек релизной Android-сборки с её картой R8 и отличите место возникновения исключения от обёрток и неоднозначных совпадений."
       },
       "query": {
-        "ru": "Из нашего релиза 318 сохранились mapping.txt, номер сборки и стек с p.a.a(SourceFile:13). Какая перегрузка бросила исключение, а какой кадр только обернул его?",
-        "en": "Our Android crash report has two candidate methods after Retrace and one frame with Unknown Source. Can the archived R8 mapping and source index disambiguate the cause?"
+        "en": "An unsupported mapping version warning accompanies our saved Retrace output. Which parts of the original Java cause chain can we still report?",
+        "ru": "По стеку и картам R8 учебной сборки определи, где загрузчик уровня перехватил исключение, а где его выбросил парсер."
       },
       "cli": false,
       "input": {
@@ -1496,8 +1496,8 @@
         "ru": "По листингам dis для точной версии Python проследите переходы, изменения стека и граничные случаи без загрузки байткода."
       },
       "query": {
-        "ru": "Вот два вывода dis нашей функции remainder из CPython 3.11.9. Почему при равных аргументах новая сборка возвращает −1? Сверь переходы с таблицей QA.",
-        "en": "We saved CPython 3.11.9 dis text with caches shown. Which offsets are actual branches, and can the visible CACHE rows explain our changed result?"
+        "en": "Our baseline and warmed dis listings have different instruction names. Is that evidence of an edit or should we ask for matching exports?",
+        "ru": "В одном листинге dis нашей сборки нет строки с целью перехода. Какие ветки всё ещё можно обосновать, а что запросить у автора выгрузки?"
       },
       "cli": false,
       "input": {
@@ -1524,8 +1524,8 @@
         "ru": "По нормализованным таблицам двух сборок WebAssembly сопоставьте индексы функций и сравните сигнатуры импортов и экспортов."
       },
       "query": {
-        "ru": "В таблицах двух сборок нашего Wasm-модуля экспорт step сменил индекс с 2 на 4. Сравни сигнатуры и проверь, какие функции теперь нужны от хоста.",
-        "en": "Our generated core Wasm tables show stamp now re-exports function 0 and the type order changed. Did its actual parameters or return values change?"
+        "en": "Our normalized Wasm export points beyond the listed functions. Which original table should I ask for before trusting this interface diff?",
+        "ru": "По таблицам нашего модуля выясни, ведут ли имена draw и preview на одну функцию или только на одинаковые типы."
       },
       "cli": true,
       "input": {
@@ -1552,8 +1552,8 @@
         "ru": "Различить JSON, CBOR, MessagePack и поля фиксированной ширины по контрольным значениям, границам байтов и единицам измерения."
       },
       "query": {
-        "ru": "Есть локальные выгрузки пары таймер и подпись при значениях 23, 24, 127 и 128. Как по байтам отличить CBOR от MessagePack и проверить, в чём хранится время?",
-        "en": "My editor exported the same value as compact text and a short byte sequence. Compare a fixed little-endian layout with typed serialization using an empty label and an accented name as controls."
+        "en": "A CBOR text marker asks for two bytes and only the first UTF-8 byte remains. Does the candidate still explain the complete value region?",
+        "ru": "Сериализатор выдал 00 для отдельного нуля. Хватит ли этого, чтобы отличить CBOR от MessagePack, и какое следующее значение их разделит?"
       },
       "cli": false,
       "input": {
@@ -1580,8 +1580,8 @@
         "ru": "Проверить совместимость двух версий схемы в обоих направлениях на контрпримерах с новыми полями, диапазонами, вариантами перечислений и единицами измерения."
       },
       "query": {
-        "ru": "В моей новой JSON-схеме появилось необязательное поле и пропал один режим игры. Сможет ли новая версия открыть старые пресеты и что будет при откате? Покажи контрпримеры.",
-        "en": "Both revisions accept the same integer delay, but we changed ticks to milliseconds. Compare reader compatibility, value semantics and what survives an old-client resave using our local contracts."
+        "en": "A v1 reader ignores unknown keys but discards them on save. Is adding an optional camera setting safe for an upgrade, a rollback and an edit through v1?",
+        "ru": "Уровни громкости 0–10 заменили на 0–100. Как проверить не только приём чисел обеими версиями, но и совпадение реальной громкости?"
       },
       "cli": false,
       "input": {
@@ -1608,8 +1608,8 @@
         "ru": "Проверить миграцию выгруженного инвентаря по карте идентификаторов, ссылкам слотов, количеству в каждой стопке и итогам по типам предметов."
       },
       "query": {
-        "ru": "В моём сохранении после обновления поменялись все ID стопок. Есть два JSON-экспорта и таблица соответствий. Проверь, сохранились ли количества и ссылки панели быстрого доступа.",
-        "en": "The new save has the right potion total and every slot resolves, yet the selected stack seems wrong. Verify the upgrade against my independent old-to-new item map and flag any missing keys."
+        "en": "My pre-upgrade save already has a broken equipment link. Can this source and mapping support a valid migration verdict, or do I need another export?",
+        "ru": "После перехода с v6 на v8 изменилось число стрел. Покажи по контракту миграции, где нарушено количество в конкретной стопке, а где расходится итог по типу."
       },
       "cli": true,
       "input": {
@@ -1636,8 +1636,8 @@
         "ru": "Проверить границы записей переменной длины, учёт заголовка и различие между числом байтов и кодовых точек UTF-8."
       },
       "query": {
-        "ru": "В локальной таблице имён после буквы é съезжает следующая запись. Проверь, считает ли двухбайтовый префикс байты или символы, не захватывая хвост файла.",
-        "en": "My exported section has big-endian lengths and three records, one empty. Test whether each size includes its own prefix and show the exact start and end of every record."
+        "en": "There are two zero lengths back to back in this bounded list. Show their prefix and payload spans before reading the final nonempty item.",
+        "ru": "Проверь гипотезу, что префикс u16be задаёт число кодовых точек в UTF-8: последняя подпись состоит из одного четырёхбайтового символа."
       },
       "cli": true,
       "input": {
@@ -1664,8 +1664,8 @@
         "ru": "Проверить порядок байтов по известным числам и независимым контрольным пробам, не скрывая неоднозначность или противоречия."
       },
       "query": {
-        "ru": "В нашем экспорте по смещению 12 хранится 16-битное число 300, а по смещению 24 — известная длина 70000 в четырёх байтах. Какой порядок байтов согласуется с обоими значениями?",
-        "en": "The only confirmed tag in our offline level file is 0x5a5a. Can it distinguish big from little endian, and which known field would make a useful control?"
+        "en": "I used a symmetric tag to pick the order and an asymmetric row count as a check. Is that actually independent confirmation?",
+        "ru": "Два известных числа получены из перекрывающихся участков заголовка. Можно ли считать второе контрольной пробой порядка байтов?"
       },
       "cli": true,
       "input": {
@@ -1692,8 +1692,8 @@
         "ru": "Построить текстовую карту заданных диапазонов байтов, показать пробелы, пересечения и участвующие секции."
       },
       "query": {
-        "ru": "Есть длина файла и таблица секций с началом и концом каждой. Нарисуй в тексте, какие участки не покрыты и где секции налезают друг на друга.",
-        "en": "I have a sparse layout for a large local terrain export. Can you show the gaps and all owners of overlapping ranges without building a web page or reading the file?"
+        "en": "Plot just the candidate group from this existing change report. What do the dots mean when the after-only suffix is excluded?",
+        "ru": "Отчёт по полям Protobuf готов. Изобрази в тексте все вхождения с повторяющимся номером, не отбрасывая теги и префиксы длины."
       },
       "cli": true,
       "input": {
@@ -1720,8 +1720,8 @@
         "ru": "Проверить оболочку и целостность небольшого потока gzip или zlib с ограничениями на вход и выход без распаковки на диск."
       },
       "query": {
-        "ru": "Наш редактор выгрузил небольшой файл карты без расширения. Проверь, gzip это или zlib, и проходит ли проверка целостности без распаковки на диск.",
-        "en": "A local test export starts with 1f 8b but might be cut short. Can you check one member under a strict output limit and report only the counts and trailer checks?"
+        "en": "Can you verify a complete local DEFLATE stream with a zlib wrapper and report the input and output lengths without printing the decoded data?",
+        "ru": "Первые байты выгрузки 78 9c. Достаточно ли этого для zlib или надо ещё убедиться, что поток завершился и Adler-32 совпал?"
       },
       "cli": true,
       "input": {
@@ -1748,8 +1748,8 @@
         "ru": "Сверить перенос записей из старой кодировки с независимыми эталонами и выявить потерю символов или переполнение полей длины."
       },
       "query": {
-        "ru": "Переносим старый справочник нашего редактора из Windows-1251 в UTF-8. Перед именем стоит длина в одном байте. Как проверить, что имена не обрезались, а следующие записи не сдвинулись ошибочно?",
-        "en": "We have the old and new schemas plus a sample export from a separate implementation. Can you check which text fields or empty records our converter would lose and whether the round trip is meaningful?"
+        "en": "A CP1251 record contains an undefined byte. Where should our migration stop, and how do we document it without silently inserting replacement text?",
+        "ru": "В старой схеме пустое имя и отсутствие имени кодируются по-разному. Проверь, что при переносе в новый формат это различие не исчезло."
       },
       "cli": false,
       "input": {
@@ -1776,8 +1776,8 @@
         "ru": "Сверить длину, идентификатор и биты заполнения в сохранённых HID-отчётах своего учебного геймпада."
       },
       "query": {
-        "ru": "По опубликованной разметке моего учебного геймпада полезная часть занимает три байта, а в файле четыре. Проверь, учтён ли Report ID.",
-        "en": "My classroom gamepad specification requires three zero padding bits. Check these saved hexadecimal examples against the published layout without interpreting the controls."
+        "en": "The zero-fill field straddles two bytes in our mock gamepad's input sheet. Which bits of each saved hex pair must be clear?",
+        "ru": "В одной строке учебной hex-выгрузки не совпадает номер отчёта, а в другой не хватает байта. Какая проверка должна остановить разбор первой?"
       },
       "cli": true,
       "input": {
@@ -1804,8 +1804,8 @@
         "ru": "Измерить полные импульсы и периоды между нарастающими фронтами в сохранённой трассе с учётом частоты дискретизации."
       },
       "query": {
-        "ru": "Есть выгрузка sample,level от моего учебного генератора при 1 МГц. Сколько длятся высокие уровни и какова частота по нарастающим фронтам?",
-        "en": "This saved single-channel timing trace starts high. Which pulses are complete and which are only one sample wide?"
+        "en": "This saved single-channel timing trace starts high. Which pulses are complete and which are only one sample wide?",
+        "ru": "После округления в сохранённом digital.csv два изменения получили одно время. Можно ли ещё честно измерить ширину импульса?"
       },
       "cli": true,
       "input": {
@@ -1832,8 +1832,8 @@
         "ru": "Сверить готовые CSV-выгрузки I2C и SPI своего датчика с документацией: границы транзакций, подтверждения и порядок байтов."
       },
       "query": {
-        "ru": "В декодированном CSV моего учебного I2C-датчика видны NACK на адресе и после последнего байта. Какие из этих строк содержат корректный отсчёт?",
-        "en": "My sensor's published SPI read format has a latency byte. Check the saved MISO transactions against the documented mode and select boundaries before comparing the counts."
+        "en": "My synthetic SPI decoder labels one frame mode 3 and the worksheet requires mode 0. Should a plausible light count from that row go in the table?",
+        "ru": "У SPI в таблице тренажёра первый байт задержки каждый раз разный. Проверь длины транзакций и укажи, какие позиции брать по спецификации."
       },
       "cli": false,
       "input": {
@@ -1860,8 +1860,8 @@
         "ru": "Оценить коэффициент и смещение по сохранённым измерениям датчика и проверить ошибку на независимой выборке."
       },
       "query": {
-        "ru": "Для учебного термодатчика есть CSV с отсчётами АЦП и эталоном в градусах. Рассчитай линейное преобразование по fit и проверь предел 0,5 градуса на check.",
-        "en": "My displacement sensor has a negative slope. Use the held-out measurements to check the millimeter errors and flag any extrapolation."
+        "en": "Does this second run actually test the upper end of the sensor fit, or are all the spare counts outside the trained interval?",
+        "ru": "Два контрольных идентификатора на самом деле копии строк fit. Что остаётся от независимой проверки точности датчика веса?"
       },
       "cli": true,
       "input": {
@@ -1888,8 +1888,8 @@
         "ru": "Проверить маски полей, флаги состояния и знаковые показания по документации и сохранённым примерам учебного датчика."
       },
       "query": {
-        "ru": "Проверь по паспорту моего учебного датчика, не перекрываются ли маски полей 16-битного слова. В файле уже есть пары LOW и HIGH.",
-        "en": "My saved T1 sensor snapshot has a signed 12-bit field and a ready flag. Does the published map justify a negative reading, and which samples should I discard?"
+        "en": "In our mock pressure module worksheet, does bits 13:4 really give mask 0x1FF0? Audit the gaps against the other documented fields.",
+        "ru": "Для слова из паспорта тренажёра вычисли ширины и маски всех полей, а неназванные разряды оставь без трактовки."
       },
       "cli": false,
       "input": {
@@ -1916,8 +1916,8 @@
         "ru": "Разметить чанки PCM WAVE, отделить выравнивание от звука и сверить число кадров с границами RIFF."
       },
       "query": {
-        "en": "Our editor exported footstep.wav with a JUNK block before fmt. Where do the PCM frames actually begin?",
-        "ru": "В моём WAV после LIST длиной 17 байт следующий тег съехал на байт. Покажи границы и паддинг."
+        "en": "Compare the RIFF extent with the last odd chunk's pad in my local PCM export; don't play the clip.",
+        "ru": "Для стерео PCM 24 бита пересчитай blockAlign и число кадров по чанку data, не открывая проигрыватель."
       },
       "cli": true,
       "input": {
@@ -1944,8 +1944,8 @@
         "ru": "Проверить границы чанков PNG, палитру, непрерывность IDAT и CRC без декодирования пикселей."
       },
       "query": {
-        "en": "Our sprite exporter split IDAT into three chunks. List their file ranges and total compressed bytes without decoding the image.",
-        "ru": "У меня палитровый PNG глубины 2. Проверь, допустимы ли пять цветов в PLTE и где он стоит."
+        "en": "Does this local PNG have extra bytes after the empty IEND? Give me the last verified chunk boundary.",
+        "ru": "Сравни размер моего PNG с суммой оболочек чанков и полезных данных. Откуда лишние 12 байтов?"
       },
       "cli": true,
       "input": {
@@ -1972,8 +1972,8 @@
         "ru": "Сверить гранулы Ogg Opus с длительностью пакетов, начальным пропуском и конечной обрезкой на частоте 48 кГц."
       },
       "query": {
-        "en": "OpusHead says 44100 but the last Ogg granule is 48312. Which rate controls the duration after a 312-sample skip?",
-        "ru": "У меня короткий .opus, на последней странице меньше отсчётов, чем по TOC. Сколько обрезано в конце?"
+        "en": "Can you check whether my Opus page timestamps support starting at zero, using TOC durations as the control?",
+        "ru": "Редактор показывает 31 мс, а сумма пакетов Opus даёт 40. Сверь гранулы и начальный пропуск."
       },
       "cli": true,
       "input": {
@@ -2000,8 +2000,8 @@
         "ru": "Составить список записей ZIP по индексу каталога и сверить имена, размеры и локальные диапазоны без распаковки."
       },
       "query": {
-        "en": "The packaging UI shows one atlas.txt but my ZIP manifest lists two. Show both directory indices and byte ranges without extraction.",
-        "ru": "Посчитай заявленный и сжатый объём записей локального ZIP, не распаковывая содержимое."
+        "en": "Our archive has two records called ui/menu.xml. Are the local payload offsets actually different?",
+        "ru": "Покажи имена записей ZIP с учётом флага UTF-8 и найди точные повторы без нормализации путей."
       },
       "cli": true,
       "input": {
@@ -2028,8 +2028,8 @@
         "ru": "Восстановить диапазоны по относительным смещениям и конечной границе, сохранив общие ссылки и порядок индексов."
       },
       "query": {
-        "en": "I have five little-endian start words and a sixth end word. Map logical sprite slots to physical ranges even though the starts run backwards.",
-        "ru": "В таблице относительных начал два индекса равны нулю. По спецификации это общая запись. Восстанови диапазоны и список ссылок."
+        "en": "Use base 0x200 and the trailing offset to bound my last tile; there are no per-tile sizes in the index.",
+        "ru": "Покажи незанятый префикс между базой полезных данных и минимальным относительным смещением в таблице с терминалом."
       },
       "cli": true,
       "input": {
@@ -2056,7 +2056,7 @@
         "ru": "Проверить выравнивание относительно файла и секции по измеренным промежуткам и контрольным началам заголовков."
       },
       "query": {
-        "en": "These payload ends and next-header starts fit both 4 and 8 bytes. Which extra export would separate the rules?",
+        "en": "My exporter sometimes inserts zero bytes of padding. Test the minimum round-up rule against a held-out header.",
         "ru": "Проверь по моим парам границ, идёт ли выравнивание от начала файла или от секции на смещении 6."
       },
       "cli": true,
@@ -2084,8 +2084,8 @@
         "ru": "Определить знаковость и число дробных битов по выгруженным словам и точно проверить контрольные измерения."
       },
       "query": {
-        "en": "My signed velocity might be Q8.8 or Q12.4. Use these 16-bit words and editor values, then check a negative reading separately.",
-        "ru": "Для поля скорости 0xffc0 редактор показывает минус 0,25. Сравни знаковую и беззнаковую трактовки при восьми дробных битах."
+        "en": "The raw word 384 displays as 1.5. Which binary point fits the other observations within 0.01, without a bias?",
+        "ru": "У нас кандидаты деления на 16 и на 256. Покажи точные невязки на отложенных значениях без подгонки коэффициента."
       },
       "cli": true,
       "input": {
@@ -2112,8 +2112,8 @@
         "ru": "Различить одинаковые записи, повторные ссылки и общие суффиксы UTF-8 и посчитать уникальные байты пула."
       },
       "query": {
-        "en": "Two menu labels resolve to the same byte offset and a third to the tail of sunrise. Count unique NUL-terminated bytes touched by the slots.",
-        "ru": "В известном пуле UTF-8 одни ссылки совпадают, а другие указывают внутрь слова. Раздели алиасы, суффиксы и физические копии."
+        "en": "Given these ordered pool offsets, distinguish three consumers of one pointer from three equal strings at distinct addresses.",
+        "ru": "По списку потребителей найди физические дубликаты даже среди неиспользуемых строк и отдели их от общих окончаний."
       },
       "cli": true,
       "input": {
@@ -2140,8 +2140,8 @@
         "ru": "Сопоставить изменение размера сборки Unity по файлам и ролям с итогами BuildReport."
       },
       "query": {
-        "en": "Our Windows player grew by 36 MB between builds 404 and 405. Rank the paths in the two Unity BuildReport file exports by contribution.",
-        "ru": "После замены заставки вырос размер Windows-сборки Unity. По двум выгрузкам BuildReport покажи вклад новых и удалённых файлов."
+        "en": "Did the StreamingAsset role actually gain bytes, or did Unity just relabel an existing file? The two player reports are attached.",
+        "ru": "Сравни размеры по ролям из BuildFile до и после обновления, не прибавляй содержимое архива второй раз."
       },
       "cli": true,
       "input": {
@@ -2169,7 +2169,7 @@
       },
       "query": {
         "en": "The scene instance shows 10 damage even though its prefab variant says 14. Which layer wrote the original value back in this export?",
-        "ru": "Выгрузил исходный префаб, вариант и экземпляр сцены Unity. Где именно поменялось поле cooldown у компонента с ID -28?"
+        "ru": "Как трактовать запись legacySpeed в изменениях варианта Unity, если у исходного объекта такого поля нет в выгрузке?"
       },
       "cli": true,
       "input": {
@@ -2196,7 +2196,7 @@
         "ru": "Сравнить настройки импорта текстур Unity по GUID и платформе, отделив активные переопределения от неактивных."
       },
       "query": {
-        "en": "Our Unity Android texture snapshot has overridden=false but the stored maxTextureSize dropped to 512. Does the selected cap actually change?",
+        "en": "We enabled an iPhone texture override this week. Which sprites now request ASTC rather than the default Automatic format?",
         "ru": "Сверь две выгрузки TextureImporter для Android: какие лимиты размера реально выбраны, а какие записаны в отключённых настройках?"
       },
       "cli": true,
@@ -2224,8 +2224,8 @@
         "ru": "Сравнить размеры пакетов и назначения чанков двух сборок Unreal без повторного подсчёта пакетов."
       },
       "query": {
-        "en": "I have two complete UE5 Win64 cook snapshots. Which long package names were added, removed or resized, and what is the net byte change?",
-        "ru": "Сравни два полных списка пакетов после cook в Unreal для одной платформы. Отдельно посчитай вклад новых и изменённых пакетов."
+        "en": "A package appears in chunks 0 and 3 in both Unreal reports. Can you explain cook growth without counting it twice?",
+        "ru": "Из второго отчёта Unreal пропали несколько пакетов, а остальные уменьшились. Раздели эти два источника экономии по байтам."
       },
       "cli": true,
       "input": {
@@ -2252,8 +2252,8 @@
         "ru": "Проверить миграцию CSV-таблиц Unreal DataTable на пропавшие строки, неоднозначные переименования и изменения ячеек."
       },
       "query": {
-        "en": "After changing our Unreal row struct, did the new item DataTable CSV lose any row names? I have both exports and a rename sheet.",
-        "ru": "После смены структуры строки Unreal DataTable сравни старую и новую CSV: какие свойства исчезли, а какие ячейки изменились?"
+        "en": "The UE designers renamed Gold to Price and RedTea to RubyTea. Compare the matched cells without treating these as deletions.",
+        "ru": "В таблице баланса Unreal ключи Iron и IRON встречаются вместе. Можно ли однозначно проверить перенос данных в новую CSV?"
       },
       "cli": true,
       "input": {
@@ -2281,7 +2281,7 @@
       },
       "query": {
         "en": "Our Linux Godot export has Menu.tscn.remap but not Menu.tscn. Does the path in the sidecar point to a listed converted scene?",
-        "ru": "В экспортированной игре Godot вместо сцены лежит файл .tscn.remap. По списку файлов проверь, есть ли ресурс из строки path."
+        "ru": "В пресете Linux путь из перенаправления Godot отличается от имени .scn одной заглавной буквой. Покажи точное несовпадение."
       },
       "cli": true,
       "input": {
@@ -2308,7 +2308,7 @@
         "ru": "Проверить сохранённые связи сигналов Godot на устаревшие пути узлов, отсутствующие методы и повторы."
       },
       "query": {
-        "en": "The Godot Play button was renamed. Can you check saved pressed connections in panel.tscn against the exported node tree and method list?",
+        "en": "Find repeated from, signal, to and method tuples in this Godot 4 scene. Preserve their flags and the first declaration line.",
         "ru": "Переименовали кнопку в Godot, и связь pressed осталась на старом пути. Найди строку в .tscn по сохранённым соединениям."
       },
       "cli": true,
@@ -2337,7 +2337,7 @@
       },
       "query": {
         "en": "My Tiled JSON map has 2147483650 in a tile layer. Which tileset, local tile and flip flag does that represent?",
-        "ru": "В JSON-карте Tiled тайл с номером 0 пустой, но у набора тоже есть локальный ID 0. Разбери границу по firstgid."
+        "ru": "Из слоя TMJ пришло число 268435459. Определи флаги и локальный номер тайла на ортогональной карте Tiled."
       },
       "cli": true,
       "input": {
@@ -2364,8 +2364,8 @@
         "ru": "Рассчитать границы mip-уровней DDS по слоям и сверить размер блоков с длиной файла."
       },
       "query": {
-        "en": "Can you map every mip of this local DXT1 DDS? The 3 by 2 level seems to have disappeared.",
-        "ru": "В файле пола DDS размер 12 на 8 и четыре уровня. С какого байта читать третий?"
+        "en": "The DDS header says DX10. Does my BC7 array start at 128 or 148 and where is slice two?",
+        "ru": "У меня выгрузка BC3 в DDS. Проверь, поместится ли последний мип до конца файла."
       },
       "cli": true,
       "input": {
@@ -2392,8 +2392,8 @@
         "ru": "Проверить смещения, физический порядок и длины уровней RGBA8 в KTX 2 без распаковки."
       },
       "query": {
-        "en": "Why is mip zero at the very end of my RGBA8 KTX 2 file? Please verify the level records.",
-        "ru": "Разбери три 64-битных поля каждой записи KTX2 и проверь конец полезных данных."
+        "en": "Does the first stored mip in this KTX2 copy overlap the end of its data format descriptor?",
+        "ru": "У меня KTX второй версии с levelCount=0. Где тогда искать базовое изображение?"
       },
       "cli": true,
       "input": {
@@ -2420,7 +2420,7 @@
         "ru": "Различить выход кадра за границы атласа, ошибки обрезки и пересечения спрайтов по JSON."
       },
       "query": {
-        "en": "My atlas JSON gives the needle a 6x12 frame and a 12x6 spriteSourceSize. Is rotation enough to explain it?",
+        "en": "Do these two packed icon rectangles actually overlap or just share a border at x=64?",
         "ru": "Проверь, какой спрайт на листе 32 на 16 выходит за правый край и на сколько пикселей."
       },
       "cli": true,
@@ -2448,8 +2448,8 @@
         "ru": "Сопоставить назначение текстур glTF с форматами представлений RGBA8 и ручным декодированием sRGB."
       },
       "query": {
-        "en": "My glTF material samples a metallicRoughnessTexture through an SRGB view. Which channels would be misinterpreted?",
-        "ru": "В glTF одна картинка назначена на цвет и на шероховатость через разные текстуры. Сверь роли с выгрузкой форматов."
+        "en": "I have a material JSON and per-slot view export. Which base colors are sampled without any sRGB conversion?",
+        "ru": "Проверь, не применили ли гамма-коррекцию к occlusionTexture по сохранённым флагам шейдера и формату view."
       },
       "cli": true,
       "input": {
@@ -2477,7 +2477,7 @@
       },
       "query": {
         "en": "Does the sum of my glTF UNORM8 weights need to reach 255 per set or across both WEIGHTS arrays?",
-        "ru": "У вершины есть JOINTS_1 и WEIGHTS_1. Найди повторные ненулевые влияния между двумя наборами."
+        "ru": "Проверь, почему после квантования в 16 бит у части вершин сумма весов равна 65534."
       },
       "cli": true,
       "input": {
@@ -2504,8 +2504,8 @@
         "ru": "Проверить пары костей по сопоставленным предкам двух ригов с учётом пропущенных вспомогательных узлов."
       },
       "query": {
-        "en": "Our left hand is paired to a descendant of the right arm. Check the proposed bone pairs against both parent trees.",
-        "ru": "После добавления промежуточной twist-кости глубина кисти изменилась. Нарушает ли это соответствие скелетов?"
+        "en": "Can you report source bones with no target and target helpers unused by our one-to-one rig mapping?",
+        "ru": "Проверь предложенную карту костей на циклы в исходном и целевом дереве, включая неиспользуемые узлы."
       },
       "cli": true,
       "input": {
@@ -2533,7 +2533,7 @@
       },
       "query": {
         "en": "In my exported render graph, which reads happen without an earlier writer or an imported resource?",
-        "ru": "Проверь, есть ли путь зависимостей от записи hdr в Light до чтения в Tone, вот список проходов."
+        "ru": "В графе рендера два прохода пишут в одну цель. Покажи WAW и проверь транзитивное упорядочение."
       },
       "cli": true,
       "input": {
@@ -2560,7 +2560,7 @@
         "ru": "Рассчитать интервалы меток GPU Vulkan с учётом оборота счётчика, неоднозначности и недоступных запросов."
       },
       "query": {
-        "en": "The end timestamp is 10 but the start is six ticks below a 36-bit GPU roll-over. Can you compute the duration?",
+        "en": "Our availability flag is false on one GPU query endpoint. Which intervals can still be reported?",
         "ru": "Выгрузил пары запросов Vulkan с timestampPeriod 2.5. Переведи тики в наносекунды с учётом valid bits."
       },
       "cli": true,
@@ -2588,8 +2588,8 @@
         "ru": "Разделить собственный и суммарный вес кадров speedscope без повторного учёта рекурсии и слияния имён."
       },
       "query": {
-        "en": "In my saved speedscope JSON, Update is everywhere but rarely at the end of a stack. Which function owns most of the sample weight?",
-        "ru": "В выгрузке speedscope из нашей игры два кадра с именем Tick. Разнеси их по индексам shared.frames и посчитай собственный вес каждого."
+        "en": "Can you audit the top leaf in this sanitized speedscope export when one heavy stack repeats the same frame three times?",
+        "ru": "В сохранённом speedscope у части выборок стек пустой, хотя вес есть. Сколько осталось без атрибуции и сходится ли сумма с диапазоном?"
       },
       "cli": true,
       "input": {
@@ -2616,7 +2616,7 @@
         "ru": "Сопоставить синхронные события Chrome по потокам и отделить сумму вложенных интервалов от покрытия времени."
       },
       "query": {
-        "en": "The traceEvents file from our renderer has B and E markers mixed across two workers. Rebuild the pairs without joining the wrong thread.",
+        "en": "I need summed durations versus union time per Chrome JSON lane. Does a third nested span count twice in the excess?",
         "ru": "В JSON трассы Chrome есть X для кадра и вложенные B/E для физики. Как получить покрытие по времени, не сложив детей с родителем?"
       },
       "cli": true,
@@ -2644,7 +2644,7 @@
         "ru": "Сверить отдельные паузы .NET GC с бюджетом и подсчитать итоги по сборкам мусора и поколениям."
       },
       "query": {
-        "en": "Our .NET build saved GCMemoryInfo.PauseDurations as TimeSpan ticks. Which individual pauses went over 4 ms, and at which GC index?",
+        "en": "We recorded 50000 TimeSpan ticks in one GC slot with a 5 ms budget. Is that a violation? Check the other saved collections too.",
         "ru": "В выгрузке .NET GC две паузы для фоновой сборки. Проверь, превышала ли хотя бы одна бюджет, если сумма больше него."
       },
       "cli": true,
@@ -2673,7 +2673,7 @@
       },
       "query": {
         "en": "One saved display stream alternates between 14 and 6 ms even though average FPS is fine. Where does the longest alternating stretch end?",
-        "ru": "Есть одна последовательность фактических показов кадров нашей игры в наносекундах. Посчитай накопленный сдвиг относительно периода 10 мс."
+        "ru": "В одном экспорте display_ns пропущен номер показа. Можно ли считать чередование непрерывным, или это разрыв данных?"
       },
       "cli": true,
       "input": {
@@ -2701,7 +2701,7 @@
       },
       "query": {
         "en": "Our saved load tasks include queue, start and end times plus prerequisite IDs. Which branch actually finished last before SceneReady?",
-        "ru": "В выгрузке загрузчика нашей игры Mesh долго ждёт после постановки в очередь. Отдели ожидание зависимостей от времени, когда задачу уже можно было запустить."
+        "ru": "По сохранённым задачам загрузки сцены найди самый длинный путь по длительностям и сравни с цепочкой последних завершившихся предшественников."
       },
       "cli": true,
       "input": {
@@ -2728,8 +2728,8 @@
         "ru": "Сравнить частоту сбоев на 10 000 сессий в двух сборках с одинаковыми правилами группировки."
       },
       "query": {
-        "en": "Our second QA build has twice as many sessions and more crash reports. Compare the complete bucket counts per 10,000 sessions before calling it worse.",
-        "ru": "Есть две полные сводки сбоев нашей игры по одинаковым категориям и число сессий. Какие частоты выросли, хотя самих отчётов стало меньше?"
+        "en": "Our complete crash tallies have one explicit zero category and one absent key. How do those differ from a bucket with new positive reports?",
+        "ru": "Проверь итог по двум агрегатам QA: совпадает ли сумма изменений частот с разницей общих показателей аварий на сессию?"
       },
       "cli": true,
       "input": {
@@ -2756,8 +2756,8 @@
         "ru": "Различить скачки счётчика, поздние события и повторы в JSONL с указанием строк и смещений в байтах."
       },
       "query": {
-        "en": "Our offline match export is one JSON object per line. Can you list missing seq ranges for each stream without treating interleaved writers as one counter?",
-        "ru": "В run.jsonl счётчик карты прыгает с 40 на 43, потом приходит 41. Какие номера так и не появились?"
+        "en": "Show the first and repeated line numbers for each reused sequence in my NDJSON capture. Keep the original file order.",
+        "ru": "Выгрузка событий в JSONL обрывается без перевода строки. Последний объект целый или это ошибка разбора?"
       },
       "cli": true,
       "input": {
@@ -2784,8 +2784,8 @@
         "ru": "Проверить разделители CSV с учётом кавычек и переносов, найти неоднозначность или первую строку неверной ширины."
       },
       "query": {
-        "en": "The game item CSV imports as one column. Can you test semicolon, tab and comma delimiters on the complete file, not just the first row?",
-        "ru": "У цен десятичная запятая, а в названии бывает точка с запятой. Какой разделитель согласуется со всеми строками shop.csv?"
+        "en": "Can our CSV reader treat a double quote in the middle of an unquoted label as literal under the strict quote profile?",
+        "ru": "В таблице заданий поля разделены вертикальной чертой, но она встречается и в кавычках. Проверь число полей с учётом экранирования."
       },
       "cli": true,
       "input": {
@@ -2812,8 +2812,8 @@
         "ru": "Сопоставить аргументы printf или именованные подстановки в переводе с учётом ширины, точности и повторов."
       },
       "query": {
-        "en": "The translation changed %s scored %d to %2$d by %1$s. Do the same printf argument positions still get consumed?",
-        "ru": "В оригинале ширина и точность заданы звёздочками в %*.*f. Проверь, не потерял ли перевод один из целочисленных аргументов."
+        "en": "Compare the named substitutions in these paired quest hints. Count repeated {player} but ignore the literal {{reward}}.",
+        "ru": "В подсказке было {n} из {n}, стало {n} из {max}. Дай разность с учётом кратности, а не только набор имён."
       },
       "cli": true,
       "input": {
@@ -2840,8 +2840,8 @@
         "ru": "Проверить контексты GNU gettext PO, пометки fuzzy, устаревшие блоки и индексы множественных форм перед подсчётом переводов."
       },
       "query": {
-        "en": "How many active translations in menu.po are non-fuzzy and structurally complete once we exclude the header and obsolete blocks?",
-        "ru": "В gettext два msgid «Open» с разными msgctxt. Они действительно дублируются или это разные ключи?"
+        "en": "Our PO says nplurals=3 but the item entry has msgstr[0] and msgstr[2]. Is a form missing or just empty?",
+        "ru": "Проверь в переводе PO, какие записи отмечены fuzzy, хотя текст уже заполнен. Нужны номера строк msgid."
       },
       "cli": true,
       "input": {
@@ -2868,8 +2868,8 @@
         "ru": "Проследить итоговые значения INI по порядку файлов, сохранив повторные присваивания, различия регистра и явные пустые значения."
       },
       "query": {
-        "en": "Given defaults.ini, user.ini and session.ini in this order, which assignment supplies the final Video scale? Show all shadowed lines.",
-        "ru": "В одном INI ключ Quality написан трижды в секции Graphics. Восстанови цепочку значений по правилу последней записи."
+        "en": "Can you compare the winners if we load the same two INI files in reverse order? Don't edit either file.",
+        "ru": "В двух настройках INI указан одинаковый режим окна. Отдели повторное присваивание от реальной смены значения."
       },
       "cli": true,
       "input": {
@@ -2896,8 +2896,8 @@
         "ru": "Разложить массивы и сжатые слои Tiled TMJ по строкам с ограничением распаковки и сохранением координат чанков."
       },
       "query": {
-        "en": "Lay out the base64 zlib tile layer from this Tiled JSON map into rows, keeping every word unsigned. The width appears off by one.",
-        "ru": "В бесконечной карте TMJ чанки начинаются с отрицательных координат. Покажи строки каждого блока, не заполняя промежутки нулями."
+        "en": "Does this saved TMJ contain overlapping chunk rectangles in the same layer? Keep chunks from different layers separate.",
+        "ru": "В массиве data у tilelayer ширина 17, высота 10. Разложи числа по строкам и проверь, хватает ли элементов."
       },
       "cli": true,
       "input": {
@@ -2924,8 +2924,8 @@
         "ru": "Значение видно на экране (здоровье, золото, позиция), нужна цепочка указателей, которая переживает перезапуск."
       },
       "query": {
-        "ru": "В учебной таблице после перезапуска изменились промежуточные значения. Достаточно ли наблюдений, чтобы назвать цепочку стабильной?",
-        "en": "Explain why one successful pointer-chain observation in my toy offline project isn't a restart test."
+        "en": "Does my pointer-chain worksheet cover two independent launches or just a reload?",
+        "ru": "Почему совпадение числа в отчёте по учебной цепочке не подтверждает идентичность объекта?"
       },
       "cli": false,
       "input": {
@@ -2952,8 +2952,8 @@
         "ru": "Адрес меняется каждое обновление и нужна сигнатура, которая не меняется. Или нужно вычислить [rip+x] и оффсеты полей из кода."
       },
       "query": {
-        "ru": "Почему два совпадения маски в моём синтетическом наборе не доказывают однозначность?",
-        "en": "Review the offline teaching report: does one matching byte pattern in a single fixture establish stability across builds?"
+        "en": "A negative control still reports a byte-pattern match on my demo data. Does the test pass?",
+        "ru": "Как честно сравнить две маски в лабораторной работе, если для одной пропущен контрольный пример?"
       },
       "cli": false,
       "input": {
@@ -2980,8 +2980,8 @@
         "ru": "Игра на UE4/UE5: найти GObjects, GNames и GWorld, снять SDK через Dumper-7 или UE4SS и дойти до локального игрока."
       },
       "query": {
-        "ru": "В учебном отчёте моего проекта UE5 смешаны унаследованные и собственные поля. Какие сведения о версии SDK нужны для проверки раскладки?",
-        "en": "Explain the unit and build assumptions behind member offsets in my own generated Unreal SDK documentation."
+        "en": "What metadata would make a generated UE class-size report reproducible for our team?",
+        "ru": "Сравни только подписи полей в двух отчётах SDK моего UE-проекта: одинаковые имена, разные владельцы."
       },
       "cli": false,
       "input": {
@@ -3008,8 +3008,8 @@
         "ru": "Игра на Unity IL2CPP: сдампить GameAssembly.dll и global-metadata.dat, прочитать dump.cs, найти статические экземпляры."
       },
       "query": {
-        "ru": "Почему в учебном отчёте по моей сборке IL2CPP смещение поля не равно размеру сериализованной записи?",
-        "en": "In the supplied IL2CPP layout report for my own Unity build, distinguish static fields from per-instance fields."
+        "en": "The class layout table for our IL2CPP sample lacks a build ID. What should we mark unverified?",
+        "ru": "Объясни, почему размер строки сохранения нельзя вывести из таблицы полей класса IL2CPP."
       },
       "cli": false,
       "input": {
@@ -3036,8 +3036,8 @@
         "ru": "Оффсеты есть, нужен ридер на Python только для чтения: быстрый, с тестами без запуска игры и без тихих нулей."
       },
       "query": {
-        "ru": "Как в тесте на выдуманных данных отличить ошибку чтения от корректного нуля без запуска игры?",
-        "en": "Review my mock reader's unit test: a short read is being reported as zero. What should the test assert?"
+        "en": "In my fake snapshot reader, should a missing field invalidate an unrelated successful sample?",
+        "ru": "Как в тесте снимка показать, что последнее известное значение устарело, а не стало нулём?"
       },
       "cli": false,
       "input": {
@@ -3064,8 +3064,8 @@
         "ru": "Игра обновилась, и мод, ридер или трейнер сломался. Найти, что сдвинулось, и починить."
       },
       "query": {
-        "ru": "После обновления моего офлайн-проекта старые проверки перестали сходиться. Как разделить результаты для старой и новой сборки?",
-        "en": "Review a post-update failure report for my local mod. Which previous assumptions still have evidence for the new build?"
+        "en": "Which parts of my old compatibility checklist still have evidence after this local patch?",
+        "ru": "Мод ломается и на контрольной старой версии. Достаточно ли этого для диагноза «новый патч»?"
       },
       "cli": false,
       "input": {

@@ -263,7 +263,7 @@ kbd { display: inline-grid; place-items: center; border: 1px solid var(--edge); 
 .skill-name { font: 600 clamp(1rem, 1.24vw, var(--heading))/1.4 var(--mono); letter-spacing: -.025em; margin-right: auto; min-width: 0; }
 .go { flex-shrink: 0; color: var(--muted); width: 16px; height: 16px; }
 .badge { color: var(--body); border: 1px solid var(--edge); font-size: .75rem; padding: 1px 5px; letter-spacing: .06em; line-height: 1.35; background: var(--surface); border-radius: 4px; flex: none; }
-.step { font: 500 var(--small)/1.3 var(--mono); color: var(--muted); }
+.step { flex: none; white-space: nowrap; font: 500 var(--small)/1.3 var(--mono); color: var(--muted); }
 .summary { display: block; margin-top: 5px; font-size: .9375rem; line-height: 1.5; color: var(--body); text-wrap: pretty; }
 .skill[aria-current="true"] .summary { color: var(--text); }
 .summary mark { background: transparent; color: var(--bright); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
