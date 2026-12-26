@@ -1,0 +1,17 @@
+{
+  "request": "Measure the complete intervals of the strobe. Give sample and time widths in order, flag resolution-limited intervals, compute the rising periods and mean cycle rate, and explain what the trace boundaries hide.",
+  "inputs": {
+    "origin": "Local synthetic teaching waveform, single digital channel Strobe, uniform 2000000 samples/s from sample 0, no gaps or filtering. First row is initial state; later rows are transitions to the indicated level. Trigger at sample 10 does not restart the counter.",
+    "csv": "sample,level\n0,1\n3,0\n5,1\n6,0\n13,1\n17,0\n25,1\n28,0"
+  },
+  "expected": [
+    "The sample period is 0.5 microseconds. Seven edges bound six complete half-open intervals. The initial high up to sample 3 and low from 28 onward are incomplete.",
+    "In order: low [3,5) 2 samples = 1 us; high [5,6) 1 = 0.5 us; low [6,13) 7 = 3.5 us; high [13,17) 4 = 2 us; low [17,25) 8 = 4 us; high [25,28) 3 = 1.5 us.",
+    "Rises at 5,13,25 give 8 and 12 samples (4 and 6 us). Two cycles in (25-5)/2000000 seconds give 200000 Hz, not the arithmetic mean of reciprocal periods.",
+    "Only [5,6) is a one-sample interval. The sampling bin is comparable to that measured width; even ideal edge sampling can shift a width by roughly one sample period."
+  ],
+  "limits": [
+    "The unequal periods do not justify a fixed clock claim. The first state is not a rise and the trigger is not an edge.",
+    "The narrow high is not proof of a glitch or of exact physical duration; sub-sample transitions could be missed."
+  ]
+}

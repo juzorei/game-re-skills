@@ -10,5 +10,73 @@
   {
     "query": "В декодированном CSV от моего датчика I2C после второго байта стоит NACK. Проверь, ожидаемо ли это для чтения двух байтов.",
     "should_trigger": false
+  },
+  {
+    "query": "In my synthetic Logic 2 digital.csv only the marker column changes at t=0. Should that split the high interval on Gate A?",
+    "should_trigger": true
+  },
+  {
+    "query": "В учебном логе первая строка 0,1, а последняя — спад. Что исключить с краёв и сколько полных низких интервалов останется?",
+    "should_trigger": true
+  },
+  {
+    "query": "The saved SPI decoder lists MOSI, MISO and select groups. Which groups contain a complete reply under this worksheet?",
+    "should_trigger": false
+  },
+  {
+    "query": "The pulse train in my sample list isn't uniform. Give me each rise-to-rise period and a single rate based on total elapsed time.",
+    "should_trigger": true
+  },
+  {
+    "query": "По отсчётам напряжения из аналоговой выгрузки оцени постоянную времени разряда конденсатора.",
+    "should_trigger": false
+  },
+  {
+    "query": "После округления в сохранённом digital.csv два изменения получили одно время. Можно ли ещё честно измерить ширину импульса?",
+    "should_trigger": true
+  },
+  {
+    "query": "My simulated one-wire strobe has only one rising edge between two falls. Which widths are measurable even if the rate isn't?",
+    "should_trigger": true
+  },
+  {
+    "query": "Match the playback markers in these two synthetic event logs and estimate the clock drift between the runs.",
+    "should_trigger": false
+  },
+  {
+    "query": "Выбери столбец «Sync 2» в таблице цифровых состояний и проверь, изменит ли результат повтор последнего состояния в конце окна.",
+    "should_trigger": true
+  },
+  {
+    "query": "В CSV с уже разобранными кадрами UART найди первый кадр с ошибкой чётности по колонке parity_error.",
+    "should_trigger": false
+  },
+  {
+    "query": "At 8 MS/s the short low lasts one sample in the classroom export. What timing resolution can I report without calling it a glitch?",
+    "should_trigger": true
+  },
+  {
+    "query": "В журнале смен уровней подряд идут две единицы с разными индексами. Проверь, подходит ли он для подсчёта длительностей без правок.",
+    "should_trigger": true
+  },
+  {
+    "query": "Use the existing pulse-width histogram to calculate the median and interquartile range; the individual edge times are gone.",
+    "should_trigger": false
+  },
+  {
+    "query": "Время в выгрузке Saleae идёт в секундах от триггера, есть отрицательные значения. Найди длительность высокого участка, пересекающего ноль.",
+    "should_trigger": true
+  },
+  {
+    "query": "Из битовой маски сохранённого слова датчика выдели флаг импульсного режима по паспорту.",
+    "should_trigger": false
+  },
+  {
+    "query": "I lost the sampling rate for this edge-index list. Can I report period lengths in samples, and what do I need to convert them to microseconds?",
+    "should_trigger": true
+  },
+  {
+    "query": "Build a small offline pulse generator for our simulator that writes a chosen duty cycle to a CSV fixture.",
+    "should_trigger": false
   }
 ]

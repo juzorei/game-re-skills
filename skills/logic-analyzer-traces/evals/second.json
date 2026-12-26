@@ -1,0 +1,17 @@
+{
+  "request": "For Gate alone, report the initial and last snapshots, all observed transitions and complete widths in decimal seconds, and whether a rising-cycle frequency or a one-sample classification is available. Explain which rows do not add Gate edges.",
+  "inputs": {
+    "format": "Synthetic local Saleae Logic 2 raw digital CSV, capture-relative seconds, full snapshots on every row. First row is the initial state. No sample rate is provided. Use the exact header Gate. No gaps are marked.",
+    "csv": "Time [s],Marker,Gate\n-0.000009,0,1\n-0.000006,1,1\n-0.000004,1,0\n-0.000001,0,0\n0.000002,1,1\n0.000005,0,1\n0.000008,0,0\n0.000012,0,0"
+  },
+  "expected": [
+    "Gate starts high at -0.000009 s and is last seen low at 0.000012 s. Its three edges are fall -0.000004, rise 0.000002, fall 0.000008 s.",
+    "Low from -0.000004 to 0.000002 lasts 0.000006 s by subtraction across zero. High from 0.000002 to 0.000008 also lasts 0.000006 s.",
+    "Marker alone changes at -0.000006, -0.000001 and 0.000005. Both change at 0.000002, giving one Gate edge. The repeated last snapshot does not close a pulse.",
+    "Only one rise is observed: rising_periods_s is empty and mean_cycle_hz is null. One-sample classification is unavailable."
+  ],
+  "limits": [
+    "Do not infer a sample rate from decimal precision or combine a pair of widths into a measured rise-to-rise frequency.",
+    "The first high and last low are not complete; do not include them or reconstruct sample indices."
+  ]
+}
