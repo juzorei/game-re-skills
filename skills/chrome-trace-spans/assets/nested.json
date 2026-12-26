@@ -1,0 +1,65 @@
+{
+  "displayTimeUnit": "ns",
+  "traceEvents": [
+    {
+      "ph": "M",
+      "name": "thread_name",
+      "pid": 7,
+      "tid": 1,
+      "args": {
+        "name": "Main"
+      }
+    },
+    {
+      "ph": "X",
+      "ts": 100,
+      "pid": 7,
+      "tid": 1,
+      "dur": 20,
+      "name": "Tick"
+    },
+    {
+      "ph": "B",
+      "ts": 101,
+      "pid": 7,
+      "tid": 1,
+      "name": "Sim"
+    },
+    {
+      "ph": "B",
+      "ts": 104,
+      "pid": 7,
+      "tid": 1,
+      "name": "AI"
+    },
+    {
+      "ph": "X",
+      "ts": 108,
+      "pid": 7,
+      "tid": 2,
+      "dur": 22,
+      "name": "Work"
+    },
+    {
+      "ph": "E",
+      "ts": 109,
+      "pid": 7,
+      "tid": 1
+    },
+    {
+      "ph": "E",
+      "ts": 112,
+      "pid": 7,
+      "tid": 1,
+      "name": "Sim"
+    },
+    {
+      "ph": "X",
+      "ts": 120,
+      "pid": 7,
+      "tid": 1,
+      "dur": 4,
+      "name": "Flip"
+    }
+  ]
+}

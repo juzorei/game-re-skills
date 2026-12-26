@@ -107,6 +107,7 @@
         "./skills/render-pass-dependencies",
         "./skills/gpu-timestamp-intervals",
         "./skills/speedscope-profile-analysis",
+        "./skills/chrome-trace-spans",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

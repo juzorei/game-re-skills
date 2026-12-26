@@ -1,0 +1,52 @@
+{
+  "request": "Both saved lanes say thread 4. Pair the interleaved markers in this array and show the gap a first-to-last calculation would conceal.",
+  "inputs": {
+    "source": "assets/interleaved.json",
+    "context": "Owned build TR5. One microsecond timebase, source order preserved. Pair synchronous markers by the full lane key; use interval unions.",
+    "document": [
+      {
+        "ph": "B",
+        "ts": 0.5,
+        "pid": 1,
+        "tid": 4,
+        "name": "Build"
+      },
+      {
+        "ph": "B",
+        "ts": 1,
+        "pid": 2,
+        "tid": 4,
+        "name": "Copy"
+      },
+      {
+        "ph": "E",
+        "ts": 2.5,
+        "pid": 1,
+        "tid": 4
+      },
+      {
+        "ph": "E",
+        "ts": 4,
+        "pid": 2,
+        "tid": 4
+      },
+      {
+        "ph": "X",
+        "ts": 6,
+        "pid": 1,
+        "tid": 4,
+        "dur": 1.25,
+        "name": "Build"
+      }
+    ]
+  },
+  "expected": [
+    "PID 1 pairs events 0 and 2 for 2 us; the later X adds 1.25 us, so this lane covers 3.25 us.",
+    "PID 2 pairs events 1 and 3 for 3 us. There is 1.5 us of common coverage.",
+    "The union is [0.5,4) and [6,7.25), or 4.75 us. The envelope of 6.75 us contains a 2 us gap."
+  ],
+  "limits": [
+    "The repeated tid does not make one stack.",
+    "The gap means no included span, not demonstrated machine inactivity."
+  ]
+}

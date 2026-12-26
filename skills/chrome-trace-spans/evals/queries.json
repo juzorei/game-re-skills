@@ -1,0 +1,82 @@
+[
+  {
+    "query": "The traceEvents file from our renderer has B and E markers mixed across two workers. Rebuild the pairs without joining the wrong thread.",
+    "should_trigger": true
+  },
+  {
+    "query": "В JSON трассы Chrome есть X для кадра и вложенные B/E для физики. Как получить покрытие по времени, не сложив детей с родителем?",
+    "should_trigger": true
+  },
+  {
+    "query": "We saved a Trace Event array rather than an object. Can you get total covered microseconds across the X spans and leave gaps out?",
+    "should_trigger": true
+  },
+  {
+    "query": "У двух дорожек в нашем trace.json совпадает tid, но разные pid. Покажи, какой E закрывает каждый B, со ссылками на номера событий.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our saved Chrome trace says displayTimeUnit ns, yet ts and dur look like microseconds. Reconcile the duration of the Loading span.",
+    "should_trigger": true
+  },
+  {
+    "query": "Выгрузка traceEvents заканчивается незакрытым B на потоке рендера. Проверь, можно ли всё ещё посчитать длительности без домыслов.",
+    "should_trigger": true
+  },
+  {
+    "query": "I need summed durations versus union time per Chrome JSON lane. Does a third nested span count twice in the excess?",
+    "should_trigger": true
+  },
+  {
+    "query": "Два X-интервала в нашем Chrome JSON касаются границами, а третий идёт на другом потоке. Сколько времени реально покрыто хотя бы одним событием?",
+    "should_trigger": true
+  },
+  {
+    "query": "This Chrome Trace Event file has metadata and counters mixed with X records. Count what gets ignored and show the duration sources.",
+    "should_trigger": true
+  },
+  {
+    "query": "В сохранённом Chrome trace у E нет имени. Проверь парность с верхним B и покажи длительность AI в микросекундах.",
+    "should_trigger": true
+  },
+  {
+    "query": "The complete events in our offline trace are out of file order. Can you sort the reconstructed spans while preserving B/E order within each lane?",
+    "should_trigger": true
+  },
+  {
+    "query": "Почему по экспортированным событиям Chrome сумма времени потоков больше всей сцены? Сверь пересечения по единой шкале и выдели пробелы.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Perfetto capture is a binary pftrace file, not JSON. Write a trace processor SQL query for scheduler switches.",
+    "should_trigger": false
+  },
+  {
+    "query": "В Chrome JSON только асинхронные b/e с идентификаторами потоков работы. Восстанови перемещения задачи между дорожками по flow id.",
+    "should_trigger": false
+  },
+  {
+    "query": "I have sampled stacks and weights in speedscope format. Which leaf accounts for most of the weighted samples?",
+    "should_trigger": false
+  },
+  {
+    "query": "Нужно по выгрузке HAR посчитать задержки запросов браузера и DNS, данных traceEvents нет.",
+    "should_trigger": false
+  },
+  {
+    "query": "From these queued task rows and explicit prerequisites, find the last predecessor holding up the level-ready milestone.",
+    "should_trigger": false
+  },
+  {
+    "query": "Даны счётчики GPU в тиках и частота очереди. Переведи разницу меток прохода в время с учётом переполнения.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you open DevTools and start recording a fresh performance trace while the game is running?",
+    "should_trigger": false
+  },
+  {
+    "query": "В сохранённом логе модов есть время и уровни сообщений. Выстрой цепочку ошибок, из-за которых загрузка оборвалась.",
+    "should_trigger": false
+  }
+]
