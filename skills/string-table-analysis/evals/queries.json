@@ -10,5 +10,73 @@
   {
     "query": "The strings are decoded. Which translations lost a placeholder?",
     "should_trigger": false
+  },
+  {
+    "query": "В каталоге названий два ID указывают на один адрес, а третий — на середину слова. Проверь, может ли это быть корректная ссылка на суффикс.",
+    "should_trigger": true
+  },
+  {
+    "query": "A sign appears blank in the offline editor. Is its ID missing, pointing at a real empty string or landing beyond the end of the text pool?",
+    "should_trigger": true
+  },
+  {
+    "query": "Как установить, откуда отсчитываются смещения подписей — от начала файла или от начала секции текста? Есть два известных имени и выгрузка индекса.",
+    "should_trigger": true
+  },
+  {
+    "query": "The last name in my UTF-16LE pool is cut at a zero byte inside a letter. Can you locate the actual two-byte terminator at a code-unit boundary?",
+    "should_trigger": true
+  },
+  {
+    "query": "Для метки с символом вне BMP в индексе указана длина 2. Сопоставь длины в кодовых точках и кодовых единицах по остальным подписям.",
+    "should_trigger": true
+  },
+  {
+    "query": "Two rows in the name index use ID 91 but point to different strings. Keep both when resolving the consumers and flag the ambiguous references.",
+    "should_trigger": true
+  },
+  {
+    "query": "В таблице перевода указатель попал на второй байт буквы UTF-8. Найди точную позицию ошибки и отдели её от выхода за границу пула.",
+    "should_trigger": true
+  },
+  {
+    "query": "The exporter recorded 0xffffffff for a subtitle offset, but there is no sentinel convention in the notes. How should that index row be classified?",
+    "should_trigger": true
+  },
+  {
+    "query": "Выгрузка содержит только латиницу ASCII. Можно ли по известным ID различить UTF-8 и однобайтную кодировку и какой контрольный текст нужен?",
+    "should_trigger": true
+  },
+  {
+    "query": "Please check whether the length stored next to each title offset includes its trailing NUL, using the two editor labels and an unused row as a holdout.",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь, сохранились ли все параметры форматирования и формы множественного числа в уже расшифрованном каталоге переводов.",
+    "should_trigger": false
+  },
+  {
+    "query": "The names are sequential, without IDs or an index. Walk this section of u16-prefixed variable records right up to the footer.",
+    "should_trigger": false
+  },
+  {
+    "query": "Составь схему Kaitai для готового формата записей с длиной в байтах и необязательным блоком метаданных.",
+    "should_trigger": false
+  },
+  {
+    "query": "Convert the documented Windows-1252 column to UTF-8 and compare our new file to a separately prepared target.",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть общий каталог блоков, но ещё неизвестно, где в файле начинается секция имён. Восстанови границы всех секций по смещениям и размерам.",
+    "should_trigger": false
+  },
+  {
+    "query": "What serialization explains this complete [number, label] pair: CBOR, JSON or MessagePack?",
+    "should_trigger": false
+  },
+  {
+    "query": "Нарисуй готовые интервалы индекса и текстовой области на шкале байтов, отмечая только зазоры и наложения.",
+    "should_trigger": false
   }
 ]

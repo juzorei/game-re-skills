@@ -1,0 +1,84 @@
+{
+  "request": "Resolve our synthetic sign index using only the two controls to select the addressing rule. Give strict per-row results, duplicate and alias groups, and a consumer ledger. Predict the withheld name and distinguish empty, missing, invalid and ambiguous references.",
+  "inputs": {
+    "contract": "Offline sign board v2. Entire text pool is file [40,52), offsets are in bytes from file zero or pool start, all rows use one convention. The declared length is either bytes or Unicode scalar count, with or without one required final NUL. Strict UTF-8, no embedded NUL, no sentinel. Duplicate IDs have no priority rule. All ranges are half-open.",
+    "pool_hex": "c3 a9 00 4f 61 6b 00 ce a9 00 00 58",
+    "index_columns": [
+      "id",
+      "offset",
+      "length"
+    ],
+    "rows": [
+      [
+        10,
+        40,
+        3
+      ],
+      [
+        20,
+        43,
+        4
+      ],
+      [
+        21,
+        43,
+        4
+      ],
+      [
+        30,
+        47,
+        3
+      ],
+      [
+        40,
+        50,
+        1
+      ],
+      [
+        55,
+        51,
+        2
+      ],
+      [
+        60,
+        41,
+        2
+      ],
+      [
+        70,
+        43,
+        4
+      ],
+      [
+        70,
+        47,
+        3
+      ]
+    ],
+    "controls": {
+      "10": "é",
+      "20": "Oak"
+    },
+    "holdout_id": 30,
+    "consumers": {
+      "hill": 21,
+      "lake": 30,
+      "blank": 40,
+      "cut": 55,
+      "split": 60,
+      "crossing": 70,
+      "absent": 99
+    }
+  },
+  "expected": [
+    "Offsets are absolute: even 40 relative to the pool would be outside. Oak has three ASCII bytes and length 4; U+00E9 has two bytes but one scalar and length 3. Length counts bytes including the final NUL.",
+    "10 is é [40,42), terminator [42,43). IDs 20, 21 and the first 70 alias Oak [43,46), terminator [46,47). Hill resolves to Oak.",
+    "Held-out 30 and the second 70 alias Ω [47,49), terminator [49,50). Lake resolves to Ω. ID 40 is empty [50,50), terminator [50,51); blank is a verified empty label.",
+    "55 needs [51,53) through a required terminator, past 52: cut is out of bounds. ID 60 has a terminator at 42 but starts with isolated a9 at byte 41: split is an invalid UTF-8 slice.",
+    "Seven of nine rows decode strictly, with two exact alias groups. ID 70 has two distinct targets, so crossing is ambiguous. Absent requests 99, with no row."
+  ],
+  "limits": [
+    "Do not choose a winning duplicate or equate any failed lookup with empty text.",
+    "These ranges alone cannot establish whether aliases were intentional or how to repair them."
+  ]
+}
