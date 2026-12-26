@@ -1,0 +1,19 @@
+{
+  "request": "Does our brush history behave like a two-entry queue across the observed visits? Reconcile each weak lifetime with its creation journal, compare the control and clear phase, and explain how a cached source can coexist with the result.",
+  "inputs": {
+    "context": "Local synthetic Godot 4.4 debug build Paint-9, GDScript, Forward+, CACHE_MODE_REUSE. Independent warmed sessions in the lobby, same visits and delays after scene exit, deferred cleanup and monitor refresh. Each visit makes one shallow pathless duplicate. Only the exercise Autoload records it. Clear uses the normal history action; the control waits. Session-local lifetime tokens, non-retaining weak probes. A 1 means get_ref resolved at that observation. The creation journal is independent and complete.",
+    "creations.csv": "session,created_cycle,token\nplain,1,A\nplain,2,B\nplain,3,C\nplain,4,D\nundo,1,A\nundo,2,B\nundo,3,C\nundo,4,D\n",
+    "checkpoints.csv": "session,series,cycle,checkpoint,phase,source_path,path_cached,expected_tokens,resource_count,node_count,orphan_count\nplain,control,0,lobby-settled,warm,res://paint/Stone.tres,1,0,71,21,0\nplain,control,1,lobby-settled,return,res://paint/Stone.tres,1,1,71,21,0\nplain,control,2,lobby-settled,return,res://paint/Stone.tres,1,2,71,21,0\nplain,control,3,lobby-settled,return,res://paint/Stone.tres,1,3,71,21,0\nplain,control,4,lobby-settled,return,res://paint/Stone.tres,1,4,71,21,0\nplain,control,5,lobby-settled,clear,res://paint/Stone.tres,1,4,71,21,0\nundo,exercise,0,lobby-settled,warm,res://paint/Stone.tres,1,0,71,21,0\nundo,exercise,1,lobby-settled,return,res://paint/Stone.tres,1,1,72,21,0\nundo,exercise,2,lobby-settled,return,res://paint/Stone.tres,1,2,73,21,0\nundo,exercise,3,lobby-settled,return,res://paint/Stone.tres,1,3,73,21,0\nundo,exercise,4,lobby-settled,return,res://paint/Stone.tres,1,4,73,21,0\nundo,exercise,5,lobby-settled,clear,res://paint/Stone.tres,1,4,71,21,0\n",
+    "probes.csv": "session,cycle,token,weak_alive\nplain,1,A,0\nplain,2,A,0\nplain,2,B,0\nplain,3,A,0\nplain,3,B,0\nplain,3,C,0\nplain,4,A,0\nplain,4,B,0\nplain,4,C,0\nplain,4,D,0\nplain,5,A,0\nplain,5,B,0\nplain,5,C,0\nplain,5,D,0\nundo,1,A,1\nundo,2,A,1\nundo,2,B,1\nundo,3,A,0\nundo,3,B,1\nundo,3,C,1\nundo,4,A,0\nundo,4,B,0\nundo,4,C,1\nundo,4,D,1\nundo,5,A,0\nundo,5,B,0\nundo,5,C,0\nundo,5,D,0\n"
+  },
+  "expected": [
+    "The expected and observed rosters match at each checkpoint: 0,1,2,3,4,4 creations per session, including previously expired copies. The plain session has zero live copies throughout.",
+    "For undo the live sets are empty, A, A+B, B+C, C+D, empty; counts 0,1,2,2,2,0. A stops resolving at return 3 and B at return 4. C and D expire by the clear observation.",
+    "Resource deltas from warm are 0,+1,+2,+2,+2,0 in undo and always zero in plain. Nodes stay 21, orphans 0, and Stone.tres is cached in both runs throughout.",
+    "The observed oldest-first turnover is consistent with a capacity of two. A further matched visit without clearing would predict D plus a new E, not C, if the same policy continues."
+  ],
+  "limits": [
+    "The source path is not a lifetime ID for any copy. Shallow copies may also share children; resource counts do not identify their owners.",
+    "Four visits do not prove a permanent capacity, sole ownership, exact release instants or a leak."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "request": "Our release summary says no palette copies survived because the last two probe rows both contain zero. Audit this claim using the independent creation log and distinguish a genuine empty baseline from a checkpoint of unknown occupancy.",
+  "inputs": {
+    "context": "Synthetic local reports from my Godot 4.4 debug project Ink-5, GDScript, Compatibility renderer, CACHE_MODE_IGNORE for the source. Both warmed sessions make one fresh pathless palette copy per visit. The exercise retains previews until reset, the control does not. Matched post-deletion and refreshed monitor observations, final reset or equal wait. Creation tokens identify actual lifetimes within a session. A weak flag is 1 if resolving and 0 if expired. Probes hold no strong references. The creation journal is authoritative; the observation transcription may be wrong.",
+    "creations.csv": "session,created_cycle,token\nplain5,1,P\nplain5,2,Q\npreview5,1,P\npreview5,2,Q\n",
+    "checkpoints.csv": "session,series,cycle,checkpoint,phase,source_path,path_cached,expected_tokens,resource_count,node_count,orphan_count\nplain5,control,0,lobby-settled,warm,res://ink/Palette.tres,0,0,35,16,0\nplain5,control,1,lobby-settled,return,res://ink/Palette.tres,0,1,35,16,0\nplain5,control,2,lobby-settled,return,res://ink/Palette.tres,0,2,35,16,0\nplain5,control,3,lobby-settled,reset,res://ink/Palette.tres,0,2,35,16,0\npreview5,exercise,0,lobby-settled,warm,res://ink/Palette.tres,0,0,35,16,0\npreview5,exercise,1,lobby-settled,return,res://ink/Palette.tres,0,1,36,16,0\npreview5,exercise,2,lobby-settled,return,res://ink/Palette.tres,0,2,37,16,0\npreview5,exercise,3,lobby-settled,reset,res://ink/Palette.tres,0,2,35,16,0\n",
+    "probes.csv": "session,cycle,token,weak_alive\nplain5,1,P,0\nplain5,2,P,0\nplain5,2,Q,0\nplain5,3,P,0\nplain5,3,Q,0\npreview5,1,P,1\npreview5,2,P,1\npreview5,2,Q,1\npreview5,3,P,0\npreview5,3,R,0\n"
+  },
+  "expected": [
+    "Both cycle-0 rosters are empty and valid, giving zero. Control live counts are 0,0,0,0. Exercise counts are 0,1,2,NULL with strict roster matching.",
+    "preview5 at cycle 3 expects P and Q. Two rows are present, but P and R match only one expected token. P is observed expired, R was never created in this session and Q is unobserved after resolving at 2.",
+    "A count-only reading would incorrectly accept zero. The preview resource total returns from 37 to 35, nodes stay 16 and orphans 0, and the source cache flag is 0 throughout. None supplies the missing identity.",
+    "Request the original preview5 cycle-3 weak record for Q and reconciliation of R with the creation journal before certifying reset."
+  ],
+  "limits": [
+    "Do not relabel R as Q or impute a zero. Neither survival nor expiration of Q after reset is established.",
+    "A noncached source and a resource total back at baseline do not establish disposal of a particular duplicate."
+  ]
+}

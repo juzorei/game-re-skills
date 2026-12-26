@@ -10,5 +10,73 @@
   {
     "query": "В двух снимках Node3D из Godot после queue_free изменились число сирот и static memory. Сверь счётчики и видимость узла.",
     "should_trigger": false
+  },
+  {
+    "query": "The exported Godot scene uses a missing SubResource ID for the material. Which local declaration should that field resolve to?",
+    "should_trigger": false
+  },
+  {
+    "query": "The UI theme loads in the editor but its font is missing from the Linux export. Trace the font path through the supplied remap list.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which UE allocation site accounts for the live UI bytes at each cache eviction marker in this Memory Insights worksheet?",
+    "should_trigger": false
+  },
+  {
+    "query": "We kept every resolved resource in a debug list according to the experiment notes. Can these WeakRef results isolate retention by the Autoload?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Godot test logged cold and warm load times for the cached scene. Compare p99 frame intervals around the transition.",
+    "should_trigger": false
+  },
+  {
+    "query": "Две кнопки в отладочном логе ссылаются на один Resource. Разбери по журналу создания, сколько разных копий осталось при закрытии меню.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни по журналу WeakRef, выбывает ли самая старая тема при добавлении третьей записи в историю с лимитом два.",
+    "should_trigger": true
+  },
+  {
+    "query": "На двух снимках Node3D выросло число узлов вне дерева. Сопоставь счётчики Performance с моментом remove_child по нашему журналу.",
+    "should_trigger": false
+  },
+  {
+    "query": "After the history clear, both duplicated materials expire. Could the cached texture count in this Godot report still reflect a shared subresource?",
+    "should_trigger": true
+  },
+  {
+    "query": "После ухода со сцены число ресурсов вернулось к исходному, но один get_ref() по-прежнему успешен. Что именно известно про дубликат из отчёта?",
+    "should_trigger": true
+  },
+  {
+    "query": "The original path drops out of Godot's cache but a pathless copy still resolves in our weak probe log. Do the two readings contradict each other?",
+    "should_trigger": true
+  },
+  {
+    "query": "В старой паре CSV нет списка созданных копий. Объясни, что можно проверить по числу проб и чего не хватает для вывода об освобождении темы.",
+    "should_trigger": true
+  },
+  {
+    "query": "В отчёте ссылок темы расходятся uid и путь res://. Установи по инвентарю, есть ли файл с таким регистром имени.",
+    "should_trigger": false
+  },
+  {
+    "query": "This Godot CSV marks the same lifetime as expired and then alive again. Which part of the retention claim survives an identity check?",
+    "should_trigger": true
+  },
+  {
+    "query": "В журнале создания Godot есть clay-1 и clay-2, а после очистки записаны clay-2 и clay-9. Уверены ли мы, что старая копия материала больше не живёт?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сколько объектов managed:Theme остаётся после каждого возврата в хаб по таблицам Unity Memory Profiler?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our two Godot sessions reuse the token brush-1. Can you track its weak results separately across the idle and undo runs in this worksheet?",
+    "should_trigger": true
   }
 ]
