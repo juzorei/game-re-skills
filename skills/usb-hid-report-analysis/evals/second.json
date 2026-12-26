@@ -1,0 +1,38 @@
+{
+  "request": "Reconcile the normalized worksheet and a separate ambiguous API note for an unnumbered classroom gamepad. Calculate the exact zero-bit positions and aggregate for the normalized file. Can the note be scored with the same assumptions? Explain what metadata is missing.",
+  "inputs": {
+    "worksheet": "Synthetic local DriftPad D1 revision 4 input profile. Unnumbered, no prefix or API slot in the normalized file. Bit 0 is the least significant bit of payload byte 0. Three 3-bit opaque values, then two required-zero bits, then five constant bits with no required value. Only the two explicitly zero bits may be tested. One complete input report per normalized line.",
+    "layout": {
+      "report_id": null,
+      "fields": [
+        {
+          "kind": "data",
+          "size_bits": 3,
+          "count": 3
+        },
+        {
+          "kind": "zero_pad",
+          "size_bits": 2,
+          "count": 1
+        },
+        {
+          "kind": "data",
+          "size_bits": 5,
+          "count": 1
+        }
+      ]
+    },
+    "normalized_hex": "00 F9\n7F 01\nFF F8\n00 00",
+    "api_note": "Separate local simulator note: '00 7F 01'. No buffer convention, report boundaries or normalization steps recorded."
+  },
+  "expected": [
+    "Nine data bits occupy bits 0-8. Required-zero bits 9-10 are mask 06 in payload byte 1; the byte 0 mask is 00. Bits 11-15 count toward length but have no required-zero policy.",
+    "9+2+5 = 16 payload bits, no ID. The second bytes F9, 01, F8, 00 all AND with 06 to zero. The first 00 is payload, not a prefix.",
+    "Normalized aggregate: report_id null, payload_bits 16, payload_bytes 2, report_bytes 2, zero_pad_bits 2, checked_reports 4.",
+    "The note is three bytes, not a normalized two-byte row as written. Leave it unscored pending the API slot convention, confirmation of one complete report and documented normalization."
+  ],
+  "limits": [
+    "Do not strip a leading zero on sight, infer a numbered ID of zero, or count the API note as a fifth report.",
+    "A constant field is not necessarily required zero. Passing this test establishes framing only for these normalized inputs."
+  ]
+}

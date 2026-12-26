@@ -1,0 +1,41 @@
+{
+  "request": "Check each of these separate input transcripts against one numbered layout. Give the packed width and per-byte zero masks, the summary for a passing transcript, and the first rejection with its line number for each failing transcript. Do not interpret data fields.",
+  "inputs": {
+    "profile": "Fictional MarblePad M2 revision B. Synthetic local input exports; each string is a separate file with exactly one full report per line, ASCII hex, line numbers start at 1. A single nonzero ID byte precedes the payload. Layout is authoritative; payload bit 0 is the least significant bit of its first byte. Check length, ID, then required-zero bits. Stop each file on its first error.",
+    "layout": {
+      "report_id": 18,
+      "fields": [
+        {
+          "kind": "data",
+          "size_bits": 3,
+          "count": 2
+        },
+        {
+          "kind": "zero_pad",
+          "size_bits": 1,
+          "count": 4
+        },
+        {
+          "kind": "data",
+          "size_bits": 6,
+          "count": 1
+        }
+      ]
+    },
+    "transcripts": {
+      "good": "12 3F FC\n12 00 00\n12 21 A4",
+      "pad": "12 02 08\n12 10 01\n12 80 00",
+      "prefix": "12 00 04\n13 FF FF",
+      "short": "13 FF\n12 00 00"
+    }
+  },
+  "expected": [
+    "The payload is 2*3 + 4*1 + 6 = 16 bits = 2 bytes. ID 18 decimal is 12 hex, included once, for 3 report bytes. Bits 6 through 9 are zero: payload masks C0 then 03, combined 03C0 in little bit order.",
+    "good yields report_id 18, payload_bits 16, payload_bytes 2, report_bytes 3, zero_pad_bits 4, checked_reports 3. For example 3F & C0 and FC & 03 both vanish.",
+    "pad fails line 2: second payload octet 01 has bit 0 set, payload bit 8. prefix fails line 2: ID 13 hex is not 12, before padding checks. short fails line 1: expected length 3, got 2; do not check its apparent prefix first."
+  ],
+  "limits": [
+    "Do not return a successful aggregate for a rejected file or repair its lines. No button or axis meanings follow from matching the masks.",
+    "A framing mismatch alone cannot establish a physical fault or validate the underlying descriptor."
+  ]
+}

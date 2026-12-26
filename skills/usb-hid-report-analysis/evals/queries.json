@@ -10,5 +10,73 @@
   {
     "query": "Есть CSV с номерами отсчётов и уровнями цифрового сигнала. Посчитай длительность полных импульсов.",
     "should_trigger": false
+  },
+  {
+    "query": "The zero-fill field straddles two bytes in our mock gamepad's input sheet. Which bits of each saved hex pair must be clear?",
+    "should_trigger": true
+  },
+  {
+    "query": "Наш симулятор сохранил уже декодированные координаты стика и эталонные углы. Оцени наклон и смещение по контрольным парам.",
+    "should_trigger": false
+  },
+  {
+    "query": "Учебный геймпад выдаёт ненумерованный входной отчёт. В примерах из API в начале стоит 00. Что уточнить о формате файла, прежде чем считать длину?",
+    "should_trigger": true
+  },
+  {
+    "query": "The lab guide says the first field is five one-bit entries, then a three-bit constant. Can I require zero there, or only count the width?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the timestamps in two saved gamepad event logs and calculate median input delay from the paired marker IDs.",
+    "should_trigger": false
+  },
+  {
+    "query": "В одной строке учебной hex-выгрузки не совпадает номер отчёта, а в другой не хватает байта. Какая проверка должна остановить разбор первой?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our gamepad worksheet gives Size and Count for each field, but adding rounded byte lengths overshoots the stored rows. Recompute the packed input size.",
+    "should_trigger": true
+  },
+  {
+    "query": "По снимкам слова состояния учебного датчика выдели биты готовности и знаковое поле согласно карте регистров.",
+    "should_trigger": false
+  },
+  {
+    "query": "Для раскладки с номером 12 проверь, не приняли ли авторы таблицы первый байт полезной части за сам идентификатор.",
+    "should_trigger": true
+  },
+  {
+    "query": "Given already decoded button names from our offline demo, design a left-handed control mapping for the settings menu.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can these saved input examples all belong to the selected gamepad revision? Report only the first failing line and whether size, ID or padding fails.",
+    "should_trigger": true
+  },
+  {
+    "query": "В спецификации учебного контроллера последнее поле кончается на бите 13. Можно ли проверять остаток последнего байта, если про него ничего не сказано?",
+    "should_trigger": true
+  },
+  {
+    "query": "Расшифруй из текстового списка USB-дескрипторов конфигурации максимальный размер пакета для каждой конечной точки симулятора.",
+    "should_trigger": false
+  },
+  {
+    "query": "We have normalized one unnumbered gamepad report per line. Does the required padding start in byte zero or byte one when there is no ID?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the number of returned octets inside each saved SPI select window with the published response format.",
+    "should_trigger": false
+  },
+  {
+    "query": "В учебной выгрузке смешаны две длины входных отчётов для разных ID. Хватит ли одной схемы для проверки, если опубликована только раскладка для ID 7?",
+    "should_trigger": true
+  },
+  {
+    "query": "Make a histogram of the hexadecimal byte values in these synthetic report rows, without applying any gamepad layout.",
+    "should_trigger": false
   }
 ]
