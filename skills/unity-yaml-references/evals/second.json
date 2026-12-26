@@ -1,0 +1,33 @@
+{
+  "request": "One station instance loses its sign material, while the source prefab and another field appear fine. Trace the source and instance override separately, cite the document and lines, and say where a unique resolution stops. Do not choose a replacement by filename.",
+  "inputs": {
+    "context": "Local synthetic text export from my Unity 2022.3 debug project Rail-14. Each excerpt starts at line 1. The scene instance targets Station/Sign. All relevant files exist under Assets. These are all top-level owners for the referenced GUIDs, with no packages or built-ins involved. The material catalog is complete for each named file. The override supersedes the source value at the listed property. GUID and fileID must resolve together.",
+    "Assets/Station.prefab.meta": "fileFormatVersion: 2\nguid: 12341234123412341234123412341234",
+    "Assets/Station.prefab": "--- !u!23 &701\nMeshRenderer:\n  m_Materials:\n  - {fileID: 2100000, guid: 56785678567856785678567856785678, type: 2}\n  - {fileID: 2100000, guid: 56785678567856785678567856785678, type: 2}",
+    "Assets/Yard.unity": "--- !u!1001 &90\nPrefabInstance:\n  m_Modification:\n    m_Modifications:\n    - target: {fileID: 701, guid: 12341234123412341234123412341234, type: 3}\n      propertyPath: m_Materials.Array.data[0]\n      value:\n      objectReference: {fileID: 2100000, guid: abcdabcdabcdabcdabcdabcdabcdabcd, type: 2}",
+    "Assets/Base.mat.meta": "fileFormatVersion: 2\nguid: 56785678567856785678567856785678",
+    "Assets/Night.mat.meta": "fileFormatVersion: 2\nguid: abcdabcdabcdabcdabcdabcdabcdabcd",
+    "Assets/Archive/Night.mat.meta": "fileFormatVersion: 2\nguid: abcdabcdabcdabcdabcdabcdabcdabcd",
+    "material_ids": {
+      "Assets/Base.mat": [
+        2100000
+      ],
+      "Assets/Night.mat": [
+        2100000
+      ],
+      "Assets/Archive/Night.mat": [
+        2100000
+      ]
+    }
+  },
+  "expected": [
+    "Yard.unity document 90 line 5 targets GUID 12341234123412341234123412341234 (Station.prefab.meta:2) and fileID 701, the MeshRenderer at Station.prefab:1.",
+    "Station.prefab:4 and :5 are source slots 0 and 1. GUID 56785678567856785678567856785678 maps uniquely via Base.mat.meta:2 to Assets/Base.mat, with local ID 2100000 present.",
+    "Yard.unity:6 selects slot 0 only. Its objectReference on line 8 asks for abcdabcdabcdabcdabcdabcdabcdabcd / 2100000. Both Assets/Night.mat and Assets/Archive/Night.mat declare that GUID at line 2 of their metadata. Both list that local ID, so the override is ambiguous at owner lookup.",
+    "Slot 1 is a working, unoverridden control. Request a prior unambiguous owner inventory and the intended instance override history before proposing any mapping."
+  ],
+  "limits": [
+    "This is neither a missing source renderer nor evidence that either candidate was deleted. A common local ID and a matching basename do not select the intended owner.",
+    "The text export cannot determine the actual importer choice, rendered appearance or a safe bulk edit."
+  ]
+}

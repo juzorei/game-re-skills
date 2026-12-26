@@ -10,5 +10,73 @@
   {
     "query": "Which implicit texture is packed into two Addressables bundles?",
     "should_trigger": false
+  },
+  {
+    "query": "The texture GUID still resolves after a sprite reimport. Does the new editor subasset list contain the exact fileID requested by the button?",
+    "should_trigger": true
+  },
+  {
+    "query": "В отчёте о переносе версии сохранения Unity сравни старые и новые идентификаторы предметов по таблице миграции.",
+    "should_trigger": false
+  },
+  {
+    "query": "Does the UI package make it from Unreal's cook manifest to the base chunk in our staging records?",
+    "should_trigger": false
+  },
+  {
+    "query": "У сцены Godot один и тот же id у ExtResource и SubResource. Сопоставь локальные объявления с полями узла.",
+    "should_trigger": false
+  },
+  {
+    "query": "У ссылки с fileID без guid есть совпадение только в соседней сцене. Может ли оно закрыть локальную ссылку префаба?",
+    "should_trigger": true
+  },
+  {
+    "query": "У MonoBehaviour поле m_Script указывает на GUID, встречающийся только внутри externalObjects другой .meta. Есть ли реальный владелец в нашем экспорте Unity?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our export only covers Assets, not embedded packages. How far can you trace this component's external script reference without calling the script deleted?",
+    "should_trigger": true
+  },
+  {
+    "query": "В проектной сводке две .meta с одинаковым верхнеуровневым guid. Перечисли кандидатов для ссылки префаба, не выбирая по имени.",
+    "should_trigger": true
+  },
+  {
+    "query": "One optional material is serialized as {fileID: 0}. How does that differ from the unresolved nonzero reference below it in my exported prefab?",
+    "should_trigger": true
+  },
+  {
+    "query": "Скрипт в сцене Unity отмечен как потерянный, хотя .meta и идентификатор совпадают. Что можно подтвердить по текстовой выгрузке и логу компиляции?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сколько живых объектов Sprite осталось после четвёртого закрытия меню в парных таблицах Unity Memory Profiler?",
+    "should_trigger": false
+  },
+  {
+    "query": "My Unity scene instance has a broken icon while the original prefab is fine. Can you trace the objectReference override in m_Modifications?",
+    "should_trigger": true
+  },
+  {
+    "query": "The Unity memory report has two JSON records of a pooled object. Did the hierarchy deactivate it after checkout?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сверь по строкам YAML поле m_GameObject и обратный список компонентов. В отчёте инспектора Unity на одном из них Missing.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our prefab's exposed component API changed. Compare the compiled C# member lists for removed public properties.",
+    "should_trigger": false
+  },
+  {
+    "query": "The fileID is negative and larger than JavaScript's safe integer range. Match it exactly against the stripped headers in this Unity YAML listing.",
+    "should_trigger": true
+  },
+  {
+    "query": "В каких бандлах Unity реально находится этот GUID как неявная зависимость? В отчёте есть только данные Build Layout.",
+    "should_trigger": false
   }
 ]
