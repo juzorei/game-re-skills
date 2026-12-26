@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Our editor exported footstep.wav with a JUNK block before fmt. Where do the PCM frames actually begin?",
+    "should_trigger": true
+  },
+  {
+    "query": "Преобразуй мою запись WAV в моно и выровняй громкость для монтажа.",
+    "should_trigger": false
+  },
+  {
+    "query": "В моём WAV после LIST длиной 17 байт следующий тег съехал на байт. Покажи границы и паддинг.",
+    "should_trigger": true
+  },
+  {
+    "query": "The mixer assumes a 44-byte header. Map every top-level chunk in this PCM clip so I can check that assumption.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have twelve bytes from a renamed sound.dat. Is this likely a WAVE or a PNG header?",
+    "should_trigger": false
+  },
+  {
+    "query": "I counted 801 bytes in an 8-bit mono data chunk but the file grew by 802. Does the last byte belong to the sound?",
+    "should_trigger": true
+  },
+  {
+    "query": "У RIFF размер 4092, а у файла 4116. Где кончается WAVE и сколько байтов лежит после него?",
+    "should_trigger": true
+  },
+  {
+    "query": "The file starts with RIFF and WEBP. List the image animation frames and their delays.",
+    "should_trigger": false
+  },
+  {
+    "query": "У меня Ogg Opus с pre-skip 312. Как посчитать длительность после обрезки последней страницы?",
+    "should_trigger": false
+  },
+  {
+    "query": "Для стерео PCM 24 бита пересчитай blockAlign и число кадров по чанку data, не открывая проигрыватель.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you reconcile the sample rate and byte rate with the duration implied by the data size in bell.wav?",
+    "should_trigger": true
+  },
+  {
+    "query": "В таблице редактора есть пары конец блока и следующий заголовок. Выбери между выравниванием 4 и 16.",
+    "should_trigger": false
+  },
+  {
+    "query": "После экспорта реплики редактор добавил bext перед звуком. Найди смещение начала data и длительность PCM.",
+    "should_trigger": true
+  },
+  {
+    "query": "The WAV has a complete fmt block but ends halfway through a stereo frame. Which size check stops the count?",
+    "should_trigger": true
+  },
+  {
+    "query": "The data offset is already known. Plot the waveform and identify clipping in the last second.",
+    "should_trigger": false
+  },
+  {
+    "query": "Внутри метаданных моего WAV встречается слово data. Пройдись по длинам чанков и найди настоящий блок звука.",
+    "should_trigger": true
+  },
+  {
+    "query": "Read the smpl loop markers and explain which notes my sampler should sustain, not the outer WAV structure.",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare the RIFF extent with the last odd chunk's pad in my local PCM export; don't play the clip.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни имена звуков в двух ZIP без распаковки и укажи повторяющиеся записи.",
+    "should_trigger": false
+  },
+  {
+    "query": "Даны fmt размером 18 с нулевым расширением и один data. Проверь границы чанков и число отсчётов на канал.",
+    "should_trigger": true
+  }
+]

@@ -75,6 +75,7 @@ body:
         - serial-bus-analysis
         - sensor-data-calibration
         - hardware-register-map
+        - riff-wave-chunks
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

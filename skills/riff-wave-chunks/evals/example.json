@@ -1,0 +1,40 @@
+{
+  "request": "Map all chunks in this synthetic PCM export, reconcile the RIFF bound with EOF and check the editor duration. Use zero-based half-open file ranges.",
+  "inputs": {
+    "source": "Classic little-endian RIFF/WAVE. Chunks below are sequential, each with an eight-byte header and a zero pad if needed.",
+    "file_bytes": 1062,
+    "riff_size_field": 1050,
+    "chunks": [
+      [
+        "JUNK",
+        5
+      ],
+      [
+        "fmt ",
+        16
+      ],
+      [
+        "data",
+        1000
+      ]
+    ],
+    "fmt": {
+      "tag": 1,
+      "channels": 2,
+      "sample_rate": 25000,
+      "byte_rate": 100000,
+      "block_align": 4,
+      "bits": 16
+    },
+    "editor_frames": 250
+  },
+  "expected": [
+    "The RIFF end is 8 + 1050 = 1058, leaving four bytes outside the form.",
+    "JUNK header 12, payload [20,25), zero pad at 25. The fmt header is at 26 and its payload is [34,50).",
+    "The data header is at 50; [58,1058) is exactly 1000 audio bytes. The form budget is 12 + 14 + 24 + 1008 = 1058.",
+    "Two 16-bit channels give four bytes per frame and 25000 × 4 = 100000 bytes per second. The 250 frames agree with the editor, giving 0.010 seconds."
+  ],
+  "limits": [
+    "The four trailing bytes are not proven audio, metadata or a second valid chunk. Header consistency does not assess sample quality."
+  ]
+}

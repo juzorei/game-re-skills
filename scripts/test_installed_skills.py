@@ -48,6 +48,7 @@ EXAMPLES = {
     "usb_hid_report_analysis": ("report_bytes", 4),
     "variable_length_records": ("record_count", 3),
     "wasm_module_analysis": ("exports.2.after", "(i32,f32)->(i32)"),
+    "wave_chunk_ledger": ("chunks.2.payload.0", 56),
 }
 
 

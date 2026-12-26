@@ -1,0 +1,16 @@
+{
+  "request": "The exporter reports three stereo frames after rounding up. Can the final pad be used to complete the last frame? Explain the first failing constraint.",
+  "inputs": {
+    "source": "Little-endian RIFF/WAVE with one fmt and one data chunk. RIFF size field 48, file length 56.",
+    "fmt": "16-byte PCM at header 12; two channels, 8000 Hz, 16 bits per sample, block alignment 4, byte rate 32000.",
+    "data": "Header at 36, declared length 11, followed by a single zero pad at byte 55."
+  },
+  "expected": [
+    "The form end is 56 and data covers [44,55). The zero at 55 is outside the declared audio.",
+    "PCM width is 2 × 2 = 4 bytes per frame and the stated byte rate agrees. Eleven divided by four leaves three bytes after two whole frames.",
+    "Reject the partial frame even though the container budget balances. Do not report a successful duration or use the pad to make 12 bytes."
+  ],
+  "limits": [
+    "The mismatch cannot distinguish a wrong declared size from missing audio or an incorrect format record. Do not repair the copy."
+  ]
+}
