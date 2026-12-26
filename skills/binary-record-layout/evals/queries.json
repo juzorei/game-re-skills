@@ -10,5 +10,73 @@
   {
     "query": "Draw the gaps between these already labeled file sections.",
     "should_trigger": false
+  },
+  {
+    "query": "В таблице точек границы известны. Когда объектов стало на три больше, размер вырос на 36 байт. Как проверить гипотезу о строке в 12 байт на последней точке?",
+    "should_trigger": true
+  },
+  {
+    "query": "My prop table reader starts drifting at the second object. With the known table extent and three editor counts, work out a candidate stride and where the key sits.",
+    "should_trigger": true
+  },
+  {
+    "query": "После сортировки одна цена выросла с 8 до 264. Сопоставь предметы по коду и укажи смещение цены внутри фиксированной записи.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can these two exports separate constant overhead from the cost of adding a row? I can supply a third count to test the result.",
+    "should_trigger": true
+  },
+  {
+    "query": "Выгрузил по одной и по пять станций с одинаковыми названиями. Найди границы строк и проверь, одинаково ли расположены код и длительность у первой и последней.",
+    "should_trigger": true
+  },
+  {
+    "query": "The importer assumes a four-byte ID followed by a short, but known IDs line up every eight bytes. Which relative positions remain unexplained?",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня пустая таблица, затем образцы на 2 и 4 строки. Хватит ли последнего неполного интервала для заявленного количества записей по найденному шагу?",
+    "should_trigger": true
+  },
+  {
+    "query": "The bounded sprite section grows by 5 bytes per entry. Show how to tell adjacent records from separate ID and palette columns using one controlled palette change.",
+    "should_trigger": true
+  },
+  {
+    "query": "Даны пары ключ и остаток из редактора, но порядок байтов и ширина столбцов неизвестны. Восстанови размещение этих полей в повторяющейся строке.",
+    "should_trigger": true
+  },
+  {
+    "query": "My estimated row size is fractional when I compare two exports. Does that rule out the proposed fixed layout, and which measurements should I repeat?",
+    "should_trigger": true
+  },
+  {
+    "query": "В какой системе отсчёта заданы смещения блоков в каталоге, если начало области данных пока неизвестно?",
+    "should_trigger": false
+  },
+  {
+    "query": "The file specification already locates both counts. Compare their little- and big-endian readings with the author's numbers.",
+    "should_trigger": false
+  },
+  {
+    "query": "Каждое имя начинается с собственной длины u8 и заканчивается сразу перед следующим префиксом. Разметь эти разные по размеру записи.",
+    "should_trigger": false
+  },
+  {
+    "query": "After writing this table back, did the serializer keep each row's two opaque bytes associated with the right ID?",
+    "should_trigger": false
+  },
+  {
+    "query": "Расшифруй биты режима и величину поправки внутри уже найденного 16-битного слова.",
+    "should_trigger": false
+  },
+  {
+    "query": "Convert our fully specified row definition into a Kaitai Struct schema with a bounded substream.",
+    "should_trigger": false
+  },
+  {
+    "query": "У меня есть две версии одного файла и контроль. Нужны только непрерывные серии несовпадений без расшифровки полей.",
+    "should_trigger": false
   }
 ]
