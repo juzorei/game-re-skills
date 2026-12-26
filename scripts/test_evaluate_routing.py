@@ -38,6 +38,8 @@ def test_string_label_is_not_a_boolean(tmp_path):
     tool = tmp_path / "scripts" / SCRIPT.name
     tool.parent.mkdir()
     tool.write_bytes(SCRIPT.read_bytes())
+    validator = SCRIPT.with_name('validate_skills.py')
+    tool.with_name(validator.name).write_bytes(validator.read_bytes())
     path = tmp_path / "skills" / "example" / "evals" / "queries.json"
     path.parent.mkdir(parents=True)
     (path.parents[1] / "SKILL.md").touch()
