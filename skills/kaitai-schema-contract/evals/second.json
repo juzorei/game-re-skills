@@ -1,0 +1,25 @@
+{
+  "request": "Review the proposed Kaitai layout for this counted sample directory. Supply a corrected .ksy and any explicit checks needed outside the schema. Give the exact manual outcomes, distinguishing inner leftovers, short reads and footer errors.",
+  "inputs": {
+    "contract": "Synthetic offline dots v2, file offsets from zero. Byte 0 is revision 02. Bytes [1,3) store unsigned little-endian section byte length L, cap 16. A section always contains count u1 (maximum 5) then exactly count records of x:u2le and kind:u1. No slack. Outer footer is aa. The complete file must end there.",
+    "draft": "Top-level revision, L, count, then dots: type dot, size L, repeat expr count, then footer. It does not enforce inner consumption.",
+    "vectors_hex": {
+      "two": "02 07 00 02 2c 01 09 00 02 03 aa",
+      "zero": "02 01 00 00 aa",
+      "slack": "02 05 00 01 2c 01 09 00 aa",
+      "cut": "02 03 00 01 2c 01 aa",
+      "bad_footer": "02 01 00 00 ab",
+      "too_many": "02 01 00 06 aa"
+    }
+  },
+  "expected": [
+    "The draft excludes count from the budget and sizes each dot separately. Use fixed contents 02 and aa and little-endian u2 L, valid 1..16. Size one section instance to L. Inside it validate count <= 5 before repeating a dot type count times, each u2le x and u1 kind.",
+    "Require L = 1 + 3*count (or exact substream consumption) as well as whole length 4+L. Two has section [3,10), records [4,7) (300,9) and [7,10) (512,3), footer at 10, EOF 11. Zero uses one count byte and footer at 4, EOF 5.",
+    "Slack leaves [7,8) after one dot: 5 declared versus 4 required. Cut gives L=3 instead of 4, leaving no kind byte before footer at 6. Reject by length check or bounded read, never borrow aa.",
+    "Bad_footer has ab instead of aa at 4. Too_many violates the count cap at 3 with 6; reject before looping."
+  ],
+  "limits": [
+    "A correct outer length alone cannot prove a counted section has no slack.",
+    "Report manual predictions only. No meanings for kind or writer guarantees are supplied."
+  ]
+}

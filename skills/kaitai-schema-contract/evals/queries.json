@@ -10,5 +10,73 @@
   {
     "query": "Есть три выгрузки с разным числом предметов. Помоги вычислить шаг фиксированной строки и найти поле количества, пока формат вообще неизвестен.",
     "should_trigger": false
+  },
+  {
+    "query": "Известна схема списка уровней с двухбайтовой длиной секции и хвостом OK. Опиши Kaitai Struct так, чтобы повторение останавливалось на границе вложенного потока.",
+    "should_trigger": true
+  },
+  {
+    "query": "Should repeat: eos sit on individual entries or on the sized wrapper in my .ksy? The length is bytes for the whole directory, not a count.",
+    "should_trigger": true
+  },
+  {
+    "query": "Мой .ksy принимает файл с лишним байтом после END. Где проверить точное исчерпание внешнего контейнера, если тот же тип бывает вложенным?",
+    "should_trigger": true
+  },
+  {
+    "query": "Draft a Kaitai type for our fixed revision and validate the byte cap before the entry substream is allocated. Include an over-limit fixture.",
+    "should_trigger": true
+  },
+  {
+    "query": "В секции встречается неизвестный тег, но длина его тела известна. Как описать его в Kaitai без угадывания типа и без чтения соседнего блока?",
+    "should_trigger": true
+  },
+  {
+    "query": "We know the little-endian record contract. Give me a .ksy and two independent vectors that distinguish a valid empty payload from a missing length byte.",
+    "should_trigger": true
+  },
+  {
+    "query": "По документации метка конца может встретиться внутри тела. Проверь мой Kaitai-парсер на таком случае и посчитай правильное смещение футера.",
+    "should_trigger": true
+  },
+  {
+    "query": "I need a Kaitai reader for count-prefixed markers inside a separate byte budget. How do we detect a leftover byte inside that substream?",
+    "should_trigger": true
+  },
+  {
+    "query": "У нас есть готовое описание версии, сигнатуры и порядка байтов. Подготовь схему KSY и разнеси ошибки чтения и проверки полной длины по разным тестам.",
+    "should_trigger": true
+  },
+  {
+    "query": "Review this schema: it puts size: section_len and repeat: eos on the same entry. What does Kaitai size on each iteration, and how should we bound the section instead?",
+    "should_trigger": true
+  },
+  {
+    "query": "Only file sizes and editor row counts are available. Can you infer whether these exports have a constant record stride?",
+    "should_trigger": false
+  },
+  {
+    "query": "Восстанови базу смещений в каталоге блоков: от начала файла или от начала данных, единого правила пока нет.",
+    "should_trigger": false
+  },
+  {
+    "query": "I already have a generated parser. Does our writer keep opaque fields after a no-op and a one-row edit?",
+    "should_trigger": false
+  },
+  {
+    "query": "У двухбайтовой длины ещё не определена единица. Сравни проходы по байтам и по кодовым точкам UTF-8 на примерах с диакритикой.",
+    "should_trigger": false
+  },
+  {
+    "query": "Decide if the revised JSON reader accepts the old writer's optional and null properties and give a rollback witness.",
+    "should_trigger": false
+  },
+  {
+    "query": "Из готового отчёта с именованными диапазонами сделай текстовую визуализацию зазоров и наложений.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can these teaching bytes be walked as one bare Protobuf message? Stop at the first incomplete length-delimited field.",
+    "should_trigger": false
   }
 ]

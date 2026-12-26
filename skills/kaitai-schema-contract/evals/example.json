@@ -1,0 +1,24 @@
+{
+  "request": "Write a minimal Kaitai Struct .ksy for this known section contract. Separate substream parsing from the standalone length check. Predict the records, footer offset and first rejection for each vector by hand; no compiler run is requested.",
+  "inputs": {
+    "contract": "Synthetic offline badge v1. Fixed 42 01, then L:u2be, then exactly L bytes of entries, then fixed 4f 4b. Cap L at 32 before allocating. Entries repeat to section EOF: tag:u1, n:u1, n raw bytes. Empty section and empty data allowed. No padding. Unknown tags remain opaque. Reject extra bytes in a standalone file.",
+    "vectors_hex": {
+      "empty": "42 01 00 00 4f 4b",
+      "pair": "42 01 00 06 01 00 f0 02 4f 4b 4f 4b",
+      "borrow": "42 01 00 06 01 00 f0 03 4f 4b 4f 4b",
+      "short_header": "42 01 00 01 07 4f 4b",
+      "suffix": "42 01 00 00 4f 4b 00",
+      "over_cap": "42 01 00 21 4f 4b"
+    }
+  },
+  "expected": [
+    "The .ksy must fix the magic and revision with contents, use big-endian u2 for L with valid max 32, size a single entries type to L, and check outer contents 4f 4b. Inside that type repeat entry to eos, reading u1 tag, u1 n and a raw field of size n.",
+    "Section [4,4+L), footer at 4+L, standalone length exactly 6+L. Empty has zero entries, footer at 4, length 6. Pair has (1, empty) [4,6) and (240, 4f 4b) [6,10), footer at 10, total 12.",
+    "Borrow passes the outer length equation but the second body needs 3 bytes with only 2 left. Short_header has tag 7 but no n inside [4,5). Both fail inside the bounded substream.",
+    "Suffix can parse through footer at 4 but fails standalone size 7 versus 6. Over_cap declares 33; reject the length field before reading the section."
+  ],
+  "limits": [
+    "These are manual contract predictions, not compilation or runtime evidence.",
+    "Do not scan for OK, attach the total size to every repeated entry, or assign a meaning to tag 240."
+  ]
+}
