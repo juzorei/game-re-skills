@@ -1,0 +1,55 @@
+{
+  "request": "A spoken line went missing from the canyon map after our packaging change. Compare both build reports using the selected roots, first with hard game edges only and then including soft game edges. Show the witness, the first differing stage and the reverse path back to the affected maps.",
+  "inputs": {
+    "context": "Invented local Unreal 5.5 debug project reports, Win64 standalone profile Desert, builds D8 and D9. The on-disk package inventory and directed dependencies below are identical and complete for both selected roots. Direction is source to required package. Manage and editor-only edges are not runtime traversal edges. The cue was an explicitly requested optional feature in both builds. Cook and stage inventories are complete for these packages; installation records were not exported.",
+    "roots": [
+      "/Game/Maps/Canyon",
+      "/Game/Maps/TestPad"
+    ],
+    "registry": [
+      "/Game/Maps/Canyon",
+      "/Game/Maps/TestPad",
+      "/Game/Quests/Guide",
+      "/Game/Audio/Cue",
+      "/Game/Editor/Preview"
+    ],
+    "dependencies.csv": "source,target,kind\n/Game/Maps/Canyon,/Game/Quests/Guide,hard-game\n/Game/Quests/Guide,/Game/Audio/Cue,soft-game\n/Game/Maps/TestPad,/Game/Audio/Cue,manage\n/Game/Maps/TestPad,/Game/Editor/Preview,editor-only\n",
+    "D8": {
+      "cook": [
+        "/Game/Maps/Canyon",
+        "/Game/Maps/TestPad",
+        "/Game/Quests/Guide",
+        "/Game/Audio/Cue"
+      ],
+      "stage": [
+        "/Game/Maps/Canyon",
+        "/Game/Maps/TestPad",
+        "/Game/Quests/Guide",
+        "/Game/Audio/Cue"
+      ]
+    },
+    "D9": {
+      "cook": [
+        "/Game/Maps/Canyon",
+        "/Game/Maps/TestPad",
+        "/Game/Quests/Guide",
+        "/Game/Audio/Cue"
+      ],
+      "stage": [
+        "/Game/Maps/Canyon",
+        "/Game/Maps/TestPad",
+        "/Game/Quests/Guide"
+      ]
+    }
+  },
+  "expected": [
+    "The hard-game union has three packages: both roots and /Game/Quests/Guide. Adding soft-game gives four, adding only /Game/Audio/Cue. Preview is editor-only. TestPad has only a management relationship to Cue.",
+    "The witness is /Game/Maps/Canyon --hard-game--> /Game/Quests/Guide --soft-game--> /Game/Audio/Cue. Walking referencers from Cue through Guide reaches Canyon, not TestPad, under the same policy.",
+    "Registry/cook/stage/install for both roots and Guide is yes/yes/yes/unknown in both reports. Cue is yes/yes/yes/unknown in D8 and yes/yes/no/unknown in D9. Staging is the first difference, not cooking.",
+    "Compare D9 packaging inclusion and exclusion records for /Game/Audio/Cue against D8. The D9 cook entry rules out a cook omission for that package."
+  ],
+  "limits": [
+    "A soft edge alone proves neither inclusion nor loading. The manifests do not reveal the precise rule that changed.",
+    "No installation, mount or playback report is available. This identifies a packaging difference, not the sole cause of a runtime symptom."
+  ]
+}

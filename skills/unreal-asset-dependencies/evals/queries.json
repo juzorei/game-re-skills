@@ -10,5 +10,73 @@
   {
     "query": "Which allocations were still alive on the second return to this map?",
     "should_trigger": false
+  },
+  {
+    "query": "Как изменились высота корневого компонента Actor и память процесса после стриминга этой карты в двух снимках UE?",
+    "should_trigger": false
+  },
+  {
+    "query": "По выгрузке зависимостей проекта UE выясни, какие уровни потеряют прямую или косвенную жёсткую ссылку при исключении пакета декали.",
+    "should_trigger": true
+  },
+  {
+    "query": "В отчёте Godot сравни пути из вложенной темы с ремапами ресурсов Linux-экспорта.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our UE Reference Viewer export lists referencers rather than dependencies. Which selected maps lead to the missing sound package using only hard game edges?",
+    "should_trigger": true
+  },
+  {
+    "query": "The Memory Insights table has allocation and free markers for map loads. How many texture blocks survive each return to the lobby?",
+    "should_trigger": false
+  },
+  {
+    "query": "Which duplicated implicit asset contributes the most serialized bytes across these Unity Addressables bundles?",
+    "should_trigger": false
+  },
+  {
+    "query": "В строках отчёта UE встречаются пути с именем объекта после точки. Сопоставь их с именами пакетов в ведомости установки и сохрани исходные ссылки.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our build inventory shows two files with different modification times. Check whether the recorded sizes and content digests also differ.",
+    "should_trigger": false
+  },
+  {
+    "query": "The Unreal package report contains a manage edge and a searchable-name edge to the same item. Do either of those belong on a hard dependency path?",
+    "should_trigger": true
+  },
+  {
+    "query": "I have an Unreal package inventory but no edges. Can this tell us what pulled the debug font into our staged build?",
+    "should_trigger": true
+  },
+  {
+    "query": "В сводке Unreal текстура попала в cook, но в базовой установке не видна. По манифестам отдели ошибку упаковки от отсутствующего чанка.",
+    "should_trigger": true
+  },
+  {
+    "query": "Покажи кратчайшую цепочку от карты Unreal до материала по данным экспорта, учитывая цикл между двумя Blueprint и исключив editor-only.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our two same-platform cook summaries disagree about a mesh. Did the first difference occur in the registry, cooking or staging for the selected root?",
+    "should_trigger": true
+  },
+  {
+    "query": "Does the soft path from the mission Data Asset reach the optional dialogue package? Compare reachability with actual cook membership in this UE build.",
+    "should_trigger": true
+  },
+  {
+    "query": "После миграции в отчёте Asset Registry две иконки с одним именем, одна в /Game/, другая в плагине. Какая из них нужна виджету карты?",
+    "should_trigger": true
+  },
+  {
+    "query": "В таблицах времени кадра до и после включения стриминга уровня UE проверь, выросла ли доля длинных кадров.",
+    "should_trigger": false
+  },
+  {
+    "query": "В журнале старта Unreal есть предупреждения шейдера и ошибка звука, но нет данных о пакетах. Какая ошибка появилась первой?",
+    "should_trigger": false
   }
 ]
