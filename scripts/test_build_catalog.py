@@ -1,0 +1,56 @@
+"""The offline page, content manifest and individual folders must agree."""
+
+import json
+import subprocess
+import sys
+import re
+
+import pytest
+
+import build_catalog as site
+
+
+def test_languages_are_joined_by_skill_id_and_not_row_number():
+    a = '### Demo\n| [a](skills/a) | One |\n| [b](skills/b) | Two |\n'
+    b = '### Пример\n| [b](skills/b) | Два |\n| [a](skills/a) | Один |\n'
+    assert site.rows(a)['a'] == ('Demo', 'One')
+    assert site.rows(b)['a'] == ('Пример', 'Один')
+    assert site.rows('```\n' + a + '```\n' + b) == site.rows(b)
+    with pytest.raises(ValueError):
+        site.rows(a + a)
+    with pytest.raises(ValueError):
+        site.rows(a.replace('skills/b', 'skills/c'))
+
+
+def test_example_tracks_the_offline_fixture():
+    data = site.collect()
+    names = {skill['name'] for skill in data['skills']}
+    assert names == {p.parent.name for p in (site.ROOT / 'skills').glob('*/SKILL.md')}
+    assert len(data['skills']) == len(names)
+    assert len(data['packs']) >= 16
+    assert {'mods', 'stutter', 'bytes'} <= {pack['id'] for pack in data['packs']}
+    for pack in data['packs']:
+        assert pack['steps'] and all(step['name'] in names for step in pack['steps'])
+    demo = data['example']
+    assert demo['after'][8:] == ['FE', 'ED']
+    assert [i for i, (x, y) in enumerate(zip(demo['before'], demo['after'])) if x != y] == [1, 2, 3, 7]
+    assert [i for i, (x, y) in enumerate(zip(demo['before'], demo['idle'])) if x != y] == [2, 5]
+
+
+def test_the_bundled_data_cannot_break_out_of_its_script():
+    data = {'payload': '</script><img src=x> & Привет'}
+    html = site.render(data)
+    assert '<img src=x>' not in html
+    match = re.search(r'<script id="catalog" type="application/json">(.*?)</script>', html, re.S)
+    assert match and json.loads(match[1]) == data
+    assert not re.search(r'<(?:script|link)\b[^>]+(?:src|href)="https?://', html)
+    assert not re.search(r'\{\{(CSS|JS|DATA)\}\}', html)
+
+
+def test_build_is_repeatable(tmp_path):
+    subprocess.run([sys.executable, '-I', '-B', site.__file__, tmp_path], check=True, timeout=30)
+    before = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
+    assert set(before) == {'index.html', 'catalog.json'}
+    site.build(tmp_path)
+    assert before == {p.name: p.read_bytes() for p in tmp_path.iterdir()}
+    assert before['index.html'].decode() == site.render(json.loads(before['catalog.json']))

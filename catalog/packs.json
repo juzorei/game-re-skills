@@ -1,0 +1,531 @@
+[
+  {
+    "id": "mods",
+    "title": {
+      "ru": "Мод не загружается",
+      "en": "A mod won't load"
+    },
+    "steps": [
+      {
+        "name": "game-log-triage",
+        "why": {
+          "ru": "Найди первую ошибку при запуске.",
+          "en": "Find the first startup error."
+        }
+      },
+      {
+        "name": "mod-load-order",
+        "why": {
+          "ru": "Проверь недостающие зависимости и порядок загрузки.",
+          "en": "Check missing dependencies and load order."
+        }
+      },
+      {
+        "name": "mod-file-conflicts",
+        "why": {
+          "ru": "Если подменился ресурс, сопоставь пути файлов.",
+          "en": "If an asset looks wrong, compare file paths."
+        }
+      }
+    ]
+  },
+  {
+    "id": "stutter",
+    "title": {
+      "ru": "После патча игра дёргается",
+      "en": "Stutter after an update"
+    },
+    "steps": [
+      {
+        "name": "frame-time-regression",
+        "why": {
+          "ru": "Сравни интервалы кадров в одинаковых сценах.",
+          "en": "Compare frame times in matching scenes."
+        }
+      },
+      {
+        "name": "frame-pacing-analysis",
+        "why": {
+          "ru": "Проверь, чередуются ли короткие и длинные кадры.",
+          "en": "Look for alternating short and long display intervals."
+        }
+      },
+      {
+        "name": "replay-desync",
+        "why": {
+          "ru": "Если расходится симуляция, найди первый несовпавший тик.",
+          "en": "If the simulation diverges, locate the first mismatched tick."
+        }
+      },
+      {
+        "name": "game-log-triage",
+        "why": {
+          "ru": "Сверь время задержек с событиями журнала.",
+          "en": "Match stall times to log events."
+        }
+      },
+      {
+        "name": "chrome-trace-spans",
+        "why": {
+          "ru": "Найди перекрывающиеся интервалы в трассировке.",
+          "en": "Check for overlapping spans in the trace."
+        }
+      }
+    ]
+  },
+  {
+    "id": "bytes",
+    "title": {
+      "ru": "Какие байты изменились?",
+      "en": "Which bytes changed?"
+    },
+    "steps": [
+      {
+        "name": "binary-change-map",
+        "why": {
+          "ru": "Отдели различия после действия от фоновых изменений.",
+          "en": "Separate changes after an action from idle differences."
+        }
+      },
+      {
+        "name": "binary-structure-visualizer",
+        "why": {
+          "ru": "Проверь, в какие диапазоны попали изменения.",
+          "en": "See which ranges contain the changes."
+        }
+      },
+      {
+        "name": "binary-record-layout",
+        "why": {
+          "ru": "Сверь предполагаемые поля с независимой записью.",
+          "en": "Check the proposed fields against an independent record."
+        }
+      }
+    ]
+  },
+  {
+    "id": "saves",
+    "title": {
+      "ru": "Проверка сохранений",
+      "en": "Save validation"
+    },
+    "steps": [
+      {
+        "name": "savegame-diff",
+        "why": {
+          "ru": "Сравни пути в JSON с контрольной копией.",
+          "en": "Compare JSON paths against a control export."
+        }
+      },
+      {
+        "name": "schema-evolution-analysis",
+        "why": {
+          "ru": "Проверь совместимость схем в обоих направлениях.",
+          "en": "Check schema compatibility in both directions."
+        }
+      },
+      {
+        "name": "savegame-migration-validation",
+        "why": {
+          "ru": "Сопоставь предметы и ссылки после переноса.",
+          "en": "Reconcile items and references after migration."
+        }
+      }
+    ]
+  },
+  {
+    "id": "binary",
+    "title": {
+      "ru": "Неизвестный формат файла",
+      "en": "An unfamiliar file format"
+    },
+    "steps": [
+      {
+        "name": "binary-format-identification",
+        "why": {
+          "ru": "Начни с известных признаков заголовка.",
+          "en": "Start with recognizable header fields."
+        }
+      },
+      {
+        "name": "chunked-file-map",
+        "why": {
+          "ru": "Разметь блоки и выравнивание.",
+          "en": "Mark chunks and alignment."
+        }
+      },
+      {
+        "name": "string-table-analysis",
+        "why": {
+          "ru": "Сверь смещения со строками.",
+          "en": "Check offsets against strings."
+        }
+      },
+      {
+        "name": "binary-roundtrip-validation",
+        "why": {
+          "ru": "Проверь, что сохранилось после обратной записи.",
+          "en": "Check what survived a round trip."
+        }
+      }
+    ]
+  },
+  {
+    "id": "unity",
+    "title": {
+      "ru": "Ресурсы Unity",
+      "en": "Unity assets"
+    },
+    "steps": [
+      {
+        "name": "unity-yaml-references",
+        "why": {
+          "ru": "Проверь ссылки GUID и fileID в сцене.",
+          "en": "Check scene GUIDs and fileIDs."
+        }
+      },
+      {
+        "name": "unity-prefab-overrides",
+        "why": {
+          "ru": "Проверь, какой слой переопределил свойство префаба.",
+          "en": "Trace a prefab property to the overriding layer."
+        }
+      },
+      {
+        "name": "unity-addressables-analysis",
+        "why": {
+          "ru": "Найди ресурсы, попавшие в несколько пакетов.",
+          "en": "Identify assets included in multiple bundles."
+        }
+      },
+      {
+        "name": "unity-memory-retention",
+        "why": {
+          "ru": "Сравни объекты после повторных загрузок.",
+          "en": "Compare objects across repeat loads."
+        }
+      }
+    ]
+  },
+  {
+    "id": "engines",
+    "title": {
+      "ru": "Рост памяти по движкам",
+      "en": "Memory growth by engine"
+    },
+    "steps": [
+      {
+        "name": "unity-memory-retention",
+        "why": {
+          "ru": "Unity: сравни снимки после прогрева.",
+          "en": "Unity: compare warmed snapshots."
+        }
+      },
+      {
+        "name": "unreal-memory-insights",
+        "why": {
+          "ru": "Unreal: раздели живые и освобождённые аллокации.",
+          "en": "Unreal: separate live and freed allocations."
+        }
+      },
+      {
+        "name": "godot-resource-lifetime",
+        "why": {
+          "ru": "Godot: отличи ссылки на копии от кеша путей.",
+          "en": "Godot: distinguish live copies from cached paths."
+        }
+      }
+    ]
+  },
+  {
+    "id": "build",
+    "title": {
+      "ru": "Совместимость сборок",
+      "en": "Build compatibility"
+    },
+    "steps": [
+      {
+        "name": "native-binary-inventory",
+        "why": {
+          "ru": "Сверь модули и архитектуры пакета.",
+          "en": "Check modules and package architectures."
+        }
+      },
+      {
+        "name": "native-dependency-analysis",
+        "why": {
+          "ru": "Проверь наличие зависимостей.",
+          "en": "Check that dependencies are present."
+        }
+      },
+      {
+        "name": "abi-compatibility-diff",
+        "why": {
+          "ru": "Сравни раскладку типов публичного интерфейса.",
+          "en": "Compare public type layouts."
+        }
+      },
+      {
+        "name": "dotnet-api-diff",
+        "why": {
+          "ru": "Для .NET сопоставь публичные сигнатуры.",
+          "en": "For .NET, compare public signatures."
+        }
+      }
+    ]
+  },
+  {
+    "id": "models",
+    "title": {
+      "ru": "Модели и анимация",
+      "en": "Models and animation"
+    },
+    "steps": [
+      {
+        "name": "mesh-format-analysis",
+        "why": {
+          "ru": "Проверь границы буферов и индексы вершин.",
+          "en": "Check buffer bounds and vertex indices."
+        }
+      },
+      {
+        "name": "gltf-animation-analysis",
+        "why": {
+          "ru": "Проверь ключи и размеры каналов анимации.",
+          "en": "Check keyframes and channel dimensions."
+        }
+      },
+      {
+        "name": "skin-weight-validation",
+        "why": {
+          "ru": "Если сетка деформируется неправильно, проверь веса вершин.",
+          "en": "For distorted skinning, check vertex weights."
+        }
+      }
+    ]
+  },
+  {
+    "id": "render",
+    "title": {
+      "ru": "Ошибки рендеринга",
+      "en": "Rendering problems"
+    },
+    "steps": [
+      {
+        "name": "renderdoc-frame-analysis",
+        "why": {
+          "ru": "Найди событие, изменившее пиксель.",
+          "en": "Find the event that changed the pixel."
+        }
+      },
+      {
+        "name": "render-pass-dependencies",
+        "why": {
+          "ru": "Проверь порядок чтения и записи ресурсов.",
+          "en": "Check the order of resource reads and writes."
+        }
+      },
+      {
+        "name": "shader-interface-analysis",
+        "why": {
+          "ru": "Сравни входы и выходы стадий шейдера.",
+          "en": "Match shader stage inputs and outputs."
+        }
+      },
+      {
+        "name": "mesh-format-analysis",
+        "why": {
+          "ru": "Если искажена геометрия, проверь индексы.",
+          "en": "For distorted geometry, check the indices."
+        }
+      }
+    ]
+  },
+  {
+    "id": "signals",
+    "title": {
+      "ru": "Записи с устройств",
+      "en": "Recorded signals"
+    },
+    "steps": [
+      {
+        "name": "logic-analyzer-traces",
+        "why": {
+          "ru": "Проверь интервалы и длительность импульсов.",
+          "en": "Check sampling intervals and pulse widths."
+        }
+      },
+      {
+        "name": "serial-bus-analysis",
+        "why": {
+          "ru": "Сопоставь декодированные транзакции.",
+          "en": "Compare decoded transactions."
+        }
+      },
+      {
+        "name": "hardware-register-map",
+        "why": {
+          "ru": "Сверь поля с документацией устройства.",
+          "en": "Match fields against the device manual."
+        }
+      },
+      {
+        "name": "sensor-data-calibration",
+        "why": {
+          "ru": "Проверь пересчёт в физические единицы.",
+          "en": "Verify conversion into physical units."
+        }
+      }
+    ]
+  },
+  {
+    "id": "evidence",
+    "title": {
+      "ru": "Проверка гипотезы",
+      "en": "Testing a hypothesis"
+    },
+    "steps": [
+      {
+        "name": "re-experiment-design",
+        "why": {
+          "ru": "Выбери контроль и независимый пример.",
+          "en": "Choose a control and a held-out example."
+        }
+      },
+      {
+        "name": "re-evidence-report",
+        "why": {
+          "ru": "Раздели наблюдения и предположения.",
+          "en": "Separate observations from assumptions."
+        }
+      },
+      {
+        "name": "clean-room-behavior-spec",
+        "why": {
+          "ru": "Опиши только проверяемое поведение.",
+          "en": "Specify only observable behavior."
+        }
+      }
+    ]
+  },
+  {
+    "id": "tiles",
+    "title": {
+      "ru": "Тайлы на карте перепутаны",
+      "en": "Wrong tiles on a map"
+    },
+    "steps": [
+      {
+        "name": "tmj-layer-decoding",
+        "why": {
+          "ru": "Декодируй слой TMJ, сохраняя координаты блоков.",
+          "en": "Decode the TMJ layer and preserve chunk coordinates."
+        }
+      },
+      {
+        "name": "tiled-gid-mapping",
+        "why": {
+          "ru": "Для конечной карты с числовыми слоями и встроенными тайлсетами отдели флаги и найди локальный номер тайла.",
+          "en": "For a finite map with numeric layers and embedded tilesets, separate transform flags from the local tile ID."
+        }
+      },
+      {
+        "name": "sprite-atlas-bounds",
+        "why": {
+          "ru": "Сверь прямоугольник тайла с границами атласа.",
+          "en": "Check the tile rectangle against atlas bounds."
+        }
+      }
+    ]
+  },
+  {
+    "id": "translation",
+    "title": {
+      "ru": "Ошибка в переводе",
+      "en": "Broken translation"
+    },
+    "steps": [
+      {
+        "name": "localization-audit",
+        "why": {
+          "ru": "Найди отсутствующие ключи и различия между языками.",
+          "en": "Find missing keys and differences between languages."
+        }
+      },
+      {
+        "name": "gettext-catalog-review",
+        "why": {
+          "ru": "Для PO проверь контекст и формы множественного числа.",
+          "en": "For PO files, check context and plural forms."
+        }
+      },
+      {
+        "name": "localization-placeholders",
+        "why": {
+          "ru": "Сравни имена и роли параметров в паре строк.",
+          "en": "Compare parameter names and roles across the two strings."
+        }
+      }
+    ]
+  },
+  {
+    "id": "loading",
+    "title": {
+      "ru": "Долгая загрузка сцены",
+      "en": "A scene loads slowly"
+    },
+    "steps": [
+      {
+        "name": "async-load-waterfall",
+        "why": {
+          "ru": "Отдели работу загрузчика от ожидания зависимостей.",
+          "en": "Separate loading work from dependency waits."
+        }
+      },
+      {
+        "name": "speedscope-profile-analysis",
+        "why": {
+          "ru": "Найди кадры стека с наибольшим собственным весом в единицах профиля.",
+          "en": "Find stack frames with the largest self weights in the profile’s own units."
+        }
+      },
+      {
+        "name": "dotnet-gc-pauses",
+        "why": {
+          "ru": "Для .NET проверь, какие отдельные паузы сборщика мусора превысили бюджет.",
+          "en": "For .NET, check which individual garbage collection pauses exceeded the budget."
+        }
+      }
+    ]
+  },
+  {
+    "id": "textures",
+    "title": {
+      "ru": "Текстура выглядит неправильно",
+      "en": "A texture looks wrong"
+    },
+    "steps": [
+      {
+        "name": "texture-color-space",
+        "why": {
+          "ru": "Сопоставь роль текстуры и преобразование цвета.",
+          "en": "Check the texture role and color conversion."
+        }
+      },
+      {
+        "name": "dds-mip-layout",
+        "why": {
+          "ru": "Для DDS проверь размеры и границы каждого уровня.",
+          "en": "For DDS, check the size and extent of each mip."
+        }
+      },
+      {
+        "name": "ktx2-level-index",
+        "why": {
+          "ru": "Для KTX 2 сопоставь смещения с индексом уровней.",
+          "en": "For KTX 2, compare offsets against the level index."
+        }
+      }
+    ]
+  }
+]

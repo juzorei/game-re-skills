@@ -1,0 +1,124 @@
+"""Build an offline, bilingual skill catalog from the checked repository sources."""
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+# In isolated mode Python omits even the directory of this repository tool.
+if __name__ == '__main__' and sys.flags.isolated:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import validate_skills as validator
+
+ROOT = validator.ROOT
+WEB = ROOT / 'catalog'
+LANGUAGES = ('en', 'ru')
+
+
+def rows(markdown):
+    """Extract only visible catalog rows; never use the order to join languages."""
+    result = {}
+    heading = ''
+    for line in validator.HIDDEN_RE.sub('', markdown).splitlines():
+        if line.startswith('### '):
+            heading = line[4:].strip()
+        match = validator.ROW_RE.match(line)
+        if not match:
+            continue
+        name, target = match.groups()
+        text = line[match.end():].strip().removesuffix('|').strip().replace('`', '')
+        if not heading or name != target or name in result or not text:
+            raise ValueError(f'invalid or duplicate catalog row: {name}')
+        result[name] = heading, text
+    return result
+
+
+def bilingual(pair):
+    if (not isinstance(pair, dict) or set(pair) != set(LANGUAGES)
+            or not all(isinstance(v, str) and v.strip() for v in pair.values())):
+        raise ValueError(f'expected English and Russian text: {pair!r}')
+    return pair
+
+
+def routes(names):
+    packs = validator.read_eval(WEB / 'packs.json')
+    seen = set()
+    for pack in packs:
+        if not validator.NAME_RE.fullmatch(pack['id']) or pack['id'] in seen or not pack['steps']:
+            raise ValueError(f'invalid task path: {pack["id"]}')
+        seen.add(pack['id'])
+        bilingual(pack['title'])
+        included = set()
+        for step in pack['steps']:
+            name = step['name']
+            if name not in names or name in included:
+                raise ValueError(f'unknown or duplicate step: {name}')
+            included.add(name)
+            bilingual(step['why'])
+    return packs
+
+
+def collect():
+    guides = {lang: rows((ROOT / book).read_text(encoding='utf-8'))
+              for lang, book in zip(LANGUAGES, ('README.md', 'README.ru.md'))}
+    details = validator.read_eval(WEB / 'details.json')
+    names = {p.parent.name for p in (ROOT / 'skills').glob('*/SKILL.md')}
+    problems = validator.check_catalogs(names)
+    if problems:
+        raise ValueError('; '.join(problems))
+    if set(details) != names:
+        raise ValueError(f'card metadata mismatch: {sorted(names ^ set(details))}')
+    skills = []
+    for name in validator.catalog_entries('README.md'):
+        folder = ROOT / 'skills' / name
+        meta = validator.frontmatter((folder / 'SKILL.md').read_text(encoding='utf-8'))
+        if not validator.NAME_RE.fullmatch(name) or not meta or meta['name'] != name:
+            raise ValueError(f'invalid skill: {name}')
+        queries = {}
+        for item in validator.check_queries(folder / 'evals/queries.json'):
+            if item['should_trigger'] is True:
+                lang = 'ru' if re.search('[А-Яа-яЁё]', item['query']) else 'en'
+                queries.setdefault(lang, item['query'])
+        skills.append({
+            'name': name,
+            'category': {lang: guide[name][0] for lang, guide in guides.items()},
+            'description': {lang: guide[name][1] for lang, guide in guides.items()},
+            'query': bilingual(queries),
+            'cli': any((folder / 'scripts').glob('*.py')),
+            **{key: bilingual(details[name][key]) for key in ('input', 'result', 'limit')},
+        })
+    assets = ROOT / 'skills/binary-change-map/assets'
+    example = {key: (assets / f'{key}.dat').read_bytes().hex(' ').upper().split()
+               for key in ('before', 'after', 'idle')}
+    version = validator.read_eval(ROOT / validator.MARKETPLACE)['metadata']['version']
+    return {'version': version, 'skills': skills, 'packs': routes(names), 'example': example}
+
+
+def render(data):
+    page = (WEB / 'template.html').read_text(encoding='utf-8')
+    # A literal </script> ends even a non-executable JSON element in the HTML parser.
+    payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    for key, value in [('CSS', (WEB / 'style.css').read_text(encoding='utf-8')),
+                       ('JS', (WEB / 'app.js').read_text(encoding='utf-8')), ('DATA', payload)]:
+        token = '{{' + key + '}}'
+        if page.count(token) != 1:
+            raise ValueError(f'expected one {token} slot')
+        page = page.replace(token, value)
+    return page
+
+
+def build(destination):
+    data = collect()
+    page = render(data)
+    destination.mkdir(parents=True, exist_ok=True)
+    (destination / 'catalog.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n',
+                                              encoding='utf-8', newline='\n')
+    (destination / 'index.html').write_text(page, encoding='utf-8', newline='\n')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('destination', type=Path, help='output directory for index.html and catalog.json')
+    build(parser.parse_args().destination)

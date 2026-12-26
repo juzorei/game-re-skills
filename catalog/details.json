@@ -1,0 +1,1542 @@
+{
+  "savegame-diff": {
+    "input": {
+      "ru": "Три JSON-сохранения: исходное, после одного действия и контрольное без действия.",
+      "en": "Three JSON saves: the baseline, one after an action and an idle control."
+    },
+    "result": {
+      "ru": "Пути JSON Pointer со старыми, новыми и контрольными значениями.",
+      "en": "JSON Pointer paths with original, updated and control values."
+    },
+    "limit": {
+      "ru": "После сортировки инвентаря одна позиция может соответствовать разным предметам.",
+      "en": "After sorting, the same inventory position may hold a different item."
+    }
+  },
+  "binary-record-layout": {
+    "input": {
+      "ru": "Выгрузки таблицы с разным числом строк и одной известной правкой.",
+      "en": "Table exports with different row counts and one known edit."
+    },
+    "result": {
+      "ru": "Шаг в байтах, смещения полей и прогноз для контрольной строки.",
+      "en": "Byte stride, field offsets and a prediction for a withheld row."
+    },
+    "limit": {
+      "ru": "По одним положительным значениям нельзя определить знаковость поля.",
+      "en": "Positive values alone cannot establish whether a field is signed."
+    }
+  },
+  "chunked-file-map": {
+    "input": {
+      "ru": "Две копии файла известной длины с разным размером одной секции.",
+      "en": "Two exports of known length where one section changes size."
+    },
+    "result": {
+      "ru": "Для каждого блока указаны границы заголовка, данных и следующего промежутка в байтах.",
+      "en": "Byte ranges for each header, payload and gap before the next block."
+    },
+    "limit": {
+      "ru": "Тег внутри данных не обязательно начинает новый блок.",
+      "en": "A tag inside the payload need not start another block."
+    }
+  },
+  "string-table-analysis": {
+    "input": {
+      "ru": "Индекс, область строк и два ID с заранее известным текстом.",
+      "en": "An index, a string pool and two IDs with known text."
+    },
+    "result": {
+      "ru": "Для каждого ID видны диапазон байтов, фрагмент текста и статус ссылки.",
+      "en": "Each ID gets a byte range, text preview and reference status."
+    },
+    "limit": {
+      "ru": "По строкам ASCII нельзя отличить длину в байтах от числа символов.",
+      "en": "ASCII samples cannot distinguish byte lengths from character counts."
+    }
+  },
+  "unity-yaml-references": {
+    "input": {
+      "ru": "YAML сцены или префаба Unity, проблемное свойство и файлы .meta.",
+      "en": "Unity scene or prefab YAML, the affected property and corresponding .meta files."
+    },
+    "result": {
+      "ru": "Строка свойства, владельцы GUID и результат поиска fileID внутри ресурса.",
+      "en": "The property line, GUID owners and fileID lookup within the target asset."
+    },
+    "limit": {
+      "ru": "Верный GUID текстуры ещё не подтверждает существование конкретного спрайта.",
+      "en": "A valid texture GUID does not establish that a particular sprite exists."
+    }
+  },
+  "unreal-asset-dependencies": {
+    "input": {
+      "ru": "Граф пакетов Unreal и манифесты cook и staging одной платформы.",
+      "en": "An Unreal package graph and matching cook and staging manifests for one platform."
+    },
+    "result": {
+      "ru": "Цепочка от карты до ресурса и первый этап, где пакет отсутствует.",
+      "en": "The path from map to asset and first stage missing the package."
+    },
+    "limit": {
+      "ru": "Мягкая ссылка сама по себе не определяет состав сборки.",
+      "en": "A soft reference alone cannot establish whether a package ships."
+    }
+  },
+  "godot-scene-references": {
+    "input": {
+      "ru": "Файлы .tscn и .tres, точное написание путей и таблица UID.",
+      "en": "Godot .tscn and .tres files, exact path spellings and a UID table."
+    },
+    "result": {
+      "ru": "Свойство узла, строка объявления и несовпадения в пути или UID.",
+      "en": "The node property, declaration line and any path or UID discrepancies."
+    },
+    "limit": {
+      "ru": "Одинаковые ID у ExtResource и SubResource обозначают разные ссылки.",
+      "en": "Identical IDs in ExtResource and SubResource belong to separate namespaces."
+    }
+  },
+  "localization-audit": {
+    "input": {
+      "ru": "Исходный и переводной каталоги, синтаксис подстановок и порядок резервных языков.",
+      "en": "Source and translated catalogs, placeholder syntax and the language fallback order."
+    },
+    "result": {
+      "ru": "Проблемные ключи с номерами строк и доля пригодных переводов по языкам.",
+      "en": "Problem keys with line numbers and usable translation coverage per language."
+    },
+    "limit": {
+      "ru": "Текст на резервном языке не засчитывается как готовый перевод.",
+      "en": "Text supplied by a fallback language does not count as translated."
+    }
+  },
+  "mod-file-conflicts": {
+    "input": {
+      "ru": "JSON-манифест каждого мода со списком файлов и правила приоритета загрузчика.",
+      "en": "One JSON file manifest per mod and the loader’s priority rules."
+    },
+    "result": {
+      "ru": "Спорные пути, исходные имена файлов и прогноз, чей файл загрузится, либо причина, почему это неизвестно.",
+      "en": "Conflicting paths, original spellings and the predicted provider or why it remains unknown."
+    },
+    "limit": {
+      "ru": "При равном приоритете порядок манифестов не определяет победителя.",
+      "en": "Manifest order does not break a tie between equally ranked mods."
+    }
+  },
+  "mod-load-order": {
+    "input": {
+      "ru": "Манифесты включённых модов, их версии и текущая очерёдность загрузки.",
+      "en": "Enabled mod manifests, their versions and the current load order."
+    },
+    "result": {
+      "ru": "Список препятствий запуску и допустимая последовательность, если она существует.",
+      "en": "Startup blockers and a valid loading sequence when one exists."
+    },
+    "limit": {
+      "ru": "Перестановка модов не восполнит отсутствующую обязательную зависимость.",
+      "en": "Reordering mods cannot supply a missing required dependency."
+    }
+  },
+  "game-log-triage": {
+    "input": {
+      "ru": "Журнал одного запуска, версия сборки, симптом и примерное время сбоя.",
+      "en": "One session log, build version, symptom and approximate failure time."
+    },
+    "result": {
+      "ru": "Хронология сбоя с номерами строк и числом повторов каждой ошибки.",
+      "en": "A failure timeline with line numbers and counts of repeated errors."
+    },
+    "limit": {
+      "ru": "Первое предупреждение в журнале не обязательно объясняет остановку загрузки.",
+      "en": "The first warning in the log may not explain why loading stopped."
+    }
+  },
+  "replay-desync": {
+    "input": {
+      "ru": "Два CSV одного отрезка симуляции со столбцами tick и state.",
+      "en": "Two CSV traces covering the same simulation segment with tick and state columns."
+    },
+    "result": {
+      "ru": "Последнее совпадение перед расхождением, оба различающихся значения и пропущенные тики.",
+      "en": "The last preceding match, both differing values and any missing ticks."
+    },
+    "limit": {
+      "ru": "При пропуске записей состояния могли разойтись раньше первого видимого различия.",
+      "en": "A gap may hide an earlier divergence than the first recorded mismatch."
+    }
+  },
+  "frame-time-regression": {
+    "input": {
+      "ru": "Два сопоставимых CSV: интервалы кадров или выбранные потоки PresentMon. Укажи бюджет в мс.",
+      "en": "Two matched frame-time CSVs or selected PresentMon streams, plus a budget in milliseconds."
+    },
+    "result": {
+      "ru": "Сдвиг p95 и p99 в мс, изменение доли превышений в процентных пунктах.",
+      "en": "Changes in p95 and p99 in milliseconds and miss rate in percentage points."
+    },
+    "limit": {
+      "ru": "Неизменный p99 может скрыть один особенно долгий кадр.",
+      "en": "An unchanged p99 can hide a single unusually long frame."
+    }
+  },
+  "coordinate-system-calibration": {
+    "input": {
+      "ru": "Мировые и пиксельные координаты трёх неколлинеарных ориентиров и отдельной контрольной точки.",
+      "en": "World and pixel coordinates for three noncollinear landmarks and a separate check point."
+    },
+    "result": {
+      "ru": "Формула перехода к карте и ошибка прогноза в пикселях.",
+      "en": "A world-to-map formula and prediction error measured in pixels."
+    },
+    "limit": {
+      "ru": "Ориентиры на одной прямой не определяют масштаб поперёк неё.",
+      "en": "Landmarks along one line cannot establish scale perpendicular to it."
+    }
+  },
+  "unity-runtime-memory": {
+    "input": {
+      "ru": "Два JSON-снимка одного GameObject из своей отладочной сборки Unity.",
+      "en": "Two JSON snapshots of one GameObject from your Unity development build."
+    },
+    "result": {
+      "ru": "Изменения activeInHierarchy, мировой координаты Y и объёмов памяти в байтах.",
+      "en": "Changes in activeInHierarchy, world Y and allocated and reserved memory in bytes."
+    },
+    "limit": {
+      "ru": "Используемая память входит в резерв Unity, поэтому складывать показатели нельзя.",
+      "en": "Unity’s reserved pool includes allocated memory, so adding both totals double-counts it."
+    }
+  },
+  "unreal-runtime-memory": {
+    "input": {
+      "ru": "Два JSON-снимка одного Actor из своей отладочной сборки UE5.",
+      "en": "Two JSON snapshots of the same Actor from your UE5 debug build."
+    },
+    "result": {
+      "ru": "Флаг hidden, мировая координата Z в сантиметрах и изменение UsedPhysical в байтах.",
+      "en": "The hidden flag, world Z in centimeters and UsedPhysical change in bytes."
+    },
+    "limit": {
+      "ru": "Изменение UsedPhysical относится ко всей программе, а не к одному Actor.",
+      "en": "UsedPhysical covers the whole application, not just the tracked Actor."
+    }
+  },
+  "godot-runtime-memory": {
+    "input": {
+      "ru": "JSON-снимки Node3D из своей отладочной сборки Godot до и после смены сцены.",
+      "en": "Node3D JSON snapshots around a scene change in your Godot debug build."
+    },
+    "result": {
+      "ru": "Изменения статической памяти в байтах, числа узлов и узлов вне дерева.",
+      "en": "Changes in static memory bytes, total nodes and orphan node counts."
+    },
+    "limit": {
+      "ru": "Сразу после смены сцены счётчики ещё могут показывать прежние значения.",
+      "en": "Counters may still show earlier readings just after a scene change."
+    }
+  },
+  "runtime-snapshot-diff": {
+    "input": {
+      "ru": "Два JSON-снимка одной отладочной сессии с постоянными ID объектов.",
+      "en": "Two JSON snapshots from one debug session with stable object IDs."
+    },
+    "result": {
+      "ru": "Появившиеся и исчезнувшие ID, изменения полей и разности показаний в байтах.",
+      "en": "Added and missing IDs, changed fields and signed differences in byte counts."
+    },
+    "limit": {
+      "ru": "Если один замер недоступен, разность неизвестна, а не равна нулю.",
+      "en": "An unavailable reading leaves the difference unknown rather than zero."
+    }
+  },
+  "binary-format-identification": {
+    "input": {
+      "ru": "Локальная копия файла известной длины с сохранённым началом.",
+      "en": "A local file of known length with its original beginning intact."
+    },
+    "result": {
+      "ru": "Предполагаемый формат PNG, GIF, WAVE или SQLite и проверенные поля заголовка.",
+      "en": "A candidate PNG, GIF, WAVE or SQLite format and supporting header fields."
+    },
+    "limit": {
+      "ru": "Одной метки RIFF недостаточно, чтобы распознать файл WAVE.",
+      "en": "The RIFF marker alone does not identify a WAVE file."
+    }
+  },
+  "binary-change-map": {
+    "input": {
+      "ru": "Исходный файл, выгрузка после действия и повтор без действия.",
+      "en": "A baseline file, an action export and an idle repeat."
+    },
+    "result": {
+      "ru": "Интервалы изменённых байтов, совпадения с контролем и остатки файлов разной длины.",
+      "en": "Changed byte intervals, overlap with idle changes and unmatched file endings."
+    },
+    "limit": {
+      "ru": "Лишний байт в конце сравнения не указывает место вставки.",
+      "en": "An unmatched trailing byte does not locate an insertion."
+    }
+  },
+  "binary-bitfield-layout": {
+    "input": {
+      "ru": "Файл, смещение и размер слова (1–8 байт), порядок байтов, нумерация битов, границы и знаковость полей.",
+      "en": "File, word offset and size (1–8 bytes), byte order, bit numbering, field ranges and signedness."
+    },
+    "result": {
+      "ru": "Числовые значения полей и позиции битов, не охваченных схемой.",
+      "en": "Decoded field values and bit positions left outside the proposed layout."
+    },
+    "limit": {
+      "ru": "Порядок байтов не задаёт направление нумерации битов внутри слова.",
+      "en": "Byte order does not determine how bits are numbered within a word."
+    }
+  },
+  "kaitai-schema-contract": {
+    "input": {
+      "ru": "Границы секции, правила длины записей и примеры полных и усечённых файлов.",
+      "en": "Section bounds, record length rules and examples of complete and truncated files."
+    },
+    "result": {
+      "ru": "Схема Kaitai Struct в YAML, расчёт размеров и результаты проверки примеров.",
+      "en": "A Kaitai Struct YAML schema, size calculations and outcomes for each example."
+    },
+    "limit": {
+      "ru": "Успешный разбор неизвестного тега не раскрывает смысл его данных.",
+      "en": "Parsing an unknown tag successfully does not reveal its payload’s meaning."
+    }
+  },
+  "binary-roundtrip-validation": {
+    "input": {
+      "ru": "Оригинал, заново сериализованная копия и перечень намеренных изменений.",
+      "en": "The original export, its reserialized copy and a list of intended edits."
+    },
+    "result": {
+      "ru": "Отдельные выводы о сохранности значений, неизвестных участков и точных байтов.",
+      "en": "Separate findings for decoded values, opaque regions and exact byte preservation."
+    },
+    "limit": {
+      "ru": "Одинаковая ошибка чтения и записи может скрыть потерю данных.",
+      "en": "A shared reader and writer error can mask data loss."
+    }
+  },
+  "sqlite-save-inspector": {
+    "input": {
+      "ru": "Одна или две автономные копии SQLite 3 без сопутствующих файлов журнала.",
+      "en": "One or two standalone SQLite 3 backups without companion journal files."
+    },
+    "result": {
+      "ru": "Таблицы, целостность и нарушения внешних ключей. При сравнении — изменение размера и объёма свободных страниц.",
+      "en": "Tables, integrity and foreign key violations. Comparison adds changes in file size and free space."
+    },
+    "limit": {
+      "ru": "Даже при успешном integrity_check слот может ссылаться на отсутствующий предмет.",
+      "en": "A slot can reference a missing item even when integrity_check passes."
+    }
+  },
+  "protobuf-wire-analysis": {
+    "input": {
+      "ru": "Одно сообщение Protobuf без внешнего префикса длины, в байтах или hex.",
+      "en": "One unframed Protobuf message as raw bytes or hexadecimal byte pairs."
+    },
+    "result": {
+      "ru": "Для каждого вхождения поля указаны номер, тип кодирования и диапазон байтов.",
+      "en": "Field number, wire type and byte boundaries for every occurrence."
+    },
+    "limit": {
+      "ru": "Тип LEN не отличает текст от байтов или вложенного сообщения.",
+      "en": "LEN alone cannot distinguish text, raw bytes and embedded messages."
+    }
+  },
+  "data-relationship-mapping": {
+    "input": {
+      "ru": "Два CSV, имя столбца ссылок и предполагаемый ключ родительской таблицы.",
+      "en": "Two CSV tables, the reference column and the proposed parent key."
+    },
+    "result": {
+      "ru": "Число дочерних строк с нулём, одним или несколькими совпадениями.",
+      "en": "Counts of child rows matching zero, one or several parent rows."
+    },
+    "limit": {
+      "ru": "Несколько ссылок на одного родителя не означают дублирования родительского ключа.",
+      "en": "Multiple references to one parent do not imply a duplicate parent key."
+    }
+  },
+  "re-experiment-design": {
+    "input": {
+      "ru": "Наблюдаемый эффект, воспроизводимые начальные условия и два возможных объяснения.",
+      "en": "An observable effect, repeatable starting conditions and two competing explanations."
+    },
+    "result": {
+      "ru": "План прогонов с контролями и таблица прогнозов для каждой гипотезы.",
+      "en": "A run schedule with controls and a prediction table for each hypothesis."
+    },
+    "limit": {
+      "ru": "Кадры одного прогона не заменяют независимые повторы эксперимента.",
+      "en": "Frames from one run do not count as independent trials."
+    }
+  },
+  "re-evidence-report": {
+    "input": {
+      "ru": "Проверяемые утверждения, исходные замеры и ссылки на строки или диапазоны байтов.",
+      "en": "Testable claims, original measurements and references to lines or byte ranges."
+    },
+    "result": {
+      "ru": "JSON-отчёт со статусом каждого вывода, источниками и недостающими проверками.",
+      "en": "A JSON report linking each claim to its status, sources and outstanding checks."
+    },
+    "limit": {
+      "ru": "Повторный анализ копии исходного файла не даёт независимого подтверждения.",
+      "en": "Rechecking a copy of the original file provides no independent confirmation."
+    }
+  },
+  "behavior-state-machine": {
+    "input": {
+      "ru": "CSV с полями run, tick, event и состоянием state после события.",
+      "en": "A CSV with run, tick, event and the state after each event."
+    },
+    "result": {
+      "ru": "Частоты переходов, примеры с номерами тиков и противоречивые исходы событий.",
+      "en": "Transition counts, example ticks and events with conflicting outcomes."
+    },
+    "limit": {
+      "ru": "Между записями с пропущенными тиками могло произойти несколько переходов.",
+      "en": "Several transitions may have occurred across a gap in recorded ticks."
+    }
+  },
+  "clean-room-behavior-spec": {
+    "input": {
+      "ru": "Открытая спецификация, синтетические примеры входов и наблюдаемые ответы программы.",
+      "en": "Public documentation, synthetic test inputs and the program’s observed responses."
+    },
+    "result": {
+      "ru": "Требования для независимой реализации, приёмочные примеры и отдельный реестр источников.",
+      "en": "Requirements for an independent implementation, acceptance cases and a separate source ledger."
+    },
+    "limit": {
+      "ru": "Проектное решение для спорного случая не описывает подтверждённое поведение оригинала.",
+      "en": "A design choice for an ambiguous case is not verified original behavior."
+    }
+  },
+  "native-binary-inventory": {
+    "input": {
+      "ru": "Выгруженные поля заголовков PE, ELF или Mach-O и целевая архитектура.",
+      "en": "Exported PE, ELF or Mach-O header fields and the target architecture."
+    },
+    "result": {
+      "ru": "Строка CSV для каждого варианта архитектуры с типом образа и разрядностью.",
+      "en": "One CSV row per architecture slice with image type and bitness."
+    },
+    "limit": {
+      "ru": "Тип ELF ET_DYN встречается у библиотек и исполняемых файлов.",
+      "en": "Both shared libraries and executables can carry the ELF type ET_DYN."
+    }
+  },
+  "native-dependency-analysis": {
+    "input": {
+      "ru": "Импорты из JSON или отчёта llvm-readobj для ELF и список библиотек в пакете.",
+      "en": "JSON imports or an ELF llvm-readobj report and the package library list."
+    },
+    "result": {
+      "ru": "Найденные и недостающие библиотеки, непроверенные системные зависимости и имена без поставщика.",
+      "en": "Matched libraries, package omissions, unverified system dependencies and names without known providers."
+    },
+    "limit": {
+      "ru": "Наличие libink.so.1 не удовлетворяет требованию именно libink.so.2.",
+      "en": "Shipping libink.so.1 does not satisfy a request for libink.so.2."
+    }
+  },
+  "abi-compatibility-diff": {
+    "input": {
+      "ru": "Отчёт abidiff для двух версий ELF-библиотеки и контрольное изменение публичного типа.",
+      "en": "An abidiff report for two ELF library versions and a known public type change."
+    },
+    "result": {
+      "ru": "Изменения ABI для старого клиента и оценка полноты проверки типов.",
+      "en": "ABI changes affecting existing clients and an assessment of type coverage."
+    },
+    "limit": {
+      "ru": "Без сведений о типах сравнение может пропустить изменение размера структуры.",
+      "en": "Without type information, a comparison can miss a change in structure size."
+    }
+  },
+  "debug-symbol-resolution": {
+    "input": {
+      "ru": "Сохранённый стек ELF, локальные символы и полные идентификаторы сборок GNU.",
+      "en": "A saved ELF stack, local symbols and complete GNU build IDs."
+    },
+    "result": {
+      "ru": "Кадры стека по порядку со строками исходников, встроенными вызовами и пробелами.",
+      "en": "Ordered stack frames showing source lines, inline calls and unresolved locations."
+    },
+    "limit": {
+      "ru": "Совпадения имени модуля или начала build ID недостаточно для привязки строки.",
+      "en": "A matching module name or build ID prefix cannot establish a source line."
+    }
+  },
+  "ghidra-version-review": {
+    "input": {
+      "ru": "Полная таблица предложенных соответствий Ghidra для двух сборок и тесты автора.",
+      "en": "The complete Ghidra candidate table for two builds and the owner’s tests."
+    },
+    "result": {
+      "ru": "По каждой аннотации указаны альтернативы и причины принять, отклонить или отложить предложение.",
+      "en": "Each proposed annotation gets alternatives and reasons to accept, reject or defer it."
+    },
+    "limit": {
+      "ru": "Наивысшая оценка сходства не исключает других подходящих соответствий.",
+      "en": "The highest similarity score does not rule out other plausible matches."
+    }
+  },
+  "decompiler-output-review": {
+    "input": {
+      "ru": "Учебный псевдокод и независимо записанные автором входы и ожидаемые ответы.",
+      "en": "Teaching pseudocode and the author’s independently recorded inputs and expected outputs."
+    },
+    "result": {
+      "ru": "Для каждого теста видны выбранная ветвь, прогноз и расхождение с эталоном.",
+      "en": "Each test shows the branch taken, prediction and discrepancy from the expected result."
+    },
+    "limit": {
+      "ru": "Совпадение на тестах не доказывает идентичность исходного кода.",
+      "en": "Matching test results do not establish identical source code."
+    }
+  },
+  "cpp-object-layout": {
+    "input": {
+      "ru": "Объявление структуры C++, отчёт компилятора о размещении полей и спецификация файла.",
+      "en": "A C++ struct declaration, compiler layout report and separate file specification."
+    },
+    "result": {
+      "ru": "Смещения полей, внутренние и конечные отступы, шаг объектов и записей в байтах.",
+      "en": "Member offsets, internal and trailing padding, object and record strides in bytes."
+    },
+    "limit": {
+      "ru": "Размер sizeof(T) не обязательно совпадает с длиной записи в файле.",
+      "en": "The value of sizeof(T) need not equal the on-disk record length."
+    }
+  },
+  "calling-convention-analysis": {
+    "input": {
+      "ru": "Объявление функции, целевой ABI и отчёты компилятора для клиента и библиотеки.",
+      "en": "A function declaration, target ABI and compiler reports for client and library."
+    },
+    "result": {
+      "ru": "Сопоставление аргументов и результата с указанием первой противоречащей позиции.",
+      "en": "An argument and return value comparison highlighting the first conflicting position."
+    },
+    "limit": {
+      "ru": "Одинаковое место передачи не делает типы f32 и f64 взаимозаменяемыми.",
+      "en": "A shared argument location does not make f32 and f64 interchangeable."
+    }
+  },
+  "compiler-artifact-analysis": {
+    "input": {
+      "ru": "CSV повторных сборок одного исходника с двумя наборами настроек оптимизации.",
+      "en": "CSV measurements from repeated builds of one source under two optimization presets."
+    },
+    "result": {
+      "ru": "Разброс размеров объектных файлов и попарные разницы в байтах.",
+      "en": "Object file size variation and paired differences measured in bytes."
+    },
+    "limit": {
+      "ru": "Меньший объектный файл не гарантирует более быстрого выполнения программы.",
+      "en": "A smaller object file does not guarantee faster execution."
+    }
+  },
+  "reproducible-build-diff": {
+    "input": {
+      "ru": "Два списка sha256sum или JSON-манифеста с путями, контрольными суммами и метаданными.",
+      "en": "Two sha256sum lists or JSON inventories with paths, digests and metadata."
+    },
+    "result": {
+      "ru": "Добавленные и удалённые пути, изменения содержимого и, для JSON, различия в метаданных.",
+      "en": "Added and removed paths, content changes and, for JSON, metadata differences."
+    },
+    "limit": {
+      "ru": "Разные временные метки не означают, что изменились байты файла.",
+      "en": "Different timestamps do not necessarily mean the file bytes changed."
+    }
+  },
+  "dotnet-assembly-analysis": {
+    "input": {
+      "ru": "Манифест поставки .NET и выгрузка таблиц TypeDef, TypeRef и AssemblyRef.",
+      "en": "A .NET package manifest and exported TypeDef, TypeRef and AssemblyRef tables."
+    },
+    "result": {
+      "ru": "Прямые базовые типы и несовпадения идентификаторов сборок с манифестом.",
+      "en": "Immediate base types and assembly identities that disagree with the manifest."
+    },
+    "limit": {
+      "ru": "Пустое поле Extends не указывает на потерянную зависимость.",
+      "en": "An empty Extends entry does not indicate a missing dependency."
+    }
+  },
+  "dotnet-api-diff": {
+    "input": {
+      "ru": "Пара файлов PublicAPI.Shipped.txt или два списка публичных сигнатур .NET в JSON.",
+      "en": "Two PublicAPI.Shipped.txt files or JSON exports of public .NET signatures."
+    },
+    "result": {
+      "ru": "Точные сигнатуры добавленных и удалённых перегрузок, число неизменных записей.",
+      "en": "Exact signatures of added and removed overloads and a count of unchanged entries."
+    },
+    "limit": {
+      "ru": "Даже новая перегрузка может изменить выбор метода при компиляции.",
+      "en": "Even an added overload can change which method the compiler selects."
+    }
+  },
+  "unity-memory-retention": {
+    "input": {
+      "ru": "CSV с live_count и live_bytes после прогрева для основной и контрольной серий.",
+      "en": "A post-warm-up CSV with live_count and live_bytes for exercise and control sessions."
+    },
+    "result": {
+      "ru": "Динамика числа и объёма объектов каждой группы относительно контрольной серии.",
+      "en": "Object counts and byte trends for each group relative to the control series."
+    },
+    "limit": {
+      "ru": "Постоянное число объектов не означает, что сохранились те же экземпляры.",
+      "en": "A stable object count does not mean the same instances survived."
+    }
+  },
+  "unity-addressables-analysis": {
+    "input": {
+      "ru": "Отчёт Build Layout JSON из Addressables 1.21.20 или CSV размещений одной сборки.",
+      "en": "An Addressables 1.21.20 Build Layout JSON report or a single-build placement CSV."
+    },
+    "result": {
+      "ru": "Список бандлов для каждой повторяющейся неявной зависимости с размерами копий в байтах.",
+      "en": "Bundles containing each repeated implicit dependency and byte counts per placement."
+    },
+    "limit": {
+      "ru": "Суммарный объём повторных размещений не равен возможной экономии места.",
+      "en": "Total bytes across repeated placements are not guaranteed space savings."
+    }
+  },
+  "unreal-memory-insights": {
+    "input": {
+      "ru": "CSV из UE5 Memory Insights с интервалами выделений и контрольными отметками в микросекундах.",
+      "en": "UE5 Memory Insights CSV tables with allocation lifetimes and checkpoint times in microseconds."
+    },
+    "result": {
+      "ru": "ID оставшихся блоков, их объём в байтах и рост относительно контроля.",
+      "en": "Surviving allocation IDs, their byte totals and growth relative to the control."
+    },
+    "limit": {
+      "ru": "Место выделения блока не показывает, кто продолжает его удерживать.",
+      "en": "The allocation site does not identify who still holds the block."
+    }
+  },
+  "godot-resource-lifetime": {
+    "input": {
+      "ru": "CSV с метками экземпляров Resource, состоянием слабых ссылок и кеша Godot.",
+      "en": "CSV exports with Resource instance labels, weak reference observations and Godot cache status."
+    },
+    "result": {
+      "ru": "Список живых копий после каждого возврата и после очистки истории.",
+      "en": "Copies still alive after each scene return and after clearing history."
+    },
+    "limit": {
+      "ru": "Наличие исходного ресурса в кеше не подтверждает сохранность его копий.",
+      "en": "A cached source resource does not imply its copies are still alive."
+    }
+  },
+  "renderdoc-frame-analysis": {
+    "input": {
+      "ru": "Две CSV-таблицы RenderDoc с историей пикселя и состояниями конвейера одного кадра.",
+      "en": "Two RenderDoc CSV tables covering pixel history and pipeline state for one frame."
+    },
+    "result": {
+      "ru": "Последнее изменение цвета и состояние конвейера для каждого события по EID.",
+      "en": "The last observed color change and pipeline state for each event ID."
+    },
+    "limit": {
+      "ru": "Даже прошедший проверки фрагмент не изменит цвет при отключённой записи.",
+      "en": "A passing fragment cannot change color when color writes are disabled."
+    }
+  },
+  "shader-interface-analysis": {
+    "input": {
+      "ru": "CSV с данными рефлексии Vulkan для 32-битных выходов vert_out и входов frag_in.",
+      "en": "A Vulkan reflection CSV listing 32-bit vert_out and frag_in declarations."
+    },
+    "result": {
+      "ru": "Несовпадения типов, отсутствующие и неиспользуемые выходы по парам Location и Component.",
+      "en": "Type mismatches, missing outputs and unused outputs by Location and Component."
+    },
+    "limit": {
+      "ru": "Одинаковые имена переменных не компенсируют расхождение между f32x3 и f32x4.",
+      "en": "Matching variable names cannot compensate for an f32x3 versus f32x4 mismatch."
+    }
+  },
+  "mesh-format-analysis": {
+    "input": {
+      "ru": "Буферы позиций float32 и индексов u16 или u32, шаг и смещение в байтах.",
+      "en": "Float32 position and u16 or u32 index buffers, byte stride and position offset."
+    },
+    "result": {
+      "ru": "Диапазон индексов и границы двух наборов вершин: полного и выбранного по индексам.",
+      "en": "Index range and bounding boxes for all vertices versus referenced vertices only."
+    },
+    "limit": {
+      "ru": "Вершина вне списка индексов может расширить границы всей модели.",
+      "en": "An unreferenced vertex can enlarge the bounding box of the entire mesh."
+    }
+  },
+  "gltf-animation-analysis": {
+    "input": {
+      "ru": "Декодированный канал JSON либо glTF 2.0 или GLB со встроенными буферами и номером канала.",
+      "en": "A decoded JSON channel or an embedded glTF 2.0 or GLB file and channel index."
+    },
+    "result": {
+      "ru": "Ожидаемое число элементов на ключ и границы первого и последнего значений.",
+      "en": "Expected elements per key and index ranges for the first and last values."
+    },
+    "limit": {
+      "ru": "В CUBICSPLINE касательные вращения не обязаны быть единичными кватернионами.",
+      "en": "CUBICSPLINE rotation tangents need not be unit quaternions."
+    }
+  },
+  "java-classfile-analysis": {
+    "input": {
+      "ru": "Манифест и оглавление multi-release JAR, листинги javap и целевая версия Java.",
+      "en": "A multi-release JAR manifest, entry list, javap listings and target Java release."
+    },
+    "result": {
+      "ru": "Путь выбранного файла .class, его версия и соответствие дескриптору вызова.",
+      "en": "The selected .class entry, its version and comparison against the caller’s descriptor."
+    },
+    "limit": {
+      "ru": "Версия JDK компилятора не определяет версию созданного файла класса.",
+      "en": "The compiler’s JDK version does not determine the classfile version it emitted."
+    }
+  },
+  "android-apk-comparison": {
+    "input": {
+      "ru": "Два списка файлов из APK Analyzer или два JSON с размерами для одного варианта APK.",
+      "en": "Two APK Analyzer path lists or JSON size inventories for the same APK variant."
+    },
+    "result": {
+      "ru": "Изменения путей по группам. Разницу в байтах можно получить только из данных с размерами.",
+      "en": "Path changes by group. Byte deltas require inventories that include sizes."
+    },
+    "limit": {
+      "ru": "Одинаковый размер двух файлов не подтверждает совпадение содержимого.",
+      "en": "Equal file sizes do not establish identical content."
+    }
+  },
+  "android-stacktrace-analysis": {
+    "input": {
+      "ru": "Обезличенный стек Android, карта R8 и вывод Retrace той же сборки.",
+      "en": "A redacted Android stack, R8 mapping and Retrace output for that exact build."
+    },
+    "result": {
+      "ru": "Цепочка исключений, исходные строки приложения и варианты расшифровки неоднозначных кадров.",
+      "en": "The exception chain, application source lines and alternative readings of ambiguous frames."
+    },
+    "limit": {
+      "ru": "Совпадения versionCode недостаточно для выбора правильной карты R8.",
+      "en": "Matching versionCode alone cannot identify the correct R8 mapping."
+    }
+  },
+  "python-bytecode-analysis": {
+    "input": {
+      "ru": "Текстовые листинги dis, точные версии CPython и результаты граничных тестов.",
+      "en": "Textual dis listings, exact CPython versions and recorded boundary test results."
+    },
+    "result": {
+      "ru": "Ветви выполнения с изменениями стека и прогнозом результата для каждого теста.",
+      "en": "Execution paths with stack changes and a predicted result for each test."
+    },
+    "limit": {
+      "ru": "Инструкции CACHE не соответствуют отдельным операциям исходной программы.",
+      "en": "CACHE entries do not represent separate operations in the source program."
+    }
+  },
+  "wasm-module-analysis": {
+    "input": {
+      "ru": "Две JSON-выгрузки WebAssembly с таблицами types, imports, functions и exports.",
+      "en": "Two WebAssembly JSON exports containing types, imports, functions and exports tables."
+    },
+    "result": {
+      "ru": "Связи индексов функций с типами и изменения сигнатур для хоста и клиента.",
+      "en": "Function indices mapped to types and signature changes affecting hosts and callers."
+    },
+    "limit": {
+      "ru": "Индексы импортированных функций предшествуют локальным, поэтому нулевой индекс может обозначать импорт.",
+      "en": "Imported functions precede local definitions, so function index zero may identify an import."
+    }
+  },
+  "serialization-format-analysis": {
+    "input": {
+      "ru": "Точные байты каждого значения, его исходный тип и единицы измерения.",
+      "en": "Known typed values, their units and the complete byte representation of each."
+    },
+    "result": {
+      "ru": "Разметка байтов и проверка вариантов JSON, CBOR, MessagePack и фиксированных полей.",
+      "en": "A byte map testing JSON, CBOR, MessagePack and fixed-width field interpretations."
+    },
+    "limit": {
+      "ru": "Шаг таймера в 20 мс ещё не доказывает привязку к тикам.",
+      "en": "A 20 ms timer step does not establish a simulation tick counter."
+    }
+  },
+  "schema-evolution-analysis": {
+    "input": {
+      "ru": "Две версии схемы, правила чтения неизвестных полей и единицы значений.",
+      "en": "Two schema revisions, reader policies for unknown fields and value units."
+    },
+    "result": {
+      "ru": "Вердикт для каждого направления обмена и минимальные примеры несовместимых записей.",
+      "en": "A verdict for each transfer direction and minimal examples of incompatible records."
+    },
+    "limit": {
+      "ru": "Обе схемы могут принять число, означающее тики вместо миллисекунд.",
+      "en": "Both schemas may accept a number representing ticks rather than milliseconds."
+    }
+  },
+  "savegame-migration-validation": {
+    "input": {
+      "ru": "Исходный и перенесённый инвентарь в JSON, независимая таблица соответствия ID.",
+      "en": "Original and migrated inventory exports in JSON, plus an independent ID mapping."
+    },
+    "result": {
+      "ru": "Фактические и ожидаемые количества по стопкам, ссылки слотов и итоги по видам.",
+      "en": "Expected and actual stack quantities, slot references and totals by item kind."
+    },
+    "limit": {
+      "ru": "При перестановке двух стопок общий запас зелий может остаться прежним.",
+      "en": "Swapping two stacks can leave the total potion count unchanged."
+    }
+  },
+  "variable-length-records": {
+    "input": {
+      "ru": "Байты таблицы, её границы, ширина префикса и единица длины записи.",
+      "en": "Table bytes and bounds, prefix width and the unit of each declared length."
+    },
+    "result": {
+      "ru": "Смещения начала и конца каждого префикса и тела записи в байтах.",
+      "en": "Start and end byte offsets for every prefix and record body."
+    },
+    "limit": {
+      "ru": "Одна кодовая точка UTF-8 может занимать несколько байтов.",
+      "en": "One Unicode code point can occupy several bytes in UTF-8."
+    }
+  },
+  "binary-endianness-analysis": {
+    "input": {
+      "ru": "Байты целых чисел, смещения, ширина полей и независимо известные значения.",
+      "en": "Integer bytes, file offsets, field widths and independently known values."
+    },
+    "result": {
+      "ru": "Оба прочтения каждого числа и проверка порядка байтов на контрольном примере.",
+      "en": "Both integer readings and a byte order prediction checked against an independent sample."
+    },
+    "limit": {
+      "ru": "Два одинаковых байта дают одно число при любом порядке.",
+      "en": "Two identical bytes yield the same number in either order."
+    }
+  },
+  "binary-structure-visualizer": {
+    "input": {
+      "ru": "Именованные интервалы, re-ranges/v1 или отчёт об изменениях, записях переменной длины или полях Protobuf.",
+      "en": "Named ranges, re-ranges/v1 or a change map, variable-length record or Protobuf wire report."
+    },
+    "result": {
+      "ru": "Текстовая карта с легендой, длинами пропусков и именами пересекающихся секций.",
+      "en": "A text map with a legend, gap lengths and names of overlapping sections."
+    },
+    "limit": {
+      "ru": "Пересечение родительской и вложенной секций не обязательно означает повреждение файла.",
+      "en": "Overlap between a parent section and its child need not indicate corruption."
+    }
+  },
+  "compression-format-analysis": {
+    "input": {
+      "ru": "Один полный поток gzip или zlib размером до 65 536 байт.",
+      "en": "One complete gzip or zlib stream of at most 65,536 bytes."
+    },
+    "result": {
+      "ru": "Тип оболочки, проверка контрольной суммы и размеры до и после распаковки.",
+      "en": "The wrapper type, checksum result and compressed and decoded byte counts."
+    },
+    "limit": {
+      "ru": "Превышение лимита в 262 144 распакованных байта не доказывает повреждение потока.",
+      "en": "Exceeding the 262,144-byte decoded limit does not establish stream corruption."
+    }
+  },
+  "legacy-format-migration": {
+    "input": {
+      "ru": "Схемы обеих версий, исходная кодовая страница и эталонные строки вне ASCII.",
+      "en": "Both record specifications, the original code page and known non-ASCII strings."
+    },
+    "result": {
+      "ru": "Новые границы записей в байтах, утраченные символы и переполненные поля длины.",
+      "en": "Updated byte boundaries for each record, lost characters and length field overflows."
+    },
+    "limit": {
+      "ru": "Обратное преобразование без потерь не подтверждает выбор правильной кодовой страницы.",
+      "en": "A lossless round trip does not confirm the correct code page."
+    }
+  },
+  "usb-hid-report-analysis": {
+    "input": {
+      "ru": "JSON-схема учебного геймпада и сохранённые входные отчёты HID в hex.",
+      "en": "A teaching gamepad’s JSON layout and saved HID input reports in hex."
+    },
+    "result": {
+      "ru": "Длина отчёта в байтах, диапазоны нулевых битов и первая ошибочная строка.",
+      "en": "Report length in bytes, required zero bit ranges and the first failing line."
+    },
+    "limit": {
+      "ru": "Начальный ноль в буфере не обязательно обозначает ID отчёта.",
+      "en": "A leading zero in a buffer is not necessarily a report ID."
+    }
+  },
+  "logic-analyzer-traces": {
+    "input": {
+      "ru": "Цифровая запись Saleae Logic 2 с выбранным каналом или CSV переходов и частота дискретизации.",
+      "en": "A Saleae Logic 2 digital channel or an edge CSV and sample rate."
+    },
+    "result": {
+      "ru": "Длительности полных импульсов, периоды и средняя частота при достаточном числе фронтов.",
+      "en": "Complete pulse widths, periods and mean frequency when enough edges are available."
+    },
+    "limit": {
+      "ru": "Без двух нарастающих фронтов частота неизвестна, а не равна нулю.",
+      "en": "Without two rising edges, frequency is unknown rather than zero."
+    }
+  },
+  "serial-bus-analysis": {
+    "input": {
+      "ru": "Декодированные CSV своего датчика для I2C или SPI и описание формата кадра.",
+      "en": "Decoded I2C or SPI CSV exports from your sensor and its frame specification."
+    },
+    "result": {
+      "ru": "Для каждого кадра указаны принятые байты, показание или причина отказа.",
+      "en": "Each frame lists accepted bytes and a reading or the reason for rejection."
+    },
+    "limit": {
+      "ru": "При чтении I2C завершающий NACK не равнозначен отказу на этапе адресации.",
+      "en": "A final I2C read NACK differs from a NACK during addressing."
+    }
+  },
+  "sensor-data-calibration": {
+    "input": {
+      "ru": "Парные измерения с единицами в CSV, метки fit и check, заданный допуск.",
+      "en": "Paired CSV measurements with units, fit and check labels, plus a preset tolerance."
+    },
+    "result": {
+      "ru": "Коэффициент пересчёта, смещение и максимальная абсолютная ошибка в единицах эталона.",
+      "en": "Conversion gain, offset and maximum absolute control error in reference units."
+    },
+    "limit": {
+      "ru": "Две точки задают прямую, но не позволяют проверить линейность датчика.",
+      "en": "Two points define a line but cannot establish sensor linearity."
+    }
+  },
+  "hardware-register-map": {
+    "input": {
+      "ru": "Описание регистров конкретной ревизии датчика и сохранённые пары байтов одного замера.",
+      "en": "A revision-specific sensor register specification and saved byte pairs from coherent samples."
+    },
+    "result": {
+      "ru": "Маски полей, флаги достоверности и знаковые показания в единицах датчика.",
+      "en": "Field masks, validity flags and signed readings in the sensor’s documented units."
+    },
+    "limit": {
+      "ru": "Знак определяется шириной поля измерения, а не всего регистра.",
+      "en": "The measurement field width determines the sign, not the full register width."
+    }
+  },
+  "cheat-engine-pointer-chains": {
+    "input": {
+      "ru": "Метки сеансов и объекта на снимках своей отладочной сборки после перезапусков.",
+      "en": "Session and object labels from snapshots of your debug build across restarts."
+    },
+    "result": {
+      "ru": "Таблица повторяющихся меток и пропусков по отдельным сеансам.",
+      "en": "A table of recurring labels and missing observations by session."
+    },
+    "limit": {
+      "ru": "Одинаковая метка после перезапуска не означает тот же экземпляр объекта.",
+      "en": "A reused label after restart does not identify the same object instance."
+    }
+  },
+  "aob-signatures": {
+    "input": {
+      "ru": "Версии и готовые счётчики совпадений из снимков своих отладочных сборок.",
+      "en": "Version labels and recorded match counts from snapshots of your debug builds."
+    },
+    "result": {
+      "ru": "Сводка нулевых, единичных и множественных совпадений по версиям.",
+      "en": "A version breakdown of zero, single and multiple recorded matches."
+    },
+    "limit": {
+      "ru": "Единственное совпадение в одной версии не гарантирует повторяемости в следующей.",
+      "en": "One match in this version does not guarantee another in the next."
+    }
+  },
+  "unreal-sdk-offsets": {
+    "input": {
+      "ru": "Версия Unreal, имена типов и полей из снимков своей отладочной сборки.",
+      "en": "Unreal version, type names and field labels from your debug build snapshots."
+    },
+    "result": {
+      "ru": "Перечень полей по типам с отметками о версии снимка.",
+      "en": "An inventory of fields grouped by type and labeled with snapshot versions."
+    },
+    "limit": {
+      "ru": "Совпадение названий типов в UE4 и UE5 не подтверждает одинаковый состав полей.",
+      "en": "Matching UE4 and UE5 type names do not establish identical field lists."
+    }
+  },
+  "unity-il2cpp-offsets": {
+    "input": {
+      "ru": "Имена классов и категории полей из снимков своей отладочной сборки Unity IL2CPP.",
+      "en": "Class names and field categories from snapshots of your Unity IL2CPP debug build."
+    },
+    "result": {
+      "ru": "Перечень статических полей и полей экземпляра с указанием версии сборки.",
+      "en": "Separate lists of static and instance fields labeled by build version."
+    },
+    "limit": {
+      "ru": "Объявление статического поля не подтверждает наличие экземпляра на момент снимка.",
+      "en": "A static field declaration cannot confirm an instance existed at snapshot time."
+    }
+  },
+  "external-memory-reader": {
+    "input": {
+      "ru": "Метки полей и статусы замеров из снимков своей отладочной сборки.",
+      "en": "Field labels and measurement statuses from snapshots of your debug build."
+    },
+    "result": {
+      "ru": "Сводка доступных, пропущенных и неполных замеров для каждого снимка.",
+      "en": "A summary of available, missing and incomplete readings for each snapshot."
+    },
+    "limit": {
+      "ru": "Отсутствие показания нельзя считать зарегистрированным нулевым значением.",
+      "en": "A missing observation is different from a recorded zero."
+    }
+  },
+  "game-patch-recovery": {
+    "input": {
+      "ru": "Снимки своих отладочных сборок до и после обновления с версиями и списками полей.",
+      "en": "Snapshots of your debug builds before and after an update, with field inventories."
+    },
+    "result": {
+      "ru": "Сводка новых, исчезнувших и неизменных названий полей по версиям.",
+      "en": "A breakdown of new, missing and unchanged field names by version."
+    },
+    "limit": {
+      "ru": "Пропуск поля в новом снимке может объясняться изменением фильтра выгрузки.",
+      "en": "A changed export filter may explain a field missing from the newer snapshot."
+    }
+  },
+  "riff-wave-chunks": {
+    "input": {
+      "ru": "Копия PCM WAVE с исходным заголовком RIFF",
+      "en": "Classic PCM WAVE copy with its original RIFF header"
+    },
+    "result": {
+      "ru": "Границы чанков, выравнивание, число кадров и длительность",
+      "en": "Chunk ranges, padding, frame count and playback duration"
+    },
+    "limit": {
+      "ru": "Без декодирования сжатого звука и вложенных списков WAVE",
+      "en": "No decoding of compressed audio or nested wave lists"
+    }
+  },
+  "png-chunk-layout": {
+    "input": {
+      "ru": "Статический PNG с полным исходным потоком чанков",
+      "en": "Complete static PNG with its original chunk stream"
+    },
+    "result": {
+      "ru": "Границы чанков, позиции CRC, размер палитры и объём IDAT",
+      "en": "Chunk ranges, CRC locations, palette size and IDAT totals"
+    },
+    "limit": {
+      "ru": "Согласованные чанки не гарантируют корректность декодированных пикселей",
+      "en": "Chunk consistency does not establish valid decoded pixels"
+    }
+  },
+  "ogg-opus-timing": {
+    "input": {
+      "ru": "Один поток Ogg Opus с нулевым началом и обоими заголовками",
+      "en": "Single zero-origin Ogg Opus stream with both headers"
+    },
+    "result": {
+      "ru": "Длительность пакетов, конечная обрезка и число воспроизводимых отсчётов",
+      "en": "Packet clock, final trim and playable sample count"
+    },
+    "limit": {
+      "ru": "Расчёт времени не подтверждает декодируемость звуковых кадров",
+      "en": "Timing evidence cannot establish that audio frames decode"
+    }
+  },
+  "zip-entry-inventory": {
+    "input": {
+      "ru": "Однотомный классический ZIP с сохранённым центральным каталогом",
+      "en": "Classic single-disk ZIP with its central directory"
+    },
+    "result": {
+      "ru": "Имена по индексам, дубликаты, локальные диапазоны и суммарные размеры",
+      "en": "Indexed names, duplicate groups, local ranges and size totals"
+    },
+    "limit": {
+      "ru": "Записанные значения CRC не подтверждают содержимое файлов",
+      "en": "Stored CRC fields do not verify member contents"
+    }
+  },
+  "binary-offset-tables": {
+    "input": {
+      "ru": "Таблица начал с известной шириной, базой и конечной границей",
+      "en": "Binary start table with known width, base and terminal"
+    },
+    "result": {
+      "ru": "Физические диапазоны с привязкой к каждому логическому индексу",
+      "en": "Physical spans mapped back to every logical slot"
+    },
+    "limit": {
+      "ru": "Расчётные диапазоны могут содержать выравнивание между записями",
+      "en": "Derived spans may include padding between actual records"
+    }
+  },
+  "binary-alignment-inference": {
+    "input": {
+      "ru": "Измеренные концы данных, следующие заголовки и возможные начала отсчёта",
+      "en": "Measured payload ends, next headers and candidate origins"
+    },
+    "result": {
+      "ru": "Подходящие выравнивания и прогнозы начала заголовков на контрольных данных",
+      "en": "Surviving alignments and predictions for independent header starts"
+    },
+    "limit": {
+      "ru": "Такие промежутки не позволяют различить эквивалентные начала отсчёта",
+      "en": "Equivalent origins cannot be distinguished by these gaps"
+    }
+  },
+  "fixed-point-calibration": {
+    "input": {
+      "ru": "Битовые слова без знака и независимые десятичные показания",
+      "en": "Unsigned word patterns paired with independent decimal readings"
+    },
+    "result": {
+      "ru": "Подходящие знаковые представления, дробные разряды и точные контрольные ошибки",
+      "en": "Matching signs, fractional widths and exact control residuals"
+    },
+    "limit": {
+      "ru": "Малые положительные значения не позволяют определить знаковость",
+      "en": "Low positive words alone cannot establish signedness"
+    }
+  },
+  "binary-string-pools": {
+    "input": {
+      "ru": "Пул UTF-8 с нулевыми терминаторами и упорядоченные смещения потребителей",
+      "en": "Terminated UTF-8 pool and ordered consumer byte offsets"
+    },
+    "result": {
+      "ru": "Дубликаты записей, общие суффиксы и уникальные байты ссылок",
+      "en": "Duplicate records, shared suffixes and distinct referenced bytes"
+    },
+    "limit": {
+      "ru": "Неучтённые потребители могут обращаться к незадействованным записям",
+      "en": "Unused records may still serve consumers outside this list"
+    }
+  },
+  "unity-build-report": {
+    "input": {
+      "ru": "Две сводки сборок Unity со списками выходных файлов",
+      "en": "Two matching Unity player summaries and output file lists"
+    },
+    "result": {
+      "ru": "Изменения в байтах по файлам и ролям, расхождения со сводками",
+      "en": "Signed byte changes by file and role, with summary gaps"
+    },
+    "limit": {
+      "ru": "Размеры файлов не объясняют перепаковку и объём загрузки",
+      "en": "Reported bytes cannot predict download size or explain repacking"
+    }
+  },
+  "unity-prefab-overrides": {
+    "input": {
+      "ru": "Исходные свойства префаба, изменения вариантов и экземпляра сцены",
+      "en": "Aligned source properties, ordered variant writes and one scene instance"
+    },
+    "result": {
+      "ru": "История свойств с возвратами значений и сброшенными ссылками",
+      "en": "Per-property histories separating restored values and cleared references"
+    },
+    "limit": {
+      "ru": "Без сопоставления объектов нельзя подтвердить наследование или безопасность удаления",
+      "en": "Unmapped targets cannot establish inheritance or safe override removal"
+    }
+  },
+  "unity-asset-import-settings": {
+    "input": {
+      "ru": "Два экспорта TextureImporter для одной целевой платформы Unity",
+      "en": "Two TextureImporter exports for the same Unity target platform"
+    },
+    "result": {
+      "ru": "Изменения размера, формата, мипмапов и цветового пространства по GUID",
+      "en": "Selected size, format, mipmap and color space changes by GUID"
+    },
+    "limit": {
+      "ru": "Запрошенные параметры не определяют фактический расход видеопамяти",
+      "en": "Requested caps and formats cannot determine actual GPU usage"
+    }
+  },
+  "unreal-cook-comparison": {
+    "input": {
+      "ru": "Полные списки пакетов двух сопоставимых сборок контента Unreal",
+      "en": "Complete package inventories from two matching Unreal cook profiles"
+    },
+    "result": {
+      "ru": "Изменения размера пакетов и отдельные различия назначений по чанкам",
+      "en": "Signed package byte changes and separate chunk membership differences"
+    },
+    "limit": {
+      "ru": "Назначения чанков не подтверждают дублирование файлов или объём загрузки",
+      "en": "Logical assignments cannot establish physical duplication or download cost"
+    }
+  },
+  "unreal-data-table-migration": {
+    "input": {
+      "ru": "Две выгрузки DataTable в CSV и явная карта переименований",
+      "en": "Two flat DataTable CSV exports and explicit rename mappings"
+    },
+    "result": {
+      "ru": "Сопоставленные ключи, отсутствующие строки и столбцы, точные различия ячеек",
+      "en": "Matched keys, unmatched rows and columns, exact cell differences"
+    },
+    "limit": {
+      "ru": "Текст ячеек не подтверждает типизированные значения и корректность ссылок",
+      "en": "Cell text cannot establish typed values or row handle validity"
+    }
+  },
+  "godot-export-remaps": {
+    "input": {
+      "ru": "Список файлов одного пресета и текстовые перенаправления Godot",
+      "en": "One preset inventory and matching Godot text remap sidecars"
+    },
+    "result": {
+      "ru": "Проверка перенаправлений и целевых путей с вариантами регистра",
+      "en": "Per-source sidecar and target lookups with case-only candidates"
+    },
+    "limit": {
+      "ru": "Наличие пути не подтверждает загрузку и порядок монтирования",
+      "en": "Listed targets do not prove successful loading or mount precedence"
+    }
+  },
+  "godot-signal-connections": {
+    "input": {
+      "ru": "Текстовая сцена Godot и списки сигналов и методов узлов",
+      "en": "Godot text scene and exported per-node signal and method lists"
+    },
+    "result": {
+      "ru": "Строки связей с отсутствующими узлами, неизвестными методами и повторами",
+      "en": "Connection lines with missing nodes, unlisted members and duplicate endpoints"
+    },
+    "limit": {
+      "ru": "Сохранённые связи не подтверждают отправку сигнала или вызов обработчика",
+      "en": "Saved wiring cannot establish runtime emission or callback delivery"
+    }
+  },
+  "tiled-gid-mapping": {
+    "input": {
+      "ru": "Конечная JSON-карта Tiled с числовыми слоями и встроенными тайлсетами",
+      "en": "Finite Tiled JSON map with numeric layers and embedded tilesets"
+    },
+    "result": {
+      "ru": "Флаги преобразований, смещения тайлсетов и локальные номера по ячейкам",
+      "en": "Per-cell transform flags, tileset offsets and validated local IDs"
+    },
+    "limit": {
+      "ru": "Локальные номера не подтверждают отрисовку или доступность изображений",
+      "en": "Map-local IDs cannot verify rendering or image availability"
+    }
+  },
+  "dds-mip-layout": {
+    "input": {
+      "en": "Local BC-compressed DDS copy with legacy or DX10 header",
+      "ru": "Локальная копия DDS с блочным сжатием и обычным заголовком или DX10"
+    },
+    "result": {
+      "en": "Per-slice byte offsets, block row sizes and unassigned tail length",
+      "ru": "Смещения по слоям, размеры строк блоков и длина остатка"
+    },
+    "limit": {
+      "en": "Tight two-dimensional layout only, without decoding or GPU pitch estimates",
+      "ru": "Только плотная двумерная раскладка без декодирования и оценки шага видеопамяти"
+    }
+  },
+  "ktx2-level-index": {
+    "input": {
+      "en": "Local two-dimensional RGBA8 KTX 2 file and native level index",
+      "ru": "Локальный двумерный файл KTX 2 формата RGBA8 с индексом уровней"
+    },
+    "result": {
+      "en": "Logical and physical mip order with checked payload byte ranges",
+      "ru": "Логический и физический порядок уровней с проверенными диапазонами байтов"
+    },
+    "limit": {
+      "en": "No decompression, Basis transcoding or descriptor color validation",
+      "ru": "Без распаковки, транскодирования Basis и проверки цвета по дескриптору"
+    }
+  },
+  "sprite-atlas-bounds": {
+    "input": {
+      "en": "One sheet size with packed frames, rotations and source crops",
+      "ru": "Размер одного листа, прямоугольники кадров, повороты и исходные области обрезки"
+    },
+    "result": {
+      "en": "Per-frame boundary findings and intersection areas for overlapping sprites",
+      "ru": "Нарушения границ кадров и площади пересечений пар спрайтов"
+    },
+    "limit": {
+      "en": "Rectangle checks cannot establish alias intent or sampling bleed",
+      "ru": "Геометрия не подтверждает намеренное переиспользование кадров или просачивание цвета"
+    }
+  },
+  "texture-color-space": {
+    "input": {
+      "en": "Core glTF material JSON and per-slot sampled view observations",
+      "ru": "Материалы glTF и наблюдения форматов представлений по слотам"
+    },
+    "result": {
+      "en": "Per-use RGB conversion counts, role mismatches and shared image indices",
+      "ru": "Число преобразований RGB, расхождения ролей и индексы общих изображений"
+    },
+    "limit": {
+      "en": "No image inspection, shader execution or proof of displayed color",
+      "ru": "Без чтения изображений, исполнения шейдеров и проверки цвета на экране"
+    }
+  },
+  "skin-weight-validation": {
+    "input": {
+      "en": "Decoded glTF joint lanes, raw weights and ordered skin palette",
+      "ru": "Индексы суставов glTF, исходные веса и упорядоченная палитра кожи"
+    },
+    "result": {
+      "en": "Vertex totals, repeated joint influences and invalid palette slots",
+      "ru": "Суммы весов вершин, повторные влияния и недопустимые индексы палитры"
+    },
+    "limit": {
+      "en": "No bind pose, deformation simulation or automatic weight normalization",
+      "ru": "Без проверки позы привязки, моделирования деформации и автоматической нормализации весов"
+    }
+  },
+  "skeleton-retarget-map": {
+    "input": {
+      "en": "Two exported parent forests and proposed one-to-one bone pairs",
+      "ru": "Две выгрузки иерархий костей и предложенные взаимно однозначные пары"
+    },
+    "result": {
+      "en": "Divergent ancestor paths, skipped helper bones and unused nodes",
+      "ru": "Расхождения цепочек предков, пропущенные вспомогательные кости и неиспользованные узлы"
+    },
+    "limit": {
+      "en": "Mapped ancestry alone cannot establish anatomical or pose compatibility",
+      "ru": "Совпадение предков не доказывает анатомическое соответствие и совместимость поз"
+    }
+  },
+  "render-pass-dependencies": {
+    "input": {
+      "en": "Ordered pass accesses, imported resources and declared predecessor lists",
+      "ru": "Упорядоченные обращения проходов, импортированные ресурсы и списки предшественников"
+    },
+    "result": {
+      "en": "Resource hazards classified by reachability plus unresolved initial reads",
+      "ru": "Зависимости по ресурсам с проверкой достижимости и чтения без источника"
+    },
+    "limit": {
+      "en": "Ordering paths do not prove barrier visibility or queue synchronization",
+      "ru": "Порядок проходов не доказывает видимость записей и синхронизацию очередей"
+    }
+  },
+  "gpu-timestamp-intervals": {
+    "input": {
+      "en": "Single-queue timestamp pairs, valid bit width, period and optional bound",
+      "ru": "Пары меток одной очереди, разрядность, период и необязательная верхняя граница"
+    },
+    "result": {
+      "en": "Modular tick differences and nanoseconds for uniquely bounded intervals",
+      "ru": "Разности тиков по модулю и наносекунды для однозначных интервалов"
+    },
+    "limit": {
+      "en": "No cross-queue alignment, exclusive pass cost or CPU latency inference",
+      "ru": "Без совмещения очередей, оценки чистой стоимости проходов и задержки CPU"
+    }
+  },
+  "speedscope-profile-analysis": {
+    "input": {
+      "en": "Saved speedscope stacks or frame events with shared indices",
+      "ru": "Стеки или события speedscope с общей таблицей кадров"
+    },
+    "result": {
+      "en": "Self and inclusive weights by frame ID, plus unattributed weight",
+      "ru": "Собственный и включённый вес кадров, а также нераспределённый остаток"
+    },
+    "limit": {
+      "en": "Sample weight does not establish call frequency or CPU ownership",
+      "ru": "Вес выборок не определяет частоту вызовов или загрузку процессора"
+    }
+  },
+  "chrome-trace-spans": {
+    "input": {
+      "en": "Chrome JSON with complete events or synchronous begin and end markers",
+      "ru": "События Chrome JSON с длительностями или синхронными границами интервалов"
+    },
+    "result": {
+      "en": "Paired source positions, lane durations and merged wall coverage",
+      "ru": "Пары исходных событий, длительности по потокам и общее покрытие времени"
+    },
+    "limit": {
+      "en": "Covered wall time does not establish processor utilization",
+      "ru": "Покрытие времени не позволяет определить загрузку процессора"
+    }
+  },
+  "dotnet-gc-pauses": {
+    "input": {
+      "en": "Saved GCMemoryInfo records with two duration slots in ticks",
+      "ru": "Сохранённые записи GCMemoryInfo с двумя длительностями в тиках"
+    },
+    "result": {
+      "en": "Peak slot, strict budget exceedances and totals by generation",
+      "ru": "Пиковая пауза, превышения бюджета и суммы по поколениям"
+    },
+    "limit": {
+      "en": "Pause durations cannot locate a hitch on the frame timeline",
+      "ru": "Длительности пауз не указывают на конкретный сбой ритма кадров"
+    }
+  },
+  "frame-pacing-analysis": {
+    "input": {
+      "en": "One ordered display timestamp series with fixed period and tolerance",
+      "ru": "Один ряд меток показа с заданным периодом и допуском"
+    },
+    "result": {
+      "en": "Alternating interval ranges, reversal counts and signed phase drift",
+      "ru": "Границы чередований, число разворотов и накопленное отклонение фазы"
+    },
+    "limit": {
+      "en": "Timing alone cannot identify dropped frames or their cause",
+      "ru": "Одни временные метки не подтверждают пропуск кадров или его причину"
+    }
+  },
+  "async-load-waterfall": {
+    "input": {
+      "en": "Saved task queue times, execution intervals and explicit load prerequisites",
+      "ru": "Метки постановки в очередь, интервалы задач и явные зависимости загрузки"
+    },
+    "result": {
+      "en": "Load coverage, ready waits and dependency paths by total work and latest finish.",
+      "ru": "Покрытие загрузки, ожидания старта и пути по сумме длительностей и по времени завершения."
+    },
+    "limit": {
+      "en": "Ready delays alone cannot identify the underlying resource bottleneck",
+      "ru": "Время ожидания старта не объясняет причину задержки ресурса"
+    }
+  },
+  "crash-bucket-comparison": {
+    "input": {
+      "en": "Two complete crash count maps with eligible session totals",
+      "ru": "Две полные сводки сбоев с числом учтённых сессий"
+    },
+    "result": {
+      "en": "One-sided buckets and signed event rate changes per 10,000 sessions",
+      "ru": "Односторонние категории и изменения частоты событий на десять тысяч сессий"
+    },
+    "limit": {
+      "en": "Aggregate event rates cannot identify affected sessions or prove fixes",
+      "ru": "Частота событий не показывает затронутые сессии и не доказывает исправление"
+    }
+  },
+  "json-lines-events": {
+    "input": {
+      "ru": "Локальные записи JSONL с потоком, номером и названием события",
+      "en": "Local JSON Lines records with stream, sequence and event labels"
+    },
+    "result": {
+      "ru": "Пропуски и повторные номера по потокам со строками источника",
+      "en": "Per-stream gaps and repeated counters with source line numbers"
+    },
+    "limit": {
+      "ru": "Пропуски номеров сами по себе не доказывают потерю событий",
+      "en": "Missing counters alone do not establish event loss"
+    }
+  },
+  "csv-dialect-check": {
+    "input": {
+      "ru": "Таблица UTF-8 с заголовком и возможными многострочными полями в кавычках",
+      "en": "UTF-8 table with a header and possibly quoted multiline fields"
+    },
+    "result": {
+      "ru": "Подходящие разделители, ширина записей и диапазоны многострочных полей",
+      "en": "Matching separators, record widths and multiline source spans"
+    },
+    "limit": {
+      "ru": "Без независимой схемы одинаковая ширина записей не разрешает неоднозначность",
+      "en": "Rectangular records cannot resolve ties without an independent schema"
+    }
+  },
+  "localization-placeholders": {
+    "input": {
+      "ru": "Пары исходных строк и переводов с указанным синтаксисом подстановок",
+      "en": "Paired source and translated strings with a declared token grammar"
+    },
+    "result": {
+      "ru": "Добавленные и потерянные роли аргументов или повторные вхождения подстановок",
+      "en": "Added and removed argument roles or repeated token occurrences"
+    },
+    "limit": {
+      "ru": "Совпадение подстановок не подтверждает правильность отображения или совместимость типов",
+      "en": "Matching consumers cannot prove rendering correctness or runtime type safety"
+    }
+  },
+  "gettext-catalog-review": {
+    "input": {
+      "ru": "Локальный каталог PO в UTF-8 с указанным числом форм",
+      "en": "Local UTF-8 PO catalog with a declared plural count"
+    },
+    "result": {
+      "ru": "Дубли ключей, пометки fuzzy и неполные формы с номерами строк",
+      "en": "Duplicate identities, fuzzy entries and incomplete plural translations by line"
+    },
+    "limit": {
+      "ru": "Полнота записей не подтверждает правило множественного числа для языка",
+      "en": "Structural completeness does not validate the locale plural expression"
+    }
+  },
+  "ini-precedence-analysis": {
+    "input": {
+      "ru": "Упорядоченные файлы INI с секциями и буквальными значениями ключей",
+      "en": "Ordered INI layers with section headers and literal assignments"
+    },
+    "result": {
+      "ru": "Итоговые значения и история присваиваний по слоям и строкам",
+      "en": "Winning values and complete assignment histories with layer and line"
+    },
+    "limit": {
+      "ru": "Правила загрузчика могут отличаться от модели последнего присваивания",
+      "en": "Actual loader policy may differ from this last-wins model"
+    }
+  },
+  "tmj-layer-decoding": {
+    "input": {
+      "ru": "Слои карты Tiled JSON с массивами или данными base64",
+      "en": "Tiled JSON tile layers with arrays or base64 payloads"
+    },
+    "result": {
+      "ru": "Строки беззнаковых чисел, координаты блоков и объём декодированных данных",
+      "en": "Unsigned word rows, tile origins and total decoded byte counts"
+    },
+    "limit": {
+      "ru": "Исходные числа не раскрывают флаги и принадлежность тайлсету",
+      "en": "Raw words do not resolve tile flags or tileset identities"
+    }
+  }
+}
