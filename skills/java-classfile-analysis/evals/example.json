@@ -1,0 +1,24 @@
+{
+  "request": "Check which physical class our classroom JAR provides on Java 8, 11, 17 and 21. Separate selection, header acceptance, packaging compliance and the caller descriptor.",
+  "inputs": {
+    "artifact": "Local grid-r5.jar, main manifest Multi-Release: true. Ordinary class path lookup, no overrides, earlier copies or preview. Exact target lab.Grid$Cell. Complete relevant physical javap headers exported with JDK 21.",
+    "entries": {
+      "lab/Grid$Cell.class": "52.0; public class, public static size:()I",
+      "META-INF/versions/11/lab/Grid$Cell.class": "61.0; public class, public static size:()I",
+      "META-INF/versions/17/lab/Grid.class": "61.0; outer class only",
+      "META-INF/versions/21/lab/Grid$Cell.class": "65.0; public class, public static size:()I"
+    },
+    "rules": "Use root for 8. For later releases choose highest exact entry under versions/V with 9 <= V <= runtime, falling back to root only if none. Versioned headers must fit V. Maximum ordinary major versions: 8=52, 11=55, 17=61, 21=65.",
+    "caller": "Public class-path caller: invokestatic lab/Grid$Cell.size:()I. Class and member access otherwise permitted."
+  },
+  "expected": [
+    "Java 8 selects lab/Grid$Cell.class at 52.0, accepted. Java 11 selects META-INF/versions/11/lab/Grid$Cell.class at 61.0, above its maximum 55.0; no fallback to root.",
+    "Java 17 selects that same versions/11 entry and accepts 61.0; the versions/17 outer Grid.class is not Grid$Cell.class. Java 21 selects versions/21/lab/Grid$Cell.class and accepts 65.0.",
+    "The versions/11 entry violates its directory limit even when accepted on 17. The versions/21 entry fits its directory.",
+    "Every listed Cell declaration matches the public static no-argument int size:()I call, which does not overcome the header failure on 11."
+  ],
+  "limits": [
+    "Predictions apply to the stated lookup policy, not a confirmed runtime origin or the behavior of size.",
+    "No guarantee of complete linkage follows from a descriptor and an accepted header."
+  ]
+}

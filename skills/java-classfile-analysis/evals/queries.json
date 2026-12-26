@@ -10,5 +10,73 @@
   {
     "query": "Our Gradle build selects two versions of the same logging dependency. Can you explain the conflict from this dependency tree and lockfile?",
     "should_trigger": false
+  },
+  {
+    "query": "Our classroom JAR was compiled with JDK 21, but the javap header says 55.0. Can the supplied Java 11 target accept that header, and what remains untested?",
+    "should_trigger": true
+  },
+  {
+    "query": "В каталоге versions/11 нашего multi-release JAR лежит класс с major 61. Проверь упаковку отдельно от того, выберет ли и примет ли его Java 17.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our old Java module calls draw:([Ljava/lang/String;J)V. Decode the descriptor from the listing and compare it to the selected public declaration, including static versus instance.",
+    "should_trigger": true
+  },
+  {
+    "query": "В манифесте учебного JAR нет Multi-Release: true. Какая из двух распечаток одного класса относится к обычному запуску на Java 21?",
+    "should_trigger": true
+  },
+  {
+    "query": "The versions/21 directory in our export contains only another class. Which physical entry supplies the nested type Board$Cell on a standard Java 21 class path?",
+    "should_trigger": true
+  },
+  {
+    "query": "По нашим листингам javap выясни, почему один тест с отрицательным числом различает остаток и маску, а положительный контроль нет.",
+    "should_trigger": true
+  },
+  {
+    "query": "My lab classfile has minor version 65535. Does a higher Java feature version alone satisfy that header according to the supplied release notes?",
+    "should_trigger": true
+  },
+  {
+    "query": "Старый клиент нашей Java-демки ссылается на метод с int, а в поставке виден только long. По дескрипторам и таблице мостовых методов проверь, достаточно ли данных о связывании.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our custom launcher may prefer an earlier copy of the JAR. With the attached manifest and listings, which conclusions about the class origin are conditional?",
+    "should_trigger": true
+  },
+  {
+    "query": "В выгрузке нашего Java-модуля у метода есть Signature с обобщениями и отдельная строка descriptor. С чем нужно сравнивать вызов из старого клиента?",
+    "should_trigger": true
+  },
+  {
+    "query": "В нашем Android-отчёте остался короткий стек Kotlin с Unknown Source. Разбери варианты по картам R8 и выводу Retrace.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our JAR is listed as a single file in both package inventories. Did its recorded contents change or only its timestamp?",
+    "should_trigger": false
+  },
+  {
+    "query": "Для нашей сборки .NET найди, какая AssemblyRef стоит за базовым типом плагина в таблице TypeRef.",
+    "should_trigger": false
+  },
+  {
+    "query": "What new DEX and resource paths are present in the exported inventories of our two Android feature splits?",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть распечатка псевдокода учебной игры без JVM-инструкций. Сравни ветвления с исходными примерами, включая ровно 100 очков.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you reconcile the direct native imports in our JNI library report with the names shipped for Linux x64?",
+    "should_trigger": false
+  },
+  {
+    "query": "В учебном проекте Python сравни две распечатки dis и объясни, как версия интерпретатора влияет на показанные инструкции.",
+    "should_trigger": false
   }
 ]

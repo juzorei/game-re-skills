@@ -1,0 +1,24 @@
+{
+  "request": "Explain why our archived arithmetic test differs across the two Java targets. Check the symbolic call and predict both inputs before comparing against QA.",
+  "inputs": {
+    "project": "Our lab meter-r3.jar, ordinary default class path, Multi-Release: true, no alternate copies, preview or overrides. Targets 11 and 17 support non-preview majors through 55 and 61 respectively. JDK 17 javap text by physical entry.",
+    "caller": "Viewer: 1 invokestatic lab/Meter.slot:(I)I; public classes, no access restrictions.",
+    "lab/Meter.class": "55.0 public static slot:(I)I; 0 iload_0; 1 bipush 8; 3 irem; 4 ireturn",
+    "META-INF/versions/17/lab/Meter.class": "61.0 public static slot:(I)I; 0 iload_0; 1 bipush 7; 3 iand; 4 ireturn",
+    "conventions": "Only these two entries. Select the highest eligible matching version, else root. Input is a signed 32-bit integer. irem has the dividend sign, iand is bitwise AND in two’s complement.",
+    "inputs": [
+      -3,
+      13
+    ],
+    "held_out_QA": "Java 11: -3, 5. Java 17: 5, 5. An unrelated custom launcher reported 5 for 13 and no origin."
+  },
+  "expected": [
+    "Java 11 uses the root 55.0 entry, Java 17 the versions/17 entry at 61.0; headers fit. Both declarations match invokestatic lab/Meter.slot:(I)I, one int in and one int out.",
+    "Root offsets 1 and 3 compute signed remainder by 8: -3 gives -3, 13 gives 5. Version 17 offsets 1 and 3 mask with 7: -3 and 13 both give 5.",
+    "The four predictions agree with QA. Only -3 distinguishes the paths here; ask for the launcher class-origin report and a negative-input observation."
+  ],
+  "limits": [
+    "The result on 13 cannot select a class for the custom launcher.",
+    "Do not call the difference a JVM regression or infer the original source."
+  ]
+}
