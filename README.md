@@ -14,7 +14,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 
 **[Browse the catalog](https://juzorei.github.io/game-re-skills/)** · [Download for offline use](https://github.com/juzorei/game-re-skills/raw/refs/heads/main/docs/index.html) · [JSON data](docs/catalog.json) · [Manual installation](INSTALL)
 
-The catalog opens in English. Search across languages, filter to the 68 skills with a Python helper or follow one of 16 task paths. Each card shows the input, result, limitations, example prompt and a command to install just that skill. Try **Which bytes changed?** and switch on **Control** to see why four differences leave only three candidates. To work offline, save `index.html` and open it in a browser. No server is required.
+The catalog opens in English. Use the language menu for Russian, Spanish, Brazilian Portuguese, German, French, Simplified Chinese or Japanese. Search works across all eight languages. Filter to the 68 skills with a Python helper or follow one of 16 task paths. Each card shows the input, result, limitations, example prompt and a command to install just that skill. Try **Which bytes changed?** and switch on **Control** to see why four differences leave only three candidates. To work offline, save `index.html` and open it in a browser. No server is required.
 
 ## Where to start
 

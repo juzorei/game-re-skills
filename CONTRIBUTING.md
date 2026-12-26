@@ -35,7 +35,9 @@ Keep the folder and its registrations together. Use the same name exactly once i
 
 Edit `catalog/packs.json` only when a skill belongs in a task path. A pack has a unique kebab-case `id`, a bilingual `title` and an ordered, nonempty `steps` list. Each step names an existing skill in `name` and explains **when to take that step** in `why`. Both `title` and `why` use `en` and `ru`. Don't repeat a skill within a pack. For example, check load order before investigating a file conflict if a mod won't load.
 
-Run `python scripts/build_catalog.py docs` from the checkout root. Include both generated files, `docs/index.html` and `docs/catalog.json`, with the source changes; don't edit them by hand. Open the HTML offline, find the card in both languages and check its example, limits, installation command and any affected task path.
+For the other display languages (`es`, `pt-BR`, `de`, `fr`, `zh-CN`, `ja`), update `catalog/locales/<locale>.json`. Translate the five card fields under `skills` by ID, using the selected public English training example for `query`. Keep identifiers, code literals and placeholders intact. Translate new category headings and any changed pack titles or step explanations by ID. Interface labels are in `ui` for these languages and `catalog/locales/messages.json` for English and Russian. Use `{n}` in count and offset messages.
+
+Run `python scripts/build_catalog.py docs` from the checkout root and `node --test scripts/test_catalog_languages.js`. Commit the generated `docs/index.html` and any changes to `docs/catalog.json`; don't edit them by hand. The HTML includes all eight languages. The JSON manifest retains its English/Russian schema and original training prompts. Check navigation, examples, limitations and the installation command offline.
 
 ## Evaluating skills
 

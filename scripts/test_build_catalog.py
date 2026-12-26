@@ -66,12 +66,70 @@ def test_public_examples_are_positive_training_prompts_only():
     assert len(examples - allowed) == 0
 
 
+def embedded(page, name):
+    match = re.search(fr'<script id="{name}" type="application/json">(.*?)</script>', page, re.S)
+    assert match, name
+    return json.loads(match[1])
+
+
+def test_page_translates_cards_and_routes_without_changing_the_manifest():
+    base = site.collect()
+    page = site.render(base)
+    languages = {'en', 'ru', 'es', 'pt-BR', 'de', 'fr', 'zh-CN', 'ja'}
+    ui = embedded(page, 'messages')
+    assert set(ui) == languages
+    assert set(re.findall(r'<option value="([\w-]+)"', page)) == languages
+    for lang in languages:
+        assert all(key in ui[lang] for key in re.findall(r'data-text="(\w+)"', page))
+    data = embedded(page, 'catalog')
+    for original, card in zip(base['skills'], data['skills'], strict=True):
+        assert card['name'] == original['name']
+        for key in ('category', 'description', 'query', 'input', 'result', 'limit'):
+            assert set(card[key]) == languages and all(card[key].values())
+            assert set(original[key]) == {'en', 'ru'}
+            assert original[key].items() <= card[key].items()
+    for original, pack in zip(base['packs'], data['packs'], strict=True):
+        assert pack['id'] == original['id']
+        assert set(pack['title']) == languages
+        for step, translated in zip(original['steps'], pack['steps'], strict=True):
+            assert translated['name'] == step['name']
+            assert set(translated['why']) == languages
+    assert data['example'] == base['example']
+
+
+@pytest.mark.parametrize('kind', ['missing', 'stale', 'empty', 'step', 'counter', 'placeholder'])
+def test_broken_translations_are_build_errors(kind, monkeypatch):
+    read = site.validator.read_eval
+
+    def broken(path):
+        value = read(path)
+        if path.name == 'fr.json':
+            if kind == 'missing':
+                del value['skills']['savegame-diff']
+            if kind == 'stale':
+                value['categories']['Not a category'] = 'Extra'
+            if kind == 'empty':
+                value['skills']['savegame-diff']['limit'] = '   '
+            if kind == 'step':
+                del value['packs']['mods']['why']['game-log-triage']
+            if kind == 'counter':
+                del value['ui']['byte']['one']
+            if kind == 'placeholder':
+                value['ui']['noiseNote'] = 'Aucun nombre'
+        return value
+
+    monkeypatch.setattr(site.validator, 'read_eval', broken)
+    with pytest.raises(ValueError, match='fr'):
+        site.render(site.collect())
+
+
 def test_the_bundled_data_cannot_break_out_of_its_script():
-    data = {'payload': '</script><img src=x> & Привет'}
+    data = site.collect()
+    payload = '</script><img src=x> & Привет'
+    data['skills'][0]['description']['en'] = payload
     html = site.render(data)
     assert '<img src=x>' not in html
-    match = re.search(r'<script id="catalog" type="application/json">(.*?)</script>', html, re.S)
-    assert match and json.loads(match[1]) == data
+    assert embedded(html, 'catalog')['skills'][0]['description']['en'] == payload
     assert not re.search(r'<(?:script|link)\b[^>]+(?:src|href)="https?://', html)
     assert not re.search(r'\{\{(CSS|JS|DATA)\}\}', html)
 

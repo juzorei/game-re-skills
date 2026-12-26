@@ -11,83 +11,24 @@
   const list = $('skills');
   const results = $('results');
   const details = $('details');
-  const text = {
-    skip: ['Перейти к скиллам', 'Skip to skills'],
-    tagline: ['Реверс игр для ИИ-агентов', 'Game reverse engineering for AI agents'],
-    title: ['Каталог скиллов', 'Skill catalog'],
-    meta: ['Скиллы для ИИ-агентов: анализ игровых файлов, модов, журналов и производительности.', 'Skills for AI agents to analyze game files, mods, logs and performance.'],
-    language: ['Язык', 'Language'],
-    searchLabel: ['Поиск по всем полям на русском и английском', 'Search all fields in English and Russian'],
-    search: ['Найти скилл по названию, задаче или формату', 'Search skills by name, task or file format'],
-    shortSearch: ['Найти скилл или задачу', 'Search skills or tasks'],
-    findAgain: ['К поиску', 'Back to search'],
-    clear: ['Очистить поиск', 'Clear search'],
-    scenarios: ['Сценарии', 'Scenarios'],
-    mod: ['Мод не загружается', 'A mod won’t load'],
-    frame: ['После патча игра дёргается', 'The game stutters after a patch'],
-    bytes: ['Какие байты изменились?', 'Which bytes changed?'],
-    filters: ['Фильтры', 'Filters'],
-    all: ['Все скиллы', 'All skills'],
-    cli: ['Только с CLI', 'CLI only'],
-    modes: ['Разделы каталога', 'Catalog sections'],
-    categories: ['Рубрики', 'Categories'],
-    packs: ['Наборы', 'Packs'],
-    skills: ['Скиллы', 'Skills'],
-    browse: ['Выбор', 'Browse'],
-    found: ['Найдено', 'Matches'],
-    step: ['Шаг', 'Step'],
-    remove: ['Снять фильтр', 'Remove filter'],
-    stepList: ['Шаги', 'Steps'],
-    noResults: ['Скиллы не найдены', 'No skills found'],
-    tryAgain: ['Измените запрос или снимите фильтры.', 'Try a different search or remove the filters.'],
-    reset: ['Сбросить всё', 'Reset all'],
-    removeFilters: ['Сбросить', 'Reset'],
-    apply: ['Показать', 'Show results'],
-    close: ['Закрыть', 'Close'],
-    back: ['К списку', 'Back to list'],
-    noSelection: ['Здесь появятся описание и команда установки.', 'Select a skill to see its description and install command.'],
-    install: ['Установка', 'Installation'],
-    copy: ['Копировать', 'Copy'],
-    copyCommand: ['Копировать команду установки', 'Copy install command'],
-    copyPrompt: ['Копировать запрос агенту', 'Copy agent prompt'],
-    copied: ['Скопировано', 'Copied'],
-    manual: ['Скопируйте текст вручную', 'Copy the text manually'],
-    prompt: ['Запрос агенту', 'Agent prompt'],
-    input: ['Что передать', 'Input'],
-    result: ['Результат', 'Result'],
-    limit: ['Ограничения', 'Limitations'],
-    map: ['Карта изменений', 'Byte changes'],
-    control: ['Контроль', 'Control'],
-    offset: ['Смещение', 'Offset'],
-    before: ['До', 'Before'],
-    after: ['После', 'After'],
-    idle: ['Контроль', 'Control'],
-    delta: ['изменён', 'changed'],
-    noise: ['меняется и без действия', 'also changes without the action'],
-    idleOnly: ['меняется только в контроле', 'changes only in the control'],
-    extra: ['в конце', 'at the end'],
-    hint: ['Включите контроль, чтобы сравнить с выгрузкой без действия.', 'Turn on the control to compare with a capture taken without the action.'],
-    caveat: ['Кандидаты ещё нужно проверить на другой выгрузке.', 'Verify the candidates against another capture.'],
-    mismatch: ['Фильтры из ссылки скрывали выбранный скилл. Показана его карточка без фильтров.', 'The linked filters excluded this skill. Showing it without filters.'],
-    missing: ['Скилл из ссылки не найден в этой версии каталога.', 'The linked skill is not available in this catalog version.'],
-    failed: ['Не удалось открыть данные каталога. Проверьте целостность файла.', 'Could not open the catalog data. Check that the file is complete.']
-  };
-
+  const languages = $('languages');
+  const supported = Array.from(languages.options, option => option.value);
   const params = () => new URLSearchParams(location.hash.slice(1) || location.search);
-  const language = () => routeLanguage(location, ['en', 'ru']);
-  const pair = value => ['ru', 'en'].every(lang => typeof value?.[lang] === 'string' && value[lang].trim());
+  const language = () => routeLanguage(location, supported);
+  const translated = value => supported.every(lang => typeof value?.[lang] === 'string' && value[lang].trim());
   const fields = ['category', 'description', 'query', 'input', 'result', 'limit'];
-  let catalog;
+  let catalog, messages;
   try {
+    messages = JSON.parse($('messages').textContent);
     catalog = JSON.parse(document.getElementById('catalog').textContent);
     const ids = new Set();
     for (const skill of catalog.skills) {
       if (typeof skill.name !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(skill.name) || ids.has(skill.name)
-        || typeof skill.cli !== 'boolean' || !fields.every(key => pair(skill[key]))) throw new Error('Invalid skill card');
+        || typeof skill.cli !== 'boolean' || !fields.every(key => translated(skill[key]))) throw new Error('Invalid skill card');
       ids.add(skill.name);
     }
-    if (!ids.size || !Array.isArray(catalog.packs) || !catalog.packs.every(pack => pack.id && pair(pack.title)
-      && Array.isArray(pack.steps) && pack.steps.length && pack.steps.every(step => ids.has(step.name) && pair(step.why)))) {
+    if (!ids.size || !Array.isArray(catalog.packs) || !catalog.packs.every(pack => pack.id && translated(pack.title)
+      && Array.isArray(pack.steps) && pack.steps.length && pack.steps.every(step => ids.has(step.name) && translated(step.why)))) {
       throw new Error('Invalid packs or missing skills');
     }
     for (const key of ['before', 'after', 'idle']) {
@@ -97,10 +38,10 @@
     }
   } catch (error) {
     console.error('Catalog data:', error);
-    const en = language() === 'en';
-    document.documentElement.lang = en ? 'en' : 'ru';
-    $('content').hidden = $('skip').hidden = $('languages').hidden = true;
-    $('failure').textContent = text.failed[Number(en)];
+    const lang = language();
+    document.documentElement.lang = lang;
+    $('content').hidden = $('skip').hidden = languages.parentElement.hidden = true;
+    $('failure').textContent = messages?.[lang]?.failed || 'Could not open the catalog. Check that the file is complete.';
     $('failure').hidden = false;
     return;
   }
@@ -114,14 +55,14 @@
     const id = skill.category.en;
     if (!categories.has(id)) categories.set(id, { title: skill.category, count: 0 });
     categories.get(id).count++;
-    const words = fields.flatMap(key => [skill[key].ru, skill[key].en]);
+    const words = fields.flatMap(key => Object.values(skill[key]));
     for (const pack of catalog.packs) {
       const step = pack.steps.find(item => item.name === skill.name);
-      if (step) words.push(pack.id, pack.title.ru, pack.title.en, step.why.ru, step.why.en);
+      if (step) words.push(pack.id, ...Object.values(pack.title), ...Object.values(step.why));
     }
     index.set(skill, {
       name: normalize(skill.name),
-      summary: normalize(`${skill.description.ru} ${skill.description.en}`),
+      summary: normalize(Object.values(skill.description).join(' ')),
       all: normalize([skill.name, ...words, skill.cli ? 'cli' : ''].join(' '))
     });
   }
@@ -131,7 +72,7 @@
     routeWarning = '';
     const p = params();
     const pack = packs.has(p.get('pack')) ? p.get('pack') : '';
-    const category = !pack && [...categories.keys()].find(key => key === p.get('category') || categories.get(key).title.ru === p.get('category'));
+    const category = !pack && [...categories.keys()].find(key => Object.values(categories.get(key).title).includes(p.get('category')));
     return {
       lang: language(),
       q: p.get('q') || '', cli: p.get('cli') === '1',
@@ -206,7 +147,7 @@
   let draft = null;
   let returnTo = null;
   let noticeTimer;
-  const t = key => text[key][Number(state.lang === 'en')];
+  const t = key => messages[state.lang][key];
   const local = value => value[state.lang];
   const emptyFilters = { category: '', pack: '', cli: false };
   const graph = catalog.example && compareBytes(catalog.example);
@@ -265,7 +206,9 @@
     document.documentElement.lang = state.lang;
     document.querySelector('meta[name="description"]').content = t('meta');
     document.querySelectorAll('[data-text]').forEach(node => { node.textContent = t(node.dataset.text); });
-    document.querySelectorAll('[data-lang]').forEach(button => pressed(button, state.lang === button.dataset.lang));
+    languages.value = state.lang;
+    $('languageName').textContent = languages.selectedOptions[0].textContent;
+    $('languageCode').textContent = state.lang.split('-')[0].toUpperCase();
     search.placeholder = t(phone.matches ? 'shortSearch' : 'search');
     for (const id of ['clear', 'filters', 'modes', 'copyCommand', 'copyPrompt']) label($(id), t(id));
     label($('languages'), t('language'));
@@ -332,17 +275,25 @@
     const missing = terms.find(term => !visible.includes(term));
     let value = primary;
     if (missing) {
-      const other = state.lang === 'ru' ? 'en' : 'ru';
-      const candidates = [...fields.map(k => [({ category: t('categories'), description: '', query: t('prompt') })[k] ?? t(k), local(skill[k])]),
-        ...fields.map(k => [other.toUpperCase(), skill[k][other]])];
+      const order = [state.lang, ...supported.filter(lang => lang !== state.lang)];
+      const labels = { category: t('categories'), description: '', query: t('prompt') };
+      const paths = [];
       for (const pack of catalog.packs) {
-        const entry = pack.steps.find(item => item.name === skill.name);
-        if (!entry) continue;
-        candidates.push([t('packs'), `${local(pack.title)} · ${local(entry.why)}`],
-          [other.toUpperCase(), `${pack.title[other]} · ${entry.why[other]}`], [pack.id, local(pack.title)]);
+        const step = pack.steps.find(item => item.name === skill.name);
+        if (step) paths.push([pack, step]);
       }
-      const hit = candidates.find(([label, field]) => normalize(field).includes(missing) || label === missing);
-      if (hit) value = (hit[0] ? hit[0] + ': ' : '') + hit[1];
+      for (const lang of order) {
+        const candidates = fields.map(k => [labels[k] ?? t(k), skill[k][lang]]);
+        for (const [pack, step] of paths) {
+          candidates.push([t('packs'), `${pack.title[lang]} · ${step.why[lang]}`], [pack.id, pack.title[lang]]);
+        }
+        const hit = candidates.find(([label, field]) => normalize(field).includes(missing) || label === missing);
+        if (!hit) continue;
+        const prefix = lang === state.lang ? hit[0] : lang.toUpperCase();
+        node.lang = lang;
+        value = (prefix ? prefix + ': ' : '') + hit[1];
+        break;
+      }
     }
     const plain = value.toLowerCase().replace(/ё/g, 'е');
     const term = missing || terms.find(word => plain.includes(word));
@@ -384,10 +335,10 @@
     list.replaceChildren(fragment);
   }
 
-  function quantity(n, en, one, few, many) {
-    if (state.lang === 'en') return `${n} ${en}${n === 1 ? '' : 's'}`;
-    const plural = n % 100 >= 11 && n % 100 <= 14 ? many : n % 10 === 1 ? one : n % 10 >= 2 && n % 10 <= 4 ? few : many;
-    return `${n} ${plural}`;
+  function quantity(n, key) {
+    const forms = t(key);
+    const rule = new Intl.PluralRules(state.lang).select(n);
+    return (forms[rule] || forms.other).replace('{n}', n);
   }
 
   // Split narrow tables into balanced groups rather than shrinking hex digits.
@@ -440,19 +391,19 @@
     renderTables();
     const { changed, background, candidates, tail } = graph;
     const legend = $('legend');
-    legend.replaceChildren(el('strong', '', quantity(changed.length, 'difference', 'отличие', 'отличия', 'отличий')));
-    if (state.control) legend.append(el('strong', 'candidates', quantity(candidates, 'candidate', 'кандидат', 'кандидата', 'кандидатов')));
+    legend.replaceChildren(el('strong', '', quantity(changed.length, 'difference')));
+    if (state.control) legend.append(el('strong', 'candidates', quantity(candidates, 'candidate')));
     if (tail.length) {
       const extra = el('span', 'extra');
       const sign = catalog.example.after.length > catalog.example.before.length ? '+' : '−';
-      extra.append(`${sign}${quantity(tail.length, 'byte', 'байт', 'байта', 'байтов')} ${t('extra')}`, el('code', '', tail.join(' ').toUpperCase()));
+      extra.append(`${sign}${quantity(tail.length, 'byte')} ${t('extra')}`, el('code', '', tail.join(' ').toUpperCase()));
       legend.append(extra);
     }
     const note = $('mapNote');
     note.replaceChildren();
     if (state.control) {
-      for (const offset of background) note.append(el('strong', '', `${t('offset')} ${offset} ${t('noise')}. `));
-      for (const offset of graph.idleOnly) note.append(`${t('offset')} ${offset} ${t('idleOnly')}. `);
+      for (const offset of background) note.append(el('strong', '', t('noiseNote').replace('{n}', offset) + ' '));
+      for (const offset of graph.idleOnly) note.append(t('idleOnlyNote').replace('{n}', offset) + ' ');
       note.append(t('caveat'));
     } else {
       note.append(t('hint'));
@@ -728,14 +679,23 @@
     copyTimers.set(button, setTimeout(() => resetCopy(button), 1800));
   }
 
-  $('languages').addEventListener('click', event => {
-    const lang = event.target.closest('[data-lang]')?.dataset.lang;
-    if (!lang || state.lang === lang) return;
-    state.lang = lang;
+  languages.addEventListener('change', () => {
+    if (!supported.includes(languages.value) || state.lang === languages.value) return;
+    const heading = results.querySelector('.list-head');
+    const edge = heading.getBoundingClientRect().bottom;
+    const anchor = results.clientHeight && edge < innerHeight ? languageAnchor(rowButtons, edge) : null;
+    const detailY = details.scrollTop;
+    const sidebarY = $('sidebar').scrollTop;
+    state.lang = languages.value;
     translate();
     render();
     saveRoute();
-    if (!phone.matches && state.skill) reveal(rowButtons.get(state.skill));
+    details.scrollTop = detailY;
+    $('sidebar').scrollTop = sidebarY;
+    if (anchor) {
+      const delta = languageScroll(anchor, rowButtons, heading.getBoundingClientRect().bottom);
+      (phone.matches ? window : results).scrollBy(0, delta);
+    }
   });
   $('skip').addEventListener('click', event => {
     event.preventDefault();
@@ -824,7 +784,7 @@
     } else select(next.name, true, true);
   });
   document.addEventListener('keydown', event => {
-    if (event.isComposing || dialog.open || $('manual').open) return;
+    if (event.isComposing || event.target === languages || dialog.open || $('manual').open) return;
     const full = document.body.classList.contains('detail-open');
     if (event.key === 'Escape') {
       if (full) back();

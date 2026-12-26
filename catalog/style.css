@@ -155,8 +155,36 @@ h1 { font-size: clamp(1.375rem, 1.85vw, 1.75rem); font-weight: 700; letter-spaci
 .version { font-size: var(--small); color: var(--muted); }
 .tagline { border-left: 1px solid var(--edge); padding-left: 20px; margin-left: 8px; color: var(--muted); font-size: .9375rem; }
 .tools { gap: 24px; }
-.languages button { white-space: nowrap; flex-basis: auto; min-width: 40px; font: 600 var(--small)/1.2 var(--mono); letter-spacing: .06em; }
-.languages button[aria-pressed="true"] { background: var(--chosen); color: var(--bright); }
+.languages {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 11px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--label);
+  font-weight: 600;
+}
+.languages .icon { color: var(--accent); }
+.languages .down { width: 15px; height: 15px; color: var(--muted); }
+.languages:hover { background: var(--hover); border-color: var(--control); }
+.languages:focus-within { outline: 2px solid var(--bright); outline-offset: 2px; }
+.languages select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font: 1rem var(--sans);
+  background: var(--surface);
+  color: var(--text);
+}
+#languageCode { display: none; font-family: var(--mono); }
 .repo { gap: 6px; color: var(--text); }
 .repo .outward { color: var(--muted); }
 .finder {
@@ -380,6 +408,7 @@ dialog[open] { animation: appear 160ms ease-out; }
 @media (max-width: 1179px) {
   :root { --gutter: 20px; --nav: 202px; --inset: 18px; }
   .mast-row { min-height: 64px; }
+  .tagline { display: none; }
   .finder { padding-block: 20px 16px; }
   .search { min-height: 56px; }
   .scenarios { margin-top: 12px; }
@@ -393,7 +422,7 @@ dialog[open] { animation: appear 160ms ease-out; }
 }
 @media (max-width: 999px) {
   :root { --gutter: 16px; --inset: 16px; }
-  #sidebar, .key-tip, .tagline { display: none; }
+  #sidebar, .key-tip { display: none; }
   .scenario-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .desk { grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); }
   #openFilters { display: flex; margin-left: auto; min-height: 42px; }
@@ -405,7 +434,7 @@ dialog[open] { animation: appear 160ms ease-out; }
   .skill-head { gap: 6px; }
   #details { border-right: 0; }
   .tools { gap: 16px; }
-  .languages button { min-height: 34px; min-width: 42px; }
+  .languages { min-height: 44px; }
 }
 @media (max-width: 759px) {
   :root { --gutter: 18px; --name-size: clamp(1.375rem, 5.9vw, 1.75rem); }
@@ -416,7 +445,9 @@ dialog[open] { animation: appear 160ms ease-out; }
   h1 { font-size: 1.25rem; }
   .tools { gap: 10px; }
   .repo { min-width: 36px; min-height: 44px; }
-  .languages button { min-width: 38px; min-height: 36px; }
+  .languages { gap: 6px; padding-inline: 9px; }
+  #languageName { display: none; }
+  #languageCode { display: inline; }
   .repo span, .repo .outward, .search kbd { display: none; }
   .repo > .icon:first-child { width: 20px; height: 20px; }
   .finder { padding-block: 16px 12px; }
@@ -470,8 +501,8 @@ dialog[open] { animation: appear 160ms ease-out; }
   h1 { font-size: 1.125rem; }
   .byte-mark { width: 24px; height: 24px; }
   .brand { gap: 6px; }
-  .repo { min-width: 28px; }
-  .languages button { min-width: 34px; padding-inline: 4px; }
+  .repo { min-width: 36px; }
+  .languages { padding-inline: 7px; gap: 4px; }
   .scenario { font-size: var(--label); gap: 8px; }
   .search input { font-size: 1rem; }
   .rubric, #source { font-size: var(--small); }
@@ -493,6 +524,7 @@ dialog[open] { animation: appear 160ms ease-out; }
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 @media (forced-colors: active) {
+  .languages:focus-within { outline-color: Highlight; }
   .track::after { background: ButtonText; }
   .track, .skill[aria-current="true"], [aria-pressed="true"], .hex-table .delta { border: 2px solid Highlight; }
   .hex-table .noise { outline: 2px dashed CanvasText; }

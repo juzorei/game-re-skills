@@ -43,10 +43,13 @@
         <span class="tagline" data-text="tagline">Game reverse engineering for AI agents</span>
       </div>
       <div class="tools">
-        <div id="languages" class="segmented languages" role="group" aria-label="Language">
-          <button lang="en" data-lang="en" aria-label="EN — English" aria-pressed="true">EN</button>
-          <button lang="ru" data-lang="ru" aria-label="RU — Русский" aria-pressed="false">RU</button>
-        </div>
+        <label class="languages">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <span id="languageName" aria-hidden="true">English</span>
+          <span id="languageCode" aria-hidden="true">EN</span>
+          <svg class="icon down" aria-hidden="true"><use href="#i-up"/></svg>
+          <select id="languages" aria-label="Language">{{OPTIONS}}</select>
+        </label>
         <a class="repo" href="https://github.com/juzorei/game-re-skills" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
           <svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg><span>GitHub</span><svg class="icon outward" aria-hidden="true"><use href="#i-external"/></svg>
         </a>
@@ -58,7 +61,7 @@
     <div class="finder" id="finder" data-od-id="search">
       <div class="container">
         <div class="search" role="search">
-          <label class="sr" for="search" data-text="searchLabel">Search all fields in English and Russian</label>
+          <label class="sr" for="search" data-text="searchLabel">Search all fields in all languages</label>
           <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
           <input id="search" type="search" inputmode="search" autocomplete="off" spellcheck="false" aria-keyshortcuts="/ Control+k Meta+k" aria-controls="skills" placeholder="Search skills by name, task or file format">
           <kbd id="searchKey" aria-hidden="true">/</kbd>
@@ -177,6 +180,7 @@
   <div class="sr" id="notice" role="status" aria-atomic="true"></div>
   <p id="failure" role="alert" hidden></p>
   <noscript><p>Enable JavaScript to browse the catalog.</p></noscript>
+  <script id="messages" type="application/json">{{MESSAGES}}</script>
   <script id="catalog" type="application/json">{{DATA}}</script>
   <script>{{JS}}</script>
 </body>

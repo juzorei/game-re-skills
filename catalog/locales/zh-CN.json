@@ -1,0 +1,1007 @@
+{
+  "ui": {
+    "skip": "跳至技能列表",
+    "tagline": "面向 AI 智能体的游戏逆向工程",
+    "title": "技能目录",
+    "meta": "供 AI 智能体分析游戏文件、模组、日志和性能的技能。",
+    "language": "语言",
+    "searchLabel": "搜索所有语言的全部字段",
+    "search": "按名称、任务或文件格式搜索技能",
+    "shortSearch": "搜索技能或任务",
+    "findAgain": "返回搜索",
+    "clear": "清空搜索",
+    "scenarios": "使用场景",
+    "mod": "模组无法加载",
+    "frame": "打补丁后游戏卡顿",
+    "bytes": "哪些字节变了？",
+    "filters": "筛选",
+    "all": "全部技能",
+    "cli": "仅限 CLI",
+    "modes": "目录分区",
+    "categories": "分类",
+    "packs": "技能包",
+    "skills": "技能",
+    "browse": "浏览",
+    "found": "匹配项",
+    "step": "步骤",
+    "remove": "移除筛选条件",
+    "stepList": "步骤列表",
+    "noResults": "未找到技能",
+    "tryAgain": "请换个关键词或移除筛选条件。",
+    "reset": "全部重置",
+    "removeFilters": "重置",
+    "apply": "显示结果",
+    "close": "关闭",
+    "back": "返回列表",
+    "noSelection": "选择一项技能，查看说明和安装命令。",
+    "install": "安装",
+    "copy": "复制",
+    "copyCommand": "复制安装命令",
+    "copyPrompt": "复制智能体提示词",
+    "copied": "已复制",
+    "manual": "请手动复制文本",
+    "prompt": "智能体提示词",
+    "input": "输入",
+    "result": "结果",
+    "limit": "限制",
+    "map": "字节变化",
+    "control": "对照",
+    "offset": "偏移量",
+    "before": "操作前",
+    "after": "操作后",
+    "idle": "对照",
+    "delta": "有变化",
+    "noise": "未操作时也有变化",
+    "idleOnly": "仅在对照组中变化",
+    "extra": "位于末尾",
+    "hint": "开启对照，与未执行操作时采集的数据比较。",
+    "caveat": "请用另一份采集数据验证候选项。",
+    "mismatch": "链接中的筛选条件排除了此技能。现已取消筛选并显示该技能。",
+    "missing": "当前目录版本不提供链接所指的技能。",
+    "failed": "无法打开目录数据。请检查文件是否完整。",
+    "noiseNote": "偏移量 {n} 处在未操作时也有变化。",
+    "idleOnlyNote": "偏移量 {n} 处仅在对照组中有变化。",
+    "difference": {
+      "other": "{n} 处差异"
+    },
+    "candidate": {
+      "other": "{n} 个候选项"
+    },
+    "byte": {
+      "other": "{n} 字节"
+    }
+  },
+  "categories": {
+    "Saves and data formats": "存档与数据格式",
+    "Engine assets and localization": "引擎资源与本地化",
+    "Mod profiles and startup": "模组配置与启动",
+    "Replays, performance and maps": "回放、性能与地图",
+    "Runtime state and memory": "运行时状态与内存",
+    "Offline binary formats": "离线二进制格式",
+    "Structured data and relationships": "结构化数据与关联关系",
+    "Experiments and specifications": "实验与规范",
+    "Builds and compatibility": "构建与兼容性",
+    "Managed libraries": "托管库",
+    "Memory and asset lifetimes": "内存与资源生命周期",
+    "Rendering and models": "渲染与模型",
+    "Platforms and bytecode": "平台与字节码",
+    "Serialization and migration": "序列化与迁移",
+    "Legacy data and layout": "旧版数据与布局",
+    "Devices and recorded signals": "设备与信号记录",
+    "Binary containers and addressing": "二进制容器与寻址",
+    "Engine builds and scene data": "引擎构建与场景数据",
+    "Textures, animation and rendering": "纹理、动画与渲染",
+    "Profiling and diagnostics": "性能分析与诊断",
+    "Game data interchange": "游戏数据交换",
+    "Memory and patch recovery": "内存与补丁后恢复"
+  },
+  "packs": {
+    "mods": {
+      "title": "模组无法加载",
+      "why": {
+        "game-log-triage": "找出首个启动错误。",
+        "mod-load-order": "检查缺失的依赖和加载顺序。",
+        "mod-file-conflicts": "若资源显示异常，请比较文件路径。"
+      }
+    },
+    "stutter": {
+      "title": "更新后卡顿",
+      "why": {
+        "frame-time-regression": "比较相同场景中的帧时间。",
+        "frame-pacing-analysis": "查看显示间隔是否长短交替。",
+        "replay-desync": "若模拟出现分歧，定位首个不一致的逻辑帧。",
+        "game-log-triage": "将卡顿时间与日志事件对应起来。",
+        "chrome-trace-spans": "检查跟踪记录中是否有重叠的时间段。"
+      }
+    },
+    "bytes": {
+      "title": "哪些字节变了？",
+      "why": {
+        "binary-change-map": "区分操作后的变化与空闲时的差异。",
+        "binary-structure-visualizer": "查看变化落在哪些范围内。",
+        "binary-record-layout": "用独立记录核验推测的字段。"
+      }
+    },
+    "saves": {
+      "title": "存档验证",
+      "why": {
+        "savegame-diff": "将 JSON 路径与对照样本中的路径比较。",
+        "schema-evolution-analysis": "检查模式的双向兼容性。",
+        "savegame-migration-validation": "核对迁移后的物品和引用。"
+      }
+    },
+    "binary": {
+      "title": "未知文件格式",
+      "why": {
+        "binary-format-identification": "从可识别的文件头字段入手。",
+        "chunked-file-map": "标出各块及其对齐方式。",
+        "string-table-analysis": "对照字符串核查偏移量。",
+        "binary-roundtrip-validation": "检查往返转换后保留了哪些数据。"
+      }
+    },
+    "unity": {
+      "title": "Unity 资源",
+      "why": {
+        "unity-yaml-references": "检查场景中的 GUID 和 fileID。",
+        "unity-prefab-overrides": "追溯覆盖预制体属性的层级。",
+        "unity-addressables-analysis": "找出被打入多个资源包的资源。",
+        "unity-memory-retention": "比较多次加载后的对象。"
+      }
+    },
+    "engines": {
+      "title": "各引擎的内存增长",
+      "why": {
+        "unity-memory-retention": "Unity：比较预热后的快照。",
+        "unreal-memory-insights": "Unreal：区分仍在使用和已释放的内存块。",
+        "godot-resource-lifetime": "Godot：区分仍存活的副本和已缓存的路径。"
+      }
+    },
+    "build": {
+      "title": "构建兼容性",
+      "why": {
+        "native-binary-inventory": "检查模块和软件包架构。",
+        "native-dependency-analysis": "检查依赖是否齐全。",
+        "abi-compatibility-diff": "比较公共类型布局。",
+        "dotnet-api-diff": "对于 .NET，比较公共签名。"
+      }
+    },
+    "models": {
+      "title": "模型与动画",
+      "why": {
+        "mesh-format-analysis": "检查缓冲区边界和顶点索引。",
+        "gltf-animation-analysis": "检查关键帧和通道维度。",
+        "skin-weight-validation": "若蒙皮变形异常，检查顶点权重。"
+      }
+    },
+    "render": {
+      "title": "渲染问题",
+      "why": {
+        "renderdoc-frame-analysis": "找出改变像素的事件。",
+        "render-pass-dependencies": "检查资源读写顺序。",
+        "shader-interface-analysis": "核对各着色器阶段的输入和输出。",
+        "mesh-format-analysis": "若几何形状失真，检查索引。"
+      }
+    },
+    "signals": {
+      "title": "信号记录",
+      "why": {
+        "logic-analyzer-traces": "检查采样间隔和脉冲宽度。",
+        "serial-bus-analysis": "比较解码后的总线事务。",
+        "hardware-register-map": "对照设备手册核对字段。",
+        "sensor-data-calibration": "验证到物理单位的转换。"
+      }
+    },
+    "evidence": {
+      "title": "检验假设",
+      "why": {
+        "re-experiment-design": "选择对照样本和预留样本。",
+        "re-evidence-report": "区分观测结果和假设。",
+        "clean-room-behavior-spec": "仅将可观测行为写入规范。"
+      }
+    },
+    "tiles": {
+      "title": "地图图块错误",
+      "why": {
+        "tmj-layer-decoding": "解码 TMJ 图层并保留分块坐标。",
+        "tiled-gid-mapping": "对于含数值型图层和内嵌图块集的有限尺寸地图，将变换标志与局部图块 ID 分开。",
+        "sprite-atlas-bounds": "对照图集边界检查图块矩形。"
+      }
+    },
+    "translation": {
+      "title": "翻译异常",
+      "why": {
+        "localization-audit": "找出缺失的键和语言间的差异。",
+        "gettext-catalog-review": "对于 PO 文件，检查上下文和复数形式。",
+        "localization-placeholders": "比较两个字符串中参数的名称和作用。"
+      }
+    },
+    "loading": {
+      "title": "场景加载缓慢",
+      "why": {
+        "async-load-waterfall": "区分加载耗时和等待依赖的时间。",
+        "speedscope-profile-analysis": "按性能分析数据的原有单位，找出自身权重最大的栈帧。",
+        "dotnet-gc-pauses": "对于 .NET，检查哪些单次垃圾回收暂停超出了预算。"
+      }
+    },
+    "textures": {
+      "title": "纹理显示异常",
+      "why": {
+        "texture-color-space": "检查纹理用途和颜色转换。",
+        "dds-mip-layout": "对于 DDS，检查各级 mip 的大小和范围。",
+        "ktx2-level-index": "对于 KTX 2，对照层级索引检查偏移量。"
+      }
+    }
+  },
+  "skills": {
+    "savegame-diff": {
+      "description": "比较两份 JSON 存档和一份未执行任何操作的对照存档，区分可能由游戏操作引起的变化和后台更新。",
+      "input": "三份 JSON 存档：基准存档、执行操作后的存档和空闲时的对照存档。",
+      "result": "JSON Pointer 路径及各路径的原值、更新值和对照值。",
+      "limit": "整理背包后，同一位置放的可能是另一件物品。",
+      "query": "排除空闲时也会发生的变化后，我购买药水后有哪些 JSON 路径的值变了？"
+    },
+    "binary-record-layout": {
+      "description": "推断含重复记录的表的步长、字节序和字段布局，再用预留的一行进行检验。",
+      "input": "行数不同的几份表格导出文件，以及一处已知的修改。",
+      "result": "以字节为单位的步长、字段偏移量和对预留行的预测。",
+      "limit": "仅凭正值无法确定字段是否有符号。",
+      "query": "这份未经处理的导出文件是逐行连续存储数据的，还是可能把各列分别存放在不同数组中？"
+    },
+    "chunked-file-map": {
+      "description": "厘清普通文件中各块的块头、有效载荷范围、对齐方式和间隙。",
+      "input": "两份长度已知的导出文件，其中有一个区段的大小发生了变化。",
+      "result": "各块的块头、有效载荷及其与下一块之间的间隙所占的字节范围。",
+      "limit": "有效载荷中出现的标签不一定标志着另一个块的开始。",
+      "query": "一个由四个字母组成的区段名也出现在有效载荷中。请根据长度字段判断哪些位置才是真正的块起点。"
+    },
+    "string-table-analysis": {
+      "description": "从 ID 追溯到文本，检验长度单位，区分偏移量错误和 ID 缺失。",
+      "input": "索引、字符串池和两个已知对应文本的 ID。",
+      "result": "每个 ID 对应的字节范围、文本预览和引用状态。",
+      "limit": "仅凭 ASCII 样本无法区分长度按字节计还是按字符计。",
+      "query": "请通过偏移表映射这些文本 ID，区分名称缺失和指针越界。"
+    },
+    "unity-yaml-references": {
+      "description": "从序列化字段追溯缺失的 Unity 脚本、材质或精灵的 GUID 和本地文件 ID。",
+      "input": "Unity 场景或预制体的 YAML、受影响的属性及对应的 .meta 文件。",
+      "result": "属性所在行、各 GUID 所属的资源，以及在目标资源中查找 fileID 的结果。",
+      "limit": "纹理的 GUID 有效并不能证明某个特定精灵存在。",
+      "query": "我有 Unity 场景的 YAML 和 .meta 文件。移动后，哪个序列化引用丢失了目标？"
+    },
+    "unreal-asset-dependencies": {
+      "description": "通过导出的 Unreal 依赖关系、烘焙列表和暂存清单追踪资源包。",
+      "input": "Unreal 资源包关系图，以及同一平台上与之匹配的烘焙清单和暂存清单。",
+      "result": "从地图到资源的路径，以及首次缺少该资源包的阶段。",
+      "limit": "仅凭软引用无法确定资源包是否随产品发布。",
+      "query": "请根据我们导出的资源包关系图和暂存清单，追查为什么构建版本中有一个软引用不可用。"
+    },
+    "godot-scene-references": {
+      "description": "诊断 .tscn 和 .tres 中的失效链接、大小写不匹配和过期 UID。",
+      "input": "Godot 的 .tscn 和 .tres 文件、路径的确切写法和 UID 表。",
+      "result": "节点属性、声明所在行，以及路径或 UID 的所有不一致之处。",
+      "limit": "ExtResource 和 SubResource 中相同的 ID 分属不同的命名空间。",
+      "query": "在我的 Godot 导出文件中，一个 .tscn 文件和一个嵌套的 .tres 文件里出现了相同的带引号 ID。标签字体由哪个文件中的声明提供？"
+    },
+    "localization-audit": {
+      "description": "检查译文中是否有缺失的键、无效的占位符、错误的复数形式和意外的语言回退。",
+      "input": "源语言和目标语言的文本目录、占位符语法及语言回退顺序。",
+      "result": "有问题的键及其行号，以及各语言的可用译文覆盖率。",
+      "limit": "由回退语言提供的文本不计为已翻译。",
+      "query": "这份已解码的法语补丁真的缺少 .NET 占位符吗？还是说双写的花括号只是字面文本？"
+    },
+    "mod-file-conflicts": {
+      "description": "找出提供相同路径的两个模组，判断能否确定哪一个生效。",
+      "input": "每个模组各一份 JSON 文件清单，以及加载器的优先级规则。",
+      "result": "冲突路径、路径的原始写法，以及预计生效的提供方或仍无法确定的原因。",
+      "limit": "模组优先级相同时，不能根据清单顺序决定哪一个生效。",
+      "query": "在不区分大小写的模组挂载点上，哪些文件会发生冲突？能确定最终哪个文件生效吗？"
+    },
+    "mod-load-order": {
+      "description": "区分必需依赖缺失和真正的循环依赖，并验证可行的加载顺序。",
+      "input": "已启用模组的清单、版本和当前加载顺序。",
+      "result": "阻止启动的问题，以及存在可行顺序时的一种有效加载顺序。",
+      "limit": "调整模组顺序无法补上缺失的必需依赖。",
+      "query": "根据必需模组和先后加载规则（before/after），这套配置是否存在有效的加载顺序？"
+    },
+    "game-log-triage": {
+      "description": "从夹杂大量无关信息的日志中找出最早有证据支持的阻塞问题，并引用能将其与故障现象联系起来的日志行。",
+      "input": "一次会话的日志、构建版本、故障现象和大致发生时间。",
+      "result": "带行号的故障时间线及重复错误的出现次数。",
+      "limit": "日志中的第一条警告未必能解释加载为何停止。",
+      "query": "我们的导入器先输出一条多行异常，随后报告跳过了数百个图块。请找出嵌套异常的根因对应的任务，并按图块集归类后续警告。"
+    },
+    "replay-desync": {
+      "description": "找出双方共有的逻辑帧中最早观测到的不一致，不把记录缺口误判为失步。",
+      "input": "两份覆盖同一模拟时段的 CSV 跟踪记录，均含逻辑帧和状态列。",
+      "result": "此前最后一次匹配的位置、不一致的两个值及所有缺失的逻辑帧。",
+      "limit": "记录缺口可能掩盖早于首个已记录不一致点的分歧。",
+      "query": "这些稀疏的模拟跟踪记录显示的只是一次不一致，还是连续多个共有逻辑帧都不一致？"
+    },
+    "frame-time-regression": {
+      "description": "比较两份具有可比性的 CSV 采集记录中的帧时间中位数、p95、p99 和超出预算的帧。",
+      "input": "两份条件匹配的帧时间 CSV 文件或选定的 PresentMon 数据流，以及以毫秒为单位的帧时间预算。",
+      "result": "p95 和 p99 的变化量（毫秒）及超预算帧占比的变化量（百分点）。",
+      "limit": "即使 p99 不变，也可能有一帧耗时异常长。",
+      "query": "基准 CSV 的标签是 cave/high，新文件的标签却是 cave/medium。我们能据此认定性能有所提升吗，还是需要换一对文件？"
+    },
+    "coordinate-system-calibration": {
+      "description": "拟合从世界坐标到地图坐标的变换，并用未参与拟合的地标测量误差。",
+      "input": "三个不共线地标和一个独立校验点的世界坐标与像素坐标。",
+      "result": "世界坐标到地图坐标的转换公式，以及以像素为单位的预测误差。",
+      "limit": "位于同一直线上的地标无法确定垂直于该直线方向的比例尺。",
+      "query": "我们导出的关卡中有四个锚点，都在同一条笔直的道路上。仅凭这些锚点能判断山丘应在地图的哪一侧吗？"
+    },
+    "unity-runtime-memory": {
+      "description": "在 C# 中对已知的 GameObject 采样，区分 Unity 已分配内存和预留内存。",
+      "input": "来自你的 Unity 开发构建版本中同一个 GameObject 的两份 JSON 快照。",
+      "result": "activeInHierarchy、世界坐标 Y 值，以及已分配内存和预留内存字节数的变化。",
+      "limit": "Unity 的预留内存池包含已分配内存，两项总量相加会重复计算已分配内存。",
+      "query": "请在我的开发构建版本中使用 Unity Profiler API，导出检查点处的已分配内存和预留内存数据。"
+    },
+    "unreal-runtime-memory": {
+      "description": "在 C++ 中读取所跟踪的 UE5 Actor，区分其自身状态与整个进程的物理内存用量。",
+      "input": "来自你的 UE5 调试构建版本中同一个 Actor 的两份 JSON 快照。",
+      "result": "隐藏标志、世界坐标 Z 值（厘米）和 UsedPhysical 的变化量（字节）。",
+      "limit": "UsedPhysical 涵盖整个应用程序，而不只是所跟踪的 Actor。",
+      "query": "请演示如何在我的开发构建版本中为其已拥有的 Actor 导出检查点，而不把全局内存用量归到该 Actor 名下。"
+    },
+    "godot-runtime-memory": {
+      "description": "检查 Node3D，并跟踪场景切换前后的静态内存、节点数和孤立节点数。",
+      "input": "在你的 Godot 调试构建版本中切换场景前后采集的 Node3D JSON 快照。",
+      "result": "静态内存字节数、节点总数和孤立节点数的变化。",
+      "limit": "刚切换场景时，计数器可能仍显示之前的读数。",
+      "query": "请使用 Godot 内置监视器，将节点数和孤立节点数与所跟踪节点的状态一起导出。"
+    },
+    "runtime-snapshot-diff": {
+      "description": "按稳定的对象 ID、字段和字节计数器比较同一次运行中的两个 JSON 检查点。",
+      "input": "同一次调试会话中的两份 JSON 快照，包含稳定的对象 ID。",
+      "result": "新增和缺失的 ID、发生变化的字段，以及带正负号的字节数差值。",
+      "limit": "读数不可用时，差值为未知，而不是零。",
+      "query": "在这两个导出的检查点之间，所跟踪的木箱是消失了，还是只有字段发生了变化？"
+    },
+    "binary-format-identification": {
+      "description": "不依赖扩展名，根据结构字段和文件边界检查 PNG、GIF、WAVE 和 SQLite 文件头。",
+      "input": "一份长度已知且原始开头完好无损的本地文件。",
+      "result": "可能的文件格式（PNG、GIF、WAVE 或 SQLite）及支持该判断的文件头字段。",
+      "limit": "仅凭 RIFF 标记无法确定文件是 WAVE 格式。",
+      "query": "第一个音频块是 fmt，文件头标明为立体声 PCM。块对齐值和字节率是否支持 WAVE 这一格式判断？"
+    },
+    "binary-change-map": {
+      "description": "标出文件相同偏移量处发生变化的字节范围，区分与空闲对照变化重叠的部分和无法配对的文件尾部。",
+      "input": "一份基准文件、一份操作后的导出文件和一份空闲时重复导出的文件。",
+      "result": "发生变化的字节区间、与空闲时变化重叠的部分，以及无法匹配的文件尾部。",
+      "limit": "末尾有一个字节无法配对，并不能据此定位插入位置。",
+      "query": "空闲时导出的文件提前两个字节结束。哪些存在差异的偏移位置其实未经检验，而非已确认稳定？"
+    },
+    "binary-bitfield-layout": {
+      "description": "读取已知字节范围内的打包整数字段，对照手算示例检查字节序、位编号方式和可能的填充位。",
+      "input": "文件、字的偏移量和大小（1–8 字节）、字节序、位编号方式、字段范围及是否有符号。",
+      "result": "解码后的字段值，以及拟议布局未覆盖的位位置。",
+      "limit": "字节序并不能决定一个字内部的位如何编号。",
+      "query": "一个值为零的字能确定从哪一端开始给位编号吗？请再给出一个能解决这一问题的打包计数器值。"
+    },
+    "kaitai-schema-contract": {
+      "description": "用限定了边界的 Kaitai Struct 模式描述变长记录，并用有效和格式错误的导出文件进行检验。",
+      "input": "区段边界、记录长度规则，以及完整文件和截断文件的示例。",
+      "result": "Kaitai Struct YAML 模式、大小计算过程和每个示例的检验结果。",
+      "limit": "成功解析未知标签并不能揭示其有效载荷的含义。",
+      "query": "请针对我们固定的修订版本拟写一个 Kaitai 类型，在为条目子流分配内存之前检查字节数上限。请附上一个超限测试样例。"
+    },
+    "binary-roundtrip-validation": {
+      "description": "检查二进制导出文件重新序列化后是否出现语义偏移、字节差异和不透明数据丢失。",
+      "input": "原始导出文件、重新序列化的副本和预期修改清单。",
+      "result": "分别列出解码值、不透明区域和逐字节精确保留情况的检查结果。",
+      "limit": "读取器和写入器如果存在相同的错误，可能会掩盖数据丢失。",
+      "query": "第二次重写时数据已稳定，但第一次重写改变了一些字节。这符合我们图块表在未编辑时必须无损的要求吗？"
+    },
+    "sqlite-save-inspector": {
+      "description": "列出离线 SQLite 存档中的表，分别检查结构完整性和已声明的外键约束。",
+      "input": "一份或两份不带配套日志文件的独立 SQLite 3 备份。",
+      "result": "表、完整性检查结果和违反外键约束的情况。进行比较时还会列出文件大小和空闲空间的变化。",
+      "limit": "即使 integrity_check 通过，物品栏槽位仍可能引用不存在的物品。",
+      "query": "两份快照文件都各有八页，但页大小不同。请比较逻辑字节数、文件长度和可复用空间，并指出新增或移除的表。"
+    },
+    "protobuf-wire-analysis": {
+      "description": "标出本地 Protobuf 样本中的字段编号、线类型和字节范围，不猜测长度分隔字段中的内容。",
+      "input": "一条不带帧封装的 Protobuf 消息，以原始字节或每字节两位十六进制数的形式提供。",
+      "result": "每次出现的字段的编号、线类型和字节边界。",
+      "limit": "仅凭 LEN 无法区分文本、原始字节和嵌入式消息。",
+      "query": "我知道这是一个只含一条无帧封装 Protobuf 消息的测试样例。最后一个 I64 字段是否缺了一个字节？读取器应在哪里报错？"
+    },
+    "data-relationship-mapping": {
+      "description": "统计重复键、歧义匹配和孤立引用，检验两张 CSV 表之间假定的关联关系。",
+      "input": "两张 CSV 表、引用列和拟用作父键的列。",
+      "result": "分别统计匹配零行、一行或多行父表记录的子表行数。",
+      "limit": "多条记录引用同一条父表记录，并不意味着父键重复。",
+      "query": "战利品表将 NULL 和 0 用作文本。请在任何人清理导出数据之前，按原样统计 loot.owner 中有多少行能匹配到 people.key。"
+    },
+    "re-experiment-design": {
+      "description": "设计受控的离线实验，区分相互竞争的解释，并在一次全新运行中检验预测。",
+      "input": "可观测的效应、可重复的起始条件和两种相互竞争的解释。",
+      "result": "包含对照组的运行安排及各假设的预测表。",
+      "limit": "同一次运行中的各帧不能算作独立试验。",
+      "query": "在我的离线编辑器中，添加一个图块并跨过行边界时，成本会突然跳升。如何用可重置的测试样例分别改变这两个因素？"
+    },
+    "re-evidence-report": {
+      "description": "审核每项论断背后的证据，区分使用预留样本完成的检验和尚未解决的问题。",
+      "input": "可检验的论断、原始测量数据，以及对行号或字节范围的引用。",
+      "result": "一份 JSON 报告，将每项论断与其状态、来源及待检验事项关联起来。",
+      "limit": "重新检查原始文件的副本不能提供独立佐证。",
+      "query": "我能引用训练样本来独立佐证这个布局吗？请检查我的研究结果文件。"
+    },
+    "behavior-state-machine": {
+      "description": "统计离线 CSV 中观测到的状态转移，标记结果冲突的情况，不跨越缺失的逻辑帧推断转移。",
+      "input": "一份 CSV，包含运行编号（run）、逻辑帧（tick）、事件（event）和每次事件后的状态。",
+      "result": "状态转移次数、示例逻辑帧及产生冲突结果的事件。",
+      "limit": "在逻辑帧记录的缺口期间，可能已发生多次状态转移。",
+      "query": "我的钓鱼小游戏会在每次按键事件后记录状态。哪些输入确实让鱼线从绷紧变为松弛？各发生了多少次？"
+    },
+    "clean-room-behavior-spec": {
+      "description": "根据公开文档和合成测试的观测结果编写功能互操作性契约，明确相互独立的角色和验收用例。",
+      "input": "公开文档、合成测试输入和观测到的程序响应。",
+      "result": "独立实现的需求、验收用例和单独的来源台账。",
+      "limit": "针对歧义情况所做的设计选择并非已经验证的原程序行为。",
+      "query": "第二个团队能否仅凭交接材料复现预期得分？请对照我们的合成卡牌核查需求 ID，并标出处理规则不明确的平分情况。"
+    },
+    "native-binary-inventory": {
+      "description": "清点本地构建包中 PE、ELF 和 Mach-O 库的映像类型、位数和架构。",
+      "input": "导出的 PE、ELF 或 Mach-O 文件头字段及目标架构。",
+      "result": "每个架构切片对应一行 CSV，列出映像类型和位数。",
+      "limit": "共享库和可执行文件的 ELF 类型都可能是 ET_DYN。",
+      "query": "构建清单将我们的 macOS 库标为通用库。从导出的这些单架构文件头来看，除了 x86-64 外，是否确实还包含 arm64 的 dylib？"
+    },
+    "native-dependency-analysis": {
+      "description": "将导出的原生导入项与软件包内容进行比较，区分包内缺失的库名和尚未核实的系统依赖。",
+      "input": "JSON 格式的导入项或 ELF 的 llvm-readobj 报告，以及软件包的库清单。",
+      "result": "已匹配的库、包内遗漏项、未经核实的系统依赖和提供方未知的名称。",
+      "limit": "随包提供 libink.so.1 并不能满足对 libink.so.2 的要求。",
+      "query": "我们的 Windows 插件有一份直接导入项列表，我手头还有发布清单。缺少哪些必需的 DLL 名称？哪些提供方仍不明确？"
+    },
+    "abi-compatibility-diff": {
+      "description": "使用 abidiff 审查原生 ELF ABI 的变化，并以已知的公共类型变更作为对照，揭示仅比较符号时的遗漏。",
+      "input": "两个 ELF 库版本的 abidiff 报告和一项已知的公共类型变更。",
+      "result": "影响现有客户端的 ABI 变更及对类型覆盖情况的评估。",
+      "limit": "缺少类型信息时，比较可能遗漏结构体大小的变化。",
+      "query": "我们能向仍在使用旧版编辑器的用户发布新版 libpalette.so 吗？保存的 ELF 比较结果显示，paint@PAL_1 消失了，但新增了 paint@@PAL_2。"
+    },
+    "debug-symbol-resolution": {
+      "description": "核验构建 ID，使用本地符号解析已保存的 ELF 调用栈，同时保留内联帧和未解析帧。",
+      "input": "已保存的 ELF 调用栈、本地符号和完整的 GNU 构建 ID。",
+      "result": "按顺序排列的栈帧，显示源码行、内联调用和未解析的位置。",
+      "limit": "模块名或构建 ID 前缀匹配并不能确定源码行。",
+      "query": "这里是我们为关卡编辑器保存的 ELF 符号化工具和源码索引的导出数据。为第 2 帧标注的源码行与指定的修订版本一致吗？"
+    },
+    "ghidra-version-review": {
+      "description": "对照所有者的测试审查所提供的 Ghidra 版本匹配结果，将有歧义或相互冲突的标注留待人工复核。",
+      "input": "两个构建版本的完整 Ghidra 候选匹配表和所有者的测试。",
+      "result": "每项拟议标注的备选方案，以及接受、拒绝或暂缓决定的理由。",
+      "limit": "相似度得分最高并不能排除其他合理的匹配。",
+      "query": "如果测试台账只是重复拟议的标签，而没有独立的观测记录，我们保存的 Ghidra 审查表还能为任何注释提供依据吗？"
+    },
+    "decompiler-output-review": {
+      "description": "用原始测试向量核对所提供的教学伪代码，区分对类型和边界的不同解释。",
+      "input": "教学伪代码，以及作者独立记录的输入和预期输出。",
+      "result": "每项测试所走的分支、预测值及其与预期结果的差异。",
+      "limit": "测试结果一致并不能证明源代码相同。",
+      "query": "我们的伪代码和独立测试数据在所有偶数得分上都一致。能区分截断与向上取整的最小奇数得分是多少？"
+    },
+    "cpp-object-layout": {
+      "description": "从编译器的 C++ 布局报告中读取填充和步长，并与独立规范中定义的文件记录进行比较。",
+      "input": "C++ 结构体声明、编译器布局报告和单独的文件规范。",
+      "result": "成员偏移量、内部和尾部填充、对象步长及记录步长，均以字节为单位。",
+      "limit": "sizeof(T) 的值不一定等于磁盘上的记录长度。",
+      "query": "我有一份标准布局类型的声明和所有者提供的字段偏移量，但没有关于目标平台或紧凑排列方式的说明。哪些间隙计算有观测依据，哪些只是暂定结果？"
+    },
+    "calling-convention-analysis": {
+      "description": "对照目标 ABI 文档，检查简单的库函数签名及所提供的调用方和被调用方编译器报告。",
+      "input": "函数声明、目标 ABI，以及客户端和库的编译器报告。",
+      "result": "参数和返回值的比较结果，突出显示首个冲突位置。",
+      "limit": "参数所在位置相同并不意味着 f32 和 f64 可以互换。",
+      "query": "如果一份报告只写了 x86-64，没注明平台调用约定，那么我们课堂上两份编译器报告中相同的槽位标签能说明什么吗？"
+    },
+    "compiler-artifact-analysis": {
+      "description": "比较对同一份自有源文件进行的受控构建，区分编译器预设的实测影响和基准波动。",
+      "input": "对同一源文件使用两种优化预设重复构建所得的 CSV 测量数据。",
+      "result": "目标文件大小的波动及配对差值，均以字节为单位。",
+      "limit": "目标文件较小并不保证执行速度更快。",
+      "query": "在我们的单文件编译实验中，两次重复运行时 /O2 都生成了更大的 .obj 文件。所附测量数据能支持有关速度的结论，还是只能说明大小？"
+    },
+    "reproducible-build-diff": {
+      "description": "按路径、内容摘要和元数据比较两份构建清单，区分产物缺失、字节变化和时间戳变化。",
+      "input": "两份 sha256sum 列表或包含路径、摘要和元数据的 JSON 清单。",
+      "result": "新增和移除的路径、内容变化，以及 JSON 清单中的元数据差异。",
+      "limit": "时间戳不同并不一定意味着文件字节发生了变化。",
+      "query": "请检查这两份软件包清单各自与自身比较及反向比较的结果。我们的报告把同一份已移除的说明文件也算成了已确认的重命名。"
+    },
+    "dotnet-assembly-analysis": {
+      "description": "通过元数据追溯 .NET 声明的基类型，并对照本地软件包核查被引用程序集的标识。",
+      "input": ".NET 软件包清单，以及导出的 TypeDef、TypeRef 和 AssemblyRef 表。",
+      "result": "直接基类型，以及与清单不一致的程序集标识。",
+      "limit": "Extends 项为空并不表示缺少依赖。",
+      "query": "我们研习班的 .NET 元数据显示，某个类型的 Extends = nil，旁边还有 InterfaceImpl 记录。这是否意味着我们丢失了一个基类型所在的程序集？"
+    },
+    "dotnet-api-diff": {
+      "description": "比较规范化的 .NET 公共签名导出数据，区分已移除的重载、新增项和未变化的契约。",
+      "input": "两份 PublicAPI.Shipped.txt 文件或两份 .NET 公共签名的 JSON 导出文件。",
+      "result": "新增和移除的重载的确切签名，以及未变化的条目数。",
+      "limit": "即使只是新增一个重载，也可能改变编译器选中的方法。",
+      "query": "请核对添加泛型重载前后 JSON 中的公共 API 条目数，再检查交换两份快照后差异是否反向。"
+    },
+    "unity-memory-retention": {
+      "description": "比较 Unity 预热后多次返回时与空闲对照组的存活对象数和字节数，判断是持续增长还是趋于稳定。",
+      "input": "预热后采集的 CSV，包含操作会话和对照会话的 live_count 和 live_bytes。",
+      "result": "各组相对于对照序列的对象数量和字节数变化趋势。",
+      "limit": "对象数稳定并不意味着存活下来的是同一批实例。",
+      "query": "原生网格数在两次卸载时持续增加，随后四次卸载时保持稳定。这与我们在 Memory Profiler 笔记中注明的对象池上限是否相符？"
+    },
+    "unity-addressables-analysis": {
+      "description": "找出被打入多个 Unity Addressables 资源包的隐式依赖，并对照单次构建的导出数据核实其序列化大小。",
+      "input": "Addressables 1.21.20 的 Build Layout JSON 报告或单次构建的资源分布 CSV 文件。",
+      "result": "包含各个重复隐式依赖的资源包，以及每处存放的字节数。",
+      "limit": "重复存放的各份数据的总字节数并不等于一定能节省的空间。",
+      "query": "我们规范化后的资源包 CSV 中有一行重复记录，但序列化大小不同。这个 GUID 对应的总量还可信吗？"
+    },
+    "unreal-memory-insights": {
+      "description": "比较返回地图并稳定后 UE5 Memory Insights 记录的内存分配生命周期，区分仍存活的内存块、短期频繁分配和释放的内存以及对照组漂移。",
+      "input": "UE5 Memory Insights 的 CSV 表，包含以微秒为单位的内存分配生命周期和检查点时间。",
+      "result": "仍存活的分配 ID、对应的字节总数以及相对于对照组的增长量。",
+      "limit": "分配位置不能说明谁仍持有该内存块。",
+      "query": "能否分别列出 Streaming 标签下的两个分配位置，并核查第三个枢纽区域标记处报告的活动内存块列表？"
+    },
+    "godot-resource-lifetime": {
+      "description": "比较多次返回场景时导出的 Godot 弱引用和缓存观测数据，区分仍存活的 Resource 副本和已缓存的源资源。",
+      "input": "包含 Resource 实例标签、弱引用观测结果和 Godot 缓存状态的 CSV 导出文件。",
+      "result": "每次返回场景后及清空历史记录后仍存活的副本。",
+      "limit": "源资源已缓存并不意味着其副本仍存活。",
+      "query": "我们的两次 Godot 会话复用了标识符 brush-1。能否在这张工作表中分别跟踪它在空闲运行和撤销操作运行中的弱引用结果？"
+    },
+    "renderdoc-frame-analysis": {
+      "description": "将你自己的应用程序中某一帧内观测到的像素颜色变化与导出的 RenderDoc 管线状态关联起来。",
+      "input": "同一帧的两张 RenderDoc CSV 表，分别记录像素历史和管线状态。",
+      "result": "最后一次观测到的颜色变化，以及每个事件 ID 对应的管线状态。",
+      "limit": "禁用颜色写入时，即使片元通过测试也无法改变颜色。",
+      "query": "我们保存的 Pixel History 中，EID 61 结束时为蓝色，EID 64 开始时却是绿色。这只是事件编号的问题，还是漏记了一次颜色变化？"
+    },
+    "shader-interface-analysis": {
+      "description": "在已发布的着色器反射表中，按位置、分量和类型比较 Vulkan 顶点着色器输出和片元着色器输入。",
+      "input": "一份列有 32 位 vert_out 和 frag_in 声明的 Vulkan 反射 CSV 文件。",
+      "result": "按 Location 和 Component 列出的类型不匹配、缺失输出和未使用输出。",
+      "limit": "即使变量名相同，也无法弥补 f32x3 与 f32x4 之间的类型不匹配。",
+      "query": "导出的插值变量列表中，一个三分量浮点向量从分量 2 开始。我应该报告输入没有匹配项，还是先判定这一行无效？"
+    },
+    "mesh-format-analysis": {
+      "description": "检查导出网格缓冲区中的位置步长、偏移量和索引，并比较所有顶点与索引引用顶点各自的包围范围。",
+      "input": "Float32 位置缓冲区和 u16 或 u32 索引缓冲区、字节步长及位置偏移量。",
+      "result": "索引范围，以及所有顶点的包围盒与仅由被引用顶点构成的包围盒。",
+      "limit": "未被引用的顶点可能使整个网格的包围盒变大。",
+      "query": "我截取的索引列表中，最后一个 uint32 的值等于顶点数。报告导出器缺陷时，我应该指出哪个条目和哪个顶点 ID？"
+    },
+    "gltf-animation-analysis": {
+      "description": "验证已解码的 glTF 动画关键帧时间和输出数量，包括三次样条切线和变形权重。",
+      "input": "已解码的 JSON 通道，或数据内嵌的 glTF 2.0 文件或 GLB 文件及通道索引。",
+      "result": "每个关键帧的预期元素数，以及首个值和最后一个值的索引范围。",
+      "limit": "CUBICSPLINE 的旋转切线不一定是单位四元数。",
+      "query": "我的 GLB 审核报告中有一个 FLOAT 时间访问器，其末端伸入 BIN 填充区两个字节。这两个字节能属于选定的动画采样器吗？"
+    },
+    "java-classfile-analysis": {
+      "description": "使用 javap 输出确定多版本 JAR 中被选中的类，并检查不同 Java 版本下的调用方描述符和行为。",
+      "input": "多版本 JAR 的清单、条目列表、javap 输出及目标 Java 版本。",
+      "result": "选中的 .class 条目、其版本及其与调用方描述符的比较结果。",
+      "limit": "编译器的 JDK 版本不能决定它生成的类文件版本。",
+      "query": "我有旧调用方和 Java 21 部署用 JAR 的 javap 输出。选中的类是否仍提供与调用方所用描述符匹配的静态方法？"
+    },
+    "android-apk-comparison": {
+      "description": "按路径和 ABI 比较 APK 文件清单，区分打包后的字节数变化和预估下载大小。",
+      "input": "同一 APK 变体的两份 APK Analyzer 路径列表或 JSON 大小清单。",
+      "result": "按组列出的路径变化。计算字节数差值需要清单中包含大小信息。",
+      "limit": "文件大小相同并不能证明内容相同。",
+      "query": "两个演示 APK 都有精确的原始长度，但第二个的预估下载大小为空。发布版本大小表中可以填写哪些数据？"
+    },
+    "android-stacktrace-analysis": {
+      "description": "使用对应的 R8 映射核查 Android 发布版本的调用栈，区分出错的应用栈帧、包装层栈帧和存在歧义的匹配项。",
+      "input": "经脱敏的 Android 调用栈，以及该次构建对应的 R8 映射和 Retrace 输出。",
+      "result": "异常链、应用源码行及歧义栈帧的其他可能解释。",
+      "limit": "仅凭 versionCode 一致无法确定正确的 R8 映射。",
+      "query": "我们保存的 Retrace 输出附带一条不支持该映射版本的警告。原始 Java 异常原因链中还有哪些部分可以报告？"
+    },
+    "python-bytecode-analysis": {
+      "description": "比较已明确版本的 Python dis 输出，在不加载字节码的情况下追踪分支、栈变化和边界情况。",
+      "input": "文本形式的 dis 输出、确切的 CPython 版本和已记录的边界测试结果。",
+      "result": "各项测试的执行路径、栈变化和预测结果。",
+      "limit": "CACHE 条目并不代表源程序中独立的操作。",
+      "query": "我们的基准 dis 输出和预热后的 dis 输出中的指令名称不同。这能证明程序被改过吗，还是应该要求提供条件一致的导出结果？"
+    },
+    "wasm-module-analysis": {
+      "description": "仅使用规范化表格解析 WebAssembly 函数索引，并比较两个构建版本中带类型的导入项和导出项。",
+      "input": "两份 WebAssembly JSON 导出文件，包含 types、imports、functions 和 exports 四张表。",
+      "result": "函数索引到类型的映射，以及影响宿主和调用方的签名变更。",
+      "limit": "导入函数排在本地定义之前，因此函数索引零可能指向导入项。",
+      "query": "我们规范化后的 Wasm 导出项指向了所列函数范围之外的位置。在采信这份接口差异结果之前，我应该索取哪张原始表？"
+    },
+    "serialization-format-analysis": {
+      "description": "利用已知值、字节边界和独立的单位核查，区分 JSON、CBOR、MessagePack 和固定字段编码。",
+      "input": "类型已知的值、各值的单位及完整字节表示。",
+      "result": "逐字节映射图，用于检验 JSON、CBOR、MessagePack 和定宽字段这几种解释。",
+      "limit": "计时器的步长为 20 ms 并不能证明它是模拟逻辑帧计数器。",
+      "query": "一个 CBOR 文本标记要求两个字节，但剩下的只有第一个 UTF-8 字节。这个候选格式还能解释完整的值区域吗？"
+    },
+    "schema-evolution-analysis": {
+      "description": "交换写入端和读取端的版本，检查两个方向的模式兼容性，并针对未知字段、取值范围、枚举变化和单位给出反例。",
+      "input": "两个模式修订版本、读取端对未知字段的处理策略及值的单位。",
+      "result": "每个传输方向的判定结果，以及不兼容记录的最小示例。",
+      "limit": "两种模式都可能接受一个表示逻辑帧数而非毫秒数的数字。",
+      "query": "v1 读取器会忽略未知键，但在保存时会将其丢弃。新增一个可选的摄像机设置，对升级、回滚和使用 v1 编辑这三种情况都安全吗？"
+    },
+    "savegame-migration-validation": {
+      "description": "对照 ID 映射、槽位引用、每堆物品数量及各类物品总数，审核迁移后导出的背包数据。",
+      "input": "迁移前后导出的 JSON 背包数据，以及一份独立的 ID 映射。",
+      "result": "每堆物品数量、槽位引用和各类物品总数的预期值与实际值。",
+      "limit": "互换两堆物品的位置可能不会改变药水总数。",
+      "query": "我的升级前存档中已经有一个失效的装备链接。凭这份源数据和映射能对迁移作出有效判定吗，还是需要另一份导出数据？"
+    },
+    "variable-length-records": {
+      "description": "在限定范围内遍历带长度前缀的记录，检查长度是否包含记录头、字节数、UTF-8 码点数及表的结束边界。",
+      "input": "表的字节数据和边界、前缀宽度及每个声明长度的单位。",
+      "result": "每个前缀和记录正文的起止字节偏移量。",
+      "limit": "一个 Unicode 码点在 UTF-8 中可能占用多个字节。",
+      "query": "这份有明确边界的列表中连续出现了两个零长度值。请在读取最后一个非空条目之前，标出这两项的前缀和有效载荷范围。"
+    },
+    "binary-endianness-analysis": {
+      "description": "根据已知值和独立对照样本检验整数字节序，保留有歧义或相互冲突的结果。",
+      "input": "整数的字节数据、文件偏移量、字段宽度和通过独立途径得知的值。",
+      "result": "两种字节序下的整数读数，以及经独立样本检验的字节序预测。",
+      "limit": "两个相同的字节无论按哪种顺序排列，得到的数值都相同。",
+      "query": "我用对称的标签选择字节序，再用不对称的行数进行检验。这真的算独立佐证吗？"
+    },
+    "binary-structure-visualizer": {
+      "description": "为已声明的字节范围绘制只读文本图，精确标出间隙、重叠区域所属的区段和覆盖次数。",
+      "input": "命名范围、re-ranges/v1，或变更图、变长记录或 Protobuf 线格式报告。",
+      "result": "带图例的文本图，列出间隙长度及重叠区段的名称。",
+      "limit": "父区段和子区段重叠不一定表示数据损坏。",
+      "query": "请只绘制这份现有变更报告中的候选组（candidate）。排除仅在变更后出现的后缀后，图中的点代表什么？"
+    },
+    "compression-format-analysis": {
+      "description": "在固定的输入和输出上限内验证本地的小型 gzip 或 zlib 流，不将有效载荷解压到磁盘。",
+      "input": "一个不超过 65,536 字节的完整 gzip 或 zlib 流。",
+      "result": "封装类型、校验和验证结果，以及压缩后和解码后的字节数。",
+      "limit": "解码后超过 262,144 字节的上限并不能证明流已损坏。",
+      "query": "能否验证本地一个采用 zlib 封装的完整 DEFLATE 流，报告输入和输出长度，但不打印解码后的数据？"
+    },
+    "legacy-format-migration": {
+      "description": "对照独立的字节向量检查旧版文本和记录的迁移情况，标记编码导致的信息丢失或长度溢出。",
+      "input": "新旧两种记录规范、原始代码页和已知的非 ASCII 字符串。",
+      "result": "各条记录更新后的字节边界、丢失的字符及长度字段溢出情况。",
+      "limit": "往返转换无损并不能确认代码页选择正确。",
+      "query": "一条 CP1251 记录中含有一个未定义的字节。迁移应在哪里停止？如何记录这个问题，而不悄悄插入替代文本？"
+    },
+    "usb-hid-report-analysis": {
+      "description": "检查你自己的教学用游戏手柄所保存样例中的报告长度、ID 前缀和必需的填充位。",
+      "input": "教学用游戏手柄的 JSON 布局和以十六进制保存的 HID 输入报告。",
+      "result": "以字节为单位的报告长度、必须为零的位范围及首个未通过检查的行。",
+      "limit": "缓冲区开头的零不一定是报告 ID。",
+      "query": "我们模拟游戏手柄的输入表中，零填充字段横跨两个字节。保存下来的每对十六进制数字中，哪些位必须清零？"
+    },
+    "logic-analyzer-traces": {
+      "description": "在已保存的数字信号轨迹中测量完整脉冲和上升沿周期，并指出采样限制。",
+      "input": "Saleae Logic 2 的一个数字通道或一份边沿 CSV 文件，以及采样率。",
+      "result": "完整脉冲的宽度、周期，以及边沿数量充足时的平均频率。",
+      "limit": "不足两个上升沿时，频率未知，而不是零。",
+      "query": "这份保存的单通道时序记录以高电平开始。哪些脉冲是完整的？哪些脉冲只有一个采样点宽？"
+    },
+    "serial-bus-analysis": {
+      "description": "对照文档中规定的帧边界、应答和字节序，检查已解码的 I2C 和 SPI 传感器导出数据。",
+      "input": "从你的传感器导出的已解码 I2C 或 SPI CSV 文件及其帧规范。",
+      "result": "逐帧列出被接受的字节，以及读数或拒绝该帧的原因。",
+      "limit": "I2C 读取结束时的 NACK 与寻址期间的 NACK 不同。",
+      "query": "我的模拟 SPI 解码器将一帧标记为模式 3，而工作表要求模式 0。这一行看似合理的光照计数值应该填入表中吗？"
+    },
+    "sensor-data-calibration": {
+      "description": "根据已保存的测量数据拟合传感器的增益和偏移量，并将独立对照样本的误差与给定容差进行比较。",
+      "input": "配对的 CSV 测量数据，附带单位、拟合（fit）和检验（check）标签，以及预设容差。",
+      "result": "转换增益、偏移量，以及以参考单位表示的最大绝对对照误差。",
+      "limit": "两点可以确定一条直线，但不能证明传感器具有线性响应。",
+      "query": "第二次运行真的检验了传感器拟合范围的上端吗？还是所有预留的计数值都在训练区间之外？"
+    },
+    "hardware-register-map": {
+      "description": "对照已保存的样例核验文档中规定的传感器寄存器掩码、状态标志和有符号读数。",
+      "input": "针对特定修订版本的传感器寄存器规范，以及从一致采样中保存的字节对。",
+      "result": "字段掩码、有效性标志，以及采用传感器文档规定单位的有符号读数。",
+      "limit": "符号取决于测量字段的位宽，而非整个寄存器的位宽。",
+      "query": "在我们的模拟压力模块工作表中，位 13:4 对应的掩码真的是 0x1FF0 吗？请对照文档中的其他字段核查未覆盖的位。"
+    },
+    "riff-wave-chunks": {
+      "description": "标出 PCM WAVE 的各个块，区分奇数字节长度所需的填充和音频数据，并对照 RIFF 边界核对帧数。",
+      "input": "保留原始 RIFF 文件头的经典 PCM WAVE 文件副本",
+      "result": "块范围、填充、帧数和播放时长",
+      "limit": "不解码压缩音频或嵌套的波形列表",
+      "query": "请将我本地导出的 PCM 文件的 RIFF 范围与最后一个奇数长度块的填充字节位置进行比较，不要播放音频片段。"
+    },
+    "png-chunk-layout": {
+      "description": "在不解码像素的情况下，检查静态 PNG 的块范围、调色板约束、IDAT 数据的连续性及 CRC。",
+      "input": "保留原始块流的完整静态 PNG 文件",
+      "result": "块范围、CRC 位置、调色板大小和 IDAT 数据总量",
+      "limit": "块结构一致并不能证明解码后的像素有效",
+      "query": "这份本地 PNG 文件在空的 IEND 块后还有多余字节吗？请给出最后一个已核实的块边界。"
+    },
+    "ogg-opus-timing": {
+      "description": "以 48 kHz 时钟为基准，核对 Ogg Opus 页的粒度位置与包时长、起始跳过量和末尾裁剪量是否一致。",
+      "input": "一个从零开始且包含两个头部的 Ogg Opus 流",
+      "result": "数据包时间轴、末尾裁剪量和可播放的采样点数",
+      "limit": "时序证据不能证明音频帧可以解码",
+      "query": "能否以 TOC 时长为对照，检查我的 Opus 页时间戳是否支持从零开始计时？"
+    },
+    "zip-entry-inventory": {
+      "description": "按目录索引清点 ZIP 成员，在不解压的情况下核对名称、声明大小和本地数据范围。",
+      "input": "包含中央目录的经典单磁盘 ZIP 文件",
+      "result": "按索引列出的名称、重复项分组、本地数据范围和大小总计",
+      "limit": "仅凭已存储的 CRC 字段无法验证成员内容",
+      "query": "我们的压缩包中有两条名为 ui/menu.xml 的记录。它们的本地有效载荷偏移量真的不同吗？"
+    },
+    "binary-offset-tables": {
+      "description": "根据各槽位的相对偏移量和末尾的终止偏移字解析物理范围，同时保留别名和逻辑顺序。",
+      "input": "已知条目宽度、基址和终止值的二进制起始偏移表",
+      "result": "映射回各逻辑槽位的物理范围",
+      "limit": "推导出的范围可能包含实际记录之间的填充",
+      "query": "请用基址 0x200 和末尾的偏移量确定最后一个图块的范围，索引中没有各图块的大小。"
+    },
+    "binary-alignment-inference": {
+      "description": "用实测间隙和预留的块头起始位置，检验相对于文件和相对于区段的两种对齐假设。",
+      "input": "实测的有效载荷结束位置、下一块的块头位置及候选对齐原点",
+      "result": "仍符合条件的对齐方式及对独立样本中块头起始位置的预测",
+      "limit": "仅凭这些间隙无法区分等效的对齐原点",
+      "query": "我的导出器有时插入的填充长度为零字节。请用一个预留的块头检验向上取整到最近对齐位置的规则。"
+    },
+    "fixed-point-calibration": {
+      "description": "根据导出的字值校准定点数的符号属性和小数位数，再精确评估独立读数。",
+      "input": "与独立十进制读数配对的无符号字位模式",
+      "result": "相符的符号属性、小数位宽和精确的对照样本残差",
+      "limit": "仅凭较小的正数字值无法确定是否有符号",
+      "query": "原始字值 384 显示为 1.5。在不加偏置的情况下，二进制小数点放在哪里才能使其他观测值的误差不超过 0.01？"
+    },
+    "binary-string-pools": {
+      "description": "区分字节完全相同的记录、重复引用和共享的 UTF-8 后缀，并统计字符串池中被覆盖的不重复字节数。",
+      "input": "带终止符的 UTF-8 字符串池及按引用方顺序排列的字节偏移量",
+      "result": "重复记录、共享后缀及被引用的不重复字节数",
+      "limit": "未使用的记录仍可能供此列表之外的引用方使用",
+      "query": "请根据这些有序的池内偏移量，区分三个引用方使用同一个指针和三个不同地址存放内容相同的字符串这两种情况。"
+    },
+    "unity-build-report": {
+      "description": "按输出文件和报告中的角色核算 Unity 播放器构建体积的增长，并核对各次构建与其摘要之间的差额。",
+      "input": "两次可比的 Unity 播放器构建的摘要和输出文件清单",
+      "result": "按文件和角色列出的带正负号的字节数变化，以及与摘要的差额",
+      "limit": "报告中的字节数不能预测下载大小，也无法解释重新打包的原因",
+      "query": "StreamingAsset 角色对应的字节数真的增加了吗，还是 Unity 只是重新标记了已有文件？已附上两份播放器构建报告。"
+    },
+    "unity-prefab-overrides": {
+      "description": "跟踪 Unity 预制体各变体及场景实例对属性的写入，包括恢复原值和清除引用。",
+      "input": "已对齐的源属性、按顺序排列的变体写入记录和一个场景实例",
+      "result": "各属性的变更历史，区分恢复原值和清除引用",
+      "limit": "目标未映射时，无法确定继承关系或能否安全移除覆盖项",
+      "query": "场景实例显示的伤害值是 10，而它的预制体变体中写的是 14。这份导出数据中，是哪一层写回了原值？"
+    },
+    "unity-asset-import-settings": {
+      "description": "按 GUID 和平台比较 Unity 纹理导入请求，区分已生效的覆盖设置和尚未启用的设置。",
+      "input": "针对同一 Unity 目标平台的两份 TextureImporter 导出数据",
+      "result": "按 GUID 列出的所选尺寸、格式、mipmap 和色彩空间的变化",
+      "limit": "请求的尺寸上限和格式不能确定实际 GPU 资源用量",
+      "query": "我们本周启用了 iPhone 纹理覆盖设置。哪些精灵现在请求的是 ASTC，而不是默认的 Automatic 格式？"
+    },
+    "unreal-cook-comparison": {
+      "description": "按资源包字节数和分块分配情况比较 Unreal 烘焙结果，避免重复计算分配到多个分块的资源包。",
+      "input": "两次配置匹配的 Unreal 烘焙的完整资源包清单",
+      "result": "带正负号的资源包字节数变化，以及单独列出的分块归属差异",
+      "limit": "逻辑分配关系无法证明物理数据重复或确定下载开销",
+      "query": "两份 Unreal 报告中都有一个资源包同时出现在分块 0 和 3 中。能否在不重复计算该包的情况下解释烘焙产物为何增大？"
+    },
+    "unreal-data-table-migration": {
+      "description": "审核 Unreal DataTable 的 CSV 迁移，查找缺失行、存在歧义的重命名及单元格的确切变化。",
+      "input": "两份扁平的 DataTable CSV 导出文件和明确的重命名映射",
+      "result": "匹配的键、未匹配的行和列，以及单元格的确切差异",
+      "limit": "单元格文本无法确定带类型的值，也不能证明行句柄有效",
+      "query": "UE 设计人员把 Gold 改名为 Price，把 RedTea 改名为 RubyTea。请比较匹配的单元格，不要把这些重命名当作删除。"
+    },
+    "godot-export-remaps": {
+      "description": "对照严格区分大小写的预设文件清单，检查 Godot 导出的配套文件及其重映射目标。",
+      "input": "一份预设文件清单和对应的 Godot 文本重映射配套文件",
+      "result": "各源文件的配套文件和目标查找结果，以及仅大小写不同的候选项",
+      "limit": "目标列在清单中并不能证明加载成功或确定挂载优先级",
+      "query": "我们的 Linux 版 Godot 导出结果中有 Menu.tscn.remap，却没有 Menu.tscn。配套文件中的路径是否指向清单中列出的某个已转换场景？"
+    },
+    "godot-signal-connections": {
+      "description": "审核已保存的 Godot 场景连接，检查失效的节点路径、缺失的 API 名称和重复的信号连接。",
+      "input": "Godot 文本场景，以及按节点导出的信号和方法列表",
+      "result": "涉及节点缺失、成员未列出或端点重复的连接行",
+      "limit": "保存的连接关系不能证明运行时发出了信号或触发了回调",
+      "query": "请找出这个 Godot 4 场景中重复的 from、signal、to 和 method 四元组。保留它们的标志和首次声明所在行。"
+    },
+    "tiled-gid-mapping": {
+      "description": "将 Tiled 地图的 GID 解码为变换标志和局部图块 ID，涵盖 ID 稀疏的图像集合。",
+      "input": "含数值型图层和内嵌图块集的有限尺寸 Tiled JSON 地图",
+      "result": "各单元格的变换标志、图块集偏移量和已验证的局部 ID",
+      "limit": "地图内的局部 ID 无法验证渲染结果或图像是否可用",
+      "query": "我的 Tiled JSON 地图中有一个图块图层包含数值 2147483650。它对应哪个图块集、哪个局部图块和哪个翻转标志？"
+    },
+    "dds-mip-layout": {
+      "description": "按数组切片标出块压缩 DDS 的各级 mip 范围，并对照文件长度检查紧密排列是否成立。",
+      "input": "带旧版或 DX10 文件头的本地 BC 压缩 DDS 文件副本",
+      "result": "各切片的字节偏移量、每行压缩块的大小和未分配的尾部长度",
+      "limit": "仅处理紧密排列的二维布局，不解码，也不估算 GPU 行间距",
+      "query": "DDS 文件头标明为 DX10。我的 BC7 数组从 128 还是 148 开始？第二个切片在哪里？"
+    },
+    "ktx2-level-index": {
+      "description": "在不解压有效载荷的情况下，核验 KTX 2 RGBA8 各级的偏移量、物理顺序及压缩和原始字节数。",
+      "input": "本地二维 RGBA8 KTX 2 文件及其原生层级索引",
+      "result": "mip 的逻辑顺序和物理顺序，以及已核查的有效载荷字节范围",
+      "limit": "不进行解压、Basis 转码或描述符颜色验证",
+      "query": "这份 KTX2 副本中最先存储的 mip 级别是否与数据格式描述符的末尾重叠？"
+    },
+    "sprite-atlas-bounds": {
+      "description": "区分导出精灵矩形中的图集越界、源图裁剪错误和交叠面积大于零的情况。",
+      "input": "一张图集的尺寸，以及打包后的帧、旋转信息和源图裁剪范围",
+      "result": "逐帧边界检查结果及重叠精灵的相交面积",
+      "limit": "矩形检查无法确定是否有意共用区域或采样时是否发生渗色",
+      "query": "这两个打包后的图标矩形确实重叠了，还是只在 x=64 处共用一条边？"
+    },
+    "texture-color-space": {
+      "description": "将 glTF 纹理用途与采样时的 RGBA8 视图格式及已记录的手动 sRGB 转换进行比较。",
+      "input": "核心 glTF 材质 JSON 和各槽位采样视图的观测记录",
+      "result": "每次使用时的 RGB 转换次数、用途不匹配情况和共享的图像索引",
+      "limit": "不检查图像、不执行着色器，也不能证明实际显示的颜色",
+      "query": "我有一份材质 JSON 和按槽位导出的视图数据。哪些基础色在采样时完全没有经过 sRGB 转换？"
+    },
+    "skin-weight-validation": {
+      "description": "检查成对的 glTF 关节集和权重集，查找关节调色板错误、重复的关节影响和不正确的顶点权重总和。",
+      "input": "已解码的 glTF 关节索引分量、原始权重及有序的蒙皮关节调色板",
+      "result": "各顶点的权重总和、重复影响同一顶点的关节及无效的调色板槽位",
+      "limit": "不处理绑定姿势、不模拟形变，也不自动归一化权重",
+      "query": "我的 glTF UNORM8 权重之和需要达到 255，这个要求是针对每一组，还是针对两个 WEIGHTS 数组的合计值？"
+    },
+    "skeleton-retarget-map": {
+      "description": "对照两套骨架中已映射的祖先节点核查拟议的骨骼配对，包括跳过的辅助骨骼和未使用的关节。",
+      "input": "两份导出的父子关系森林和拟议的一对一骨骼配对",
+      "result": "存在分歧的祖先路径、跳过的辅助骨骼和未使用的节点",
+      "limit": "仅凭映射后的祖先关系无法确定解剖结构或姿势是否兼容",
+      "query": "能否列出没有对应目标的源骨骼，以及我们的一对一骨架映射未使用的目标辅助骨骼？"
+    },
+    "render-pass-dependencies": {
+      "description": "追踪导出的各渲染通道之间的 RAW、WAR 和 WAW 依赖，并与图中声明的路径进行比较。",
+      "input": "有序的渲染通道访问记录、导入的资源和已声明的前驱列表",
+      "result": "按可达性分类的资源访问冲突，以及来源未确定的首次读取",
+      "limit": "顺序约束路径不能证明屏障保证了内存可见性或队列已同步",
+      "query": "在我导出的渲染图中，哪些读取操作既没有先前的写入方，也没有对应的导入资源？"
+    },
+    "gpu-timestamp-intervals": {
+      "description": "在计数器回绕时确定 Vulkan GPU 时间戳间隔的范围，并报告有歧义或不可用的查询对。",
+      "input": "单个队列的时间戳对、有效位宽、计数周期和可选上界",
+      "result": "按模计算的计时单位差值，以及能由边界唯一确定的间隔所对应的纳秒数",
+      "limit": "不进行跨队列对齐，也不推断渲染通道独占耗时或 CPU 延迟",
+      "query": "我们有一个 GPU 查询端点的可用性标志为 false。哪些间隔仍可报告？"
+    },
+    "speedscope-profile-analysis": {
+      "description": "在 speedscope 导出数据中区分叶帧权重和包含子调用的总权重，不重复计算递归，也不合并同名帧。",
+      "input": "已保存的 speedscope 调用栈或帧事件，使用共享索引",
+      "result": "按帧 ID 列出的自身权重和包含子调用的总权重，以及未归属的权重",
+      "limit": "采样权重无法确定调用频率或 CPU 占用归属",
+      "query": "这份已脱敏的 speedscope 导出数据中，有一个高权重调用栈重复出现了三次相同的帧。能否核查权重最高的叶帧？"
+    },
+    "chrome-trace-spans": {
+      "description": "按轨道配对 Chrome 跟踪记录中的同步事件，区分嵌套时间段的时长之和与实际覆盖时长。",
+      "input": "包含完整事件或同步开始和结束标记的 Chrome JSON 文件",
+      "result": "配对的源记录位置、各轨道的时长和合并后的实际覆盖时长",
+      "limit": "实际覆盖时长无法确定处理器利用率",
+      "query": "我需要 Chrome JSON 中每条轨道的时长总和与时间并集长度的对比。第三层嵌套时间段在超出并集的那部分时长中会被计算两次吗？"
+    },
+    "dotnet-gc-pauses": {
+      "description": "对照预算检查 .NET GC 的各个暂停时长槽位，并按回收事件和代别核对总时长。",
+      "input": "已保存的 GCMemoryInfo 记录，每条含两个以 tick 为单位的时长槽位",
+      "result": "时长最大的槽位、严格超出预算的情况及各代总时长",
+      "limit": "仅凭暂停时长无法在帧时间线上定位卡顿",
+      "query": "我们的预算为 5 ms，一个 GC 槽位中记录了 50000 个 TimeSpan tick。这算超出预算吗？请一并检查其他已保存的回收记录。"
+    },
+    "frame-pacing-analysis": {
+      "description": "以同一固定时间表为基准，测量长短交替的显示间隔和累计漂移。",
+      "input": "一组有序的显示时间戳，以及固定周期和容差",
+      "result": "间隔长短交替的区段、反转次数和带正负号的相位漂移",
+      "limit": "仅凭时序无法识别丢帧或确定丢帧原因",
+      "query": "保存的一组显示记录中，间隔在 14 和 6 ms 之间交替，尽管平均 FPS 正常。最长的连续交替区段在哪里结束？"
+    },
+    "async-load-waterfall": {
+      "description": "沿前置任务等待、就绪后延迟和重叠任务追溯加载里程碑，不累加并行耗时。",
+      "input": "已保存的任务入队时间、执行区间和明确的加载前置依赖",
+      "result": "加载覆盖时长、就绪后的等待时间，以及分别按总工作量和最晚完成时间确定的依赖路径。",
+      "limit": "仅凭就绪后的延迟无法确定底层资源瓶颈",
+      "query": "我们保存的加载任务包含入队、开始和结束时间，以及前置任务 ID。在 SceneReady 之前，实际最后完成的是哪个分支？"
+    },
+    "crash-bucket-comparison": {
+      "description": "在分组方式一致且各分组计数完整的情况下，比较两个构建版本每 10,000 次会话的崩溃事件数。",
+      "input": "两份完整的崩溃计数映射及符合统计条件的会话总数",
+      "result": "仅单侧存在的分组，以及每 10,000 次会话的事件发生率变化量（带正负号）",
+      "limit": "汇总事件发生率无法确定受影响的会话，也不能证明问题已修复",
+      "query": "我们的完整崩溃统计中，有一个类别明确记为零，还有一个键不存在。这两种情况与新增正数报告的分组有何区别？"
+    },
+    "json-lines-events": {
+      "description": "在 JSON Lines 事件流中区分计数器跳变、延迟到达和编号重复，并保留原始行号和字节位置。",
+      "input": "包含流（stream）、序号（sequence）和事件（event）标签的本地 JSON Lines 记录",
+      "result": "各流的计数缺口和重复计数值，附源文件行号",
+      "limit": "仅凭计数缺失无法断定事件丢失",
+      "query": "请列出我采集的 NDJSON 中每个重复使用的序号首次出现和再次出现的行号。保持原始文件顺序。"
+    },
+    "csv-dialect-check": {
+      "description": "用含引号和跨行字段的记录测试 CSV 分隔符，找出有歧义的解析结果或首个不一致的行。",
+      "input": "含表头的 UTF-8 表格，可能包含用引号括起的跨行字段",
+      "result": "符合条件的分隔符、记录字段数及跨行记录在源文件中的行范围",
+      "limit": "没有独立的模式定义时，即使各行字段数一致，也无法在并列候选项中作出选择",
+      "query": "在严格引号规则下，我们的 CSV 读取器能否把未加引号的标签中间出现的双引号当作字面字符？"
+    },
+    "localization-placeholders": {
+      "description": "比较原文与译文中的 printf 参数槽位或花括号命名标记，包括动态宽度、精度和重复使用的情况。",
+      "input": "成对的原文和译文字符串，以及已声明的标记语法",
+      "result": "新增和移除的参数角色或重复标记的出现次数变化",
+      "limit": "参数使用情况相符并不能证明渲染正确或运行时类型安全",
+      "query": "请比较这些成对任务提示中的命名替换项。重复的 {player} 要计数，但忽略字面文本 {{reward}}。"
+    },
+    "gettext-catalog-review": {
+      "description": "在统计完整译文之前，检查 GNU gettext PO 的上下文、标记为 fuzzy 的条目、废弃区块和复数形式索引。",
+      "input": "已声明复数形式数量的本地 UTF-8 PO 目录文件",
+      "result": "按行号列出的重复标识、标记为 fuzzy 的条目和不完整的复数译文",
+      "limit": "结构完整并不能证明该语言区域的复数表达式正确",
+      "query": "我们的 PO 中写着 nplurals=3，但物品条目只有 msgstr[0] 和 msgstr[2]。是缺少一种形式，还是该形式的译文为空？"
+    },
+    "ini-precedence-analysis": {
+      "description": "按文件顺序追踪每个最终生效的 INI 值，保留重复赋值、大小写差异和显式空值覆盖。",
+      "input": "按顺序排列的 INI 配置层，含节标题和字面值赋值",
+      "result": "最终生效的值及完整赋值历史，附配置层和行号",
+      "limit": "实际加载器的策略可能不同于这里采用的最后赋值生效模型",
+      "query": "能否比较将同样两个 INI 文件按相反顺序加载时最终生效的值？不要编辑任何一个文件。"
+    },
+    "tmj-layer-decoding": {
+      "description": "展开 Tiled TMJ 原始图块数组，并在限定范围内解码采用 base64 编码和 zlib 或 gzip 压缩的图层，保留稀疏分块的原点。",
+      "input": "以数组或 base64 有效载荷表示的 Tiled JSON 图块图层",
+      "result": "按行排列的无符号字、图块原点和解码后的总字节数",
+      "limit": "仅凭原始字值无法解析图块标志或确定图块集标识",
+      "query": "这份已保存的 TMJ 文件中，同一图层内是否有相互重叠的分块矩形？请分开处理不同图层的分块。"
+    },
+    "cheat-engine-pointer-chains": {
+      "description": "比较多次独立重启后调试构建版本的快照中反复出现的对象标签。",
+      "input": "从你的调试构建版本多次重启后的快照中取得的会话和对象标签。",
+      "result": "按会话列出重复出现的标签和缺失观测记录的表格。",
+      "limit": "重启后再次使用同一标签并不能证明是同一个对象实例。",
+      "query": "我的指针链工作表记录了两次独立启动，还是只记录了一次重新加载？"
+    },
+    "aob-signatures": {
+      "description": "审查调试构建的不同版本及其阴性对照中记录的字节模式匹配次数。",
+      "input": "你的调试构建快照中的版本标签和已记录的匹配次数。",
+      "result": "按版本分别列出记录到零次、一次和多次匹配的情况。",
+      "limit": "当前版本中匹配一次并不保证下一版本中也能匹配。",
+      "query": "在我的演示数据中，阴性对照仍报告了字节模式匹配。测试算通过吗？"
+    },
+    "unreal-sdk-offsets": {
+      "description": "比较调试构建快照中带版本信息的 Unreal 类型和字段清单。",
+      "input": "你的调试构建快照中的 Unreal 版本、类型名和字段标签。",
+      "result": "按类型分组并标注快照版本的字段清单。",
+      "limit": "UE4 和 UE5 的类型名相同并不能证明字段列表相同。",
+      "query": "需要哪些元数据才能让我们团队复现生成的 UE 类大小报告？"
+    },
+    "unity-il2cpp-offsets": {
+      "description": "区分已知构建版本导出的 Unity IL2CPP 类布局中的静态字段和实例字段。",
+      "input": "你的 Unity IL2CPP 调试构建快照中的类名和字段类别。",
+      "result": "分别列出的静态字段和实例字段，附构建版本。",
+      "limit": "静态字段声明不能证实采集快照时存在实例。",
+      "query": "我们的 IL2CPP 样例的类布局表缺少构建 ID。哪些内容应该标为未经核实？"
+    },
+    "external-memory-reader": {
+      "description": "检查本地测试快照中记录的字段读数，查找缺失或不完整的观测记录。",
+      "input": "你的调试构建快照中的字段标签和测量状态。",
+      "result": "各份快照中可用、缺失和不完整的读数汇总。",
+      "limit": "缺少观测记录与记录值为零是两回事。",
+      "query": "在我的模拟快照读取器中，缺少一个字段是否应使另一个无关且采样成功的样本失效？"
+    },
+    "game-patch-recovery": {
+      "description": "比较调试构建版本更新前后导出的字段清单。",
+      "input": "你的调试构建版本更新前后的快照，附字段清单。",
+      "result": "按版本分别列出新增、缺失和未变化的字段名。",
+      "limit": "较新快照中缺少某个字段，可能是因为导出筛选条件发生了变化。",
+      "query": "应用这个本地补丁后，我旧版兼容性检查清单中的哪些项目仍有证据支持？"
+    }
+  }
+}

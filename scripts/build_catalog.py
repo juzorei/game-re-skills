@@ -1,6 +1,7 @@
-"""Build an offline, bilingual skill catalog from the checked repository sources."""
+"""Build a self-contained multilingual catalog and the original EN/RU manifest."""
 
 import argparse
+from copy import deepcopy
 import json
 import re
 import sys
@@ -15,7 +16,11 @@ from evaluate_routing import load_cases
 
 ROOT = validator.ROOT
 WEB = ROOT / 'catalog'
-LANGUAGES = ('en', 'ru')
+LANGUAGES = ('en', 'ru')  # Source material and the public catalog.json contract.
+DISPLAY = {'en': 'English', 'ru': 'Русский', 'es': 'Español', 'pt-BR': 'Português (Brasil)',
+           'de': 'Deutsch', 'fr': 'Français', 'zh-CN': '简体中文', 'ja': '日本語'}
+CARD_FIELDS = ('description', 'query', 'input', 'result', 'limit')
+COUNTERS = ('byte', 'candidate', 'difference')
 
 
 def rows(markdown):
@@ -123,18 +128,71 @@ def collect():
     return {'version': version, 'skills': skills, 'packs': routes(names), 'example': example}
 
 
+def check_messages(lang, ui, expected):
+    prefix = f'{lang}.ui'
+    check_keys(ui, expected, prefix)
+    labels = {key: value for key, value in ui.items() if key not in COUNTERS}
+    translations(labels, set(expected) - set(COUNTERS), prefix)
+    forms = {'ru': ('one', 'few', 'many', 'other'), 'zh-CN': ('other',), 'ja': ('other',)}
+    numbered = [labels['noiseNote'], labels['idleOnlyNote']]
+    for key in COUNTERS:
+        translations(ui[key], forms.get(lang, ('one', 'other')), f'{prefix}.{key}')
+        numbered.extend(ui[key].values())
+    if any(text.count('{n}') != 1 for text in numbered):
+        raise ValueError(f'{prefix}: expected one {{n}} per count or offset')
+
+
+def page_data(base):
+    # Keep display translations out of the evaluation corpus and the EN/RU manifest.
+    data = deepcopy(base)
+    cards = {s['name']: s for s in data['skills']}
+    packs = {p['id']: p for p in data['packs']}
+    categories = {s['category']['en'] for s in cards.values()}
+    messages = validator.read_eval(WEB / 'locales/messages.json')
+    check_keys(messages, LANGUAGES, 'messages')
+    for lang in DISPLAY:
+        if lang not in LANGUAGES:
+            locale = validator.read_eval(WEB / 'locales' / f'{lang}.json')
+            check_keys(locale, ('ui', 'categories', 'skills', 'packs'), lang)
+            messages[lang] = locale['ui']
+            translations(locale['categories'], categories, f'{lang}.categories')
+            check_keys(locale['skills'], cards, f'{lang}.skills')
+            for name, card in cards.items():
+                fields = locale['skills'][name]
+                translations(fields, CARD_FIELDS, f'{lang}.{name}')
+                card['category'][lang] = locale['categories'][card['category']['en']]
+                for key, text in fields.items():
+                    card[key][lang] = text
+            check_keys(locale['packs'], packs, f'{lang}.packs')
+            for name, pack in packs.items():
+                item = locale['packs'][name]
+                check_keys(item, ('title', 'why'), f'{lang}.{name}')
+                translations({'title': item['title']}, ('title',), f'{lang}.{name}')
+                translations(item['why'], [s['name'] for s in pack['steps']], f'{lang}.{name}.why')
+                pack['title'][lang] = item['title']
+                for step in pack['steps']:
+                    step['why'][lang] = item['why'][step['name']]
+        check_messages(lang, messages[lang], messages['en'])
+    return data, messages
+
+
+def inline_json(data):
+    # A literal </script> ends even a non-executable JSON element in the HTML parser.
+    return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+
+
 def render(data):
     page = (WEB / 'template.html').read_text(encoding='utf-8')
-    # A literal </script> ends even a non-executable JSON element in the HTML parser.
-    payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+    localized, messages = page_data(data)
+    options = ''.join(f'<option value="{code}" lang="{code}">{name}</option>' for code, name in DISPLAY.items())
     js = '\n'.join((WEB / script).read_text(encoding='utf-8') for script in ('language.js', 'app.js'))
-    for key, value in [('CSS', (WEB / 'style.css').read_text(encoding='utf-8')),
-                       ('JS', js), ('DATA', payload)]:
+    slots = {'CSS': (WEB / 'style.css').read_text(encoding='utf-8'), 'JS': js, 'OPTIONS': options,
+             'MESSAGES': inline_json(messages), 'DATA': inline_json(localized)}
+    for key in slots:
         token = '{{' + key + '}}'
         if page.count(token) != 1:
             raise ValueError(f'expected one {token} slot')
-        page = page.replace(token, value)
-    return page
+    return re.sub(r'\{\{([A-Z]+)\}\}', lambda match: slots[match[1]], page)
 
 
 def build(destination):

@@ -1,0 +1,1010 @@
+{
+  "ui": {
+    "skip": "Zu den Skills",
+    "tagline": "Reverse Engineering von Spielen für KI-Agenten",
+    "title": "Skill-Katalog",
+    "meta": "Skills für KI-Agenten zur Analyse von Spieldateien, Mods, Protokollen und Leistung.",
+    "language": "Sprache",
+    "searchLabel": "Alle Felder in allen Sprachen durchsuchen",
+    "search": "Skills nach Name, Aufgabe oder Dateiformat suchen",
+    "shortSearch": "Skills oder Aufgaben suchen",
+    "findAgain": "Zurück zur Suche",
+    "clear": "Suche leeren",
+    "scenarios": "Szenarien",
+    "mod": "Ein Mod lädt nicht",
+    "frame": "Spiel ruckelt nach Patch",
+    "bytes": "Welche Bytes sind anders?",
+    "filters": "Filter",
+    "all": "Alle Skills",
+    "cli": "Nur CLI",
+    "modes": "Katalogbereiche",
+    "categories": "Kategorien",
+    "packs": "Pakete",
+    "skills": "Skills",
+    "browse": "Stöbern",
+    "found": "Treffer",
+    "step": "Schritt",
+    "remove": "Filter entfernen",
+    "stepList": "Schritte",
+    "noResults": "Keine Skills gefunden",
+    "tryAgain": "Ändere den Suchbegriff oder entferne die Filter.",
+    "reset": "Alle zurücksetzen",
+    "removeFilters": "Zurücksetzen",
+    "apply": "Treffer anzeigen",
+    "close": "Schließen",
+    "back": "Zurück zur Liste",
+    "noSelection": "Wähle einen Skill aus, um Beschreibung und Installationsbefehl zu sehen.",
+    "install": "Installation",
+    "copy": "Kopieren",
+    "copyCommand": "Installationsbefehl kopieren",
+    "copyPrompt": "Agenten-Prompt kopieren",
+    "copied": "Kopiert",
+    "manual": "Text manuell kopieren",
+    "prompt": "Agenten-Prompt",
+    "input": "Eingabe",
+    "result": "Ergebnis",
+    "limit": "Grenzen",
+    "map": "Byteänderungen",
+    "control": "Kontrolle",
+    "offset": "Offset",
+    "before": "Vorher",
+    "after": "Nachher",
+    "idle": "Kontrolle",
+    "delta": "geändert",
+    "noise": "ändert sich auch ohne Aktion",
+    "idleOnly": "ändert sich nur im Kontrolllauf",
+    "extra": "am Ende",
+    "hint": "Aktiviere die Kontrolle für den Vergleich mit einer Aufnahme ohne Aktion.",
+    "caveat": "Prüfe die Kandidaten anhand einer weiteren Aufnahme.",
+    "mismatch": "Die Filter im Link schließen diesen Skill aus. Er wird ohne Filter angezeigt.",
+    "missing": "Der verlinkte Skill ist in dieser Katalogversion nicht verfügbar.",
+    "failed": "Katalogdaten konnten nicht geöffnet werden. Prüfe, ob die Datei vollständig ist.",
+    "noiseNote": "Der Wert an Offset {n} ändert sich auch ohne Aktion.",
+    "idleOnlyNote": "Der Wert an Offset {n} ändert sich nur im Kontrolllauf.",
+    "difference": {
+      "one": "{n} Unterschied",
+      "other": "{n} Unterschiede"
+    },
+    "candidate": {
+      "one": "{n} Kandidat",
+      "other": "{n} Kandidaten"
+    },
+    "byte": {
+      "one": "{n} Byte",
+      "other": "{n} Bytes"
+    }
+  },
+  "categories": {
+    "Saves and data formats": "Spielstände und Datenformate",
+    "Engine assets and localization": "Engine-Assets und Lokalisierung",
+    "Mod profiles and startup": "Mod-Profile und Spielstart",
+    "Replays, performance and maps": "Replays, Leistung und Karten",
+    "Runtime state and memory": "Laufzeitzustand und Speicher",
+    "Offline binary formats": "Offline-Binärformate",
+    "Structured data and relationships": "Strukturierte Daten und Beziehungen",
+    "Experiments and specifications": "Versuche und Spezifikationen",
+    "Builds and compatibility": "Builds und Kompatibilität",
+    "Managed libraries": "Verwaltete Bibliotheken",
+    "Memory and asset lifetimes": "Speicher und Asset-Lebensdauer",
+    "Rendering and models": "Rendering und Modelle",
+    "Platforms and bytecode": "Plattformen und Bytecode",
+    "Serialization and migration": "Serialisierung und Migration",
+    "Legacy data and layout": "Altdaten und Layout",
+    "Devices and recorded signals": "Geräte und Signalaufzeichnungen",
+    "Binary containers and addressing": "Binärcontainer und Adressierung",
+    "Engine builds and scene data": "Engine-Builds und Szenendaten",
+    "Textures, animation and rendering": "Texturen, Animation und Rendering",
+    "Profiling and diagnostics": "Profiling und Diagnose",
+    "Game data interchange": "Spieldatenaustausch",
+    "Memory and patch recovery": "Speicher und Wiederherstellung nach Patches"
+  },
+  "packs": {
+    "mods": {
+      "title": "Ein Mod lädt nicht",
+      "why": {
+        "game-log-triage": "Den ersten Fehler beim Start finden.",
+        "mod-load-order": "Auf fehlende Abhängigkeiten prüfen und Ladereihenfolge kontrollieren.",
+        "mod-file-conflicts": "Bei fehlerhaft dargestellten Assets die Dateipfade vergleichen."
+      }
+    },
+    "stutter": {
+      "title": "Ruckler nach einem Update",
+      "why": {
+        "frame-time-regression": "Die Framezeiten gleicher Szenen vergleichen.",
+        "frame-pacing-analysis": "Nach abwechselnd kurzen und langen Anzeigeintervallen suchen.",
+        "replay-desync": "Bei abweichendem Simulationsverlauf den ersten abweichenden Tick finden.",
+        "game-log-triage": "Zeitpunkte der Hänger mit Protokollereignissen abgleichen.",
+        "chrome-trace-spans": "Im Trace nach überlappenden Zeitspannen suchen."
+      }
+    },
+    "bytes": {
+      "title": "Welche Bytes sind anders?",
+      "why": {
+        "binary-change-map": "Änderungen nach einer Aktion von Unterschieden im Leerlauf trennen.",
+        "binary-structure-visualizer": "Anzeigen, in welchen Bereichen die Änderungen liegen.",
+        "binary-record-layout": "Vermutete Felder an einem unabhängigen Datensatz prüfen."
+      }
+    },
+    "saves": {
+      "title": "Spielstände prüfen",
+      "why": {
+        "savegame-diff": "JSON-Pfade mit einem Kontrollexport vergleichen.",
+        "schema-evolution-analysis": "Schemakompatibilität in beiden Richtungen prüfen.",
+        "savegame-migration-validation": "Nach der Migration Gegenstände und Verweise abgleichen."
+      }
+    },
+    "binary": {
+      "title": "Unbekanntes Dateiformat",
+      "why": {
+        "binary-format-identification": "Mit erkennbaren Headerfeldern beginnen.",
+        "chunked-file-map": "Chunks und Ausrichtung markieren.",
+        "string-table-analysis": "Offsets mit Zeichenfolgen abgleichen.",
+        "binary-roundtrip-validation": "Prüfen, was nach der Hin- und Rückkonvertierung erhalten blieb."
+      }
+    },
+    "unity": {
+      "title": "Unity-Assets",
+      "why": {
+        "unity-yaml-references": "GUIDs und fileIDs der Szene prüfen.",
+        "unity-prefab-overrides": "Eine Prefab-Eigenschaft bis zur überschreibenden Ebene verfolgen.",
+        "unity-addressables-analysis": "Assets finden, die in mehreren Bundles enthalten sind.",
+        "unity-memory-retention": "Objekte nach wiederholtem Laden vergleichen."
+      }
+    },
+    "engines": {
+      "title": "Speicherzuwachs je Engine",
+      "why": {
+        "unity-memory-retention": "Unity: Snapshots nach der Aufwärmphase vergleichen.",
+        "unreal-memory-insights": "Unreal: belegte und freigegebene Speicherblöcke unterscheiden.",
+        "godot-resource-lifetime": "Godot: noch vorhandene Kopien von Pfaden im Cache unterscheiden."
+      }
+    },
+    "build": {
+      "title": "Build-Kompatibilität",
+      "why": {
+        "native-binary-inventory": "Module und Paketarchitekturen prüfen.",
+        "native-dependency-analysis": "Prüfen, ob alle Abhängigkeiten vorhanden sind.",
+        "abi-compatibility-diff": "Layouts öffentlicher Typen vergleichen.",
+        "dotnet-api-diff": "Bei .NET öffentliche Signaturen vergleichen."
+      }
+    },
+    "models": {
+      "title": "Modelle und Animation",
+      "why": {
+        "mesh-format-analysis": "Puffergrenzen und Vertex-Indizes prüfen.",
+        "gltf-animation-analysis": "Keyframes und Kanaldimensionen prüfen.",
+        "skin-weight-validation": "Bei Verzerrungen durch Skinning die Vertex-Gewichte prüfen."
+      }
+    },
+    "render": {
+      "title": "Rendering-Probleme",
+      "why": {
+        "renderdoc-frame-analysis": "Das Ereignis finden, das den Pixel geändert hat.",
+        "render-pass-dependencies": "Reihenfolge der Lese- und Schreibzugriffe auf Ressourcen prüfen.",
+        "shader-interface-analysis": "Ein- und Ausgaben der Shader-Stufen abgleichen.",
+        "mesh-format-analysis": "Bei verzerrter Geometrie die Indizes prüfen."
+      }
+    },
+    "signals": {
+      "title": "Aufgezeichnete Signale",
+      "why": {
+        "logic-analyzer-traces": "Abtastintervalle und Impulsbreiten prüfen.",
+        "serial-bus-analysis": "Dekodierte Transaktionen vergleichen.",
+        "hardware-register-map": "Felder mit dem Gerätehandbuch abgleichen.",
+        "sensor-data-calibration": "Umrechnung in physikalische Einheiten prüfen."
+      }
+    },
+    "evidence": {
+      "title": "Hypothese prüfen",
+      "why": {
+        "re-experiment-design": "Eine Kontrolle wählen und ein Beispiel für die spätere Prüfung zurückhalten.",
+        "re-evidence-report": "Beobachtungen von Annahmen trennen.",
+        "clean-room-behavior-spec": "Nur beobachtbares Verhalten spezifizieren."
+      }
+    },
+    "tiles": {
+      "title": "Falsche Kacheln auf der Karte",
+      "why": {
+        "tmj-layer-decoding": "TMJ-Ebene dekodieren und Chunk-Koordinaten beibehalten.",
+        "tiled-gid-mapping": "Bei endlichen Karten mit numerischen Ebenendaten und eingebetteten Kachelsätzen Transformationsflags von der lokalen Kachel-ID trennen.",
+        "sprite-atlas-bounds": "Kachelrechteck mit den Atlasgrenzen abgleichen."
+      }
+    },
+    "translation": {
+      "title": "Fehlerhafte Übersetzung",
+      "why": {
+        "localization-audit": "Fehlende Schlüssel und Unterschiede zwischen Sprachen finden.",
+        "gettext-catalog-review": "Bei PO-Dateien Kontext und Pluralformen prüfen.",
+        "localization-placeholders": "Parameternamen und -rollen in beiden Texten vergleichen."
+      }
+    },
+    "loading": {
+      "title": "Szene lädt langsam",
+      "why": {
+        "async-load-waterfall": "Ladearbeit von Wartezeiten auf Abhängigkeiten trennen.",
+        "speedscope-profile-analysis": "Stackframes mit dem größten Eigengewicht in den Einheiten des Profils finden.",
+        "dotnet-gc-pauses": "Bei .NET prüfen, welche einzelnen GC-Pausen das Zeitbudget überschritten haben."
+      }
+    },
+    "textures": {
+      "title": "Textur sieht falsch aus",
+      "why": {
+        "texture-color-space": "Texturrolle und Farbumwandlung prüfen.",
+        "dds-mip-layout": "Bei DDS Größe und Bereich jeder Mip-Ebene prüfen.",
+        "ktx2-level-index": "Bei KTX 2 die Offsets mit dem Ebenenindex abgleichen."
+      }
+    }
+  },
+  "skills": {
+    "savegame-diff": {
+      "description": "Zwei JSON-Spielstände und einen Kontrollspielstand ohne Aktion vergleichen, um wahrscheinliche Folgen der Spieleraktion von Hintergrundänderungen zu trennen.",
+      "input": "Drei JSON-Spielstände: der Ausgangsstand, ein Stand nach einer Aktion und ein Kontrollstand im Leerlauf.",
+      "result": "Pfade in JSON-Pointer-Notation mit ursprünglichen, aktualisierten und im Kontrolllauf erfassten Werten.",
+      "limit": "Nach dem Sortieren kann auf demselben Inventarplatz ein anderer Gegenstand liegen.",
+      "query": "Welche JSON-Pfade haben sich nach dem Kauf eines Tranks geändert, wenn man Änderungen ausklammert, die auch im Leerlauf auftreten?"
+    },
+    "binary-record-layout": {
+      "description": "Zeilenabstand, Byte-Reihenfolge und Felder einer Tabelle mit wiederkehrenden Datensätzen ableiten und an einer zurückgehaltenen Zeile prüfen.",
+      "input": "Tabellenexporte mit unterschiedlicher Zeilenzahl und einer bekannten Änderung.",
+      "result": "Zeilenabstand in Bytes, Feldoffsets und eine Vorhersage für eine zurückgehaltene Zeile.",
+      "limit": "An positiven Werten allein lässt sich nicht erkennen, ob ein Feld vorzeichenbehaftet ist.",
+      "query": "Speichert dieser einfache Export die Zeilen direkt hintereinander oder könnten die Spalten in getrennten Arrays liegen?"
+    },
+    "chunked-file-map": {
+      "description": "In einer einfachen Datei Blockheader, Nutzdatenbereiche, Ausrichtung und Lücken bestimmen.",
+      "input": "Zwei Exporte bekannter Länge, in denen sich die Größe eines Abschnitts ändert.",
+      "result": "Bytebereiche für jeden Header, die zugehörigen Nutzdaten und die Lücke bis zum nächsten Block.",
+      "limit": "Ein Tag in den Nutzdaten muss keinen neuen Block einleiten.",
+      "query": "Ein Abschnittsname aus vier Buchstaben kommt auch in den Nutzdaten vor. Bestimme anhand der Längenfelder, welche Vorkommen tatsächlich einen Chunk einleiten."
+    },
+    "string-table-analysis": {
+      "description": "IDs bis zum Text verfolgen, Längeneinheiten prüfen und fehlerhafte Offsets von fehlenden IDs unterscheiden.",
+      "input": "Ein Index, ein String-Pool und zwei IDs mit bekanntem Text.",
+      "result": "Für jede ID der Bytebereich, eine Textvorschau und der Referenzstatus.",
+      "limit": "An ASCII-Beispielen lässt sich nicht erkennen, ob die Länge in Bytes oder Zeichen angegeben ist.",
+      "query": "Ordne diese Text-IDs über die Offsettabelle zu und unterscheide einen fehlenden Namen von einem Zeiger außerhalb des gültigen Bereichs."
+    },
+    "unity-yaml-references": {
+      "description": "Ein fehlendes Unity-Skript, Material oder Sprite vom serialisierten Feld bis zur GUID und zur lokalen Datei-ID verfolgen.",
+      "input": "YAML einer Unity-Szene oder eines Prefabs, die betroffene Eigenschaft und die zugehörigen .meta-Dateien.",
+      "result": "Die Zeile der Eigenschaft, die den GUIDs zugeordneten Assets und das Ergebnis der fileID-Suche im Ziel-Asset.",
+      "limit": "Eine gültige Textur-GUID belegt nicht, dass ein bestimmtes Sprite existiert.",
+      "query": "Mir liegen das YAML der Unity-Szene und die .meta-Dateien vor. Welche serialisierte Referenz hat nach dem Verschieben ihr Ziel verloren?"
+    },
+    "unreal-asset-dependencies": {
+      "description": "Ein Paket über exportierte Unreal-Abhängigkeiten, Cook-Listen und Staging-Manifeste verfolgen.",
+      "input": "Ein Unreal-Paketgraph und die passenden Cook- und Staging-Manifeste für eine Plattform.",
+      "result": "Der Pfad von der Map zum Asset und die erste Phase, in der das Paket fehlt.",
+      "limit": "Eine weiche Referenz allein belegt nicht, ob ein Paket mit ausgeliefert wird.",
+      "query": "Ermittle anhand unseres exportierten Paketgraphen und des Staging-Manifests, warum das Ziel einer weichen Referenz im Build nicht verfügbar ist."
+    },
+    "godot-scene-references": {
+      "description": "Defekte Verknüpfungen in .tscn- und .tres-Dateien, abweichende Groß- und Kleinschreibung und veraltete UIDs erkennen.",
+      "input": "Godot-Dateien im Format .tscn und .tres, die genaue Schreibweise der Pfade und eine UID-Tabelle.",
+      "result": "Die Knoteneigenschaft, die Deklarationszeile und etwaige Abweichungen bei Pfaden oder UIDs.",
+      "limit": "Identische IDs in ExtResource und SubResource gehören zu getrennten Namensräumen.",
+      "query": "In meinem Godot-Export steht dieselbe ID in Anführungszeichen sowohl in einer .tscn-Datei als auch in einer darin eingebundenen .tres-Datei. In welcher Datei ist die Schriftart für das Label deklariert?"
+    },
+    "localization-audit": {
+      "description": "Übersetzungen auf fehlende Schlüssel, ungültige Platzhalter, fehlerhafte Pluralformen und unbeabsichtigte Wechsel zur Ersatzsprache prüfen.",
+      "input": "Quellkataloge und Übersetzungen, Platzhaltersyntax und Reihenfolge der Ersatzsprachen.",
+      "result": "Problematische Schlüssel mit Zeilennummern und Anteil nutzbarer Übersetzungen je Sprache.",
+      "limit": "Text aus einer Ersatzsprache zählt nicht als übersetzt.",
+      "query": "Fehlen in diesem dekodierten französischen Patch tatsächlich .NET-Platzhalter oder stehen die doppelten geschweiften Klammern nur für wörtlichen Text?"
+    },
+    "mod-file-conflicts": {
+      "description": "Zwei Mods ermitteln, die denselben Pfad bereitstellen, und prüfen, ob sich der Vorrang bestimmen lässt.",
+      "input": "Je Mod ein JSON-Dateimanifest sowie die Prioritätsregeln des Loaders.",
+      "result": "Pfade mit Konflikten, ursprüngliche Schreibweisen und der voraussichtlich maßgebliche Mod oder der Grund, warum er nicht feststeht.",
+      "limit": "Wenn zwei Mods dieselbe Priorität haben, entscheidet die Reihenfolge im Manifest nicht über den Vorrang.",
+      "query": "Welche Dateien würden beim Einbinden von Mods ohne Unterscheidung von Groß- und Kleinschreibung kollidieren und steht fest, welcher Mod Vorrang hat?"
+    },
+    "mod-load-order": {
+      "description": "Fehlende Voraussetzungen von echten Abhängigkeitszyklen unterscheiden und eine mögliche Ladereihenfolge prüfen.",
+      "input": "Manifeste der aktivierten Mods, ihre Versionen und die aktuelle Ladereihenfolge.",
+      "result": "Ursachen, die den Start verhindern, und eine gültige Ladereihenfolge, sofern es eine gibt.",
+      "limit": "Eine andere Reihenfolge der Mods kann eine fehlende Pflichtabhängigkeit nicht ersetzen.",
+      "query": "Gibt es angesichts der erforderlichen Mods und der before/after-Regeln eine gültige Ladereihenfolge für dieses Profil?"
+    },
+    "game-log-triage": {
+      "description": "In einem unübersichtlichen Protokoll die früheste belegbare Ursache für den Abbruch finden und die Zeilen anführen, die sie mit dem Symptom verknüpfen.",
+      "input": "Das Protokoll einer Sitzung, die Build-Version, das Symptom und der ungefähre Fehlerzeitpunkt.",
+      "result": "Zeitlicher Fehlerverlauf mit Zeilennummern und Häufigkeit wiederkehrender Fehler.",
+      "limit": "Die erste Warnung im Protokoll erklärt nicht unbedingt, warum der Ladevorgang abbrach.",
+      "query": "Unser Importer meldet eine mehrzeilige Ausnahme und danach Hunderte übersprungene Kacheln. Ordne die Ursache in der verschachtelten Ausnahme dem zugehörigen Auftrag zu und gruppiere die Folgewarnungen nach Kachelsatz."
+    },
+    "replay-desync": {
+      "description": "Bei gemeinsamen Ticks die früheste beobachtete Abweichung finden, ohne eine Lücke als Synchronisationsfehler zu werten.",
+      "input": "Zwei CSV-Aufzeichnungen desselben Simulationsabschnitts mit Spalten für Tick und Zustand.",
+      "result": "Die letzte Übereinstimmung davor, die beiden abweichenden Werte und etwaige fehlende Ticks.",
+      "limit": "Eine Lücke kann eine Abweichung verbergen, die vor dem ersten aufgezeichneten Unterschied auftrat.",
+      "query": "Zeigen diese lückenhaften Simulationsaufzeichnungen eine einzelne Abweichung oder eine Folge gemeinsamer Ticks mit abweichenden Werten?"
+    },
+    "frame-time-regression": {
+      "description": "Median, p95, p99 und Frames über dem Zeitbudget in zwei vergleichbaren CSV-Aufzeichnungen vergleichen.",
+      "input": "Zwei aufeinander abgestimmte CSV-Dateien mit Framezeiten oder ausgewählte PresentMon-Datenströme sowie ein Zeitbudget in Millisekunden.",
+      "result": "Änderungen von p95 und p99 in Millisekunden sowie der Überschreitungsquote in Prozentpunkten.",
+      "limit": "Ein unverändertes p99 kann einen einzelnen ungewöhnlich langen Frame verdecken.",
+      "query": "Die Referenz-CSV ist mit cave/high gekennzeichnet, die neue mit cave/medium. Können wir von einer Leistungssteigerung sprechen oder brauchen wir ein anderes Vergleichspaar?"
+    },
+    "coordinate-system-calibration": {
+      "description": "Eine Transformation von Welt- in Kartenkoordinaten anpassen und den Fehler an nicht zur Anpassung verwendeten Landmarken messen.",
+      "input": "Welt- und Pixelkoordinaten für drei nicht auf einer Geraden liegende Landmarken und einen separaten Kontrollpunkt.",
+      "result": "Eine Formel zur Umrechnung von Welt- in Kartenkoordinaten und der Vorhersagefehler in Pixeln.",
+      "limit": "Landmarken auf einer Geraden reichen nicht aus, um den Maßstab senkrecht dazu zu bestimmen.",
+      "query": "In unserem exportierten Level liegen vier Ankerpunkte auf derselben geraden Straße. Kann ich allein daraus ableiten, auf welche Seite der Karte der Hügel gehört?"
+    },
+    "unity-runtime-memory": {
+      "description": "Den Zustand eines bekannten GameObject in C# erfassen und zwischen von Unity belegtem und reserviertem Speicher unterscheiden.",
+      "input": "Zwei JSON-Snapshots desselben GameObject aus deinem Unity-Entwicklungsbuild.",
+      "result": "Änderungen an activeInHierarchy und der Y-Weltkoordinate sowie am belegten und reservierten Speicher in Bytes.",
+      "limit": "Der von Unity reservierte Speicher enthält bereits den belegten Speicher. Wer beide Werte addiert, zählt ihn doppelt.",
+      "query": "Exportiere in meinem Entwicklungsbuild über die Unity Profiler API den belegten und reservierten Speicher an einem Prüfpunkt."
+    },
+    "unreal-runtime-memory": {
+      "description": "Einen beobachteten UE5-Actor in C++ auslesen und seinen Zustand vom physischen Speicherverbrauch des gesamten Prozesses unterscheiden.",
+      "input": "Zwei JSON-Snapshots desselben Actors aus deinem UE5-Debug-Build.",
+      "result": "Das Sichtbarkeitsflag für den ausgeblendeten Zustand, die Z-Weltkoordinate in Zentimetern und die Änderung von UsedPhysical in Bytes.",
+      "limit": "UsedPhysical erfasst die gesamte Anwendung, nicht nur den beobachteten Actor.",
+      "query": "Zeige, wie mein Entwicklungsbuild einen Prüfpunkt für einen bereits von ihm verwalteten Actor exportieren kann, ohne ihm den globalen Speicherverbrauch zuzurechnen."
+    },
+    "godot-runtime-memory": {
+      "description": "Einen Node3D untersuchen und statischen Speicher, Knotenzahl und verwaiste Knoten über einen Szenenwechsel hinweg verfolgen.",
+      "input": "JSON-Snapshots eines Node3D vor und nach einem Szenenwechsel in deinem Godot-Debug-Build.",
+      "result": "Änderungen des statischen Speichers in Bytes, der Gesamtknotenzahl und der Anzahl verwaister Knoten.",
+      "limit": "Unmittelbar nach einem Szenenwechsel können die Zähler noch frühere Messwerte anzeigen.",
+      "query": "Exportiere mit den integrierten Monitoren von Godot die Gesamtzahl der Knoten und die Anzahl verwaister Knoten zusammen mit dem Zustand eines beobachteten Knotens."
+    },
+    "runtime-snapshot-diff": {
+      "description": "Zwei JSON-Prüfpunkte desselben Durchlaufs nach stabiler Objekt-ID, Feld und Bytezähler vergleichen.",
+      "input": "Zwei JSON-Snapshots aus derselben Debug-Sitzung mit stabilen Objekt-IDs.",
+      "result": "Hinzugekommene und fehlende IDs, geänderte Felder und Differenzen der Bytezähler mit Vorzeichen.",
+      "limit": "Fehlt ein Messwert, ist die Differenz unbekannt und nicht null.",
+      "query": "Ist die beobachtete Kiste zwischen diesen beiden exportierten Prüfpunkten verschwunden oder haben sich nur ihre Felder geändert?"
+    },
+    "binary-format-identification": {
+      "description": "Header von PNG, GIF, WAVE und SQLite anhand von Strukturfeldern und Dateigrenzen prüfen, ohne sich auf Dateiendungen zu verlassen.",
+      "input": "Eine lokale Datei bekannter Länge mit unverändertem Dateianfang.",
+      "result": "Ein mögliches Format (PNG, GIF, WAVE oder SQLite) und die Headerfelder, die dafür sprechen.",
+      "limit": "Die RIFF-Kennung allein weist eine Datei nicht als WAVE-Datei aus.",
+      "query": "Der erste Audio-Chunk heißt fmt und der Header gibt Stereo-PCM an. Bestätigen Blockausrichtung und Byterate die Einstufung als WAVE?"
+    },
+    "binary-change-map": {
+      "description": "Geänderte Bytebereiche an gleichen Dateioffsets erfassen und dabei Überschneidungen mit Leerlaufänderungen von überstehenden Bytes am Dateiende unterscheiden.",
+      "input": "Eine Ausgangsdatei, ein Export nach einer Aktion und ein erneuter Export im Leerlauf.",
+      "result": "Geänderte Byteintervalle, Überschneidungen mit Leerlaufänderungen und Bereiche ohne Gegenstück am Dateiende.",
+      "limit": "Ein einzelnes Byte ohne Gegenstück am Dateiende verrät nicht, wo etwas eingefügt wurde.",
+      "query": "Der Leerlaufexport endet zwei Bytes früher. Welche abweichenden Offsets sind daher ungeprüft und nicht nachweislich stabil?"
+    },
+    "binary-bitfield-layout": {
+      "description": "Gepackte Ganzzahlfelder in einem bekannten Bytebereich auslesen und Byte-Reihenfolge, Bitnummerierung und mögliche Füllbits anhand von Hand berechneter Beispiele prüfen.",
+      "input": "Datei, Wortoffset und Wortgröße (1–8 Bytes), Byte-Reihenfolge, Bitnummerierung, Feldbereiche und Vorzeichenangaben.",
+      "result": "Dekodierte Feldwerte und die vom vorgeschlagenen Layout nicht erfassten Bitpositionen.",
+      "limit": "Die Byte-Reihenfolge legt nicht fest, wie die Bits innerhalb eines Wortes nummeriert sind.",
+      "query": "Lässt sich an einem Wort mit dem Wert null erkennen, an welchem Ende die Bitnummerierung beginnt? Schlage einen zweiten gepackten Zählerwert vor, der die Frage klären würde."
+    },
+    "kaitai-schema-contract": {
+      "description": "Datensätze variabler Länge in einem Kaitai-Struct-Schema mit festen Grenzen beschreiben und an gültigen und fehlerhaften Exporten prüfen.",
+      "input": "Abschnittsgrenzen, Regeln für Datensatzlängen und Beispiele für vollständige und abgeschnittene Dateien.",
+      "result": "Ein YAML-Schema für Kaitai Struct, Größenberechnungen und Ergebnisse für jedes Beispiel.",
+      "limit": "Auch wenn sich ein unbekanntes Tag erfolgreich parsen lässt, bleibt die Bedeutung seiner Nutzdaten offen.",
+      "query": "Entwirf einen Kaitai-Typ für unsere fest vorgegebene Revision und prüfe die Byteobergrenze, bevor Speicher für den Teildatenstrom des Eintrags reserviert wird. Füge einen Testfall hinzu, der die Grenze überschreitet."
+    },
+    "binary-roundtrip-validation": {
+      "description": "Einen Binärexport nach erneuter Serialisierung auf Bedeutungsänderungen, Byteabweichungen und den Verlust nicht interpretierter Daten prüfen.",
+      "input": "Der ursprüngliche Export, seine erneut serialisierte Kopie und eine Liste der beabsichtigten Änderungen.",
+      "result": "Getrennte Befunde zu dekodierten Werten, nicht interpretierten Bereichen und bytegenauer Erhaltung.",
+      "limit": "Derselbe Fehler in der Lese- und Schreibroutine kann Datenverlust verdecken.",
+      "query": "Beim zweiten Neuschreiben bleibt alles stabil, aber beim ersten haben sich einige Bytes geändert. Erfüllt das für unsere Kacheltabelle die Vorgabe, ohne Bearbeitung verlustfrei zu speichern?"
+    },
+    "sqlite-save-inspector": {
+      "description": "Tabellen eines lokalen SQLite-Spielstands offline auflisten und die strukturelle Integrität getrennt von den deklarierten Fremdschlüsseln prüfen.",
+      "input": "Eine oder zwei eigenständige SQLite-3-Sicherungen ohne zugehörige Journaldateien.",
+      "result": "Tabellen, Integritätsstatus und Fremdschlüsselverletzungen. Beim Vergleich zusätzlich Änderungen der Dateigröße und des freien Speicherplatzes.",
+      "limit": "Ein Inventarplatz kann auf einen fehlenden Gegenstand verweisen, selbst wenn integrity_check erfolgreich ist.",
+      "query": "Beide Snapshot-Dateien haben acht Seiten, aber unterschiedliche Seitengrößen. Vergleiche die logische Größe in Bytes, die Dateilänge und den wiederverwendbaren Speicherplatz und vermerke hinzugekommene oder entfernte Tabellen."
+    },
+    "protobuf-wire-analysis": {
+      "description": "Feldnummern, Wire-Typen und Bytebereiche in einer lokalen Protobuf-Probe bestimmen, ohne über den Inhalt längenkodierter Felder zu spekulieren.",
+      "input": "Eine einzelne Protobuf-Nachricht ohne Framing als Rohbytes oder in hexadezimaler Paarschreibweise.",
+      "result": "Feldnummer, Wire-Typ und Bytegrenzen für jedes Vorkommen.",
+      "limit": "LEN allein reicht nicht aus, um Text, Rohbytes und eingebettete Nachrichten zu unterscheiden.",
+      "query": "Ich weiß, dass diese Testdaten genau eine Protobuf-Nachricht ohne Framing enthalten. Fehlt im letzten I64-Feld ein Byte und wo sollte die Leseroutine den Fehler melden?"
+    },
+    "data-relationship-mapping": {
+      "description": "Eine vermutete Verknüpfung zwischen CSV-Tabellen prüfen und dazu doppelte Schlüssel, mehrdeutige Treffer und verwaiste Verweise zählen.",
+      "input": "Zwei CSV-Tabellen, die Verweisspalte und der vermutete Schlüssel der übergeordneten Tabelle.",
+      "result": "Anzahl der untergeordneten Zeilen mit keiner, einer oder mehreren passenden übergeordneten Zeilen.",
+      "limit": "Mehrere Verweise auf dieselbe übergeordnete Zeile bedeuten nicht, dass ihr Schlüssel doppelt vorkommt.",
+      "query": "Die Beutetabelle verwendet NULL und 0 als Text. Zähle vor jeder Bereinigung des Exports, bei wie vielen Zeilen sich loot.owner in der vorliegenden Schreibweise über people.key auflösen lässt."
+    },
+    "re-experiment-design": {
+      "description": "Kontrollierte Offline-Experimente entwerfen, die konkurrierende Erklärungen voneinander abgrenzen und eine Vorhersage in einem neuen Durchlauf prüfen.",
+      "input": "Ein beobachtbarer Effekt, reproduzierbare Ausgangsbedingungen und zwei konkurrierende Erklärungen.",
+      "result": "Ein Versuchsplan mit Kontrollläufen und eine Vorhersagetabelle für jede Hypothese.",
+      "limit": "Frames aus demselben Durchlauf zählen nicht als unabhängige Versuche.",
+      "query": "In meinem Offline-Editor steigen die Kosten sprunghaft, wenn ich eine Kachel hinzufüge und dabei eine Zeilengrenze überschreite. Wie können wir beides mit zurücksetzbaren Testdaten unabhängig voneinander variieren?"
+    },
+    "re-evidence-report": {
+      "description": "Die Belege für jede Aussage prüfen und Tests mit zurückgehaltenen Daten von offenen Fragen trennen.",
+      "input": "Prüfbare Aussagen, ursprüngliche Messwerte und Verweise auf Zeilen oder Bytebereiche.",
+      "result": "Ein JSON-Bericht, der jede Aussage mit ihrem Status, ihren Quellen und ausstehenden Prüfungen verknüpft.",
+      "limit": "Eine erneute Prüfung an einer Kopie der Originaldatei liefert keine unabhängige Bestätigung.",
+      "query": "Kann ich meine Trainingsstichprobe als unabhängige Bestätigung dieses Layouts anführen? Prüfe meine Ergebnisdatei."
+    },
+    "behavior-state-machine": {
+      "description": "Beobachtete Zustandsübergänge in einer Offline-CSV zählen und widersprüchliche Ergebnisse markieren, ohne fehlende Ticks zu überbrücken.",
+      "input": "Eine CSV-Datei mit Durchlauf, Tick, Ereignis und Zustand nach jedem Ereignis.",
+      "result": "Häufigkeiten der Übergänge, Beispiel-Ticks und Ereignisse mit widersprüchlichen Ergebnissen.",
+      "limit": "In einer Lücke zwischen aufgezeichneten Ticks können mehrere Übergänge stattgefunden haben.",
+      "query": "Mein Angel-Minispiel zeichnet nach jedem Tastenereignis einen Zustand auf. Bei welchen Eingaben wechselte die Schnur tatsächlich von straff zu locker und wie oft?"
+    },
+    "clean-room-behavior-spec": {
+      "description": "Aus öffentlicher Dokumentation und Beobachtungen an synthetischen Beispielen eine funktionale Interoperabilitätsspezifikation mit unabhängigen Rollen und Abnahmefällen erstellen.",
+      "input": "Öffentliche Dokumentation, synthetische Testeingaben und die beobachteten Reaktionen des Programms.",
+      "result": "Anforderungen an eine unabhängige Implementierung, Abnahmefälle und ein separates Quellenverzeichnis.",
+      "limit": "Eine Entwurfsentscheidung für einen mehrdeutigen Fall ist kein nachgewiesenes Verhalten des Originals.",
+      "query": "Kann das zweite Team die erwartete Punktzahl allein anhand der Übergabeunterlagen reproduzieren? Gleiche die Anforderungs-IDs mit unseren synthetischen Karten ab und markiere unklare Fälle von Gleichstand."
+    },
+    "native-binary-inventory": {
+      "description": "Binärtyp, Bitbreite und Architektur von PE-, ELF- und Mach-O-Bibliotheken in lokalen Build-Paketen erfassen.",
+      "input": "Exportierte Headerfelder von PE, ELF oder Mach-O sowie die Zielarchitektur.",
+      "result": "Eine CSV-Zeile je Architekturvariante mit Binärtyp und Bitbreite.",
+      "limit": "Sowohl gemeinsam genutzte Bibliotheken als auch ausführbare Dateien können den ELF-Typ ET_DYN haben.",
+      "query": "Laut Build-Manifest ist unsere macOS-Bibliothek universell. Belegen diese exportierten Einzelheader tatsächlich, dass neben x86-64 auch eine arm64-dylib enthalten ist?"
+    },
+    "native-dependency-analysis": {
+      "description": "Exportierte native Importe mit dem Paketinhalt vergleichen und fehlende mitzuliefernde Bibliotheken von ungeprüften Systemabhängigkeiten unterscheiden.",
+      "input": "Importe im JSON-Format oder ein llvm-readobj-Bericht für ELF und die Bibliotheksliste des Pakets.",
+      "result": "Gefundene Bibliotheken, im Paket fehlende Einträge, ungeprüfte Systemabhängigkeiten und Namen ohne bekannten Anbieter.",
+      "limit": "Die mitgelieferte libink.so.1 erfüllt keine Anforderung für libink.so.2.",
+      "query": "Für unser Windows-Plugin liegen mir die Liste der direkten Importe und das Release-Manifest vor. Welche erforderlichen DLL-Namen fehlen und bei welchen ist noch unbekannt, wer sie bereitstellt?"
+    },
+    "abi-compatibility-diff": {
+      "description": "Änderungen an der nativen ELF-ABI mit abidiff und einer Kontrolländerung an einem öffentlichen Typ prüfen, die Lücken reiner Symbolvergleiche aufzeigt.",
+      "input": "Ein abidiff-Bericht zu zwei Versionen einer ELF-Bibliothek und eine bekannte Änderung an einem öffentlichen Typ.",
+      "result": "ABI-Änderungen, die bestehende Clients betreffen, und eine Einschätzung der Typabdeckung.",
+      "limit": "Ohne Typinformationen kann eine Änderung der Strukturgröße beim Vergleich unentdeckt bleiben.",
+      "query": "Können wir unsere neue libpalette.so an Nutzer ausliefern, die noch den alten Editor haben? Laut gespeichertem ELF-Vergleich ist paint@PAL_1 entfallen und paint@@PAL_2 hinzugekommen."
+    },
+    "debug-symbol-resolution": {
+      "description": "Build-IDs prüfen und einen gespeicherten ELF-Aufrufstapel mit lokalen Symbolen auflösen, ohne Inline-Frames oder nicht aufgelöste Frames zu verlieren.",
+      "input": "Ein gespeicherter ELF-Aufrufstapel, lokale Symbole und vollständige GNU-Build-IDs.",
+      "result": "Stackframes in Aufrufreihenfolge mit Quelltextzeilen, Inline-Aufrufen und nicht aufgelösten Stellen.",
+      "limit": "Ein übereinstimmender Modulname oder ein gemeinsames Build-ID-Präfix reicht nicht aus, um eine Quelltextzeile zu bestimmen.",
+      "query": "Hier sind die gespeicherten Exporte des ELF-Symbolizers und des Quelltextindex für unseren Level-Editor. Stimmt die Frame 2 zugeordnete Zeile mit der festgelegten Revision überein?"
+    },
+    "ghidra-version-review": {
+      "description": "Vorgelegte Versionszuordnungen aus Ghidra mit den Tests des Eigentümers abgleichen und mehrdeutige oder widersprüchliche Annotationen zur manuellen Prüfung zurückstellen.",
+      "input": "Die vollständige Ghidra-Kandidatentabelle für zwei Builds und die Tests des Eigentümers.",
+      "result": "Für jede vorgeschlagene Annotation Alternativen und Gründe für Annahme, Ablehnung oder Zurückstellung.",
+      "limit": "Der höchste Ähnlichkeitswert schließt weitere plausible Zuordnungen nicht aus.",
+      "query": "Lässt sich mit unserem gespeicherten Ghidra-Prüfbogen überhaupt ein Kommentar begründen, wenn das Testprotokoll nur die vorgeschlagenen Bezeichnungen wiederholt und keine unabhängigen Beobachtungen enthält?"
+    },
+    "decompiler-output-review": {
+      "description": "Vorgelegten Pseudocode aus dem Unterricht mit den ursprünglichen Testvektoren abgleichen und unterschiedliche Deutungen von Typen und Grenzen herausarbeiten.",
+      "input": "Pseudocode aus dem Unterricht sowie die vom Autor unabhängig aufgezeichneten Eingaben und erwarteten Ausgaben.",
+      "result": "Für jeden Test der ausgeführte Zweig, die Vorhersage und die Abweichung vom erwarteten Ergebnis.",
+      "limit": "Übereinstimmende Testergebnisse belegen keinen identischen Quellcode.",
+      "query": "Unser Pseudocode und die unabhängigen Testdaten stimmen für jede gerade Punktzahl überein. Bei welcher kleinsten ungeraden Punktzahl ließe sich Abschneiden von Aufrunden unterscheiden?"
+    },
+    "cpp-object-layout": {
+      "description": "Füllbytes und Objektabstand aus dem C++-Layoutbericht deines Compilers ablesen und mit einem unabhängig spezifizierten Dateidatensatz vergleichen.",
+      "input": "Eine C++-Strukturdeklaration, der Layoutbericht des Compilers und eine separate Dateispezifikation.",
+      "result": "Offsets der Datenelemente, interne und abschließende Füllbytes sowie Objekt- und Datensatzabstände in Bytes.",
+      "limit": "Der Wert von sizeof(T) muss nicht der Datensatzlänge in der Datei entsprechen.",
+      "query": "Mir liegen eine Standard-Layout-Deklaration und die Feldoffsets des Eigentümers vor, aber keine Angaben zur Zielplattform oder zum Packing. Welche berechneten Lücken sind durch Beobachtungen belegt und welche nur vorläufig?"
+    },
+    "calling-convention-analysis": {
+      "description": "Eine einfache Bibliothekssignatur und vorgelegte Compilerberichte zur aufrufenden und aufgerufenen Funktion anhand der dokumentierten Ziel-ABI prüfen.",
+      "input": "Eine Funktionsdeklaration, die Ziel-ABI und Compilerberichte für Client und Bibliothek.",
+      "result": "Ein Vergleich der Argumente und des Rückgabewerts mit Markierung der ersten widersprüchlichen Position.",
+      "limit": "Derselbe Übergabeort für ein Argument macht f32 und f64 nicht austauschbar.",
+      "query": "Sind die übereinstimmenden Slot-Bezeichnungen in den Compilerberichten aus unserem Kurs aussagekräftig, wenn ein Bericht nur x86-64 nennt und die plattformspezifische Aufrufkonvention auslässt?"
+    },
+    "compiler-artifact-analysis": {
+      "description": "Kontrollierte Builds einer einzelnen eigenen Quelldatei vergleichen, um den gemessenen Effekt eines Compilerprofils von den üblichen Schwankungen zu trennen.",
+      "input": "CSV-Messwerte aus wiederholten Builds derselben Quelldatei mit zwei Optimierungsprofilen.",
+      "result": "Schwankungen der Objektdateigröße und paarweise Differenzen in Bytes.",
+      "limit": "Eine kleinere Objektdatei garantiert keine schnellere Ausführung.",
+      "query": "In unserem Compilerversuch mit einer einzigen Datei erzeugte /O2 bei beiden Wiederholungen eine größere .obj-Datei. Erlauben die beigefügten Messwerte eine Aussage zur Geschwindigkeit oder nur zur Größe?"
+    },
+    "reproducible-build-diff": {
+      "description": "Zwei Build-Inventare nach Pfad, Inhaltshash und Metadaten vergleichen, um fehlende Ausgaben von geänderten Bytes oder Zeitstempeln zu unterscheiden.",
+      "input": "Zwei sha256sum-Listen oder JSON-Inventare mit Pfaden, Hashwerten und Metadaten.",
+      "result": "Hinzugekommene und entfernte Pfade, Inhaltsänderungen und bei JSON auch Unterschiede in den Metadaten.",
+      "limit": "Unterschiedliche Zeitstempel bedeuten nicht zwangsläufig, dass sich die Dateibytes geändert haben.",
+      "query": "Prüfe bei diesen beiden Paketinventaren den Selbstvergleich und den Vergleich in umgekehrter Richtung. Unser Bericht zählt dieselbe entfernte Notiz als bestätigte Umbenennung."
+    },
+    "dotnet-assembly-analysis": {
+      "description": "Deklarierte .NET-Basistypen über die Metadaten verfolgen und die Identitäten referenzierter Assemblys mit einem lokalen Paket abgleichen.",
+      "input": "Ein .NET-Paketmanifest und exportierte Tabellen für TypeDef, TypeRef und AssemblyRef.",
+      "result": "Direkte Basistypen und Assemblyidentitäten, die vom Manifest abweichen.",
+      "limit": "Ein leerer Extends-Eintrag deutet nicht auf eine fehlende Abhängigkeit hin.",
+      "query": "In den .NET-Metadaten aus unserem Workshop steht bei einem Typ Extends = nil, daneben gibt es InterfaceImpl-Zeilen. Heißt das, dass uns eine Basisassembly abhandengekommen ist?"
+    },
+    "dotnet-api-diff": {
+      "description": "Kanonische Exporte öffentlicher .NET-Signaturen vergleichen und entfernte Überladungen, Ergänzungen und unveränderte Schnittstellenverträge unterscheiden.",
+      "input": "Zwei PublicAPI.Shipped.txt-Dateien oder JSON-Exporte öffentlicher .NET-Signaturen.",
+      "result": "Exakte Signaturen hinzugekommener und entfernter Überladungen sowie die Anzahl unveränderter Einträge.",
+      "limit": "Schon eine zusätzliche Überladung kann ändern, welche Methode der Compiler auswählt.",
+      "query": "Gleiche die Anzahl der öffentlichen API-Einträge in unseren JSON-Exporten vor und nach dem Hinzufügen einer generischen Überladung ab. Prüfe dann, ob sich beim Vertauschen der Snapshots auch die Änderungen umkehren."
+    },
+    "unity-memory-retention": {
+      "description": "Nach der Aufwärmphase bei wiederholter Rückkehr die Anzahl und den Speicherbedarf noch vorhandener Unity-Objekte in Bytes mit einem Leerlauf-Kontrolllauf vergleichen, um anhaltendes Wachstum von einem Plateau zu unterscheiden.",
+      "input": "Eine nach der Aufwärmphase erfasste CSV-Datei mit live_count und live_bytes für Test- und Kontrollsitzungen.",
+      "result": "Objektzahlen und Entwicklung des Speicherbedarfs in Bytes für jede Gruppe im Verhältnis zur Kontrollreihe.",
+      "limit": "Eine stabile Objektzahl bedeutet nicht, dass dieselben Instanzen erhalten geblieben sind.",
+      "query": "Die Zahl der nativen Meshes steigt bei zwei Entladevorgängen und bleibt dann bei vier weiteren konstant. Wie passt das zur angegebenen Poolgrenze in unseren Notizen zum Memory Profiler?"
+    },
+    "unity-addressables-analysis": {
+      "description": "Implizite Abhängigkeiten finden, die in mehreren Unity-Addressables-Bundles enthalten sind, und ihre serialisierten Größen anhand eines einzelnen Build-Exports prüfen.",
+      "input": "Ein Build-Layout-Bericht im JSON-Format aus Addressables 1.21.20 oder eine CSV-Datei mit den Zuordnungen eines einzelnen Builds.",
+      "result": "Für jede mehrfach enthaltene implizite Abhängigkeit die zugehörigen Bundles und die Bytezahl je Vorkommen.",
+      "limit": "Die Summe der Bytes aller wiederholten Vorkommen entspricht nicht unbedingt dem einsparbaren Speicherplatz.",
+      "query": "Unsere normalisierte Bundle-CSV enthält eine doppelte Zeile mit abweichender serialisierter Größe. Kann ich mich auf die Gesamtsumme für diese GUID verlassen?"
+    },
+    "unreal-memory-insights": {
+      "description": "In UE5 Memory Insights die Lebensdauer von Speicherbelegungen im stabilen Zustand nach jeder Rückkehr zur Map vergleichen. So lassen sich verbleibende Blöcke, kurzzeitige Belegungen und die Drift der Kontrollreihe unterscheiden.",
+      "input": "CSV-Tabellen aus UE5 Memory Insights mit der Lebensdauer von Speicherbelegungen und den Zeitpunkten der Prüfpunkte in Mikrosekunden.",
+      "result": "IDs der weiterhin belegten Blöcke, ihre Gesamtgröße in Bytes und das Wachstum gegenüber dem Kontrolllauf.",
+      "limit": "Die Stelle der Speicheranforderung verrät nicht, wer den Block noch hält.",
+      "query": "Kannst du die beiden Stellen der Speicheranforderung unter dem Tag Streaming getrennt ausweisen und die gemeldete Liste aktiver Blöcke an der dritten Hub-Markierung prüfen?"
+    },
+    "godot-resource-lifetime": {
+      "description": "Bei wiederholter Rückkehr zu einer Szene exportierte schwache Referenzen und Cache-Beobachtungen aus Godot vergleichen, um noch vorhandene Resource-Kopien von einem zwischengespeicherten Original zu unterscheiden.",
+      "input": "CSV-Exporte mit Kennungen der Resource-Instanzen, Beobachtungen zu schwachen Referenzen und dem Status des Godot-Caches.",
+      "result": "Kopien, die nach jeder Rückkehr zur Szene und nach dem Leeren des Verlaufs noch existieren.",
+      "limit": "Eine im Cache vorhandene Quellressource bedeutet nicht, dass ihre Kopien noch existieren.",
+      "query": "Unsere beiden Godot-Sitzungen verwenden dasselbe Token brush-1. Kannst du in diesem Arbeitsblatt die Ergebnisse der schwachen Referenz im Leerlauf und im Rückgängig-Durchlauf getrennt verfolgen?"
+    },
+    "renderdoc-frame-analysis": {
+      "description": "Beobachtete Farbänderungen eines Pixels in einem Frame deiner eigenen Anwendung dem aus RenderDoc exportierten Pipeline-Zustand zuordnen.",
+      "input": "Zwei CSV-Tabellen aus RenderDoc mit Pixelverlauf und Pipeline-Zustand für einen Frame.",
+      "result": "Die letzte beobachtete Farbänderung und der Pipeline-Zustand für jede Ereignis-ID.",
+      "limit": "Bei deaktivierten Farbschreibzugriffen kann ein Fragment die Farbe auch dann nicht ändern, wenn es alle Tests besteht.",
+      "query": "In unserer gespeicherten Pixel History endet EID 61 mit Blau und EID 64 beginnt mit Grün. Liegt das nur an der Ereignisnummerierung oder fehlt uns ein Übergang?"
+    },
+    "shader-interface-analysis": {
+      "description": "In einer veröffentlichten Shader-Reflection-Tabelle die Vertex-Ausgaben und Fragment-Eingaben von Vulkan nach Position, Komponente und Typ vergleichen.",
+      "input": "Eine Vulkan-Reflection-CSV mit 32-Bit-Deklarationen für vert_out und frag_in.",
+      "result": "Typkonflikte, fehlende und ungenutzte Ausgaben nach Location und Component.",
+      "limit": "Übereinstimmende Variablennamen gleichen einen Typkonflikt zwischen f32x3 und f32x4 nicht aus.",
+      "query": "In der exportierten Liste der Varyings beginnt ein Float-Vektor mit drei Komponenten bei Komponente 2. Soll ich eine Eingabe ohne passende Ausgabe melden oder zuerst die Zeile verwerfen?"
+    },
+    "mesh-format-analysis": {
+      "description": "In exportierten Mesh-Puffern den Abstand der Positionsdaten, Offsets und Indizes prüfen und die Grenzen des gesamten Meshs mit denen der indizierten Vertices vergleichen.",
+      "input": "Positionspuffer mit Float32-Werten, Indexpuffer mit u16- oder u32-Werten, Abstand in Bytes und Positionsoffset.",
+      "result": "Indexbereich und Begrenzungsboxen für alle Vertices im Vergleich zu den tatsächlich referenzierten Vertices.",
+      "limit": "Ein nicht referenzierter Vertex kann die Begrenzungsbox des gesamten Meshs vergrößern.",
+      "query": "Der letzte uint32-Wert im Ausschnitt meiner Indexliste entspricht der Anzahl der Vertices. Welchen Eintrag und welche Vertex-ID soll ich im Fehlerbericht zum Exporter angeben?"
+    },
+    "gltf-animation-analysis": {
+      "description": "Zeitpunkte der Keyframes und Anzahl der Ausgabewerte dekodierter glTF-Animationen prüfen, einschließlich kubischer Tangenten und Morph-Gewichte.",
+      "input": "Ein dekodierter JSON-Kanal oder eine glTF-2.0-Datei mit eingebetteten Daten bzw. eine GLB-Datei samt Kanalindex.",
+      "result": "Erwartete Elementzahl je Keyframe und Indexbereiche für die ersten und letzten Werte.",
+      "limit": "Rotationstangenten bei CUBICSPLINE müssen keine Einheitsquaternionen sein.",
+      "query": "Laut meiner GLB-Prüfung endet ein FLOAT-Zeit-Accessor zwei Bytes innerhalb des BIN-Füllbereichs. Können diese Bytes zum ausgewählten Animationssampler gehören?"
+    },
+    "java-classfile-analysis": {
+      "description": "Anhand von javap-Ausgaben die ausgewählte Klasse in einem Multi-Release-JAR bestimmen und Aufruferdeskriptoren und Verhalten über mehrere Java-Versionen hinweg prüfen.",
+      "input": "Manifest eines Multi-Release-JARs, Eintragsliste, javap-Ausgaben und Java-Zielversion.",
+      "result": "Der ausgewählte .class-Eintrag, seine Version und der Vergleich mit dem Deskriptor des Aufrufers.",
+      "limit": "Die JDK-Version des Compilers legt nicht fest, welche Klassendateiversion er erzeugt hat.",
+      "query": "Mir liegen die javap-Ausgaben unseres alten Aufrufers und des für Java 21 ausgelieferten JARs vor. Bietet die ausgewählte Klasse noch die statische Methode mit dem vom Aufrufer verwendeten Deskriptor an?"
+    },
+    "android-apk-comparison": {
+      "description": "APK-Dateiinventare nach Pfad und ABI vergleichen und Änderungen der im Paket enthaltenen Bytes von der geschätzten Downloadgröße trennen.",
+      "input": "Zwei Pfadlisten aus APK Analyzer oder JSON-Größeninventare derselben APK-Variante.",
+      "result": "Pfadänderungen nach Gruppe. Differenzen in Bytes lassen sich nur mit Größenangaben im Inventar bestimmen.",
+      "limit": "Gleiche Dateigrößen belegen keine identischen Inhalte.",
+      "query": "Für beide Demo-APKs liegen exakte Rohgrößen vor, aber die zweite Downloadschätzung fehlt. Was kann ich in unsere Größentabelle für das Release eintragen?"
+    },
+    "android-stacktrace-analysis": {
+      "description": "Den Stacktrace eines Android-Release-Builds mit dem zugehörigen R8-Mapping prüfen und den fehlerauslösenden Anwendungsframe von Wrappern und mehrdeutigen Zuordnungen unterscheiden.",
+      "input": "Ein bereinigter Android-Stacktrace, das R8-Mapping und die Retrace-Ausgabe für genau diesen Build.",
+      "result": "Die Ausnahmekette, Quelltextzeilen der Anwendung und alternative Deutungen mehrdeutiger Frames.",
+      "limit": "Ein übereinstimmender versionCode allein reicht nicht aus, um das richtige R8-Mapping zu ermitteln.",
+      "query": "Unsere gespeicherte Retrace-Ausgabe enthält eine Warnung vor einer nicht unterstützten Mapping-Version. Welche Teile der ursprünglichen Java-Ursachenkette können wir trotzdem angeben?"
+    },
+    "python-bytecode-analysis": {
+      "description": "Python-dis-Ausgaben festgelegter Versionen vergleichen, um Verzweigungen, Stackeffekte und Grenzfälle nachzuvollziehen, ohne Bytecode zu laden.",
+      "input": "dis-Ausgaben als Text, genaue CPython-Versionen und aufgezeichnete Ergebnisse der Grenzfalltests.",
+      "result": "Ausführungspfade mit Stackänderungen und einem vorhergesagten Ergebnis für jeden Test.",
+      "limit": "CACHE-Einträge stehen nicht für eigenständige Operationen im Quellprogramm.",
+      "query": "In unseren dis-Ausgaben vor und nach der Aufwärmphase unterscheiden sich die Befehlsnamen. Belegt das eine Bearbeitung oder sollten wir vergleichbare Exporte anfordern?"
+    },
+    "wasm-module-analysis": {
+      "description": "WebAssembly-Funktionsindizes auflösen und typisierte Importe und Exporte zweier Builds ausschließlich anhand normalisierter Tabellen vergleichen.",
+      "input": "Zwei WebAssembly-JSON-Exporte mit den Tabellen types, imports, functions und exports.",
+      "result": "Zuordnung der Funktionsindizes zu Typen und Signaturänderungen, die Hosts und Aufrufer betreffen.",
+      "limit": "Importierte Funktionen stehen vor lokalen Definitionen. Funktionsindex null kann daher einen Import bezeichnen.",
+      "query": "Unser normalisierter Wasm-Export verweist über die aufgeführten Funktionen hinaus. Welche Originaltabelle sollte ich anfordern, bevor ich diesem Schnittstellenvergleich vertraue?"
+    },
+    "serialization-format-analysis": {
+      "description": "JSON, CBOR, MessagePack und Kodierungen mit festen Feldbreiten anhand bekannter Werte, Bytegrenzen und unabhängiger Einheitenprüfungen unterscheiden.",
+      "input": "Bekannte Werte mit Datentyp, ihren Einheiten und der vollständigen Bytedarstellung jedes Werts.",
+      "result": "Eine Byteübersicht zur Prüfung der möglichen Deutungen als JSON, CBOR, MessagePack oder Felder fester Breite.",
+      "limit": "Eine Timer-Schrittweite von 20 ms belegt keinen Zähler für Simulationsticks.",
+      "query": "Eine CBOR-Textkennung kündigt zwei Bytes an, aber nur das erste UTF-8-Byte ist noch vorhanden. Erklärt dieser Formatkandidat trotzdem den vollständigen Wertebereich in der Datei?"
+    },
+    "schema-evolution-analysis": {
+      "description": "Schemakompatibilität in beiden Schreib- und Leserichtungen anhand von Gegenbeispielen zu unbekannten Feldern, Wertebereichen, Enum-Änderungen und Einheiten prüfen.",
+      "input": "Zwei Schemaversionen, die Leseregeln für unbekannte Felder und die Einheiten der Werte.",
+      "result": "Eine Bewertung für jede Übertragungsrichtung und Minimalbeispiele für inkompatible Datensätze.",
+      "limit": "Beide Schemata können eine Zahl akzeptieren, die Ticks statt Millisekunden angibt.",
+      "query": "Eine v1-Leseroutine ignoriert unbekannte Schlüssel, verwirft sie aber beim Speichern. Ist eine zusätzliche optionale Kameraeinstellung bei einem Upgrade, einem Rollback und einer Bearbeitung mit v1 unbedenklich?"
+    },
+    "savegame-migration-validation": {
+      "description": "Einen migrierten Inventarexport anhand der ID-Zuordnung, der Platzverweise, der Mengen je Stapel und der Summen je Gegenstandsart prüfen.",
+      "input": "Ursprünglicher und migrierter Inventarexport in JSON sowie eine unabhängige ID-Zuordnung.",
+      "result": "Soll- und Istwerte für Stapelmengen, Platzverweise und Summen je Gegenstandsart.",
+      "limit": "Beim Vertauschen zweier Stapel kann die Gesamtzahl der Tränke unverändert bleiben.",
+      "query": "Mein Spielstand hatte schon vor dem Upgrade einen defekten Ausrüstungsverweis. Lässt sich die Migration anhand dieser Quelle und Zuordnung zuverlässig beurteilen oder brauche ich einen anderen Export?"
+    },
+    "variable-length-records": {
+      "description": "Datensätze mit Längenpräfix innerhalb vorgegebener Grenzen durchlaufen und prüfen, ob der Header mitgezählt wird, wie viele Bytes und UTF-8-Codepunkte vorliegen und wo die Tabelle endet.",
+      "input": "Tabellenbytes und -grenzen, Präfixbreite und Einheit jeder angegebenen Länge.",
+      "result": "Start- und Endoffsets in Bytes für jedes Präfix und jeden Datensatzrumpf.",
+      "limit": "Ein Unicode-Codepunkt kann in UTF-8 mehrere Bytes belegen.",
+      "query": "In dieser begrenzten Liste stehen zwei Längenangaben mit dem Wert null direkt hintereinander. Zeige ihre Präfix- und Nutzdatenbereiche, bevor du das letzte nicht leere Element liest."
+    },
+    "binary-endianness-analysis": {
+      "description": "Die Byte-Reihenfolge von Ganzzahlen mit bekannten Werten und unabhängigen Kontrollen prüfen und auch mehrdeutige oder widersprüchliche Ergebnisse festhalten.",
+      "input": "Bytes der Ganzzahlen, Dateioffsets, Feldbreiten und unabhängig bekannte Werte.",
+      "result": "Beide Ganzzahldeutungen und eine an einer unabhängigen Stichprobe geprüfte Vorhersage der Byte-Reihenfolge.",
+      "limit": "Zwei identische Bytes ergeben in beiden Reihenfolgen dieselbe Zahl.",
+      "query": "Ich habe die Reihenfolge anhand eines symmetrischen Tags gewählt und zur Kontrolle eine asymmetrische Zeilenzahl verwendet. Ist das tatsächlich eine unabhängige Bestätigung?"
+    },
+    "binary-structure-visualizer": {
+      "description": "Eine statische Textkarte der angegebenen Bytebereiche mit exakten Lücken, beteiligten Abschnitten bei Überlappungen und Abdeckungszahlen zeichnen.",
+      "input": "Benannte Bereiche, re-ranges/v1 oder ein Bericht zu Byteänderungen, Datensätzen variabler Länge oder dem Protobuf-Wire-Format.",
+      "result": "Eine Textkarte mit Legende, Lückenlängen und Namen überlappender Abschnitte.",
+      "limit": "Eine Überlappung zwischen einem Abschnitt und seinem Unterabschnitt muss nicht auf beschädigte Daten hinweisen.",
+      "query": "Zeichne aus diesem vorhandenen Änderungsbericht nur die Kandidatengruppe. Was bedeuten die Punkte, wenn das nur in der neuen Fassung vorhandene Suffix ausgeschlossen ist?"
+    },
+    "compression-format-analysis": {
+      "description": "Einen kleinen lokalen gzip- oder zlib-Datenstrom unter festen Ein- und Ausgabegrenzen prüfen, ohne die Nutzdaten auf den Datenträger zu entpacken.",
+      "input": "Ein vollständiger gzip- oder zlib-Datenstrom mit höchstens 65.536 Bytes.",
+      "result": "Wrapper-Typ, Ergebnis der Prüfsummenprüfung und Bytezahlen vor und nach der Dekomprimierung.",
+      "limit": "Eine Überschreitung der Grenze von 262.144 dekodierten Bytes belegt keine Beschädigung des Datenstroms.",
+      "query": "Kannst du einen vollständigen lokalen DEFLATE-Datenstrom mit zlib-Wrapper prüfen und die Ein- und Ausgabelängen melden, ohne die dekodierten Daten auszugeben?"
+    },
+    "legacy-format-migration": {
+      "description": "Die Migration älterer Texte und Datensätze anhand unabhängiger Bytevektoren prüfen und Zeichenverluste durch die Kodierung oder Längenüberläufe kennzeichnen.",
+      "input": "Beide Datensatzspezifikationen, die ursprüngliche Codepage und bekannte Zeichenfolgen mit Nicht-ASCII-Zeichen.",
+      "result": "Aktualisierte Bytegrenzen für jeden Datensatz, verlorene Zeichen und Überläufe der Längenfelder.",
+      "limit": "Eine verlustfreie Hin- und Rückkonvertierung bestätigt nicht die Wahl der richtigen Codepage.",
+      "query": "Ein CP1251-Datensatz enthält ein undefiniertes Byte. An welcher Stelle sollte unsere Migration anhalten und wie dokumentieren wir das, ohne stillschweigend Ersatztext einzufügen?"
+    },
+    "usb-hid-report-analysis": {
+      "description": "Reportlänge, ID-Präfixe und erforderliche Füllbits an gespeicherten Beispielen deines eigenen Schulungs-Gamepads prüfen.",
+      "input": "Das JSON-Layout eines Schulungs-Gamepads und gespeicherte HID-Eingabereports im Hexadezimalformat.",
+      "result": "Reportlänge in Bytes, auf null zu setzende Bitbereiche und die erste fehlerhafte Zeile.",
+      "limit": "Eine führende Null in einem Puffer ist nicht unbedingt eine Report-ID.",
+      "query": "Das mit Nullen zu füllende Feld erstreckt sich im Eingabeblatt unseres simulierten Gamepads über zwei Bytes. Welche Bits müssen in jedem gespeicherten Hex-Ziffernpaar null sein?"
+    },
+    "logic-analyzer-traces": {
+      "description": "Vollständige Impulse und Periodendauern zwischen steigenden Flanken in gespeicherten Digitalsignalen messen und auf Grenzen der Abtastung hinweisen.",
+      "input": "Ein Digitalkanal aus Saleae Logic 2 oder eine CSV-Datei mit Flanken sowie die Abtastrate.",
+      "result": "Breiten vollständiger Impulse, Periodendauern und bei genügend Flanken die mittlere Frequenz.",
+      "limit": "Ohne zwei steigende Flanken ist die Frequenz unbekannt und nicht null.",
+      "query": "Diese gespeicherte einkanalige Signalaufzeichnung beginnt mit High-Pegel. Welche Impulse sind vollständig und welche nur einen Abtastwert breit?"
+    },
+    "serial-bus-analysis": {
+      "description": "Dekodierte I2C- und SPI-Sensorexporte anhand der dokumentierten Framegrenzen, Bestätigungen und Byte-Reihenfolge prüfen.",
+      "input": "Dekodierte I2C- oder SPI-CSV-Exporte deines Sensors und seine Frame-Spezifikation.",
+      "result": "Für jeden Frame die akzeptierten Bytes und ein Messwert oder der Ablehnungsgrund.",
+      "limit": "Ein abschließendes NACK beim I2C-Lesen unterscheidet sich von einem NACK während der Adressierung.",
+      "query": "Mein synthetischer SPI-Dekoder kennzeichnet einen Frame als Modus 3, das Arbeitsblatt verlangt aber Modus 0. Gehört ein plausibler Lichtmesswert aus dieser Zeile in die Tabelle?"
+    },
+    "sensor-data-calibration": {
+      "description": "Verstärkung und Offset eines Sensors aus gespeicherten Messungen bestimmen und die Fehler unabhängiger Kontrollmessungen mit einer vorgegebenen Toleranz vergleichen.",
+      "input": "Messwertpaare im CSV-Format mit Einheiten, Kennzeichnung als Kalibrierwerte (fit) oder Kontrollwerte (check) und vorgegebener Toleranz.",
+      "result": "Umrechnungsfaktor, Offset und maximaler absoluter Kontrollfehler in Referenzeinheiten.",
+      "limit": "Zwei Punkte definieren eine Gerade, belegen aber nicht die Linearität des Sensors.",
+      "query": "Prüft dieser zweite Durchlauf tatsächlich das obere Ende des Kalibrierbereichs oder liegen alle übrigen Zählwerte außerhalb des zur Anpassung verwendeten Intervalls?"
+    },
+    "hardware-register-map": {
+      "description": "Dokumentierte Masken für Sensorregister, Statusflags und vorzeichenbehaftete Messwerte anhand gespeicherter Beispiele prüfen.",
+      "input": "Registerspezifikation für eine bestimmte Sensorrevision und gespeicherte Bytepaare aus zusammengehörigen Messungen.",
+      "result": "Feldmasken, Gültigkeitsflags und vorzeichenbehaftete Messwerte in den für den Sensor dokumentierten Einheiten.",
+      "limit": "Für das Vorzeichen ist die Breite des Messfelds maßgeblich, nicht die gesamte Registerbreite.",
+      "query": "Ergeben die Bits 13:4 im Arbeitsblatt unseres simulierten Druckmoduls wirklich die Maske 0x1FF0? Gleiche die Lücken mit den übrigen dokumentierten Feldern ab."
+    },
+    "riff-wave-chunks": {
+      "description": "Chunks einer PCM-WAVE-Datei erfassen, Füllbytes bei ungerader Länge von Audiodaten unterscheiden und die Framezahl mit den RIFF-Grenzen abgleichen.",
+      "input": "Kopie einer klassischen PCM-WAVE-Datei mit ursprünglichem RIFF-Header",
+      "result": "Chunk-Bereiche, Füllbytes, Framezahl und Spieldauer",
+      "limit": "Keine Dekodierung komprimierter Audiodaten oder verschachtelter WAVE-Listen",
+      "query": "Vergleiche in meinem lokalen PCM-Export die RIFF-Ausdehnung mit der Position des Füllbytes am letzten Chunk ungerader Länge. Spiele den Clip nicht ab."
+    },
+    "png-chunk-layout": {
+      "description": "Bei statischen PNG-Dateien Chunk-Bereiche, Palettenvorgaben, lückenlose IDAT-Folge und CRCs prüfen, ohne Pixel zu dekodieren.",
+      "input": "Vollständige statische PNG-Datei mit ursprünglicher Chunk-Folge",
+      "result": "Chunk-Bereiche, CRC-Positionen, Palettengröße und IDAT-Summen",
+      "limit": "Konsistente Chunks belegen nicht, dass die dekodierten Pixel gültig sind",
+      "query": "Enthält diese lokale PNG-Datei nach dem leeren IEND zusätzliche Bytes? Nenne mir die letzte bestätigte Chunk-Grenze."
+    },
+    "ogg-opus-timing": {
+      "description": "Die Granule-Positionen von Ogg-Opus-Seiten bei 48 kHz mit Paketdauern, Pre-Skip und Endbeschnitt abgleichen.",
+      "input": "Ein einzelner bei null beginnender Ogg-Opus-Datenstrom mit beiden Headern",
+      "result": "Paketzeitachse, Endbeschnitt und Anzahl abspielbarer Samples",
+      "limit": "Aus den Zeitangaben folgt nicht, dass sich die Audioframes dekodieren lassen",
+      "query": "Kannst du anhand der TOC-Dauern als Kontrollwerte prüfen, ob die Zeitstempel meiner Opus-Seiten für einen Beginn bei null sprechen?"
+    },
+    "zip-entry-inventory": {
+      "description": "ZIP-Einträge nach Verzeichnisindex erfassen und Namen, angegebene Größen und lokale Bereiche ohne Entpacken abgleichen.",
+      "input": "Klassisches ZIP-Archiv auf einem einzelnen Datenträger mit Zentralverzeichnis",
+      "result": "Namen mit Index, Gruppen doppelter Einträge, lokale Bereiche und Größensummen",
+      "limit": "Gespeicherte CRC-Felder allein bestätigen nicht den Inhalt der Einträge",
+      "query": "Unser Archiv hat zwei Einträge namens ui/menu.xml. Unterscheiden sich die lokalen Nutzdatenoffsets tatsächlich?"
+    },
+    "binary-offset-tables": {
+      "description": "Aus relativen Offseteinträgen und einem abschließenden Datenwort die physischen Bereiche bestimmen und dabei Aliase und logische Reihenfolge erhalten.",
+      "input": "Binäre Tabelle der Startoffsets mit bekannter Feldbreite, Basis und Endmarke",
+      "result": "Zuordnung der physischen Bereiche zu allen logischen Einträgen",
+      "limit": "Die abgeleiteten Bereiche können Füllbytes zwischen den eigentlichen Datensätzen enthalten",
+      "query": "Bestimme mit der Basis 0x200 und dem abschließenden Offset die Grenzen meiner letzten Kachel. Im Index stehen keine Größen für die einzelnen Kacheln."
+    },
+    "binary-alignment-inference": {
+      "description": "Vermutete Ausrichtungen relativ zum Datei- oder Abschnittsanfang anhand gemessener Lücken und zurückgehaltener Headerpositionen prüfen.",
+      "input": "Gemessene Nutzdatenenden, nachfolgende Header und mögliche Bezugspunkte",
+      "result": "Weiterhin mögliche Ausrichtungen und Vorhersagen für unabhängig ermittelte Headerpositionen",
+      "limit": "Gleichwertige Bezugspunkte lassen sich anhand dieser Lücken nicht unterscheiden",
+      "query": "Mein Exporter fügt manchmal null Füllbytes ein. Prüfe die Regel zum Aufrunden auf das nächstzulässige Minimum an einem zurückgehaltenen Header."
+    },
+    "fixed-point-calibration": {
+      "description": "Vorzeicheninterpretation und Anzahl der Nachkommabits von Festkommazahlen anhand exportierter Datenwörter bestimmen und unabhängige Messwerte exakt auswerten.",
+      "input": "Bitmuster vorzeichenloser Datenwörter mit zugehörigen unabhängigen Dezimalmesswerten",
+      "result": "Passende Vorzeicheninterpretationen, Nachkommabitbreiten und exakte Residuen der Kontrollwerte",
+      "limit": "Kleine positive Wortwerte allein lassen keinen Schluss auf die Vorzeicheninterpretation zu",
+      "query": "Der Rohwert 384 wird als „1.5“ angezeigt. Welche Position des Binärkommas passt ohne Offset mit einer Toleranz von 0,01 zu den übrigen Beobachtungen?"
+    },
+    "binary-string-pools": {
+      "description": "Bytegleiche Datensätze, wiederholte Verweise und gemeinsam genutzte UTF-8-Suffixe unterscheiden und die abgedeckten Pool-Bytes jeweils nur einmal zählen.",
+      "input": "Pool terminierter UTF-8-Zeichenfolgen und geordnete Byteoffsets der zugreifenden Stellen",
+      "result": "Doppelte Datensätze, gemeinsame Suffixe und Anzahl verschiedener referenzierter Bytes",
+      "limit": "Hier ungenutzte Datensätze können von Stellen außerhalb dieser Liste verwendet werden",
+      "query": "Unterscheide anhand dieser geordneten Pool-Offsets drei verschiedene Stellen, die denselben Zeiger verwenden, von drei gleichen Zeichenfolgen an verschiedenen Adressen."
+    },
+    "unity-build-report": {
+      "description": "Größenzuwachs von Unity-Player-Builds nach Ausgabedatei und gemeldeter Rolle aufschlüsseln und mit der jeweiligen Build-Zusammenfassung abgleichen.",
+      "input": "Zwei vergleichbare Unity-Player-Zusammenfassungen mit Ausgabedateilisten",
+      "result": "Byteänderungen mit Vorzeichen nach Datei und Rolle sowie Abweichungen von den Zusammenfassungen",
+      "limit": "Die gemeldeten Bytezahlen erlauben weder eine Vorhersage der Downloadgröße noch eine Erklärung für Änderungen durch erneutes Packen",
+      "query": "Ist die Bytezahl der Rolle StreamingAsset tatsächlich gestiegen oder hat Unity nur eine vorhandene Datei anders eingestuft? Beide Player-Berichte sind beigefügt."
+    },
+    "unity-prefab-overrides": {
+      "description": "Schreibzugriffe auf Unity-Prefab-Eigenschaften über Varianten und eine Szeneninstanz hinweg verfolgen, einschließlich wiederhergestellter Werte und gelöschter Referenzen.",
+      "input": "Einander zugeordnete Ausgangseigenschaften, geordnete Schreibzugriffe der Varianten und eine Szeneninstanz",
+      "result": "Verlauf je Eigenschaft mit getrennter Kennzeichnung wiederhergestellter Werte und gelöschter Referenzen",
+      "limit": "Bei nicht zugeordneten Zielen lässt sich weder die Vererbung noch die gefahrlose Entfernung einer Überschreibung belegen",
+      "query": "Die Szeneninstanz zeigt 10 Schadenspunkte an, obwohl in ihrer Prefab-Variante 14 stehen. Welche Ebene hat in diesem Export den ursprünglichen Wert zurückgeschrieben?"
+    },
+    "unity-asset-import-settings": {
+      "description": "Angeforderte Unity-Texturimporteinstellungen nach GUID und Plattform vergleichen und aktive Überschreibungen von inaktiven Einstellungen trennen.",
+      "input": "Zwei TextureImporter-Exporte für dieselbe Unity-Zielplattform",
+      "result": "Änderungen der gewählten Größe, des Formats, der Mipmaps und des Farbraums je GUID",
+      "limit": "Aus angeforderten Obergrenzen und Formaten lässt sich die tatsächliche GPU-Speichernutzung nicht bestimmen",
+      "query": "Wir haben diese Woche eine Texturüberschreibung für iPhone aktiviert. Welche Sprites fordern jetzt ASTC statt des Standardformats Automatic an?"
+    },
+    "unreal-cook-comparison": {
+      "description": "Unreal-Cooks nach Paketgrößen in Bytes und Chunk-Zuordnungen vergleichen, ohne Pakete in mehreren Chunks mehrfach zu zählen.",
+      "input": "Vollständige Paketinventare aus zwei vergleichbaren Unreal-Cook-Profilen",
+      "result": "Paketgrößenänderungen in Bytes mit Vorzeichen und separat ausgewiesene Unterschiede bei den Chunk-Zuordnungen",
+      "limit": "Logische Zuordnungen belegen weder physische Mehrfachspeicherung noch den Downloadaufwand",
+      "query": "In beiden Unreal-Berichten kommt ein Paket in den Chunks 0 und 3 vor. Kannst du den Größenzuwachs beim Cook erklären, ohne das Paket doppelt zu zählen?"
+    },
+    "unreal-data-table-migration": {
+      "description": "CSV-Migrationen von Unreal-DataTables auf fehlende Zeilen, mehrdeutige Umbenennungen und exakte Zelländerungen prüfen.",
+      "input": "Zwei flache DataTable-CSV-Exporte und explizite Zuordnungen für Umbenennungen",
+      "result": "Zugeordnete Schlüssel, Zeilen und Spalten ohne Gegenstück sowie exakte Zellunterschiede",
+      "limit": "Der Zelltext belegt weder typisierte Werte noch die Gültigkeit von Zeilen-Handles",
+      "query": "Das UE-Designteam hat Gold in Price und RedTea in RubyTea umbenannt. Vergleiche die zugeordneten Zellen, ohne die Umbenennungen als Löschungen zu behandeln."
+    },
+    "godot-export-remaps": {
+      "description": "Godot-Exportbegleitdateien und ihre Umleitungsziele unter Beachtung der Groß- und Kleinschreibung mit den Dateilisten der Exportvorgaben abgleichen.",
+      "input": "Inventar einer Exportvorgabe und zugehörige textbasierte Godot-Remap-Dateien",
+      "result": "Suchergebnisse für Begleitdatei und Ziel je Quelle sowie Kandidaten, die nur in der Groß- und Kleinschreibung abweichen",
+      "limit": "Aufgeführte Ziele belegen weder erfolgreiches Laden noch die Rangfolge beim Einbinden",
+      "query": "Unser Godot-Export für Linux enthält Menu.tscn.remap, aber keine Menu.tscn. Verweist der Pfad in der Begleitdatei auf eine aufgeführte konvertierte Szene?"
+    },
+    "godot-signal-connections": {
+      "description": "Gespeicherte Verbindungen in Godot-Szenen auf veraltete Knotenpfade, fehlende API-Namen und mehrfach verbundene Signale prüfen.",
+      "input": "Godot-Szene im Textformat und exportierte Signal- und Methodenlisten je Knoten",
+      "result": "Verbindungszeilen mit fehlenden Knoten, nicht aufgeführten Mitgliedern und doppelten Endpunkten",
+      "limit": "Gespeicherte Verbindungen belegen nicht, dass zur Laufzeit Signale gesendet oder Rückrufe ausgeführt werden",
+      "query": "Finde mehrfach vorkommende Tupel aus from, signal, to und method in dieser Godot-4-Szene. Behalte ihre Flags und die Zeilennummer der ersten Deklaration bei."
+    },
+    "tiled-gid-mapping": {
+      "description": "GIDs in Tiled-Karten in Transformationsflags und lokale Kachel-IDs zerlegen, auch bei Bildsammlungen mit Lücken in der Nummerierung.",
+      "input": "Endliche Tiled-JSON-Karte mit numerischen Ebenendaten und eingebetteten Kachelsätzen",
+      "result": "Transformationsflags, Kachelsatz-Offsets und geprüfte lokale IDs je Zelle",
+      "limit": "Kartenlokale IDs belegen weder die Darstellung noch die Verfügbarkeit der Bilder",
+      "query": "In einer Kachelebene meiner Tiled-JSON-Karte steht 2147483650. Für welchen Kachelsatz, welche lokale Kachel und welches Spiegelungsflag steht dieser Wert?"
+    },
+    "dds-mip-layout": {
+      "description": "Mip-Bereiche einer blockkomprimierten DDS-Datei je Array-Schicht erfassen und die lückenlose Packung anhand der Dateilänge prüfen.",
+      "input": "Lokale Kopie einer BC-komprimierten DDS-Datei mit altem Header oder DX10-Header",
+      "result": "Byteoffsets je Schicht, Größen der Blockzeilen und Länge des nicht zugeordneten Dateiendes",
+      "limit": "Nur lückenlos gepackte zweidimensionale Layouts, ohne Dekodierung oder Schätzung des GPU-Zeilenabstands",
+      "query": "Im DDS-Header steht DX10. Beginnt mein BC7-Array bei 128 oder 148 und wo liegt die zweite Schicht?"
+    },
+    "ktx2-level-index": {
+      "description": "Bei KTX 2 mit RGBA8 die Ebenenoffsets, die physische Reihenfolge und die Bytezahlen komprimierter und unkomprimierter Daten prüfen, ohne Nutzdaten zu dekomprimieren.",
+      "input": "Lokale zweidimensionale RGBA8-Datei im Format KTX 2 und ihr nativer Ebenenindex",
+      "result": "Logische und physische Mip-Reihenfolge mit geprüften Bytebereichen der Nutzdaten",
+      "limit": "Keine Dekomprimierung, Basis-Transkodierung oder Prüfung der Farbangaben im Deskriptor",
+      "query": "Überlappt die erste gespeicherte Mip-Ebene dieser KTX2-Kopie das Ende ihres Datenformatdeskriptors?"
+    },
+    "sprite-atlas-bounds": {
+      "description": "Bei exportierten Sprite-Rechtecken zwischen überschrittenen Bildgrenzen, fehlerhaftem Quellzuschnitt und Überlappungen mit positiver Fläche unterscheiden.",
+      "input": "Größe eines Sprite-Bogens mit gepackten Frames, Drehungen und Quellausschnitten",
+      "result": "Ergebnisse der Grenzprüfung je Frame und Schnittflächen überlappender Sprites",
+      "limit": "Rechteckprüfungen belegen weder eine beabsichtigte Mehrfachbelegung noch ein Überblenden benachbarter Bildbereiche beim Sampling",
+      "query": "Überlappen sich diese beiden gepackten Symbolrechtecke tatsächlich oder teilen sie nur eine Kante bei x=64?"
+    },
+    "texture-color-space": {
+      "description": "Rollen von glTF-Texturen mit den beim Sampling verwendeten RGBA8-View-Formaten und aufgezeichneten manuellen sRGB-Umwandlungen vergleichen.",
+      "input": "Material-JSON nach glTF-Kernspezifikation und Beobachtungen zu den beim Sampling verwendeten Views je Slot",
+      "result": "Anzahl der RGB-Umwandlungen je Verwendung, Rollenkonflikte und gemeinsam genutzte Bildindizes",
+      "limit": "Keine Bildprüfung, Shader-Ausführung oder Bestätigung der angezeigten Farbe",
+      "query": "Mir liegen ein Material-JSON und ein View-Export je Slot vor. Welche Basisfarben werden ohne jede sRGB-Umwandlung abgetastet?"
+    },
+    "skin-weight-validation": {
+      "description": "Zusammengehörige Gelenk- und Gewichtssätze in glTF auf Palettenfehler, mehrfache Einflüsse und falsche Gewichtssummen je Vertex prüfen.",
+      "input": "Dekodierte glTF-Gelenkkomponenten, Rohgewichte und geordnete Skin-Palette",
+      "result": "Gewichtssummen je Vertex, mehrfache Einflüsse desselben Gelenks und ungültige Paletteneinträge",
+      "limit": "Keine Bindepose, Verformungssimulation oder automatische Normalisierung der Gewichte",
+      "query": "Muss die Summe meiner glTF-UNORM8-Gewichte je Satz 255 erreichen oder über beide WEIGHTS-Arrays hinweg?"
+    },
+    "skeleton-retarget-map": {
+      "description": "Vorgeschlagene Knochenpaare anhand der zugeordneten Vorfahren beider Rigs prüfen und dabei übersprungene Hilfsknochen und ungenutzte Gelenke berücksichtigen.",
+      "input": "Zwei exportierte Hierarchien aus Elternknoten und vorgeschlagene Eins-zu-eins-Zuordnungen von Knochen",
+      "result": "Abweichende Vorfahrenpfade, übersprungene Hilfsknochen und ungenutzte Knoten",
+      "limit": "Die Zuordnung der Vorfahren allein belegt weder anatomische Kompatibilität noch kompatible Posen",
+      "query": "Kannst du die Quellknochen ohne Ziel und die in unserer Eins-zu-eins-Rig-Zuordnung ungenutzten Hilfsknochen des Ziel-Rigs auflisten?"
+    },
+    "render-pass-dependencies": {
+      "description": "RAW-, WAR- und WAW-Abhängigkeiten zwischen exportierten Renderpasses verfolgen und mit den deklarierten Graphpfaden vergleichen.",
+      "input": "Geordnete Zugriffe der Renderpasses, importierte Ressourcen und deklarierte Vorgängerlisten",
+      "result": "Nach Erreichbarkeit eingestufte Ressourcenkonflikte und ungeklärte erste Lesezugriffe",
+      "limit": "Reihenfolgepfade belegen weder die Sichtbarkeit von Daten durch Barrieren noch die Synchronisierung von Warteschlangen",
+      "query": "Bei welchen Lesezugriffen in meinem exportierten Rendergraphen gibt es weder einen früheren Schreibzugriff noch eine importierte Ressource?"
+    },
+    "gpu-timestamp-intervals": {
+      "description": "Intervalle zwischen Vulkan-GPU-Zeitstempeln über Zählerüberläufe hinweg eingrenzen und mehrdeutige oder nicht verfügbare Abfragepaare melden.",
+      "input": "Zeitstempelpaare aus einer Warteschlange, Anzahl gültiger Bits, Periodendauer und optionale Obergrenze",
+      "result": "Modulare Tickdifferenzen und bei eindeutig eingegrenzten Intervallen die Dauer in Nanosekunden",
+      "limit": "Kein Abgleich verschiedener Warteschlangen und keine Ableitung exklusiver Passzeiten oder der CPU-Latenz",
+      "query": "Bei einem Endpunkt einer GPU-Abfrage steht das Verfügbarkeitsflag auf false. Welche Intervalle lassen sich noch angeben?"
+    },
+    "speedscope-profile-analysis": {
+      "description": "In speedscope-Exporten Eigengewichte der Blattframes von inklusiven Gewichten trennen, ohne Rekursion doppelt zu zählen oder Namen zusammenzufassen.",
+      "input": "Gespeicherte speedscope-Aufrufstapel oder Frame-Ereignisse mit gemeinsamen Indizes",
+      "result": "Eigengewicht und inklusives Gewicht je Frame-ID sowie nicht zugeordnetes Gewicht",
+      "limit": "Das Stichprobengewicht belegt weder die Aufrufhäufigkeit noch die Zuordnung der CPU-Zeit",
+      "query": "Kannst du den gewichtigsten Blattframe in diesem bereinigten speedscope-Export prüfen, wenn derselbe Frame in einem stark gewichteten Aufrufstapel dreimal vorkommt?"
+    },
+    "chrome-trace-spans": {
+      "description": "Synchrone Chrome-Trace-Ereignisse je Spur paarweise zuordnen und die Summe verschachtelter Zeitspannen von der tatsächlich abgedeckten Zeit unterscheiden.",
+      "input": "Chrome-JSON mit vollständigen Ereignissen oder synchronen Anfangs- und Endmarkierungen",
+      "result": "Zugeordnete Positionspaare in der Quelle, Dauer je Spur und zusammengeführte Abdeckung der Echtzeit",
+      "limit": "Die abgedeckte Echtzeit belegt keine Prozessorauslastung",
+      "query": "Ich brauche je Spur der Chrome-JSON-Datei die Summe der Zeitspannen und die Dauer ihrer Vereinigung. Zählt eine dritte verschachtelte Zeitspanne bei der Differenz doppelt?"
+    },
+    "dotnet-gc-pauses": {
+      "description": "Einzelne GC-Pausenslots in .NET auf Einhaltung des Zeitbudgets prüfen und die Summen je GC-Durchlauf und Generation abgleichen.",
+      "input": "Gespeicherte GCMemoryInfo-Datensätze mit zwei Slots für die Dauer in Ticks",
+      "result": "Slot mit der längsten Pause, Fälle strikter Budgetüberschreitung und Summen je Generation",
+      "limit": "Anhand der Pausendauern lässt sich ein Ruckler nicht auf der Frame-Zeitachse verorten",
+      "query": "Wir haben in einem GC-Slot bei einem Budget von 5 ms genau 50000 TimeSpan-Ticks erfasst. Ist das eine Überschreitung? Prüfe auch die übrigen gespeicherten GC-Durchläufe."
+    },
+    "frame-pacing-analysis": {
+      "description": "Abwechselnd lange und kurze Anzeigeintervalle sowie die kumulierte Abweichung von einem festen Zeitraster messen.",
+      "input": "Eine geordnete Folge von Anzeigezeitstempeln mit fester Periodendauer und Toleranz",
+      "result": "Bereiche mit wechselnden Intervalllängen, Anzahl der Richtungswechsel und Phasendrift mit Vorzeichen",
+      "limit": "Aus den Zeitangaben allein lassen sich weder ausgelassene Frames noch deren Ursache erkennen",
+      "query": "In einem gespeicherten Anzeigedatenstrom wechseln sich 14 und 6 ms ab, obwohl die durchschnittlichen FPS stimmen. Wo endet die längste Folge mit diesem Wechsel?"
+    },
+    "async-load-waterfall": {
+      "description": "Einen Lademeilenstein über Wartezeiten auf Voraussetzungen, Verzögerungen nach Startbereitschaft und überlappende Aufgaben zurückverfolgen, ohne parallele Zeiten zu addieren.",
+      "input": "Gespeicherte Einreihungszeitpunkte, Ausführungsintervalle und explizite Voraussetzungen der Ladeaufgaben",
+      "result": "Abgedeckte Ladezeit, Wartezeiten ab Startbereitschaft und Abhängigkeitspfade nach Gesamtaufwand und spätestem Abschluss.",
+      "limit": "Verzögerungen nach Startbereitschaft allein lassen keinen Schluss auf den zugrunde liegenden Ressourcenengpass zu",
+      "query": "Für unsere gespeicherten Ladeaufgaben liegen Einreihungs-, Start- und Endzeitpunkte sowie IDs der Voraussetzungen vor. Welcher Zweig wurde vor SceneReady tatsächlich zuletzt fertig?"
+    },
+    "crash-bucket-comparison": {
+      "description": "Abstürze je 10.000 Sitzungen zwischen zwei Builds mit gleicher Gruppierung und vollständigen Gruppensummen vergleichen.",
+      "input": "Zwei vollständige Zuordnungen der Absturzzahlen mit der jeweiligen Gesamtzahl berücksichtigter Sitzungen",
+      "result": "Nur auf einer Seite vorhandene Gruppen und Änderungen der Ereignisrate je 10.000 Sitzungen mit Vorzeichen",
+      "limit": "Aggregierte Ereignisraten zeigen weder die betroffenen Sitzungen noch belegen sie Fehlerbehebungen",
+      "query": "Unsere vollständige Absturzstatistik enthält eine Kategorie mit expliziter Null und einen fehlenden Schlüssel. Wie unterscheiden sich diese Fälle von einer Gruppe mit neu hinzugekommenen Absturzmeldungen?"
+    },
+    "json-lines-events": {
+      "description": "Zählersprünge, verspätete Eingänge und wiederholte Nummern in JSON-Lines-Ereignisströmen unterscheiden und die ursprünglichen Zeilen- und Bytepositionen angeben.",
+      "input": "Lokale JSON-Lines-Datensätze mit Streamkennung, Sequenznummer und Ereignisbezeichnung",
+      "result": "Lücken und wiederholte Zählerstände je Stream mit Zeilennummern der Quelle",
+      "limit": "Fehlende Zählerstände allein belegen keinen Ereignisverlust",
+      "query": "Zeige für jede erneut verwendete Sequenznummer in meiner NDJSON-Aufzeichnung die Zeilennummern des ersten und aller weiteren Vorkommen. Behalte die ursprüngliche Dateireihenfolge bei."
+    },
+    "csv-dialect-check": {
+      "description": "CSV-Trennzeichen auch bei mehrzeiligen Datensätzen mit Anführungszeichen prüfen und mehrdeutige Lesarten oder die erste inkonsistente Zeile aufzeigen.",
+      "input": "UTF-8-Tabelle mit Kopfzeile und möglicherweise mehrzeiligen Feldern in Anführungszeichen",
+      "result": "Passende Trennzeichen, Feldzahl je Datensatz und mehrzeilige Bereiche in der Quelldatei",
+      "limit": "Eine einheitliche Feldzahl reicht ohne unabhängiges Schema nicht aus, um zwischen gleichwertigen Lesarten zu entscheiden",
+      "query": "Darf unsere CSV-Leseroutine nach den strengen Regeln für Anführungszeichen ein doppeltes Anführungszeichen mitten in einer nicht in Anführungszeichen gesetzten Bezeichnung wörtlich lesen?"
+    },
+    "localization-placeholders": {
+      "description": "printf-Argumentpositionen oder benannte Platzhalter in geschweiften Klammern zwischen Original und Übersetzung vergleichen, einschließlich dynamischer Breiten, Genauigkeit und Mehrfachverwendung.",
+      "input": "Paare aus Originaltext und Übersetzung mit festgelegter Platzhaltersyntax",
+      "result": "Hinzugekommene oder entfallene Argumentrollen bzw. wiederholte Platzhaltervorkommen",
+      "limit": "Übereinstimmende Argumentverwendungen belegen weder korrekte Darstellung noch Typsicherheit zur Laufzeit",
+      "query": "Vergleiche die benannten Ersetzungen in diesen Paaren von Questhinweisen. Zähle wiederholte Vorkommen von {player}, aber ignoriere den wörtlichen Text {{reward}}."
+    },
+    "gettext-catalog-review": {
+      "description": "In GNU-gettext-PO-Dateien Kontexte, als fuzzy markierte Einträge, veraltete Blöcke und Pluralindizes prüfen, bevor vollständige Übersetzungen gezählt werden.",
+      "input": "Lokaler UTF-8-PO-Katalog mit deklarierter Anzahl von Pluralformen",
+      "result": "Doppelte Eintragskennungen, fuzzy-Einträge und unvollständige Pluralübersetzungen mit Zeilenangaben",
+      "limit": "Strukturelle Vollständigkeit bestätigt nicht die Richtigkeit des Pluralausdrucks für das Gebietsschema",
+      "query": "In unserer PO-Datei steht nplurals=3, aber der Gegenstandseintrag hat msgstr[0] und msgstr[2]. Fehlt eine Form oder ist sie nur leer?"
+    },
+    "ini-precedence-analysis": {
+      "description": "Jeden maßgeblichen INI-Wert durch die geordnete Dateifolge verfolgen und dabei doppelte Zuweisungen, abweichende Groß- und Kleinschreibung und explizit leere Überschreibungen erhalten.",
+      "input": "Geordnete INI-Ebenen mit Abschnittsüberschriften und wörtlichen Zuweisungen",
+      "result": "Maßgebliche Werte und vollständiger Zuweisungsverlauf mit Ebene und Zeile",
+      "limit": "Die tatsächlichen Laderegeln können von diesem Modell abweichen, bei dem die letzte Zuweisung gilt",
+      "query": "Kannst du vergleichen, welche Werte gelten, wenn wir dieselben beiden INI-Dateien in umgekehrter Reihenfolge laden? Bearbeite keine der beiden Dateien."
+    },
+    "tmj-layer-decoding": {
+      "description": "Rohe Kachelarrays aus Tiled-TMJ-Dateien und größenbegrenzte, base64-kodierte zlib- oder gzip-Ebenen zeilenweise darstellen und die Ursprünge verstreuter Chunks beibehalten.",
+      "input": "Tiled-JSON-Kachelebenen mit Arrays oder base64-Nutzdaten",
+      "result": "Zeilen vorzeichenloser Datenwörter, Kachelursprünge und Gesamtzahl dekodierter Bytes",
+      "limit": "Aus den Rohwörtern allein ergeben sich weder Kachelflags noch die Zuordnung zu Kachelsätzen",
+      "query": "Enthält diese gespeicherte TMJ-Datei überlappende Chunk-Rechtecke innerhalb derselben Ebene? Behandle Chunks aus unterschiedlichen Ebenen getrennt."
+    },
+    "cheat-engine-pointer-chains": {
+      "description": "Wiederkehrende Objektbezeichnungen in Snapshots eines Debug-Builds nach unabhängigen Neustarts vergleichen.",
+      "input": "Sitzungs- und Objektbezeichnungen aus Snapshots deines Debug-Builds über mehrere Neustarts hinweg.",
+      "result": "Eine Tabelle wiederkehrender Bezeichnungen und fehlender Beobachtungen je Sitzung.",
+      "limit": "Eine nach dem Neustart erneut verwendete Bezeichnung identifiziert nicht dieselbe Objektinstanz.",
+      "query": "Erfasst mein Arbeitsblatt zu Zeigerketten zwei unabhängige Programmstarts oder nur ein erneutes Laden?"
+    },
+    "aob-signatures": {
+      "description": "Aufgezeichnete Trefferzahlen für Bytemuster über mehrere Versionen eines Debug-Builds und dessen Negativkontrollen hinweg prüfen.",
+      "input": "Versionsbezeichnungen und aufgezeichnete Trefferzahlen aus Snapshots deiner Debug-Builds.",
+      "result": "Aufschlüsselung nach Versionen mit keinem, einem oder mehreren aufgezeichneten Treffern.",
+      "limit": "Ein Treffer in dieser Version garantiert keinen weiteren in der nächsten.",
+      "query": "Eine Negativkontrolle meldet in meinen Demodaten noch einen Treffer für das Bytemuster. Ist der Test bestanden?"
+    },
+    "unreal-sdk-offsets": {
+      "description": "Versionsbezogene Unreal-Typ- und Feldinventare aus Snapshots von Debug-Builds vergleichen.",
+      "input": "Unreal-Version, Typnamen und Feldbezeichnungen aus Snapshots deiner Debug-Builds.",
+      "result": "Ein nach Typ gruppiertes Feldinventar mit den jeweiligen Snapshot-Versionen.",
+      "limit": "Übereinstimmende Typnamen in UE4 und UE5 belegen keine identischen Feldlisten.",
+      "query": "Mit welchen Metadaten wäre ein generierter Bericht zu UE-Klassengrößen für unser Team reproduzierbar?"
+    },
+    "unity-il2cpp-offsets": {
+      "description": "Statische Felder und Instanzfelder in exportierten Unity-IL2CPP-Klassenlayouts eines bekannten Builds unterscheiden.",
+      "input": "Klassennamen und Feldkategorien aus Snapshots deines Unity-IL2CPP-Debug-Builds.",
+      "result": "Getrennte Listen statischer Felder und Instanzfelder mit Angabe der Build-Version.",
+      "limit": "Die Deklaration eines statischen Felds belegt nicht, dass zum Zeitpunkt des Snapshots eine Instanz existierte.",
+      "query": "In der Klassenlayouttabelle unseres IL2CPP-Beispiels fehlt eine Build-ID. Was sollten wir als ungeprüft kennzeichnen?"
+    },
+    "external-memory-reader": {
+      "description": "Aufgezeichnete Feldmesswerte in lokalen Test-Snapshots auf fehlende oder unvollständige Beobachtungen prüfen.",
+      "input": "Feldbezeichnungen und Messstatus aus Snapshots deines Debug-Builds.",
+      "result": "Eine Übersicht über verfügbare, fehlende und unvollständige Messwerte je Snapshot.",
+      "limit": "Eine fehlende Beobachtung ist nicht dasselbe wie eine aufgezeichnete Null.",
+      "query": "Soll in meiner simulierten Snapshot-Leseroutine ein fehlendes Feld eine davon unabhängige erfolgreiche Messung ungültig machen?"
+    },
+    "game-patch-recovery": {
+      "description": "Exportierte Feldinventare eines Debug-Builds vor und nach einem Update vergleichen.",
+      "input": "Snapshots deiner Debug-Builds vor und nach einem Update mit Feldinventaren.",
+      "result": "Aufschlüsselung neuer, fehlender und unveränderter Feldnamen nach Version.",
+      "limit": "Ein geänderter Exportfilter kann erklären, warum ein Feld im neueren Snapshot fehlt.",
+      "query": "Für welche Punkte meiner alten Kompatibilitätscheckliste gibt es nach diesem lokalen Patch noch Belege?"
+    }
+  }
+}
