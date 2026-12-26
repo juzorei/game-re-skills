@@ -1,0 +1,82 @@
+[
+  {
+    "query": "How many active translations in menu.po are non-fuzzy and structurally complete once we exclude the header and obsolete blocks?",
+    "should_trigger": true
+  },
+  {
+    "query": "В gettext два msgid «Open» с разными msgctxt. Они действительно дублируются или это разные ключи?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our PO says nplurals=3 but the item entry has msgstr[0] and msgstr[2]. Is a form missing or just empty?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь в переводе PO, какие записи отмечены fuzzy, хотя текст уже заполнен. Нужны номера строк msgid.",
+    "should_trigger": true
+  },
+  {
+    "query": "List every conflicting PO identity without overwriting earlier translations. Keep absent context separate from msgctxt \"\".",
+    "should_trigger": true
+  },
+  {
+    "query": "В каталоге gettext перевод начинается с пустого msgstr, а текст идёт в следующих кавычках. Он считается заполненным?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you inspect the UTF-8 and Plural-Forms headers of this local .po and check indexed translations without executing the rule?",
+    "should_trigger": true
+  },
+  {
+    "query": "Подсчитай в menu.po активные записи отдельно от блоков #~. Не считай предыдущий msgid из комментария новым ключом.",
+    "should_trigger": true
+  },
+  {
+    "query": "The translator used indexes 0 and 2 for a two-form PO entry. Report both the hole and the out-of-range index.",
+    "should_trigger": true
+  },
+  {
+    "query": "В файле PO один и тот же msgstr[1] задан дважды. Покажи, почему такую запись нельзя однозначно проверить.",
+    "should_trigger": true
+  },
+  {
+    "query": "Check whether the supposedly complete PO still has empty singular entries or missing plural strings after joining multiline fragments.",
+    "should_trigger": true
+  },
+  {
+    "query": "Готовим перевод модификации. Проверь, сколько уникальных пар контекст и msgid в PO можно принять без спорных и нечётких записей.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you decompile this binary .mo and recover the translations and string offsets?",
+    "should_trigger": false
+  },
+  {
+    "query": "В двух уже сопоставленных строках проверь %2$s и %1$d, не потерялась ли позиция аргумента.",
+    "should_trigger": false
+  },
+  {
+    "query": "Please generate a POT from our C++ sources and merge it into the existing translation using the gettext command line.",
+    "should_trigger": false
+  },
+  {
+    "query": "По английскому и русскому JSON-каталогам рассчитай покрытие с учётом подстановки языка по умолчанию.",
+    "should_trigger": false
+  },
+  {
+    "query": "Does this locale's plural expression produce the right category for every integer from zero through a thousand? Run it and show the truth table.",
+    "should_trigger": false
+  },
+  {
+    "query": "Узнай, почему в игре не подгружается локаль после установки языкового пакета, по логу запуска.",
+    "should_trigger": false
+  },
+  {
+    "query": "Check the visual wrapping of translated menu labels on a narrow screen; the PO entries are already reviewed.",
+    "should_trigger": false
+  },
+  {
+    "query": "Как извлечь ключи из ресурсов движка и автоматически перевести отсутствующие фразы в облаке?",
+    "should_trigger": false
+  }
+]

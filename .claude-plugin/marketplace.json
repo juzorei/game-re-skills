@@ -115,6 +115,7 @@
         "./skills/json-lines-events",
         "./skills/csv-dialect-check",
         "./skills/localization-placeholders",
+        "./skills/gettext-catalog-review",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

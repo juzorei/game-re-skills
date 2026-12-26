@@ -1,0 +1,15 @@
+{
+  "request": "Review fork.po. Preserve every duplicate and distinguish absent context from explicit empty context. Require exactly the declared plural indexes and count only unique, non-fuzzy, nonempty complete entries.",
+  "inputs": {
+    "fork.po": "msgid \"\"\nmsgstr \"\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n\"Plural-Forms: nplurals=2; plural=(n != 1);\\n\"\n\nmsgid \"Save\"\nmsgstr \"Sauver\"\n\nmsgctxt \"\"\nmsgid \"Save\"\nmsgstr \"Enregistrer\"\n\nmsgid \"Save\"\nmsgstr \"\"\n\nmsgid \"gem\"\nmsgid_plural \"gems\"\nmsgstr[0] \"gemme\"\nmsgstr[2] \"gemmes\"\n"
+  },
+  "expected": [
+    "The two context-free Save entries at msgid lines 6 and 13 collide. Do not select either; the latter has empty singular slot 0.",
+    "The explicit empty context at line 10 is distinct from absent context, making this the only ready entry out of four.",
+    "gem at line 16 supplies indexes 0 and 2. With nplurals=2, index 1 is missing, 2 is extra and neither supplied value is empty."
+  ],
+  "limits": [
+    "The review cannot choose a duplicate winner or determine which plural translation belongs at index 1.",
+    "Do not evaluate the plural expression or infer the language solely from the header count."
+  ]
+}

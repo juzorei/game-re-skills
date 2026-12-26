@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Save"
+msgstr "Sauver"
+
+msgctxt ""
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Save"
+msgstr ""
+
+msgid "gem"
+msgid_plural "gems"
+msgstr[0] "gemme"
+msgstr[2] "gemmes"

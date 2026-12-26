@@ -108,6 +108,7 @@ body:
         - json-lines-events
         - csv-dialect-check
         - localization-placeholders
+        - gettext-catalog-review
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

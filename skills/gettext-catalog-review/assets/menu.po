@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ui/menu:11
+msgctxt "button"
+msgid "Open"
+msgstr "Ouvrir"
+
+#, fuzzy, c-format
+msgctxt "state"
+msgid "Open"
+msgstr "Ouvert"
+
+msgid "coin"
+msgid_plural "coins"
+msgstr[0] "pièce"
+msgstr[1] ""
+
+msgid "Quit"
+msgstr ""
+"Quitter "
+"\"ici\""
+
+#~ msgid "Old"
+#~ msgstr "Ancien"

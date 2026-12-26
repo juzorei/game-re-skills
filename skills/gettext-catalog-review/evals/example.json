@@ -1,0 +1,15 @@
+{
+  "request": "Review menu.po without compiling it. Count structurally ready entries as unique, non-fuzzy and fully populated with the declared forms only. Identify the active msgid lines, incomplete indexes and obsolete block count.",
+  "inputs": {
+    "menu.po": "msgid \"\"\nmsgstr \"\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n\"Plural-Forms: nplurals=2; plural=(n != 1);\\n\"\n\n#: ui/menu:11\nmsgctxt \"button\"\nmsgid \"Open\"\nmsgstr \"Ouvrir\"\n\n#, fuzzy, c-format\nmsgctxt \"state\"\nmsgid \"Open\"\nmsgstr \"Ouvert\"\n\nmsgid \"coin\"\nmsgid_plural \"coins\"\nmsgstr[0] \"pièce\"\nmsgstr[1] \"\"\n\nmsgid \"Quit\"\nmsgstr \"\"\n\"Quitter \"\n\"\\\"ici\\\"\"\n\n#~ msgid \"Old\"\n#~ msgstr \"Ancien\"\n"
+  },
+  "expected": [
+    "The header declares UTF-8 and nplurals=2. Exclude the header and one obsolete block. There are four active entries and two are ready.",
+    "Open at line 8 has context button and is ready. Open at 13 has context state and is fuzzy. They are not duplicates.",
+    "coin at 16 has both indexes 0 and 1, but index 1 is explicitly empty. No index is missing or extra.",
+    "Quit at 21 is ready because its continuation fragments join to Quitter \"ici\"."
+  ],
+  "limits": [
+    "The header rule is opaque. Do not certify the locale, actual compiler behavior, format arguments or translation quality."
+  ]
+}

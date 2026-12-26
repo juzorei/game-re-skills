@@ -43,6 +43,7 @@ EXAMPLES = {
     "gltf_animation_analysis": ("elements_per_key", 6),
     "gpu_timestamp_intervals": ("intervals.0.residue_ticks", 16),
     "indexed_offset_spans": ("slot_to_span.0", 2),
+    "inspect_po_entries": ("entries.2.empty.0", 1),
     "inspect_scene_signals": ("connections.1.issues.0", 'method_not_listed'),
     "ktx2_level_index": ("levels.0.byteOffset", 256),
     "load_ready_path": ("work_path.0", 'Music'),
