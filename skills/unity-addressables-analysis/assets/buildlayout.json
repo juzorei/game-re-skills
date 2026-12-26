@@ -1,0 +1,371 @@
+{
+  "PackageVersion": "com.unity.addressables: 1.21.20",
+  "BuildType": 0,
+  "BuildError": "",
+  "BuildResultHash": "ffffffffffffffffffffffffffffffff",
+  "BuildTarget": 19,
+  "DefaultGroup": {
+    "rid": 1000
+  },
+  "Groups": [
+    {
+      "rid": 1000
+    }
+  ],
+  "BuiltInBundles": [
+    {
+      "rid": 1300
+    }
+  ],
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 1000,
+        "type": {
+          "class": "BuildLayout/Group",
+          "ns": "UnityEditor.AddressableAssets.Build.Layout",
+          "asm": "Unity.Addressables.Editor"
+        },
+        "data": {
+          "Name": "UI",
+          "Bundles": [
+            {
+              "rid": 1200
+            },
+            {
+              "rid": 1100
+            }
+          ]
+        }
+      },
+      {
+        "rid": 1100,
+        "type": {
+          "class": "BuildLayout/Bundle",
+          "ns": "UnityEditor.AddressableAssets.Build.Layout",
+          "asm": "Unity.Addressables.Editor"
+        },
+        "data": {
+          "Name": "hub.bundle",
+          "Files": [
+            {
+              "rid": 1101
+            }
+          ],
+          "Group": {
+            "rid": 1000
+          },
+          "AssetCount": 1,
+          "Dependencies": [
+            {
+              "rid": 1200
+            }
+          ]
+        }
+      },
+      {
+        "rid": 1101,
+        "type": {
+          "class": "BuildLayout/File",
+          "ns": "UnityEditor.AddressableAssets.Build.Layout",
+          "asm": "Unity.Addressables.Editor"
+        },
+        "data": {
+          "Name": "archive:/CAB-1100",
+          "Bundle": {
+            "rid": 1100
+          },
+          "Assets": [
+            {
+              "rid": 1102
+            }
+          ],
+          "OtherAssets": [
+            {
+              "rid": 1103
+            }
+          ],
+          "ExternalReferences": [
+            {
+              "rid": 1202
+            }
+          ]
+        }
+      },
+      {
+        "rid": 1102,
+        "type": {
+          "class": "BuildLayout/ExplicitAsset",
+          "ns": "UnityEditor.AddressableAssets.Build.Layout",
+          "asm": "Unity.Addressables.Editor"
+        },
+        "data": {
+          "Guid": "11111111111111111111111111111111",
+          "AssetPath": "Assets/1100.prefab",
+          "Bundle": {
+            "rid": 1100
+          },
+          "File": {
+            "rid": 1101
+          },
+          "SerializedSize": 24,
+          "Objects": [
+            {
+              "LocalIdentifierInFile": 1,
+              "SerializedSize": 24,
+              "StreamedSize": 1000,
+              "References": [
+                {
+                  "AssetId": 0,
+                  "ObjectIds": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "AssetId": 2,
+                  "ObjectIds": [
+                    0
+                  ]
+                }
+              ]
+            }
+          ],
+          "InternalReferencedOtherAssets": [
+            {
+              "rid": 1103
+            }
+          ]
+        }
+      },
+      {
+        "rid": 1103,
+        "type": {
+          "class": "BuildLayout/DataFromOtherAsset",
+          "ns": "UnityEditor.AddressableAssets.Build.Layout",
+          "asm": "Unity.Addressables.Editor"
+        },
+        "data": {
+          "AssetGuid": "abcdef0123456789abcdef0123456789",
+          "AssetPath": "Assets/UI/Badge.png",
+          "File": {
+            "rid": 1101
+          },
+          "ObjectCount": 2,
+          "SerializedSize": 100,
+          "StreamedSize": 2000,
+          "ReferencingAssets": [
+            {
+              "rid": 1102
+            }
+          ],
+          "Objects": [
+            {
+              "LocalIdentifierInFile": -5,
+              "SerializedSize": 96,
+              "StreamedSize": 1000,
+              "References": []
+            },
+            {
+              "LocalIdentifierInFile": 9,
+              "SerializedSize": 4,
+              "StreamedSize": 1000,
+              "References": []
+            }
+          ]
+        }
+      },
+      {
+        "rid": 1200,
+        "type": {
+          "class": "BuildLayout/Bundle",
+          "ns": "UnityEditor.AddressableAssets.Build.Layout",
+          "asm": "Unity.Addressables.Editor"
+        },
+        "data": {
+          "Name": "shop.bundle",
+          "Files": [
+            {
+              "rid": 1201
+            }
+          ],
+          "Group": {
+            "rid": 1000
+          },
+          "AssetCount": 1,
+          "Dependencies": []
+        }
+      },
+      {
+        "rid": 1201,
+        "type": {
+          "class": "BuildLayout/File",
+          "ns": "UnityEditor.AddressableAssets.Build.Layout",
+          "asm": "Unity.Addressables.Editor"
+        },
+        "data": {
+          "Name": "archive:/CAB-1200",
+          "Bundle": {
+            "rid": 1200
+          },
+          "Assets": [
+            {
+              "rid": 1202
+            }
+          ],
+          "OtherAssets": [
+            {
+              "rid": 1203
+            }
+          ],
+          "ExternalReferences": []
+        }
+      },
+      {
+        "rid": 1202,
+        "type": {
+          "class": "BuildLayout/ExplicitAsset",
+          "ns": "UnityEditor.AddressableAssets.Build.Layout",
+          "asm": "Unity.Addressables.Editor"
+        },
+        "data": {
+          "Guid": "22222222222222222222222222222222",
+          "AssetPath": "Assets/1200.prefab",
+          "Bundle": {
+            "rid": 1200
+          },
+          "File": {
+            "rid": 1201
+          },
+          "SerializedSize": 24,
+          "Objects": [
+            {
+              "LocalIdentifierInFile": 1,
+              "SerializedSize": 24,
+              "StreamedSize": 1000,
+              "References": [
+                {
+                  "AssetId": 0,
+                  "ObjectIds": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            }
+          ],
+          "InternalReferencedOtherAssets": [
+            {
+              "rid": 1203
+            }
+          ]
+        }
+      },
+      {
+        "rid": 1203,
+        "type": {
+          "class": "BuildLayout/DataFromOtherAsset",
+          "ns": "UnityEditor.AddressableAssets.Build.Layout",
+          "asm": "Unity.Addressables.Editor"
+        },
+        "data": {
+          "AssetGuid": "ABCDEF0123456789ABCDEF0123456789",
+          "AssetPath": "Assets/UI/Badge.png",
+          "File": {
+            "rid": 1201
+          },
+          "ObjectCount": 2,
+          "SerializedSize": 9007199254740993,
+          "StreamedSize": 2000,
+          "ReferencingAssets": [
+            {
+              "rid": 1202
+            }
+          ],
+          "Objects": [
+            {
+              "LocalIdentifierInFile": -5,
+              "SerializedSize": 9007199254740989,
+              "StreamedSize": 1000,
+              "References": []
+            },
+            {
+              "LocalIdentifierInFile": 9,
+              "SerializedSize": 4,
+              "StreamedSize": 1000,
+              "References": []
+            }
+          ]
+        }
+      },
+      {
+        "rid": 1300,
+        "type": {
+          "class": "BuildLayout/Bundle",
+          "ns": "UnityEditor.AddressableAssets.Build.Layout",
+          "asm": "Unity.Addressables.Editor"
+        },
+        "data": {
+          "Name": "engine.bundle",
+          "Files": [
+            {
+              "rid": 1301
+            }
+          ],
+          "Group": {
+            "rid": 1000
+          },
+          "AssetCount": 0,
+          "Dependencies": []
+        }
+      },
+      {
+        "rid": 1301,
+        "type": {
+          "class": "BuildLayout/File",
+          "ns": "UnityEditor.AddressableAssets.Build.Layout",
+          "asm": "Unity.Addressables.Editor"
+        },
+        "data": {
+          "Name": "archive:/CAB-1300",
+          "Bundle": {
+            "rid": 1300
+          },
+          "Assets": [],
+          "OtherAssets": [
+            {
+              "rid": 1303
+            }
+          ],
+          "ExternalReferences": []
+        }
+      },
+      {
+        "rid": 1303,
+        "type": {
+          "class": "BuildLayout/DataFromOtherAsset",
+          "ns": "UnityEditor.AddressableAssets.Build.Layout",
+          "asm": "Unity.Addressables.Editor"
+        },
+        "data": {
+          "AssetGuid": "0000000000000000f000000000000000",
+          "AssetPath": "Resources/unity_builtin_extra",
+          "File": {
+            "rid": 1301
+          },
+          "ObjectCount": 1,
+          "SerializedSize": 8,
+          "Objects": [
+            {
+              "LocalIdentifierInFile": 7,
+              "SerializedSize": 8,
+              "StreamedSize": 1000,
+              "References": []
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

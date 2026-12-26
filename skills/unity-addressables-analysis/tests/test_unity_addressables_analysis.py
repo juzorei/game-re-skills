@@ -16,13 +16,14 @@ GUID = "abcdef0123456789abcdef0123456789"
 ROW = f"build1,shop,{GUID},Assets/UI/Badge.png,implicit,200\n"
 
 
-def run_cli(cwd: Path, data: bytes | None) -> subprocess.CompletedProcess[str]:
+def run_cli(cwd: Path, data: bytes | None, *options: str) -> subprocess.CompletedProcess[str]:
     """Run outside the skill directory, with read-only input expectations."""
+    name = "buildlayout.json" if options else "layout.csv"
     if data is not None:
-        (cwd / "layout.csv").write_bytes(data)
+        (cwd / name).write_bytes(data)
     before = {p.name: p.read_bytes() for p in cwd.iterdir()}
     result = subprocess.run(
-        [sys.executable, "-I", "-B", SCRIPT, "layout.csv"],
+        [sys.executable, "-I", "-B", SCRIPT, *options, name],
         cwd=cwd,
         capture_output=True,
         text=True,
@@ -149,3 +150,124 @@ def test_bad_csv_does_not_return_partial_results(
     result = run_cli(tmp_path, data)
     assert result.returncode == 2 and result.stdout == ""
     assert "layout.csv" in result.stderr and "Traceback" not in result.stderr
+
+
+def unity_layout() -> dict[str, Any]:
+    """Invented, reduced 1.21.20 SerializeReference v2 graph; IDs are not indices."""
+    entries = []
+
+    def ref(rid):
+        return {"rid": rid}
+
+    def add(rid, kind, **fields):
+        entries.append({
+            "rid": rid,
+            "type": {"class": "BuildLayout/" + kind,
+                     "ns": "UnityEditor.AddressableAssets.Build.Layout",
+                     "asm": "Unity.Addressables.Editor"},
+            "data": fields,
+        })
+
+    def obj(local_id, size, refs=None):
+        return {"LocalIdentifierInFile": local_id, "SerializedSize": size,
+                "StreamedSize": 1000, "References": refs or []}
+
+    add(1000, "Group", Name="UI", Bundles=[ref(1200), ref(1100)])
+    for rid, name in ((1100, "hub.bundle"), (1200, "shop.bundle"), (1300, "engine.bundle")):
+        add(rid, "Bundle", Name=name, Files=[ref(rid + 1)], Group=ref(1000),
+            AssetCount=int(rid != 1300), Dependencies=[ref(1200)] if rid == 1100 else [])
+        add(rid + 1, "File", Name=f"archive:/CAB-{rid}", Bundle=ref(rid),
+            Assets=[ref(rid + 2)] if rid != 1300 else [], OtherAssets=[ref(rid + 3)],
+            ExternalReferences=[ref(1202)] if rid == 1100 else [])
+        if rid == 1300:
+            add(1303, "DataFromOtherAsset", AssetGuid="0000000000000000f000000000000000",
+                AssetPath="Resources/unity_builtin_extra", File=ref(1301),
+                ObjectCount=1, SerializedSize=8, Objects=[obj(7, 8)])
+            continue
+        edges = [{"AssetId": 0, "ObjectIds": [0, 1]}]
+        if rid == 1100:
+            edges.append({"AssetId": 2, "ObjectIds": [0]})
+        add(rid + 2, "ExplicitAsset", Guid=("1" if rid == 1100 else "2") * 32,
+            AssetPath=f"Assets/{rid}.prefab", Bundle=ref(rid), File=ref(rid + 1),
+            SerializedSize=24, Objects=[obj(1, 24, edges)],
+            InternalReferencedOtherAssets=[ref(rid + 3)])
+        size = 100 if rid == 1100 else 9007199254740993
+        add(rid + 3, "DataFromOtherAsset", AssetGuid=GUID if rid == 1100 else GUID.upper(),
+            AssetPath="Assets/UI/Badge.png", File=ref(rid + 1), ObjectCount=2,
+            SerializedSize=size, StreamedSize=2000, ReferencingAssets=[ref(rid + 2)],
+            Objects=[obj(-5, size - 4), obj(9, 4)])
+    return {"PackageVersion": "com.unity.addressables: 1.21.20", "BuildType": 0,
+            "BuildError": "", "BuildResultHash": "f" * 32, "BuildTarget": 19,
+            "DefaultGroup": ref(1000), "Groups": [ref(1000)], "BuiltInBundles": [ref(1300)],
+            "references": {"version": 2, "RefIds": entries}}
+
+
+def test_real_layout_resolves_containment_not_reference_edges(tmp_path: Path) -> None:
+    layout = unity_layout()
+    layout["references"]["RefIds"].reverse()
+    raw = json.dumps(layout, indent=2).encode("utf-8-sig")
+    result = run_cli(tmp_path, raw, "--build-layout")
+    assert result.returncode == 0 and not result.stderr, result.stderr
+    assert json.loads(result.stdout) == {
+        "format": "addressables-placements/v1", "build": "f" * 32, "placements": 4,
+        "excluded_builtin_records": 1,
+        "duplicate_implicit_assets": [{
+            "asset_path": "Assets/UI/Badge.png", "guid": GUID, "extra_placements": 1,
+            "total_serialized_bytes": 9007199254741093,
+            "bundles": [{"bundle": "hub.bundle", "serialized_bytes": 100},
+                        {"bundle": "shop.bundle", "serialized_bytes": 9007199254740993}],
+        }],
+    }
+    assert run_cli(tmp_path, raw).returncode == 2  # no format sniffing by default
+
+
+@pytest.mark.parametrize("mutate", [
+    lambda d, r: d.update(PackageVersion="com.unity.addressables: 2.2.2"),
+    lambda d, r: d.update(BuildError="failed"),
+    lambda d, r: d.update(BuildType=1),
+    lambda d, r: d.update(BuildType=False),
+    lambda d, r: d.update(BuildResultHash=""),
+    lambda d, r: d["references"].update(version=1),
+    lambda d, r: d["references"]["RefIds"].append(d["references"]["RefIds"][0]),
+    lambda d, r: d["references"]["RefIds"][0]["type"].update(asm="Other.Editor"),
+    lambda d, r: d.update(Groups=[{"rid": True}]),
+    lambda d, r: d.update(Groups=[{"rid": 1212}]),
+    lambda d, r: d.update(Groups=[{"rid": 1100}]),
+    lambda d, r: d.update(BuiltInBundles=[]),
+    lambda d, r: r[1000]["Bundles"].append({"rid": 1200}),
+    lambda d, r: r[1100].update(Name="shop.bundle"),
+    lambda d, r: r[1100].update(AssetCount=2),
+    lambda d, r: r[1101].update(Bundle={"rid": 1200}),
+    lambda d, r: r[1101].update(OtherAssets=[{"rid": 1102}]),
+    lambda d, r: r[1101].update(ExternalReferences=[{"rid": 12345}]),
+    lambda d, r: r[1102].update(File={"rid": 1201}),
+    lambda d, r: r[1102]["Objects"][0]["References"][1].update(AssetId=-1),
+    lambda d, r: r[1102]["Objects"][0]["References"][0].update(ObjectIds=[2]),
+    lambda d, r: r[1203].update(AssetGuid="0" * 32),
+    lambda d, r: r[1203].update(AssetPath="Assets/Other.png"),
+    lambda d, r: r[1203].update(AssetGuid="b" * 32),
+    lambda d, r: r[1203].update(SerializedSize=True),
+    lambda d, r: r[1203].update(SerializedSize="9007199254740993"),
+    lambda d, r: r[1203].update(SerializedSize=999),
+    lambda d, r: r[1203].update(ObjectCount=1),
+    lambda d, r: r[1203]["Objects"][0].update(LocalIdentifierInFile=9),
+    lambda d, r: r[1203]["Objects"][0].update(SerializedSize=-1),
+    lambda d, r: r[1303].update(AssetGuid="b" * 32),
+])
+def test_untrusted_or_ambiguous_build_layout_fails_closed(tmp_path, mutate) -> None:
+    layout = unity_layout()
+    records = {e["rid"]: e["data"] for e in layout["references"]["RefIds"]}
+    mutate(layout, records)
+    result = run_cli(tmp_path, json.dumps(layout).encode(), "--build-layout")
+    assert result.returncode == 2 and result.stdout == ""
+    assert "buildlayout.json" in result.stderr and "Traceback" not in result.stderr
+    assert "unrecognized arguments" not in result.stderr
+
+
+@pytest.mark.parametrize("raw", [None, b"[]", b"\xff", b"{}", b"{" + b'"BuildType":0,',
+                                 b'{"Groups":[],"Groups":[]}', b"[" * 3000])
+def test_invalid_native_input_is_atomic(tmp_path: Path, raw: bytes | None) -> None:
+    result = run_cli(tmp_path, raw, "--build-layout")
+    assert result.returncode == 2 and not result.stdout
+    assert "buildlayout.json" in result.stderr and "Traceback" not in result.stderr
+    assert "unrecognized arguments" not in result.stderr
