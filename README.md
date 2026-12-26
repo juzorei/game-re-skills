@@ -203,6 +203,15 @@ In the snapshot pair, `crate-1.world_y` changes from `1.5` to `2.5` and `allocat
 
 Try the other examples: [one coin vs an idle save](skills/savegame-diff/SKILL.md), [overlapping mod files](skills/mod-file-conflicts/SKILL.md), [frame-time comparison](skills/frame-time-regression/SKILL.md). Each command prints JSON on success (exit `0`, even if differences exist) or a diagnostic on stderr for invalid input (exit `2`).
 
+### Working with existing exports
+
+Use the adapter matching your exporter, not just its file extension. Each linked guide documents a supported subset, a runnable example and what the export leaves unknown.
+
+- Compare a specific [PresentMon stream](skills/frame-time-regression/SKILL.md) or measure complete pulses in a [Saleae digital CSV](skills/logic-analyzer-traces/SKILL.md).
+- Check [Unity Build Layout](skills/unity-addressables-analysis/SKILL.md) placements or read one animation channel from [self-contained glTF and GLB](skills/gltf-animation-analysis/SKILL.md).
+- Compare [APK Analyzer file lists](skills/android-apk-comparison/SKILL.md), [LLVM needed libraries](skills/native-dependency-analysis/SKILL.md), [.NET PublicAPI declarations](skills/dotnet-api-diff/SKILL.md) or [sha256sum inventories](skills/reproducible-build-diff/SKILL.md).
+- Inspect [SQLite storage](skills/sqlite-save-inspector/SKILL.md) with `--storage` or `--compare`. Draw [byte ranges](skills/binary-structure-visualizer/SKILL.md) directly from change maps, variable-length records and Protobuf wire reports. See the [seven optional interchange profiles](contracts/README.md) for checked handoffs.
+
 ### When the first comparison isn't enough
 
 - **Inventory sorted itself?** Add `--match-by-id /bag id` to `savegame-diff` when that key is stable and unique in all exports. Without it arrays remain positional. Export identifiers as strings or exact integers: the save and snapshot tools reject decimal inputs that would silently change value on a JSON float round trip.

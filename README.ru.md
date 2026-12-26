@@ -203,6 +203,15 @@ python -I skills/runtime-snapshot-diff/scripts/runtime_snapshot_diff.py skills/r
 
 Ещё три примера: [подбор монеты и контрольное сохранение](skills/savegame-diff/SKILL.md), [пересечение файлов модов](skills/mod-file-conflicts/SKILL.md), [сравнение времени кадров](skills/frame-time-regression/SKILL.md). Каждая утилита выводит JSON при успешном анализе (код `0`, даже если есть различия) или пояснение в stderr при ошибке входных данных (код `2`).
 
+### Как использовать готовые выгрузки
+
+Выбирай режим по программе, которая создала файл, а не только по его расширению. В каждой инструкции указаны поддерживаемые варианты, команда для проверки примера и ограничения выводов.
+
+- Сравни выбранные [потоки PresentMon](skills/frame-time-regression/SKILL.md) или измерь полные импульсы в [цифровой записи Saleae CSV](skills/logic-analyzer-traces/SKILL.md).
+- Проверь размещение ресурсов в [Unity Build Layout](skills/unity-addressables-analysis/SKILL.md) или прочитай канал анимации из [glTF и GLB со встроенными буферами](skills/gltf-animation-analysis/SKILL.md).
+- Сопоставь [списки файлов APK Analyzer](skills/android-apk-comparison/SKILL.md), [зависимости из отчёта LLVM](skills/native-dependency-analysis/SKILL.md), [декларации .NET PublicAPI](skills/dotnet-api-diff/SKILL.md) или [списки sha256sum](skills/reproducible-build-diff/SKILL.md).
+- Посмотри [статистику страниц SQLite](skills/sqlite-save-inspector/SKILL.md) через `--storage` или `--compare`. Для [карты байтов](skills/binary-structure-visualizer/SKILL.md) подойдут отчёты об изменениях, записях переменной длины и полях Protobuf. Для передачи результатов между утилитами есть [семь проверяемых форматов обмена](contracts/README.md).
+
 ### Если первого сравнения недостаточно
 
 - **Инвентарь пересортировался?** Добавь `--match-by-id /bag id` в `savegame-diff`, если ключ стабилен и уникален во всех выгрузках. Без этого аргумента элементы сравниваются по позициям. Экспортируй идентификаторы строками или точными целыми: обе утилиты для сохранений и снимков отклоняют дробные числа, если при преобразовании в `float` и обратно значение изменится.
