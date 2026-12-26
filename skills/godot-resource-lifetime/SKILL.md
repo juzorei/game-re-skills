@@ -27,16 +27,17 @@ Use the owner's matching engine documentation (Godot 4.4 references):
 2. Request exports from two equivalent warmed sessions. Begin in the same settled hub after warming the source, observers and UI. In both sessions repeat the same visit, duplicate and close sequence. The control has ordinary release behavior; the exercise additionally records each copy in a persistent history. Keep scene cleanup, observation delays, loader choices and collection policy identical.
 3. In the owner exports, track all tokens introduced so far, including expired ones. Ask for weak-resolution booleans after scene exit and deferred work, not immediate reads after `queue_free()`. Use a separate marker after the owner clears the history by its normal API, with a time-matched no-op in the control. Do not manually free reference-counted objects to make counters fall.
 
-## Read `godot-weak-probes/v1`
+## Read `godot-weak-probes/v2` (strict mode, skill 1.0.1)
 
-Use the two synthetic UTF-8 CSVs as templates for a single source cohort. They are a normalized project-defined export, not a standard Godot log format. Keep the exact headers and load fields as text.
+Use the three synthetic UTF-8 CSVs as templates for a single source cohort. This is a project-defined export, not a standard Godot log format. Keep the exact headers and load fields as text.
 
 | Table | What to verify before analysis |
 |---|---|
-| [checkpoints](assets/checkpoints.csv) | One row per `session,cycle`. Use distinct control and exercise sessions, matching cycles from 0, a fixed `checkpoint` and `source_path`, and matching `phase` labels. `path_cached` is 0 or 1 for the **source**. `expected_tokens` comes from the independent cumulative creation log. `resource_count`, `node_count` and `orphan_count` are synchronized project monitors. |
+| [creations](assets/creations.csv) | Write one row per `session,token` **at creation**, independently of the probes. `created_cycle` is the first checkpoint that must include the token. Do not reconstruct this log from observations or remove expired tokens. |
+| [checkpoints](assets/checkpoints.csv) | One row per `session,cycle`. Use distinct control and exercise sessions, matching cycles from 0, a fixed `checkpoint` and `source_path`, and matching `phase` labels. `path_cached` is 0 or 1 for the **source**. `expected_tokens` counts all creations in this session through this cycle. `resource_count`, `node_count` and `orphan_count` are synchronized project monitors. |
 | [probes](assets/probes.csv) | One row per `session,cycle,token` for every expected lifetime, including those no longer alive. `weak_alive` is `1` for a resolving weak reference, `0` for a known expired one. Retain a missing observation as unknown, not a fabricated zero. |
 
-Check canonical nonnegative integer cycles and counters, consistent nonblank labels, monotonic creation history and exact token membership against the owner log. Reject unknown sessions, repeated checkpoints and a token that expires then resolves under the same lifetime ID. Equal roster sizes alone cannot catch substituted tokens. Do not import unavailable counters as text that SQLite might cast to zero.
+Before running SQL, check canonical nonnegative integer cycles and counters, nonblank labels, monotonic creation history and checkpoint coverage. Reject unknown sessions, repeated checkpoints and a token that expires then resolves under the same lifetime ID. Do not import unavailable counters as text that SQLite might cast to zero. The query checks roster membership at each checkpoint, not these cross-checkpoint assumptions.
 
 ## Reproduce the result
 
@@ -45,13 +46,16 @@ Run `sqlite3 :memory:` from the skill directory if the SQLite 3 shell is availab
 ```text
 .mode csv
 .import assets/checkpoints.csv checkpoints
+.import assets/creations.csv creations
 .import assets/probes.csv probes
 .headers on
 PRAGMA query_only=ON;
-.read templates/lifetime.sql
+.read templates/lifetime_strict.sql
 ```
 
-Alternatively, run `python -I -B -m pytest -q tests/test_godot_resource_lifetime.py` to verify the example with Python 3.11+, pytest and standard `sqlite3`, without the engine or shell. The [read-only SELECT](templates/lifetime.sql) returns `NULL` for `live_clones` when expected and observed counts differ, tokens repeat or flags are invalid. An empty SQL result field is not evidence of release.
+The [strict read-only SELECT](templates/lifetime_strict.sql) compares the probes with the tokens created in the same session at `created_cycle <= cycle`. The creation count, probe count, number of distinct tokens matched with a valid flag and `expected_tokens` must all agree. A missing, extra, repeated or substituted token or invalid flag makes `live_clones` `NULL` (unknown), not zero. An invalid creation cycle makes the session's roster unknown. A genuinely empty baseline returns zero.
+
+To verify the example without Godot or the SQLite shell, run `py -3.12 -I -B -X utf8 -m pytest -q` from the skill directory on Windows, or `python -I -B -m pytest -q` with Python 3.11+, pytest and standard `sqlite3` elsewhere.
 
 | Observations | Warm baseline | Return 1 | Return 2 | Return 3 | After clear |
 |---|---:|---:|---:|---:|---:|
@@ -60,7 +64,11 @@ Alternatively, run `python -I -B -m pytest -q tests/test_godot_resource_lifetime
 | Exercise resources | 40 | 41 | 42 | 43 | 40 |
 | Source path cached in both | 1 | 1 | 1 | 1 | 1 |
 
-Verify `history-4` at cycles 3 and 4: all three tokens change from resolving to expired. Nodes remain 12 and orphans 0. The source stays cached, so it cannot stand in for the three copies. Missing the final `copy-1` probe would make the release count unknown.
+Verify `history-4` at cycles 3 and 4: all three tokens change from resolving to expired. Nodes remain 12 and orphans 0. The source stays cached, so it cannot stand in for the three copies. Replacing the final `copy-1` probe with `copy-99` leaves both counts at 3, but the strict result becomes `NULL`: the release of `copy-1` is unobserved.
+
+## Limited legacy mode: `godot-weak-probes/v1`
+
+For old two-file exports, omit the `creations` import and run `.read templates/lifetime.sql` instead. The [v1 query](templates/lifetime.sql) checks counts, uniqueness and flags only. It reports zero for the substitution above. Label its results as unverified for identity and request the original creation journal before concluding that all expected copies expired.
 
 ## Deliver and test the explanation
 

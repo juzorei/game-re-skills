@@ -1,4 +1,5 @@
--- godot-weak-probes/v1: one source cohort, one checkpoint per session/cycle.
+-- godot-weak-probes/v1 (limited legacy mode): one checkpoint per session/cycle.
+-- Counts cannot detect token substitution. Use lifetime_strict.sql with a creation log.
 -- Keep a missing or ambiguous roster distinct from a measured zero.
 WITH roster AS (
     SELECT session, cycle, COUNT(*) AS observations,
