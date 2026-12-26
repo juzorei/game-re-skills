@@ -10,5 +10,73 @@
   {
     "query": "После обновления нашей Android-игры на телефоне вырос каталог пользовательского кэша. Вот замеры занятого места по дням, найди момент роста.",
     "should_trigger": false
+  },
+  {
+    "query": "Our lab app's base APK gained classes3.dex but classes2.dex shrank. From these two analyzer tables, what is the net DEX contribution in bytes?",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух списках apkanalyzer files list для одного учебного APK вижу assets/Card.png и assets/card.png. Какие пути добавились, если учитывать регистр?",
+    "should_trigger": true
+  },
+  {
+    "query": "The Android report for our demo compares a universal build with a language split. Can those byte totals answer whether the same package grew?",
+    "should_trigger": true
+  },
+  {
+    "query": "Как свести по двум таблицам нашей Android-сборки изменения res/ и resources.arsc в одну цифру, не посчитав строки каталогов дважды?",
+    "should_trigger": true
+  },
+  {
+    "query": "Both demo APKs have precise raw lengths but the second download estimate is blank. What can I put in our release size table?",
+    "should_trigger": true
+  },
+  {
+    "query": "Из двух одинаково нацеленных сплитов нашего атласа пропала библиотека. Сверь сохранённые списки путей с выгрузкой размера, прежде чем считать её удалённой.",
+    "should_trigger": true
+  },
+  {
+    "query": "My Android packaging spreadsheet leaves 840 bytes between the file rows and APK length. Compare that remainder across builds and show the biggest contributors.",
+    "should_trigger": true
+  },
+  {
+    "query": "Для нашего offlineDebug два отчёта показывают рост assets и уменьшение classes.dex. Какая доля прироста сырых байтов приходится на текстуры?",
+    "should_trigger": true
+  },
+  {
+    "query": "We only saved file lists for the same map feature APK in two releases. Count additions by ABI and tell me which size questions have to stay open.",
+    "should_trigger": true
+  },
+  {
+    "query": "Выгрузки моего APK показывают уменьшение оценки загрузки, но параметры оценщика различаются. Какие дельты можно оставить в отчёте по сборкам?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can the two transfer logs from our Android class project tell us how many bytes the incremental update actually downloaded?",
+    "should_trigger": false
+  },
+  {
+    "query": "После запуска нашего Android-примера вышел стек Kotlin. По сохранённому выводу Retrace покажи место исходного исключения.",
+    "should_trigger": false
+  },
+  {
+    "query": "Here are two whole-distribution manifests listing an APK, PDF and readme. Which files changed only in modification time?",
+    "should_trigger": false
+  },
+  {
+    "query": "В отчёте для одной libstudy.so из нашей Android-сборки указаны заголовки ELF. Для какого процессора её собрали?",
+    "should_trigger": false
+  },
+  {
+    "query": "Use our Gradle dependency tree to explain why two versions of a graphics library were requested for the Android demo.",
+    "should_trigger": false
+  },
+  {
+    "query": "В нашей учебной игре замерили время первого кадра на Android до и после упаковки. Сопоставь процентили из отчётов.",
+    "should_trigger": false
+  },
+  {
+    "query": "In our Android app's exported translations, which resource keys lost a format placeholder in Russian?",
+    "should_trigger": false
   }
 ]

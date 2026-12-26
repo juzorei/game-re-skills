@@ -1,0 +1,17 @@
+{
+  "request": "Prepare a path-only packaging note from our two saved apkanalyzer files list reports. Count the shared files and the per-group changes, including case differences.",
+  "inputs": {
+    "scope": "Our synthetic edu.orbit app, demoRelease, identical feature:sky targeting and exporter, complete file lists in order S5 then S6.",
+    "S5": "/\n/AndroidManifest.xml\n/assets/\n/assets/Sun map.png\n/classes.dex\n/lib/x86/libsky.so\n/res/raw/rain.ogg\n",
+    "S6": "/AndroidManifest.xml\n/assets/sun map.png\n/classes.dex\n/lib/arm64-v8a/libsky.so\n/res/\n/res/raw/rain.ogg\n/resources.arsc\n"
+  },
+  "expected": [
+    "Ignore root and directory rows. S5 has 5 files and S6 has 6. Common: AndroidManifest.xml, classes.dex and res/raw/rain.ogg (3).",
+    "Removed: assets/Sun map.png and lib/x86/libsky.so. Added: assets/sun map.png, lib/arm64-v8a/libsky.so and resources.arsc.",
+    "Assets remain 1 to 1 despite the path change, x86 goes 1 to 0, arm64-v8a 0 to 1, resources 1 to 2, manifest and DEX each 1 to 1."
+  ],
+  "limits": [
+    "A case change is not a confirmed rename; a shared path does not establish identical contents.",
+    "No file lengths or download estimates are supplied. One feature split cannot establish device-wide ABI support."
+  ]
+}

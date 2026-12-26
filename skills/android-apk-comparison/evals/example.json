@@ -1,0 +1,80 @@
+{
+  "request": "Explain the change in our local atlas APK from 90 to 91. Check the leaf coverage and reconcile the groups, whole file size and download estimate.",
+  "inputs": {
+    "context": "Synthetic APK Analyzer leaf bytes, same exporter, compression policy and download estimator. The independent files list below includes every file for each build.",
+    "before": {
+      "application_id": "edu.atlas",
+      "variant": "labRelease",
+      "split": "universal",
+      "build": "90",
+      "raw_bytes": 7600,
+      "download_bytes": 5100,
+      "entries": [
+        {
+          "path": "AndroidManifest.xml",
+          "raw_bytes": 300
+        },
+        {
+          "path": "classes.dex",
+          "raw_bytes": 3100
+        },
+        {
+          "path": "assets/snow.bin",
+          "raw_bytes": 2000
+        },
+        {
+          "path": "resources.arsc",
+          "raw_bytes": 1200
+        }
+      ]
+    },
+    "after": {
+      "application_id": "edu.atlas",
+      "variant": "labRelease",
+      "split": "universal",
+      "build": "91",
+      "raw_bytes": 8450,
+      "download_bytes": 4940,
+      "entries": [
+        {
+          "path": "AndroidManifest.xml",
+          "raw_bytes": 300
+        },
+        {
+          "path": "classes.dex",
+          "raw_bytes": 2800
+        },
+        {
+          "path": "classes2.dex",
+          "raw_bytes": 550
+        },
+        {
+          "path": "lib/arm64-v8a/libatlas.so",
+          "raw_bytes": 2200
+        },
+        {
+          "path": "resources.arsc",
+          "raw_bytes": 1400
+        },
+        {
+          "path": "res/raw/tone.wav",
+          "raw_bytes": 150
+        }
+      ]
+    },
+    "files_list": {
+      "90": "/AndroidManifest.xml\n/classes.dex\n/assets/snow.bin\n/resources.arsc",
+      "91": "/AndroidManifest.xml\n/classes.dex\n/classes2.dex\n/lib/arm64-v8a/libatlas.so\n/resources.arsc\n/res/raw/tone.wav"
+    }
+  },
+  "expected": [
+    "Both independent lists match the respective 4 and 6 leaves for edu.atlas labRelease universal, including the new arm64-v8a library.",
+    "Whole raw 7600 to 8450 is +850 bytes; estimated download 5100 to 4940 is -160 bytes.",
+    "Largest addition lib/arm64-v8a/libatlas.so +2200; removed assets/snow.bin -2000. DEX is -300 + 550 = +250. Resources are +200 + 150 = +350. Manifest delta is zero.",
+    "Entries total 6600 and 7400 (+800); unattributed bytes are 1000 and 1050 (+50). Together they account for +850."
+  ],
+  "limits": [
+    "Do not assign the 50 extra bytes to a specific packaging cause or the download reduction to one file.",
+    "The estimate measures neither an update patch nor installed storage."
+  ]
+}
