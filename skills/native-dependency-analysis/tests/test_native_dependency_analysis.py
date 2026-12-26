@@ -12,11 +12,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "native_dependency_analysis.py"
 
 
-def run(cwd: Path, imports: Path, package: Path) -> subprocess.CompletedProcess[str]:
+def run(
+    cwd: Path, imports: Path, package: Path, *options: str
+) -> subprocess.CompletedProcess[str]:
     """Run the helper, not the module named in an export."""
     assert SCRIPT.is_file(), f"Missing standalone CLI: {SCRIPT}"
     return subprocess.run(
-        [sys.executable, "-I", "-B", SCRIPT, imports, package],
+        [sys.executable, "-I", "-B", SCRIPT, *options, imports, package],
         cwd=cwd,
         text=True,
         capture_output=True,
@@ -143,3 +145,55 @@ def test_mismatched_or_invalid_package_is_not_an_empty_package(
     result = run(tmp_path, ROOT / "assets" / "imports.json", bad)
     assert result.returncode == 2 and not result.stdout
     assert "package.json" in result.stderr and "Traceback" not in result.stderr
+
+
+LLVM = ("--format", "llvm-readobj", "--target", "linux-x64")
+HEADER = b"File: out/libroute.so\nFormat: elf64-x86-64\nArch: x86_64\nAddressSize: 64bit\n"
+
+
+def test_llvm_needed_libs_does_not_guess_the_provider(tmp_path: Path) -> None:
+    assets = ROOT / "assets"
+    result = run(tmp_path, assets / "needed-libs.txt", assets / "package.json", *LLVM)
+    assert result.returncode == 0 and not result.stderr, result.stderr
+    assert json.loads(result.stdout) == {
+        "target": "linux-x64",
+        "module": "libroute.so",
+        "matched": ["libgrid.so.1"],
+        "missing_from_package": [],
+        "system_unverified": [],
+        "unknown_provider": ["libc.so.6", "libink.so.2", "libweather.so"],
+    }
+    assert not list(tmp_path.iterdir())
+
+
+def test_llvm_explicit_empty_block_and_literal_module_label(tmp_path: Path) -> None:
+    source = tmp_path / "empty.txt"
+    source.write_bytes(b"\xef\xbb\xbf\n" + HEADER + b"NeededLibraries [\r\n]\r\n")
+    result = run(tmp_path, source, ROOT / "assets/package.json", *LLVM)
+    assert result.returncode == 0 and not result.stderr, result.stderr
+    report = json.loads(result.stdout)
+    assert report["module"] == "out/libroute.so"
+    assert report["matched"] == report["unknown_provider"] == []
+
+
+@pytest.mark.parametrize("data", [
+    b"\xff", b"", HEADER, b"NeededLibraries [\n]\n", HEADER + b"NeededLibraries [\n  a.so\n",
+    HEADER + b"NeededLibraries [\n  a.so\n  a.so\n]",
+    HEADER + b"NeededLibraries [\n  0x1 (NEEDED) [liba.so]\n]",
+    HEADER + b"NeededLibraries [\n]\n" + HEADER + b"NeededLibraries [\n]",
+    HEADER + b"NeededLibraries [\n]\nSymbols [\n]",
+    HEADER.replace(b"elf64-x86-64", b"COFF-x86-64") + b"NeededLibraries [\n]",
+])
+def test_llvm_rejects_truncated_mixed_or_ambiguous_reports(tmp_path: Path, data: bytes) -> None:
+    source = tmp_path / "bad.txt"
+    source.write_bytes(data)
+    result = run(tmp_path, source, ROOT / "assets/package.json", *LLVM)
+    assert result.returncode == 2 and not result.stdout
+    assert "bad.txt" in result.stderr and "Traceback" not in result.stderr
+
+
+@pytest.mark.parametrize("options", [(), LLVM[:2], (*LLVM[:2], "--target", "win-x64")])
+def test_llvm_requires_explicit_mode_and_matching_target(tmp_path: Path, options: tuple) -> None:
+    result = run(tmp_path, ROOT / "assets/needed-libs.txt", ROOT / "assets/package.json", *options)
+    assert result.returncode == 2 and not result.stdout
+    assert result.stderr and "Traceback" not in result.stderr

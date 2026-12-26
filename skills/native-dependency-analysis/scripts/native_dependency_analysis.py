@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 UNMATCHED = {
@@ -61,6 +62,35 @@ def read_imports(path: Path) -> tuple[str, str, dict[str, str]]:
     return label(doc["module"], "module"), label(doc["target"], "target"), imports
 
 
+def read_needed(path: Path) -> tuple[str, dict[str, str]]:
+    """Import one ELF llvm-readobj --needed-libs report, without provider guesses."""
+    if not path.is_file():
+        raise ValueError("expected a regular file")
+    lines = [line for line in path.read_text(encoding="utf-8-sig").split("\n") if line]
+    if "NeededLibraries [" not in lines or lines[-1] != "]":
+        raise ValueError("expected a complete NeededLibraries block")
+    start = lines.index("NeededLibraries [")
+    header: dict[str, str] = {}
+    for line in lines[:start]:
+        key, separator, value = line.partition(": ")
+        if not separator or key not in {"File", "Format", "Arch", "AddressSize", "LoadName"}:
+            raise ValueError("unexpected llvm-readobj header")
+        if key in header:
+            raise ValueError(f"duplicate {key} header; supply one ELF module")
+        header[key] = label(value, key)
+    if "File" not in header or not re.fullmatch(r"elf(?:32|64)-[\w.-]+", header.get("Format", "")):
+        raise ValueError("expected File and ELF Format headers")
+    imports: dict[str, str] = {}
+    for line in lines[start + 1:-1]:
+        if not re.fullmatch(r"  [a-zA-Z0-9_][a-zA-Z0-9_+.\-]*", line):
+            raise ValueError("expected one indented library name per line")
+        name = line[2:]
+        if name in imports:
+            raise ValueError(f"duplicate import: {name!r}")
+        imports[name] = "unknown"
+    return header["File"], imports
+
+
 def read_package(path: Path, target: str) -> set[str]:
     """Validate the package's build target and explicitly provided names."""
     doc = read(path, {"target", "provides"})
@@ -87,12 +117,21 @@ def classify(imports: dict[str, str], provided: set[str]) -> dict[str, list[str]
 def main() -> None:
     """Print one JSON comparison, or name the invalid input and exit 2."""
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--format", choices=("json", "llvm-readobj"), default="json",
+                        help="imports input: JSON or one ELF --needed-libs report")
+    parser.add_argument("--target", help="confirmed build target for llvm-readobj only")
     parser.add_argument("imports", type=Path)
     parser.add_argument("package", type=Path)
     args = parser.parse_args()
+    if (args.format == "llvm-readobj") != (args.target is not None):
+        parser.error("--target is required only with --format llvm-readobj")
     path = args.imports
     try:
-        module, target, imports = read_imports(path)
+        if args.format == "llvm-readobj":
+            target = label(args.target, "target")
+            module, imports = read_needed(path)
+        else:
+            module, target, imports = read_imports(path)
         path = args.package
         package = read_package(path, target)
     except (OSError, TypeError, ValueError, RecursionError) as exc:

@@ -1,0 +1,11 @@
+File: libroute.so
+Format: elf64-x86-64
+Arch: x86_64
+AddressSize: 64bit
+LoadName: libroute.so
+NeededLibraries [
+  libc.so.6
+  libgrid.so.1
+  libink.so.2
+  libweather.so
+]
