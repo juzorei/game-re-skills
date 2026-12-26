@@ -14,6 +14,10 @@ npx skills add juzorei/game-re-skills
 
 Works with Claude Code, Codex, Cursor, ZCode and other agents that support skills. [Other installation methods](#install) · [Scope](#scope)
 
+**[Download the offline catalog](https://github.com/juzorei/game-re-skills/raw/refs/heads/main/docs/index.html)** · [JSON data](docs/catalog.json) · [Manual installation](INSTALL)
+
+Save `index.html` and open it in your browser. Select **EN** for English. Search in either language, filter to the 68 skills with a Python helper or follow one of 16 task paths. Each card shows the input, result, limitations, example prompt and a command to install just that skill. Try **Which bytes changed?** and switch on **Control** to see why four differences leave only three candidates. The page uses bundled samples and needs no server.
+
 ## Where to start
 
 - **“The mod won't load.”** Start with `game-log-triage`. If a dependency is missing, use `mod-load-order`. If the game loads the wrong texture instead, compare the paths with `mod-file-conflicts`.
@@ -326,17 +330,23 @@ pip install game-re-sigtool
 
 ## Check skill selection and answers
 
-Each skill has English and Russian prompts in `evals/queries.json`, including related requests that should **not** select that skill. From a repository checkout, export the prompts without labels:
+The checkout contains **2,200 English and Russian routing prompts** and **220 worked tasks**. Each skill has 12 positive prompts, eight related requests that should not trigger it, and two tasks with answer keys. The evaluator doesn't call a model. Keep names-only selection, selection from descriptions (requires PyYAML) and actual client behavior separate.
 
 ```bash
-python -I scripts/evaluate_routing.py > prompts.json
+python -I scripts/evaluate_routing.py --catalog names > names.json
+python -I scripts/evaluate_routing.py --catalog descriptions > descriptions.json
+python -I scripts/evaluate_routing.py --split validation --runs 3 > prompts.json
 ```
 
-Record each choice in a copy called `decisions.json`. Set `choice` to a skill name or `null` for an explicit abstention. Remove untested rows rather than leaving `""`. Run `python -I scripts/evaluate_routing.py decisions.json` to score the choices. The tool does not call a model. Choosing from descriptions is different from observing automatic selection in your client. The top-level `scripts/` directory is not part of the skills ZIP.
+Tune on `--split train` (1,320 prompts). Reserve the other 880 for validation. For the three runs above, record independent decisions in a copy called `decisions.json`. Set `choice` to a skill name, `"clarify"` for a question or `null` for an explicit abstention. Omit untested rows. Score with the same flags:
 
-`targets.correct` counts exact target selections. `near_misses.avoided` counts cases where the agent avoided one specific wrong skill, including abstentions. It does not prove the alternative was right. `unscored` counts omitted prompts.
+```bash
+python -I scripts/evaluate_routing.py --split validation --runs 3 decisions.json
+```
 
-To check the **answer**, use a worked task such as [map calibration](skills/coordinate-system-calibration/evals/example.json). Give the agent only `request` and `inputs`, then compare its reply against `expected` and `limits`. See [how to interpret the scores](CONTRIBUTING.md#evaluating-skills).
+`targets` counts exact matches; `accepted` also allows labeled alternatives. `near_misses.avoided` counts avoiding one specific wrong skill, not finding the right one. Check `clarifications`, `abstentions` and `unscored` separately.
+
+For answer quality, give the agent only the requests and inputs from `--tasks`. Keep `--rubric` with the reviewer. Use `--review marks.json` to count the reviewer's boolean marks, not to judge free text. See the [map calibration example](skills/coordinate-system-calibration/evals/example.json) and [evaluation guide](CONTRIBUTING.md#evaluating-skills). These repository tools are not included in the skills ZIP.
 
 ## More from this portfolio
 

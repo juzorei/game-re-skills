@@ -1,5 +1,5 @@
 name: Skill correction
-description: A step, tool flag, struct layout or offset in a skill is wrong or outdated
+description: Report an incorrect instruction, helper result or example using a minimal synthetic case.
 labels: ["correction"]
 body:
   - type: dropdown
@@ -119,22 +119,47 @@ body:
         - game-patch-recovery
     validations:
       required: true
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Use only a bundled example or data you invented for this report.
+        Do not attach or link to third-party files, game binaries, saves, dumps, private logs, personal data or secrets.
+  - type: input
+    id: version
+    attributes:
+      label: Exact skills version or commit
+      description: Give the skills release tag, the version from the marketplace manifest or the exact commit you tested. Do not enter “latest”.
+      placeholder: "skills-v1.3.0"
+    validations:
+      required: true
   - type: textarea
     id: what-is-wrong
     attributes:
-      label: What's wrong
-      description: Quote the exact step or sentence from the skill.
+      label: Affected instruction or example
+      description: Name the file and section, then quote the specific step or result that seems incorrect.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal synthetic example and steps
+      description: Name a bundled sample or paste a small invented input as text. Include the exact prompt or command, working directory relative to the skill and steps to reproduce.
+      placeholder: |
+        From the installed binary-change-map folder, use the bundled samples:
+        python -I -B scripts/binary_change_map.py assets/before.dat assets/after.dat --control assets/idle.dat
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
-      label: Evidence
-      description: What you observed instead (command output, engine version, tool version). Corrections from real games are the most valuable contributions here.
+      label: Expected and actual results
+      description: Explain the expected result and why. Give only the relevant output from the synthetic case and suggest a correction if known.
     validations:
       required: true
   - type: input
     id: context
     attributes:
-      label: Game / engine / tool versions
-      description: e.g. "UE 5.3, Dumper-7 commit 9f3c2e1, Cheat Engine 7.5"
+      label: Relevant environment versions
+      description: Give the exact OS, Python, agent, engine or exporter versions that matter for this example. For a text-only correction, enter “not applicable”.
+    validations:
+      required: true

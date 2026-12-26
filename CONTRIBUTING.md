@@ -1,60 +1,96 @@
 # Contributing
 
-Thanks for helping. This file is both the contributor guide and the spec every skill in this repo follows.
+Start with a question someone can reproduce using invented data. For a correction, give the exact skills release or commit, the step that failed and the smallest synthetic example that shows the difference between the expected and actual result. Use the [skill correction form](.github/ISSUE_TEMPLATE/skill-correction.yml) for a workflow or helper and the [catalog form](.github/ISSUE_TEMPLATE/catalog.yml) for search, cards, task paths or installation. Never share game files, dumps, private logs, personal data or secrets.
 
 ## Skill layout
 
 ```text
 skills/<name>/
-├── SKILL.md            workflow, under ~300 lines
+├── SKILL.md            instructions and a worked example, at most 300 lines
 ├── references/         optional detail the agent reads on demand
 ├── scripts/            optional standalone helpers
-├── assets/             small synthetic example inputs
+├── assets/             small synthetic inputs for the examples
 ├── evals/
-│   ├── queries.json    routing prompts and labels
-│   └── example.json    optional task and answer key
-└── tests/              test_<unique_name>.py collected by pytest
+│   ├── queries.json    20 labeled routing prompts
+│   ├── example.json    practical task and answer key
+│   └── second.json     a distinct task and its own key
+└── tests/              test_<unique_name>.py for each helper
 ```
 
-- `name` in frontmatter is kebab-case and matches the directory name.
-- `description` says what the skill does and when to use it, including the phrasings a user would actually type ("my pointer broke after the update", "find GWorld", "dump il2cpp"). Keep it under 1024 characters.
-- The body is written to the agent, in the imperative. Explain why a step matters when it isn't obvious.
-- End with evidence someone can reproduce. For example, predict a field in a held-out export, explain a dependency cycle by manifest line, or check a signature with `sigtool`. Include at least one case where the agent should say it cannot tell. Use `sigtool` only for data it understands.
-- If you ship a helper, keep it read-only and standalone (Python 3.11+, standard library). Show a command relative to the installed skill folder, give its expected result, and test the example and an invalid input. Use invented data, not game files or actual player logs.
-- Keep each folder independently installable. Name related skills in backticks rather than linking to sibling folders. Link only to resources inside the skill or to public documentation. Do not bundle real user data, binaries from a game or proprietary assets.
-- Include `evals/queries.json`: a list of `{ "query": "…", "should_trigger": true }` entries with at least two distinct target requests (one English and one Russian) and one plausible near miss marked `false`. Don't name the target in the query. See [Evaluating skills](#evaluating-skills) for how to run a comparison.
-- Give tool versions and UI names only when you're confident they're current. Otherwise describe the concept and tell the agent to check the tool's README.
+- In YAML frontmatter, set `name` to the directory name (lowercase kebab-case, at most 64 characters). In `description` (at most 1,024 characters), say when to use the skill and when a neighboring skill fits better. Use real phrasing such as “which bytes changed?” rather than a list of keywords.
+- Copy the visible `## Scope` section verbatim from an existing skill. Write the workflow as instructions to the agent. Describe the required inputs, units and assumptions. Show how to reproduce the result, check it against a control and recognize when the evidence is insufficient.
+- Keep the folder independently installable. Link to files inside it or to public documentation; name related skills in backticks. Do not depend on a sibling skill or a repository tool. Use only synthetic fixtures you can redistribute.
+- For a calculation, provide a read-only helper using Python 3.11+ and the standard library. Include a one-line `python -I scripts/<name>.py assets/...` command relative to the installed folder and the expected JSON fields. Test the example, a control or boundary case and invalid input.
+- Give every helper a unique script stem and register it in `EXAMPLES` in [test_installed_skills.py](scripts/test_installed_skills.py). For example, `("first_observed_difference.tick", 42)` checks a distinguishing value. The test copies just that skill, runs the first documented command without site packages and checks that no files changed.
 
 ## Register a skill
 
-Adding a folder is not enough. Include it exactly once in each of these places:
+Keep the folder and its registrations together. Use the same name exactly once in each source:
 
-- `.claude-plugin/marketplace.json` → `game-re-skills` plugin's `skills`, as `"./skills/<name>"`.
-- `.github/ISSUE_TEMPLATE/skill-correction.yml` → options for `id: skill`, as `<name>`.
-- `README.md` and `README.ru.md` → first cell of a catalog row, as `[<name>](skills/<name>)`. Put examples and extra links outside the first column.
+- `.claude-plugin/marketplace.json`: add `"./skills/<name>"` to the `game-re-skills` plugin's `skills` list.
+- `.github/ISSUE_TEMPLATE/skill-correction.yml`: add `<name>` under `attributes.options` for the dropdown with `id: skill`.
+- `README.md` and `README.ru.md`: under the appropriate `###` category, start a visible table row with `| [<name>](skills/<name>) |` and give a short, localized description in the next cell. The builder matches languages by name, not row number.
+- `catalog/details.json`: key the card by `<name>`. Each of `input`, `result` and `limit` needs nonblank `en` and `ru` strings. Name the evidence to bring, the concrete output to expect and one conclusion it cannot support. The builder takes the first positive prompt in each language from `evals/queries.json` and detects Python helpers automatically.
 
-`python scripts/validate_skills.py` checks each list against the actual folders. Try two realistic requests for the new skill and one near miss that belongs to a neighboring skill; adjust the description if they are hard to distinguish.
+Edit `catalog/packs.json` only when a skill belongs in a task path. A pack has a unique kebab-case `id`, a bilingual `title` and an ordered, nonempty `steps` list. Each step names an existing skill in `name` and explains **when to take that step** in `why`. Both `title` and `why` use `en` and `ru`. Don't repeat a skill within a pack. For example, check load order before investigating a file conflict if a mod won't load.
+
+Run `python scripts/build_catalog.py docs` from the checkout root. Include both generated files, `docs/index.html` and `docs/catalog.json`, with the source changes; don't edit them by hand. Open the HTML offline, find the card in both languages and check its example, limits, installation command and any affected task path.
 
 ## Evaluating skills
 
-Run these checks from a checkout, not the catalog ZIP. The top-level `scripts/` directory contains development tools, separate from the helpers inside each skill.
+Run the commands below from a checkout, not the skills ZIP. The top-level `scripts/` tools prepare JSON and score recorded results; they never invoke a model. Use UTF-8 for the files (the redirection examples use Bash). Record the revision, client and model versions, settings and trial count. Don't give the agent access to `evals/`, answer keys or prior runs.
 
-### Files and standalone commands
+### Write the cases first
 
-`python scripts/validate_skills.py` checks registrations, required query files and the shape of any `evals/example.json`. It cannot tell whether a label is right. Review the languages and intent by hand; the tests check character sets and accidental use of the skill name.
+For each skill, supply **20 distinct prompts: 12 positives and 8 negatives** in `evals/queries.json`. Include English and Russian in both groups. Use a JSON array of objects with a nonblank `query` and a boolean `should_trigger`. Don't put the target skill name in the prompt. Each query must be unique across the entire catalog, ignoring case and differences in whitespace.
 
-For each Python helper, include a one-line `python -I scripts/<name>.py assets/...` example in `SKILL.md`. Add a distinguishing result to `EXAMPLES` in [test_installed_skills.py](scripts/test_installed_skills.py), keyed by the unique script stem. For example, `("first_observed_difference.tick", 42)` checks both a field and its value. The test copies just that skill, runs the first documented command without site packages and checks that the files are unchanged. Keep full output and error tests in the skill itself.
+- On a positive, optionally list other defensible choices in `alternatives`: a nonempty list of distinct existing skill names, excluding the target.
+- On a negative, use a plausible neighboring task. If the correct response is specifically to ask for missing information or to select nothing, add `"expected": "clarify"` or `"expected": "abstain"`, respectively. Without `expected`, the case tests only whether this skill was avoided.
+
+Write two practical tasks, `evals/example.json` and `evals/second.json`. Change the request or inputs for the second task; a different answer key alone doesn't count. Try a missing control or a boundary condition. Each file has exactly four fields: a nonblank `request`, a nonempty `inputs` object, and two nonempty lists of statements, `expected` for checkable results and `limits` for conclusions the evidence cannot justify. See the [first task](skills/binary-change-map/evals/example.json) and [follow-up](skills/binary-change-map/evals/second.json).
+
+Run `python scripts/validate_skills.py` first to check registrations and fixture structure. Then run `python -m pytest -q scripts/test_shipped_evals.py scripts/test_installed_skills.py` to check prompt counts, language coverage, uniqueness, both tasks and standalone examples. Review the wording and labels by hand before measuring selection; a character-set check can't tell whether a request is natural or correctly labeled.
 
 ### Skill selection
 
-1. Run `python -I scripts/evaluate_routing.py > prompts.json` in Bash. Keep the source revision and client/model version with your results. The script prints prompts, not labels, and never calls a model.
-2. For a description-only check, show a fresh agent just the names, descriptions and one prompt at a time. For an automatic selection check, install the skills and record what the client actually loads without naming a skill. Report these experiments separately. Don't expose `evals/` or the answer key to the agent.
-3. Copy tested rows to `decisions.json`, preserving `id` and `query`. Replace `choice: ""` with one catalog name or JSON `null` for an explicit abstention. Omit untested rows. Don't reduce an unobserved decision to `null`.
-4. Run `python -I scripts/evaluate_routing.py decisions.json` at the same revision. `targets.correct` counts exact selections on target prompts. `near_misses.avoided` counts cases where the particular wrong skill was **not** selected, including abstentions. It does not certify the alternative. Report both denominators and `unscored` separately. Inspect `errors` before changing a description; keep fresh prompts for a follow-up test.
+1. Export two views of the catalog and the training prompts. Test names alone, names with descriptions, and automatic selection by an installed client **separately**. Give a fresh context one query at a time and only the intended view. For automatic selection, give just the query and record what the client actually loads.
+
+   ```bash
+   python -I scripts/evaluate_routing.py --catalog names > names.json
+   python -I scripts/evaluate_routing.py --catalog descriptions > descriptions.json
+   python -I scripts/evaluate_routing.py --split train > train.json
+   ```
+
+2. Copy only observed rows into a decisions array per experiment. Keep `id`, `query` and `run` (when present) unchanged. Replace the empty `choice` with a catalog name, `"clarify"` for a question or JSON `null` for an explicit abstention. Omit untested rows; neither `null` nor an empty string means “not observed”. Score with the same revision, split and run count used to export the prompts.
+
+   ```bash
+   python -I scripts/evaluate_routing.py --split train train-decisions.json
+   ```
+
+3. Refine descriptions on the training split only. Freeze the revision before exporting the held-out validation split. The split is deterministic and separates positives and negatives per skill. `--runs` accepts 1–20; repeated rows need independent observations, not copies of one decision. Without flags, the tool uses `--split all --runs 1`.
+
+   ```bash
+   python -I scripts/evaluate_routing.py --split validation --runs 3 > validation.json
+   # Record fresh choices in validation-decisions.json.
+   python -I scripts/evaluate_routing.py --split validation --runs 3 validation-decisions.json
+   ```
+
+Report the numerators and denominators for exact `targets`, `accepted` (including allowed alternatives), `clarifications` and `abstentions`. `near_misses.avoided` means only that the particular wrong skill was not selected; it doesn't validate the alternative. Inspect `errors`, per-run results and `unscored` separately.
 
 ### Answer quality
 
-For a worked evaluation, supply a nonblank `request`, a nonempty `inputs` object, and two nonempty lists of statements: `expected` for checkable results and `limits` for conclusions the evidence does not justify. See the [calibration task](skills/coordinate-system-calibration/evals/example.json). Run the same task in separate contexts with and without the instructions. Share only `request` and `inputs`, then compare calculations, citations and unsupported claims against the withheld key. A correct selection alone earns no credit for the answer.
+```bash
+python -I scripts/evaluate_routing.py --tasks > tasks.json
+python -I scripts/evaluate_routing.py --rubric > rubric.json
+```
+
+Keep the rubric with the reviewer. Give the agent only `request` and `inputs`. Compare answers with and without the instructions in fresh contexts. For each condition, create a separate JSON array of marks. Each row must contain only the task `id`, `expected` and `limits`. For each list, enter one boolean per rubric statement in order: `true` if the result was demonstrated or the limit respected. Omit unreviewed tasks.
+
+```bash
+python -I scripts/evaluate_routing.py --review marks.json
+```
+
+A task passes only if every mark is true. Report `passed`, `reviewed`, `unscored` and both criterion totals separately from selection scores. Don't combine answer modes with routing flags.
 
 ## Scope
 
@@ -94,21 +130,32 @@ read = "4:u32"     # optional: read a field offset embedded in the instruction
 
 - `chain` is Windows-only and read-only. It walks `[[module+base]+o1]+o2...` the way Cheat Engine does and prints every hop.
 
-## Release tags
-
-Use `skills-vX.Y.Z` for catalog-only releases. Match the marketplace version, run the checks below, then build the archive from the verified commit (replace `HEAD` if needed):
-
-```bash
-git archive --format=zip -o game-re-skills-X.Y.Z.zip HEAD skills .claude-plugin/marketplace.json LICENSE SCOPE.md
-```
-
-Attach that ZIP to the GitHub release. Its `skills/` directory is ready for manual installation. The standard GitHub source archives include the entire repository. Only release tags beginning with `v` trigger the `sigtool` wheel and automatic PyPI publication; keep those for CLI releases. The manual PyPI dispatch is independent.
-
 ## Before opening a PR
 
+Use a Python 3.11+ virtual environment in the checkout. For a fix, first reproduce the problem with a synthetic regression test. Run the affected tests, then check the full tree from the repository root:
+
 ```bash
-pip install pytest pyyaml ./tools/sigtool
+python -m pip install pytest pyyaml ./tools/sigtool
 python scripts/validate_skills.py
+python scripts/build_catalog.py docs
 python -m pytest -q
 sigtool --version
+git diff --check
+git status --short
 ```
+
+Review the generated changes as well as the source. On a clean checkout of the proposed revision, rebuilding the site should leave `git diff --exit-code -- docs` empty. Check both generated files are tracked. In the PR, give the commands, expected results and any checks you couldn't run.
+
+## Release tags
+
+Use `skills-vX.Y.Z` for catalog-only releases. Match `metadata.version` in `.claude-plugin/marketplace.json`. Only release tags beginning with `v` trigger the `sigtool` wheel and automatic PyPI publication; keep those for CLI releases. The manual PyPI dispatch is independent.
+
+Build from a clean checkout of the verified **HEAD** with Git available. Replace `DEST` with a fresh output directory outside the checkout:
+
+```bash
+python scripts/build_bundle.py DEST
+```
+
+The builder reads the committed tree, **not** staged, unstaged or untracked changes. It verifies the revision, files and marketplace entries, then writes `game-re-skills-X.Y.Z.zip` and a separate `SHA256SUMS` next to it. It won't overwrite either file. The ZIP contains `skills/`, `.claude-plugin/marketplace.json`, `LICENSE`, `SCOPE.md` and `INSTALL`, not the site or top-level development tools.
+
+From the output directory, run `sha256sum -c SHA256SUMS` or compare the SHA-256 as described in [INSTALL](INSTALL). Extract into an empty directory and try the documented example from a standalone copy of one skill. Keep the ZIP and checksum together as release assets; the automatic source archives have different contents.

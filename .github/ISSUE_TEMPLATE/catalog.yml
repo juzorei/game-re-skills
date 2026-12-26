@@ -1,0 +1,42 @@
+name: Catalog or installation issue
+description: Report a problem with search, a skill card, a task path or installing from the skills ZIP.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Use synthetic examples or the project's bundled samples only.
+        Do not upload or link to third-party files, game data, dumps, private logs, personal data or secrets.
+        For a mistake in a skill's instructions or helper, use **Skill correction** instead.
+  - type: input
+    id: version
+    attributes:
+      label: Exact catalog or skills version
+      description: Give the version shown in the catalog, the full release ZIP filename or the exact source commit. Do not enter “latest”.
+      placeholder: "1.3.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment and language
+      description: Specify local HTML, hosted page or ZIP, English or Russian, OS and exact browser, agent or Python versions as applicable. Omit local paths.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce with synthetic data
+      description: Start from a fresh page or an empty install directory. Give the invented search text, filters, task path or skill name and the steps in order.
+      placeholder: |
+        1. Open docs/index.html locally and switch to English.
+        2. Search for binary-change-map and open its card.
+        3. Clear the search and go back.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results
+      description: Describe what you expected and what happened instead. Include only the minimal synthetic output or redacted error text needed to show the difference.
+    validations:
+      required: true

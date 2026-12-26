@@ -1,53 +1,37 @@
-# Ready-to-post drafts
+# game-re-skills 1.3.0 — announcement drafts
 
-Copy-paste material for promoting game-re-skills. Russian drafts below; English
-versions in POSTS.en.md (write on demand).
+Drafts only. Before posting, check the version, examples and repository links against the release. These drafts don't assume a hosted catalog or a published ZIP.
 
-## r/pathofexile_dev, r/gamedev (RU/EN hubs), r/ReverseEngineering
+## Show HN
 
-> Сделал набор скиллов для ИИ-агентов под реверс игр: https://github.com/juzorei/game-re-skills
->
-> Контекст: Claude Code / Codex / Cursor умеют читать код, но когда речь про чужой процесс — они начинают угадывать оффсеты и хардкодить адреса, которые ломаются на первом же патче. Я собрал 6 скиллов, которые ведут агента по рабочему процессу: значение в Cheat Engine → цепочка указателей → сигнатура, переживающая патчи → файл оффсетов → ридер на Python с тестами → что делать, когда игра обновилась.
->
-> В комплекте sigtool (CLI без зависимостей): проверяет, что сигнатура матчится ровно один раз, резолвит [rip+x], сравнивает файл сигнатур по нескольким сборкам игры и проходит цепочки указателей. `sigtool demo` создаёт два синтетических билда, можно пощупать без игры.
->
-> Скоуп: одиночные/офлайн-игры, моддинг. Без обхода анти-чита.
->
-> Установка: `npx skills add juzorei/game-re-skills`
+**Show HN: An offline catalog of 110 agent skills for game modding**
 
-##HN (news.ycombinator.com — Show HN)
+https://github.com/juzorei/game-re-skills
 
-> Show HN: Agent skills for game reverse engineering + a CLI that verifies them
-> https://github.com/juzorei/game-re-skills
->
-> Six skills that walk a coding agent through game modding reverse engineering:
-> Cheat Engine pointer chains, AOB signatures that survive patches (auto-wildcards
-> relocatable x86-64 operands, keeps struct displacements), Unreal GWorld/GObjects/GNames
-> via Dumper-7/UE4SS, Unity IL2CPP dump.cs, a read-only memory reader template tested
-> against fake memory, and patch-day triage. sigtool checks every result: one match,
-> resolved RVA, field offsets read straight from instructions, cross-build regression.
-> Single-player/offline/modding only (SCOPE.md). `npx skills add juzorei/game-re-skills`,
-> `sigtool demo` to try in 30 seconds.
+I wanted a way to tell when an agent had picked the wrong tool for a perfectly reasonable question. “Which bytes changed?” is a good example. If you have two binary exports, compare positions. If you have two JSON saves, compare paths. If you have only one file, you might need a second export before either approach makes sense.
 
-##Telegram (RU gameautomation/modding channels)
+The English and Russian catalog lets you search by task and compare the inputs, results and limits of each skill. You can open `docs/index.html` locally. Search runs in the browser, and the byte comparison uses built-in sample data.
 
-> 🎮 Запилил game-re-skills — набор скиллов для ИИ-агентов (Claude Code, Codex, Cursor)
-> под реверс игр: pointer chains через Cheat Engine, AOB-сигнатуры под патчи, оффсеты
-> Unreal (GWorld/GObjects/GNames) и Unity IL2CPP, шаблон read-only ридера памяти на
-> Python и триаж после апдейта игры.
->
-> Изюминка: sigtool — CLI, который проверяет работу агента (сигнатура матчится ровно
-> один раз, оффсет поля читается из инструкции, регресс по билдам).
->
-> npx skills add juzorei/game-re-skills
-> https://github.com/juzorei/game-re-skills
+The repository includes 68 standalone Python helpers. You can run their examples without a game or a model. There are also separate checks for which skill an agent selects and whether its answer holds up against the evidence. I'd be interested in examples of two skills that are still hard to tell apart.
 
-##dev.to / Habr (draft outline)
+## Modding forum
 
-1. Hook: «агенты врут про оффсеты — я заставил их проверять»
-2. Problem: agent guesses addresses, breaks on patches, no feedback loop
-3. Solution: skills = process, sigtool = verification (демо-вывод из README)
-4. Technical meat: x64 length decoder для auto-wildcards; почему struct displacements
-   НЕ вайлдкардятся; chain semantics как в CE
-5. Scope honesty: offline only, no anti-cheat
-6. CTA: npx skills add, sigtool demo
+**Four bytes changed. Why are only three candidates?**
+
+I made a small example for `game-re-skills` using three invented exports: a baseline, one after an action and another with no action. The first comparison finds four changed positions. Offset 2 also changes when nothing happens, so that leaves three candidates. The two extra bytes at the end have no baseline to compare against.
+
+You can toggle the control in the catalog or reproduce the result with Python 3.11+ from a checkout:
+
+```bash
+python -I -B skills/binary-change-map/scripts/binary_change_map.py skills/binary-change-map/assets/before.dat skills/binary-change-map/assets/after.dat --control skills/binary-change-map/assets/idle.dat
+```
+
+The map shows where bytes differ, not what a field means. What control would you try next? Please use invented examples rather than sharing game files, dumps or private logs.
+
+https://github.com/juzorei/game-re-skills/tree/main/skills/binary-change-map
+
+## Short community post
+
+A mod won't load. Should you check the startup log, dependency order or competing files? The `game-re-skills` catalog walks through that decision and 15 other task paths in English and Russian. You can install just the skill you need. The examples focus on offline modding, interoperability and authorized local exports.
+
+https://github.com/juzorei/game-re-skills
