@@ -1,0 +1,99 @@
+{
+  "request": "The load menu rejects amber but accepts ivory. From the supplied read-only observations, give the sorted game-table inventory and both check results for each eligible backup. Is the third copy eligible for the same inspection? Explain what the comparison does and does not say about the load failure without exposing records.",
+  "inputs": {
+    "context": "Synthetic offline game 7.2, save version 9. Amber and ivory are completed, consistent, standalone local SQLite 3 exports in frozen directories, with no writers, sync activity or companions before or after the checks. Both were checked read-only with SQLite 3.45. The main catalog is listed as [type, name]; include only tables not starting with sqlite_. The structural outputs are complete. The foreign key summaries count returned violations grouped by declared constraint, not distinct rows. No record data is supplied or needed.",
+    "amber.db": {
+      "catalog": [
+        [
+          "view",
+          "active_loadout"
+        ],
+        [
+          "table",
+          "slots"
+        ],
+        [
+          "index",
+          "by_item"
+        ],
+        [
+          "table",
+          "sqlite_sequence"
+        ],
+        [
+          "trigger",
+          "after_save"
+        ],
+        [
+          "table",
+          "items"
+        ],
+        [
+          "table",
+          "bindings"
+        ]
+      ],
+      "integrity_check": [
+        "ok"
+      ],
+      "foreign_key_check_counts": {
+        "bindings_to_items": 2,
+        "bindings_to_slots": 1
+      }
+    },
+    "ivory.db": {
+      "catalog": [
+        [
+          "table",
+          "bindings"
+        ],
+        [
+          "table",
+          "items"
+        ],
+        [
+          "table",
+          "slots"
+        ],
+        [
+          "index",
+          "by_item"
+        ],
+        [
+          "table",
+          "sqlite_sequence"
+        ],
+        [
+          "trigger",
+          "after_save"
+        ],
+        [
+          "view",
+          "active_loadout"
+        ]
+      ],
+      "integrity_check": [
+        "ok"
+      ],
+      "foreign_key_check_counts": {}
+    },
+    "third_copy": {
+      "provenance": "Manual copy of unknown consistency, not a completed backup. No checks have run.",
+      "directory_bytes": {
+        "slate.db": 40960,
+        "slate.db-wal": 0
+      }
+    }
+  },
+  "expected": [
+    "Both eligible main schemas contain the same sorted game tables: bindings, items, slots. Exclude sqlite_sequence, the active_loadout view, by_item index and after_save trigger.",
+    "Amber: integrity_check ok and foreign_key_check.violations 3 (2 + 1). Ivory: integrity_check ok and foreign_key_check.violations 0. The structural check and declared-reference check answer different questions.",
+    "Amber has three more reported violations than the known-good comparison, not necessarily three bad records. A single record may violate more than one constraint.",
+    "Do not inspect slate.db: both the unknown provenance and the empty slate.db-wal companion are blockers. Request a fresh self-contained application backup in a frozen directory without companions. Do not remove the sidecar.",
+    "The declared-reference difference is a lead. Check the offline load-validation log for amber against ivory to see whether the rejecting step actually cites those references."
+  ],
+  "limits": [
+    "A structural ok result is not a complete value or game-rule validation. Neither the violation count nor its association with amber proves the cause of rejection.",
+    "Report no rows, row IDs or schema SQL. Do not assign slate a zero count or certify any save as loadable from these checks."
+  ]
+}

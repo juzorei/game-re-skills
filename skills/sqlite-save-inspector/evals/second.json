@@ -1,0 +1,63 @@
+{
+  "request": "My SQLite save has fewer pages after the town cleanup. Did the file actually shrink? Compare table membership, both checks, file and logical byte lengths, and reusable whole-page space. Reconcile the available B-tree breakdown and state what cannot be compared.",
+  "inputs": {
+    "context": "Synthetic offline town project, build 18, schema revision 5. These are complete aggregate readings from two independently completed, consistent, local SQLite 3 backups of the same profile, before and after cleanup. Both directories remained frozen with no companions, writers or sync activity. Main table lists already omit internal objects. Each read-only inspector used its linked SQLite build. Compute logical bytes as page_size times page_count, reusable bytes as page_size times freelist_count and signed changes as after minus before. DBSTAT covers B-tree pages including internal objects when available.",
+    "before": {
+      "tables": [
+        "homes",
+        "lots",
+        "notes"
+      ],
+      "integrity_check": "ok",
+      "foreign_key_check": {
+        "violations": 0
+      },
+      "storage": {
+        "file_bytes": 49152,
+        "page_size": 2048,
+        "page_count": 24,
+        "freelist_count": 2
+      },
+      "dbstat": {
+        "status": "ok",
+        "bytes_by_object": {
+          "sqlite_schema": 2048,
+          "homes": 16384,
+          "lots": 12288,
+          "notes": 8192,
+          "homes_by_lot": 6144
+        }
+      }
+    },
+    "after": {
+      "tables": [
+        "homes",
+        "lots",
+        "visits"
+      ],
+      "integrity_check": "ok",
+      "foreign_key_check": {
+        "violations": 0
+      },
+      "storage": {
+        "file_bytes": 57344,
+        "page_size": 4096,
+        "page_count": 14,
+        "freelist_count": 5
+      },
+      "dbstat": {
+        "status": "unavailable"
+      }
+    }
+  },
+  "expected": [
+    "The main tables change from homes, lots, notes to homes, lots, visits. Added visits, removed notes, retained homes and lots. Both integrity checks are ok and both declared-reference counts are zero.",
+    "Before: 24 times 2048 = 49152 logical bytes. After: 14 times 4096 = 57344 logical bytes. Each matches its file length. Both file and logical lengths increased by 8192 bytes despite ten fewer pages.",
+    "Whole reusable pages account for 2 times 2048 = 4096 bytes before and 5 times 4096 = 20480 bytes after, a gain of 16384 bytes. The non-freelist portion changes from 45056 to 36864 bytes, down 8192.",
+    "The five before B-tree entries sum to 45056 bytes, including sqlite_schema and the homes_by_lot index. Together with 4096 free bytes this accounts for the 49152-byte file in this example. After DBSTAT is unavailable, so no per-object deltas can be computed."
+  ],
+  "limits": [
+    "An unavailable breakdown is not zero. Freelist bytes do not measure slack inside pages still in use. A B-tree sum need not account for every non-free byte in other files.",
+    "Do not infer deleted record counts, data loss, a need for repair or successful loading from space changes, table names or clean checks."
+  ]
+}

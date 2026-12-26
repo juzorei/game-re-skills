@@ -10,5 +10,73 @@
   {
     "query": "Сравни два JSON-экспорта одного сохранения и покажи, какие поля изменились после покупки предмета.",
     "should_trigger": false
+  },
+  {
+    "query": "My completed offline save export still has an empty slot.db-journal alongside it. Can it be treated as standalone for a read-only SQLite check?",
+    "should_trigger": true
+  },
+  {
+    "query": "Из старого и нового JSON инвентаря проверь правильность переноса слотов по таблице новых ID. Итоги по типам предметов совпадают.",
+    "should_trigger": false
+  },
+  {
+    "query": "После чистки инвентаря размер SQLite-бэкапа не уменьшился. Сравни две штатные автономные копии по числу байтов в свободных страницах.",
+    "should_trigger": true
+  },
+  {
+    "query": "The game rejects one of my two self-contained SQLite backups. Compare their main tables and separate structural errors from broken declared links without showing row data.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you check whether the ID column of items.csv is unique and how many keys in drops.csv fail to match it? The database isn't available.",
+    "should_trigger": false
+  },
+  {
+    "query": "Отчёт по автономной копии сохранения даёт integrity_check=ok, а foreign_key_check вернул два нарушения. Противоречат ли результаты друг другу и что именно посчитано?",
+    "should_trigger": true
+  },
+  {
+    "query": "В логе игры после выбора слота идут ошибки чтения и сообщения загрузчика. Установи первое связанное со сбоем событие по номерам строк.",
+    "should_trigger": false
+  },
+  {
+    "query": "Both snapshot files have eight pages, but their page sizes differ. Compare logical bytes, file length and reusable space, and note added or removed tables.",
+    "should_trigger": true
+  },
+  {
+    "query": "Доступны только готовые результаты dbstat для двух локальных резервных копий SQLite. Сколько занимают таблицы и индексы и почему сумма не совпадает с размером файла?",
+    "should_trigger": true
+  },
+  {
+    "query": "What fields changed in the JSON save after the workshop purchase? I have the baseline and an idle save too.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our save inspector reports zero reference violations. Can you interpret that alongside the table inventory and integrity result if the SQLite save schema declares no foreign keys?",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух снимках отладчика игры посчитай изменение allocated в байтах. Это показания оперативной памяти, не размер сохранения.",
+    "should_trigger": false
+  },
+  {
+    "query": "Рядом с локальной копией slot.db ничего нет, но никто не помнит, как её делали. Достаточно ли этого, чтобы безопасно проверить структуру и таблицы сохранения?",
+    "should_trigger": true
+  },
+  {
+    "query": "The new slot format adds two required properties. Assess backwards compatibility from the old and new JSON schemas before we write any saves.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which names in this exported SQLite catalog are actual game tables? Exclude views and internal sqlite_ objects and summarize both read-only checks for the snapshot.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни две автономные SQLite-выгрузки одного профиля до и после патча. Какие таблицы добавились и не стало ли больше нарушений внешних ключей?",
+    "should_trigger": true
+  },
+  {
+    "query": "My startup transcript ends with 'could not open save'. Identify the first relevant IO error and group retries by path; no database was exported.",
+    "should_trigger": false
   }
 ]
