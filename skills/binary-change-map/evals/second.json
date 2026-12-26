@@ -1,0 +1,22 @@
+{
+  "request": "An offline list got shorter. Compare the copies by position twice: once with no repeat and once with the supplied zero-length repeat. What changes in the report? Use half-open byte offsets.",
+  "inputs": {
+    "boundary": "Complete synthetic files, no envelope. Compare before to after and, when present, before to idle. Do not realign rows.",
+    "before_hex": "41 42 43 44 45 46 47",
+    "after_hex": "41 43 44 44 46",
+    "trials": {
+      "A": "No idle file supplied.",
+      "B": "Idle exists with exactly 0 bytes."
+    }
+  },
+  "expected": [
+    "Before has 7 bytes and after has 5. Both trials give [1,3) and [4,5) as changed, with offset 3 equal. The before-only tail is [5,7) = 46 47.",
+    "A has null control size and no control tail. All three changed bytes are provisional candidates in the two runs, none ambiguous or uncontrolled.",
+    "B has size 0 for idle, no paired idle differences and a before-only control tail [0,7). Both action runs are uncontrolled; candidates and ambiguous are empty.",
+    "The paired totals remain 3 + 0 + 0 and 0 + 0 + 3 respectively."
+  ],
+  "limits": [
+    "The before-only suffix is not a reconstruction of the deleted records.",
+    "No-action stability is untested in both trials; an empty repeat is not a matching repeat."
+  ]
+}

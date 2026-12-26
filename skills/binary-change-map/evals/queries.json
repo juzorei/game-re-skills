@@ -10,5 +10,73 @@
   {
     "query": "Два сохранения экспортированы в JSON. Покажи по путям, у каких предметов изменилось количество, не учитывая порядок ключей.",
     "should_trigger": false
+  },
+  {
+    "query": "У меня три копии учебной сцены: исходная, после перемещения камеры и повторный экспорт исходной. Где меняется только первая пара и где изменения совпадают по позиции?",
+    "should_trigger": true
+  },
+  {
+    "query": "The idle export stops two bytes early. Which differing offsets are untested rather than confirmed stable?",
+    "should_trigger": true
+  },
+  {
+    "query": "Таблица стала короче. Отдели исчезнувший конец исходника от замен в общей части и посчитай байты в каждой группе.",
+    "should_trigger": true
+  },
+  {
+    "query": "Two saves differ at bytes 4, 5 and 7. Can you give me the maximal half-open runs and flag any also touched by a no-action save?",
+    "should_trigger": true
+  },
+  {
+    "query": "В контрольном файле байт стал 11, а после правки — 12 вместо исходного 10. Как отразить такое пересечение в карте различий?",
+    "should_trigger": true
+  },
+  {
+    "query": "My no-action file is actually empty, not missing. How does that change the classification of the differing spans in these two local exports?",
+    "should_trigger": true
+  },
+  {
+    "query": "Повторная выгрузка без действий поменяла область, которая в паре до и после совпадает. Не потеряй её при разметке различий.",
+    "should_trigger": true
+  },
+  {
+    "query": "A label grew by one byte. I just need the same-position mismatch runs and the unmatched suffix, even if the rest has shifted.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни два среза равной длины от адреса файла 0x120. Пересчитай локальные интервалы различий в смещения исходного файла.",
+    "should_trigger": true
+  },
+  {
+    "query": "No baseline repeat was captured for this palette change. Can I still get a provisional list of differing byte intervals and a length check?",
+    "should_trigger": true
+  },
+  {
+    "query": "Match the old and new waypoint rows by stable station ID after the editor sorted them, and report changes to dwell times.",
+    "should_trigger": false
+  },
+  {
+    "query": "По трём таблицам с известным числом объектов определи смещение поля ширины и шаг до следующего объекта.",
+    "should_trigger": false
+  },
+  {
+    "query": "Audit the reserializer against the requested quantity edit, including the unknown bytes attached to each item ID.",
+    "should_trigger": false
+  },
+  {
+    "query": "Нарисуй готовые диапазоны кандидатов и хвоста из отчёта на одной ASCII-шкале.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which scene nodes were renamed in these two decoded trees? Child order is irrelevant.",
+    "should_trigger": false
+  },
+  {
+    "query": "После вставки строки сместился весь остаток. Восстанови соответствие записей по ключам, чтобы не считать сдвиг изменением содержимого.",
+    "should_trigger": false
+  },
+  {
+    "query": "The before and after exports use different schema revisions. Can each reader still open files from the other writer?",
+    "should_trigger": false
   }
 ]
