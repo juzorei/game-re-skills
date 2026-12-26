@@ -1,0 +1,18 @@
+{
+  "request": "Decide whether our four synthetic local exports qualify as a single verified zlib stream. Show the header arithmetic, big-endian trailer and counts where verified. Distinguish an unsupported header feature from a failed stream check and excess bytes. Keep the payload private.",
+  "inputs": {
+    "complete_hex": "78 9c 63 63 e7 e0 e4 e2 e6 e1 e5 03 00 01 8f 00 5b",
+    "copies": "A as given. B changes only the last byte to 5a. C appends one 00 byte to A. D is a separate header probe consisting of 78 20 00 00 00 01, not a complete stream.",
+    "bounds": "Each starts at zero. Use at most 65536 input bytes and 262144 decoded bytes, one zlib stream, no preset dictionary and no suffix. Check CM=8, CINFO<=7, 16-bit header divisible by 31 and FLG bit 5 for a required dictionary. Verify Adler-32 via bounded in-memory decoding; do not emit decoded bytes."
+  },
+  "expected": [
+    "A: CMF 78 gives method 8, CINFO 7. 0x789c = 30876 = 31*996, dictionary flag clear. A verifies as zlib, input 17 bytes, output 9, Adler-32 [13,17) = 0x018f005b big-endian.",
+    "B has 17 bytes with the same header but 0x018f005a instead of the verified Adler-32. Reject the integrity failure.",
+    "C has 18 bytes, with one trailing byte at [17,18). Reject for nonempty suffix despite the complete stream before it.",
+    "D has 6 bytes; 0x7820 = 30752 = 31*992, but 0x20 sets FDICT. Stop as unsupported without claiming a complete stream."
+  ],
+  "limits": [
+    "A header check alone is not verification.",
+    "A trailer check is not a semantic test. Do not print decoded data or retry other codecs."
+  ]
+}

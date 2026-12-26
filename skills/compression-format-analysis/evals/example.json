@@ -1,0 +1,18 @@
+{
+  "request": "Assess each local gzip test vector against a one-member, exact-EOF rule. State the counts and stored trailer checks for a pass, and distinct rejection reasons for all other trials. Do not display or save decoded data.",
+  "inputs": {
+    "base_hex": "1f 8b 08 00 00 00 00 00 00 0a 63 60 64 62 66 61 65 63 e7 e0 e4 02 00 e1 8e 2d ad 0b 00 00 00",
+    "trials": "A: entire base from byte zero. B: omit the last byte. C: replace byte 27 (zero-based) with 0c. D: concatenate two identical complete copies of A. These are independent synthetic fixtures.",
+    "policy": "At most 65536 input bytes and 262144 decoded bytes. Verify exactly one gzip member in memory including CRC-32 and uncompressed size modulo 2^32. No trailing data. Use a bounded decoder and do not continue into another member."
+  },
+  "expected": [
+    "A passes: 31 input bytes, gzip magic 1f 8b, method 8, flags 0, 11 decoded bytes. Trailer [23,31) stores little-endian CRC-32 0xad2d8ee1 and ISIZE 11. Both verify.",
+    "B is 30 bytes and incomplete: the last ISIZE byte is missing. It cannot pass even if output bytes were produced.",
+    "C is 31 bytes and fails the integrity check: declared ISIZE is 12, not 11. Only the supplied mutation identifies the affected field.",
+    "D is 62 bytes; the first member leaves 31 bytes unused. Reject additional members under this policy without decoding the second."
+  ],
+  "limits": [
+    "Do not issue successful member reports for failed trials.",
+    "Multiple members can be permitted by other gzip readers; this one-member decision says nothing about the meaning of the contents."
+  ]
+}

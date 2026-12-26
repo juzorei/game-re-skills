@@ -10,5 +10,73 @@
   {
     "query": "У меня обычный ZIP-пакет ресурсов. Сравни список путей в его каталоге с манифестом поставки, не извлекая файлы.",
     "should_trigger": false
+  },
+  {
+    "query": "Первые байты выгрузки 78 9c. Достаточно ли этого для zlib или надо ещё убедиться, что поток завершился и Adler-32 совпал?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our offline exporter produced two concatenated gzip members. How would a check restricted to exactly one member classify this file?",
+    "should_trigger": true
+  },
+  {
+    "query": "Флаги gzip в моём тестовом фрагменте выглядят необычно. Проверь допустимость заголовка и остановись при неподдерживаемых битах.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you verify a complete local DEFLATE stream with a zlib wrapper and report the input and output lengths without printing the decoded data?",
+    "should_trigger": true
+  },
+  {
+    "query": "Четыре последних байта моего образца gzip не совпадают с размером результата. Что именно должна проверить процедура для одного сжатого блока?",
+    "should_trigger": true
+  },
+  {
+    "query": "A known zlib export is missing its final byte. Can the member pass if the decoder has already produced the expected number of bytes?",
+    "should_trigger": true
+  },
+  {
+    "query": "В тесте распакованные данные ровно 262144 байта, а в соседнем случае на байт больше. Как разделить превышение лимита и ошибку формата gzip?",
+    "should_trigger": true
+  },
+  {
+    "query": "My zlib header requests a preset dictionary. Is it supported by a standalone check with no dictionary supplied?",
+    "should_trigger": true
+  },
+  {
+    "query": "К корректному потоку zlib приписан один ноль. Проверь, остался ли лишний хвост за концом потока при строгом чтении файла целиком.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare these two small compressed fixtures from our own editor: which wrapper is present in each, and which end checks can be verified within the output cap?",
+    "should_trigger": true
+  },
+  {
+    "query": "The file begins with RIFF. Check whether the form type and first audio header are consistent with WAVE.",
+    "should_trigger": false
+  },
+  {
+    "query": "Уже распакованная таблица содержит строки разного размера с префиксом u16. Разметь границы записей до хвоста.",
+    "should_trigger": false
+  },
+  {
+    "query": "I have a section directory giving stored sizes and offsets. Map the opaque chunks and any alignment holes without inflating them.",
+    "should_trigger": false
+  },
+  {
+    "query": "У экспортов с разным уровнем сжатия нужно сравнить только размеры и диапазоны несовпадающих байтов по позициям.",
+    "should_trigger": false
+  },
+  {
+    "query": "The compact data is an unframed Protobuf lesson. Show the top-level tags and byte counts, not values.",
+    "should_trigger": false
+  },
+  {
+    "query": "Составь .ksy для обёртки с известным полем размера, непрозрачной полезной частью и фиксированной концовкой.",
+    "should_trigger": false
+  },
+  {
+    "query": "Using the editor's paired values, decide whether this already decoded integer and caption use a fixed prefix or CBOR.",
+    "should_trigger": false
   }
 ]
