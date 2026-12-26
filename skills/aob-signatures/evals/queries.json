@@ -10,5 +10,74 @@
   {
     "query": "Check the PNG header and IHDR fields of this renamed file.",
     "should_trigger": false
+  },
+  {
+    "query": "I have match counts from three invented arrays. Can I describe the byte mask as unique on this sample?",
+    "should_trigger": true
+  },
+  {
+    "query": "В учебном наборе маска не нашлась ровно один раз. Как записать пропуск, не перепутав его с дубликатом?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our toy pattern report groups equal fixture IDs. Does testing a second copy count as a second build?",
+    "should_trigger": true
+  },
+  {
+    "query": "Отчёт по двум вариантам маски дал по одному совпадению, но метки объектов разные. Что считать подтверждённым?",
+    "should_trigger": true
+  },
+  {
+    "query": "Why isn't a unique hit on a synthetic sample enough to identify the intended label?",
+    "should_trigger": true
+  },
+  {
+    "query": "Для отчёта по AOB у меня есть число совпадений без идентификаторов. Какие выводы о точности допустимы?",
+    "should_trigger": true
+  },
+  {
+    "query": "A negative control still reports a byte-pattern match on my demo data. Does the test pass?",
+    "should_trigger": true
+  },
+  {
+    "query": "Как честно сравнить две маски в лабораторной работе, если для одной пропущен контрольный пример?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our exercise counts pattern hits per fixture and per pack. Which count answers uniqueness on each input?",
+    "should_trigger": true
+  },
+  {
+    "query": "Нулевое число совпадений маски и незавершённая проверка в таблице отмечены одинаково. Как их разделить?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare two exported coordinate grids for unit scale.",
+    "should_trigger": false
+  },
+  {
+    "query": "Почему в сохранении появляются лишние байты даже при бездействии?",
+    "should_trigger": false
+  },
+  {
+    "query": "I have a list of symbol package IDs. Which one matches the build manifest?",
+    "should_trigger": false
+  },
+  {
+    "query": "Посчитай пустые страницы SQLite после удаления записей.",
+    "should_trigger": false
+  },
+  {
+    "query": "Should I decode the lengths in my toy packet as big endian?",
+    "should_trigger": false
+  },
+  {
+    "query": "У меня уже есть пары объектов двух версий редактора. Какие старые комментарии не противоречат новым?",
+    "should_trigger": false
+  },
+  {
+    "query": "У меня один результат. Достаточно этого или нужно больше?",
+    "should_trigger": false,
+    "expected": "clarify"
   }
 ]

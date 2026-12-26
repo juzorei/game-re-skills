@@ -1,0 +1,19 @@
+{
+  "request": "Classify the match counts from a classroom byte-pattern exercise. Does the rule “exactly one match per fixture” pass?",
+  "inputs": {
+    "hits": {
+      "A": 1,
+      "B": 2,
+      "C": 0,
+      "D": null
+    },
+    "null_means": "not tested"
+  },
+  "expected": [
+    "A alone passes; B is ambiguous and C has no match.",
+    "D is untested, not a zero. The rule does not pass."
+  ],
+  "limits": [
+    "A count cannot establish the identity of the matching object."
+  ]
+}

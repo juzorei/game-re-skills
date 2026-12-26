@@ -1,0 +1,32 @@
+{
+  "request": "Compare this toy pattern report with our independent labels. How many positive and negative controls passed?",
+  "inputs": {
+    "positive": [
+      {
+        "wanted": "box",
+        "matched": [
+          "box"
+        ]
+      },
+      {
+        "wanted": "tile",
+        "matched": [
+          "tree"
+        ]
+      }
+    ],
+    "negative": [
+      {
+        "wanted": null,
+        "matched": []
+      }
+    ]
+  },
+  "expected": [
+    "Only one of two positives passed: tree is not tile.",
+    "The single negative passed because it had no matches."
+  ],
+  "limits": [
+    "Do not infer performance on unobserved fixtures."
+  ]
+}
