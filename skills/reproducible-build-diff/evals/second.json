@@ -1,0 +1,17 @@
+{
+  "request": "Compare our two local GNU checksum reports in the given order. Keep paths with spaces, explain the markers, and say whether a mode or time change can be counted.",
+  "inputs": {
+    "context": "Same workshop build recipe and complete file selection on a platform where both text and binary markers hash the same bytes. Untagged GNU format: 64 hex digits, space, marker (space or *), relative path. Remove at most one leading ./; preserve filename case and spaces.",
+    "old": "6bdb262b0201799aefb0ae4116c6fb88f549425e30cd85a7f75a06be246751cf  ./data/east map.txt\n3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe *bin/demo\n3316348dbadfb7b11c7c2ea235949419e23f9fa898ad2c198f999617912a9925  ReadMe\n148de9c5a7a44d19e56cd9ae1a554bf67847afb0c58f6e12fa29ac7ddfca9940  ui/panel\n",
+    "new": "3316348dbadfb7b11c7c2ea235949419e23f9fa898ad2c198f999617912a9925  README\n148DE9C5A7A44D19E56CD9AE1A554BF67847AFB0C58F6E12FA29AC7DDFCA9940 *ui/panel\n6bdb262b0201799aefb0ae4116c6fb88f549425e30cd85a7f75a06be246751cf *data/east map.txt\nfb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990 *./bin/demo\n"
+  },
+  "expected": [
+    "Normalize ./data/east map.txt and ./bin/demo. matching_sha256: data/east map.txt and ui/panel. Hex letter case does not change a digest.",
+    "content_changed: bin/demo, 3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe to fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990. Removed ReadMe and added README; case-sensitive paths differ even with the same digest.",
+    "There are four rows per side and five distinct normalized paths. The space and asterisk are input markers, not permission bits. Size, mode and mtime are unavailable for every path."
+  ],
+  "limits": [
+    "Do not classify matching digests as unchanged in all metadata or compute a metadata-only count. Request full, comparable JSON records for that question.",
+    "The report does not prove a rename, a specific cause for the changed digest or complete reproducibility."
+  ]
+}

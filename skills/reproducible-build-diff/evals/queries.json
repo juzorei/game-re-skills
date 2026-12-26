@@ -10,5 +10,73 @@
   {
     "query": "I have a single C++ source file and want a controlled experiment to measure the effect of changing the compiler optimization preset, not a manifest comparison.",
     "should_trigger": false
+  },
+  {
+    "query": "Our two clean build reports list the same files in different orders. Can you match case-sensitive paths and separate changed digests from permission adjustments?",
+    "should_trigger": true
+  },
+  {
+    "query": "В отчётах по нашему пакету у одной карты поменялись и хеш, и время. В какую категорию её отнести, чтобы не учитывать дважды?",
+    "should_trigger": true
+  },
+  {
+    "query": "I only have the GNU sha256sum text from both classroom exports. Can you compare ./data/level one.txt with data/level one.txt and say which metadata questions remain open?",
+    "should_trigger": true
+  },
+  {
+    "query": "У двух инвентарей нашего релиза совпадает SHA-256, а размеры для этого значения разные. Можно ли вообще принимать такую пару для отчёта о воспроизводимости?",
+    "should_trigger": true
+  },
+  {
+    "query": "The loose files in my demo rebuild have identical recorded content and shifted mtimes. Does that settle whether the final zip would be byte-identical?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сверь две описи нашей игры с разными значениями locale и одним исходным ревизионным номером. Какие результаты можно описать, не называя сборки контролируемыми?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our manifests differ only in the capitalization of one path and the letter case of several SHA-256 strings. Which of these should change the inventory results?",
+    "should_trigger": true
+  },
+  {
+    "query": "В сохранённых списках sha256sum у нас строка с пробелами в имени и маркером звёздочки. Это изменение прав или совпадение контрольной суммы?",
+    "should_trigger": true
+  },
+  {
+    "query": "Please check the self-comparison and reverse comparison of these two package inventories. Our report counts the same removed note as a confirmed rename.",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть две JSON-выгрузки членов архива учебного проекта. Разнеси отличия по содержимому и метаданным и проверь, одинаковая ли точность отметок времени.",
+    "should_trigger": true
+  },
+  {
+    "query": "По двум таблицам APK Analyzer нашей демки объясни рост размера resources.arsc и снижение оценки скачивания всего APK.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our native plugin did not gain files, but its direct imports changed. Which required names are covered by this release manifest?",
+    "should_trigger": false
+  },
+  {
+    "query": "В старой и новой выгрузках .NET нашего редактора сравни видимые методы и свойства, сохранив точные сигнатуры перегрузок.",
+    "should_trigger": false
+  },
+  {
+    "query": "Do these two ELF type reports show an ABI problem for old clients after we widened a public record field?",
+    "should_trigger": false
+  },
+  {
+    "query": "По двум сохранениям нашей настольной игры с известным изменением числа ходов найди, какие поля изменились в выгрузке состояния.",
+    "should_trigger": false
+  },
+  {
+    "query": "Use our supplied Android crash mappings and saved stack to identify which build produced the reported exception.",
+    "should_trigger": false
+  },
+  {
+    "query": "В двух отчётах нашей системы сборки сопоставлены идентификаторы ресурсов и ссылки. Какие корневые сцены теряют зависимость после переименования материала?",
+    "should_trigger": false
   }
 ]

@@ -1,0 +1,97 @@
+{
+  "request": "Create a mutually exclusive inventory diff for our two teaching builds. Reconcile the path counts, show combined changes on one line and check the claim that this was only a timestamp shift.",
+  "inputs": {
+    "scope": "Our synthetic loose regular files, fixed source r3, dependencies, recipe, toolchain, target, locale, working-root policy and inclusion rules. Entire-file SHA-256. Mode is octal text, time is Unix seconds. Compare left to right.",
+    "left": {
+      "build": "practice-8",
+      "artifacts": [
+        {
+          "path": "maps/red.txt",
+          "size": 5,
+          "sha256": "b0c6c371246a2a6944a0e060e520e751600088716f4dc6ad8ce9899960951de9",
+          "mode": "0644",
+          "mtime": 1700000000
+        },
+        {
+          "path": "bin/start",
+          "size": 3,
+          "sha256": "c2fc355f2b52e01ea670dc8b27f1c8f3a268d68b4b399a0cf91544cb975792df",
+          "mode": "0755",
+          "mtime": 1700000000
+        },
+        {
+          "path": "ui/font.txt",
+          "size": 5,
+          "sha256": "f371de46ba8e88d7ec0e55ad039d09581616bc7fc35d9a7be4d282867c4435d6",
+          "mode": "0644",
+          "mtime": 1700000000
+        },
+        {
+          "path": "notes/old.txt",
+          "size": 5,
+          "sha256": "0a57622f8e3fdc35e351e073c75da66505301be57061c92efa3563740e9e2147",
+          "mode": "0644",
+          "mtime": 1700000000
+        },
+        {
+          "path": "ui/hint.txt",
+          "size": 5,
+          "sha256": "5ad4ef6d09370a2ea177c6e0791ced07b9442e703529cd66adb62da695f24b75",
+          "mode": "0644",
+          "mtime": 1700000000
+        }
+      ]
+    },
+    "right": {
+      "build": "practice-9",
+      "artifacts": [
+        {
+          "path": "ui/hint.txt",
+          "size": 5,
+          "sha256": "5ad4ef6d09370a2ea177c6e0791ced07b9442e703529cd66adb62da695f24b75",
+          "mode": "0644",
+          "mtime": 1700000000
+        },
+        {
+          "path": "maps/red.txt",
+          "size": 5,
+          "sha256": "94c1c0d526f9849bd1706d8dd910658141f0488cd661cf1b6713644c2ec2c9df",
+          "mode": "0644",
+          "mtime": 1700000090
+        },
+        {
+          "path": "ui/font.txt",
+          "size": 5,
+          "sha256": "f371de46ba8e88d7ec0e55ad039d09581616bc7fc35d9a7be4d282867c4435d6",
+          "mode": "0644",
+          "mtime": 1700000030
+        },
+        {
+          "path": "bin/start",
+          "size": 3,
+          "sha256": "c2fc355f2b52e01ea670dc8b27f1c8f3a268d68b4b399a0cf91544cb975792df",
+          "mode": "0644",
+          "mtime": 1700000000
+        },
+        {
+          "path": "notes/new.txt",
+          "size": 5,
+          "sha256": "0a57622f8e3fdc35e351e073c75da66505301be57061c92efa3563740e9e2147",
+          "mode": "0644",
+          "mtime": 1700000000
+        }
+      ]
+    },
+    "owner_check": "The two maps/red.txt payloads were red1 followed by LF, then red2 followed by LF, in ASCII."
+  },
+  "expected": [
+    "practice-8 to practice-9: removed notes/old.txt; added notes/new.txt. The same reported digest across these different paths does not merge the categories.",
+    "content_changed: maps/red.txt remains 5 bytes but changes from b0c6c371246a2a6944a0e060e520e751600088716f4dc6ad8ce9899960951de9 to 94c1c0d526f9849bd1706d8dd910658141f0488cd661cf1b6713644c2ec2c9df; its mtime also goes from 1700000000 to 1700000090 (+90 s). The payload check confirms different text.",
+    "metadata_only: bin/start mode 0755 to 0644, ui/font.txt mtime 1700000000 to 1700000030 (+30 s). Unchanged: ui/hint.txt.",
+    "Six distinct paths: 1 removed, 1 added, 1 content, 2 metadata only, 1 unchanged. Each side has 5 paths. This is not solely a timestamp shift."
+  ],
+  "limits": [
+    "Do not infer a rename from equal digests or a cause for the changed content from these observations.",
+    "These loose files do not establish the identity or reproducibility of a containing archive."
+  ]
+}
