@@ -1,0 +1,87 @@
+{
+  "request": "The test dashboard plots a vertical jump for Lamp and adds two copies of the Profiler totals when the pool slot is recycled. Audit which field changes and allocator deltas are defensible, using the lifetime and session notes.",
+  "inputs": {
+    "context": "Synthetic local Unity 2022.3 debug reports, Linux Mono Development Build Stage-5. Warmed main-thread samples in the same theatre after each scene transition. Each player record contains the full tracked slot roster plus a persistent anchor; one global allocator reading per checkpoint in bytes. Heights in metres. An Editor observation is included only to test comparison scope.",
+    "player": [
+      {
+        "engine": "unity",
+        "session": "show",
+        "sample": 8,
+        "memory_bytes": {
+          "allocated": 9437184,
+          "reserved": 12582912
+        },
+        "objects": [
+          {
+            "id": "lamp:G1",
+            "fields": {
+              "active": true,
+              "world_y": 12
+            }
+          },
+          {
+            "id": "anchor:A",
+            "fields": {
+              "active": true,
+              "world_y": 3
+            }
+          }
+        ]
+      },
+      {
+        "engine": "unity",
+        "session": "show",
+        "sample": 9,
+        "memory_bytes": {
+          "allocated": 9961472,
+          "reserved": 16777216
+        },
+        "objects": [
+          {
+            "id": "lamp:G2",
+            "fields": {
+              "active": false,
+              "world_y": 2
+            }
+          },
+          {
+            "id": "anchor:A",
+            "fields": {
+              "active": true,
+              "world_y": 3.5
+            }
+          }
+        ]
+      }
+    ],
+    "editor_only": {
+      "engine": "unity",
+      "session": "editor",
+      "sample": 10,
+      "memory_bytes": {
+        "allocated": 75497472,
+        "reserved": 100663296
+      },
+      "objects": [
+        {
+          "id": "lamp:G2",
+          "fields": {
+            "active": true,
+            "world_y": 10
+          }
+        }
+      ]
+    },
+    "slot_registry": "Display name Lamp is shared. show:8 registered generation G1. It left the tracked slot before show:9; G2 was assigned to the slot. No destruction or parent-state log was retained."
+  },
+  "expected": [
+    "Only show:8 -> show:9 is a matched player pair. The Editor has another session and environment. lamp:G1 leaves the roster and lamp:G2 enters; do not compute -10 m or a deactivation for a single lamp.",
+    "anchor:A is the sole shared lifetime. It remains active and moves from world Y 3 to 3.5 (+0.5 m). G2 alone is observed inactive in the hierarchy at 2 m.",
+    "The one global allocated change is 9961472 - 9437184 = +524288 bytes. Reserved changes by 16777216 - 12582912 = +4194304 bytes. Count neither twice, regardless of roster length.",
+    "A lifecycle record for G1 and a matched player-only idle interval would test disappearance and background allocator changes separately."
+  ],
+  "limits": [
+    "Leaving the observed slot is not proof of destruction. G2 being inactive does not identify its activeSelf flag or its parent state.",
+    "No movement between generations, per-lamp memory cost or leak can be inferred from shared labels or global counters."
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "request": "The pool owner claims the crate was destroyed and released the whole difference in Unity memory. Check that claim against the observer and hierarchy notes. Report signed deltas and compare the idle interval separately.",
+  "inputs": {
+    "context": "Local synthetic report from my Unity 2022.3 Win64 IL2CPP Development Build Bay-6. Persistent main-thread observer, warmed profiler. Same dock scene, one stable generation per session. Samples 14 and 15 are settled checkout and pool return, or an equally long idle wait. Transform heights in metres. active is activeInHierarchy; counts in memory_bytes are Unity allocator counters.",
+    "return": [
+      {
+        "engine": "unity",
+        "session": "pool6",
+        "sample": 14,
+        "memory_bytes": {
+          "allocated": 17825792,
+          "reserved": 25165824
+        },
+        "objects": [
+          {
+            "id": "crate:7",
+            "fields": {
+              "active": true,
+              "world_y": 2.25
+            }
+          }
+        ]
+      },
+      {
+        "engine": "unity",
+        "session": "pool6",
+        "sample": 15,
+        "memory_bytes": {
+          "allocated": 14680064,
+          "reserved": 25165824
+        },
+        "objects": [
+          {
+            "id": "crate:7",
+            "fields": {
+              "active": false,
+              "world_y": -1.25
+            }
+          }
+        ]
+      }
+    ],
+    "idle": [
+      {
+        "engine": "unity",
+        "session": "idle6",
+        "sample": 14,
+        "memory_bytes": {
+          "allocated": 16777216,
+          "reserved": 25165824
+        },
+        "objects": [
+          {
+            "id": "crate:2",
+            "fields": {
+              "active": true,
+              "world_y": 2.25
+            }
+          }
+        ]
+      },
+      {
+        "engine": "unity",
+        "session": "idle6",
+        "sample": 15,
+        "memory_bytes": {
+          "allocated": 15728640,
+          "reserved": 25165824
+        },
+        "objects": [
+          {
+            "id": "crate:2",
+            "fields": {
+              "active": true,
+              "world_y": 2.25
+            }
+          }
+        ]
+      }
+    ],
+    "assertion": "pool6:15 still resolves the same crate:7. Its activeSelf is true and the parent pool root is inactive. Inspector world Y is -1.25."
+  },
+  "expected": [
+    "pool6 samples 14 -> 15: crate:7 persists, active true -> false, world_y 2.25 -> -1.25 m (delta -3.5 m). The inactive parent explains the hierarchy flag despite activeSelf=true. The assertion corroborates the position and contradicts destruction.",
+    "Allocated changes by 14680064 - 17825792 = -3145728 bytes (-3 MiB); reserved remains 25165824 bytes (24 MiB), delta 0.",
+    "idle6 crate:2 stays active at 2.25 m. Allocated falls 1048576 bytes (-1 MiB), reserved is unchanged. The return change minus the idle change is -2097152 bytes (-2 MiB).",
+    "Constant reservation is consistent with retained allocator capacity. For ownership evidence compare per-instance references and sizes over matched later returns."
+  ],
+  "limits": [
+    "Allocated and reserved overlap; do not add them or call either process residency. Neither the raw nor idle-adjusted decrease is a per-crate size.",
+    "One paired interval cannot establish a leak, long-term retention or how the pool will reuse this instance."
+  ]
+}

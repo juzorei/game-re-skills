@@ -10,5 +10,73 @@
   {
     "query": "I already have a series of live object counts across warmed scene reloads. Is it a plateau?",
     "should_trigger": false
+  },
+  {
+    "query": "I have three Unity object rows and one Profiler reading per checkpoint. How should I report the allocator delta without counting it per GameObject?",
+    "should_trigger": true
+  },
+  {
+    "query": "The C# observer reported a destroyed target instead of a JSON payload on pool return. Is that evidence of an inactive instance or a missing sample?",
+    "should_trigger": true
+  },
+  {
+    "query": "У отключённого в иерархии объекта пропала запись LateUpdate. По журналу внешнего наблюдателя сцены выясни, был ли он всё ещё доступен при возврате.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can I compare the Mono Editor and IL2CPP player allocator pairs in this report as one continuous run of the same Unity scene?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our native plugin's public C# assembly export changed. Which previously visible method signatures disappeared between builds?",
+    "should_trigger": false
+  },
+  {
+    "query": "We have the same crate label in consecutive Unity checkpoints, but the pool ledger shows a new generation. Is a world_y delta meaningful here?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни по когортам managed и native в шести контрольных точках Memory Profiler собственные размеры объектов при одинаковом количестве экземпляров.",
+    "should_trigger": false
+  },
+  {
+    "query": "В диагностике Unity Profiler.supported оказался false. Можно ли считать нули в сводке настоящим падением памяти при деактивации персонажа?",
+    "should_trigger": true
+  },
+  {
+    "query": "The Build Layout export lists a shared material GUID in two bundles. Are both entries implicit placements?",
+    "should_trigger": false
+  },
+  {
+    "query": "У нас есть Memory Profiler CSV для семи возвратов. Определи, остановился ли рост числа нативных материалов относительно простоя.",
+    "should_trigger": false
+  },
+  {
+    "query": "Does this Unreal actor's hidden flag change when the level streams out? Check the two UsedPhysical reports.",
+    "should_trigger": false
+  },
+  {
+    "query": "В двух снимках Development Build у одного GameObject уменьшился allocated при том же reserved. Сколько байт изменилось и можно ли приписать их самому объекту?",
+    "should_trigger": true
+  },
+  {
+    "query": "По тексту сцены Unity и .meta определи, к какому объекту относится fileID в ссылке на скрипт.",
+    "should_trigger": false
+  },
+  {
+    "query": "В таблице кадров из той же сборки Unity посчитай число интервалов больше бюджета на переходе между сценами.",
+    "should_trigger": false
+  },
+  {
+    "query": "После загрузки инвентаря в Unity изменился резерв памяти. Сопоставь это с холостым замером в той же отладочной сборке и состоянием объекта.",
+    "should_trigger": true
+  },
+  {
+    "query": "My Unity pool report shows activeSelf true but active false. Does the parent state in the debug assertion explain the JSON without a destruction event?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь по готовому отчёту Unity, совпадает ли world_y с показанием позиции в мире или с локальной координатой под родителем.",
+    "should_trigger": true
   }
 ]
