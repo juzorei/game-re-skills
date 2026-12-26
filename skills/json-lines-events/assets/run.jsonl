@@ -1,0 +1,6 @@
+{"stream":"map","seq":10,"event":"open","label":"café"}
+{"stream":"fx","seq":1,"event":"start"}
+{"stream":"map","seq":13,"event":"exit"}
+{"stream":"map","seq":11,"event":"tile","note":"a\nb"}
+{"stream":"fx","seq":1,"event":"start"}
+{"stream":"map","seq":14,"event":"exit"}

@@ -1,0 +1,15 @@
+{
+  "request": "The last line of late.ndjson lacks a newline. Can you read the final object under a tolerant JSON Lines profile, identify any jump and remaining gap, and give byte starts for all records?",
+  "inputs": {
+    "late.ndjson": "{\"stream\":\"ui\",\"seq\":7,\"event\":\"a\"}\r\n{\"stream\":\"ui\",\"seq\":9,\"event\":\"b\"}\r\n{\"stream\":\"ui\",\"seq\":8,\"event\":\"b\"}"
+  },
+  "expected": [
+    "Three complete objects, two CRLF terminators, no final LF. Zero-based starting bytes are 0, 37 and 74.",
+    "ui jumps from 7 to 9 on line 2, then falls to 8 on line 3. The sorted set 7, 8, 9 leaves no internal gap or repeated counter.",
+    "Count one a and two b events. Distinguish tolerance for the last record from the NDJSON serialization requirement."
+  ],
+  "limits": [
+    "An unterminated final record does not by itself prove truncation or that the producer stopped normally.",
+    "Do not reorder arrival evidence or claim strict NDJSON serialization compliance."
+  ]
+}

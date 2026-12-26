@@ -1,0 +1,16 @@
+{
+  "request": "Audit run.jsonl in file order. Each stream counts up by one without resets. Show adjacent jumps, decreases, repeats with first lines, ranges still missing, event counts and the byte position of line 3.",
+  "inputs": {
+    "run.jsonl": "{\"stream\":\"map\",\"seq\":10,\"event\":\"open\",\"label\":\"café\"}\n{\"stream\":\"fx\",\"seq\":1,\"event\":\"start\"}\n{\"stream\":\"map\",\"seq\":13,\"event\":\"exit\"}\n{\"stream\":\"map\",\"seq\":11,\"event\":\"tile\",\"note\":\"a\\nb\"}\n{\"stream\":\"fx\",\"seq\":1,\"event\":\"start\"}\n{\"stream\":\"map\",\"seq\":14,\"event\":\"exit\"}\n"
+  },
+  "expected": [
+    "Six LF-terminated records, two streams. Line 3 starts at zero-based byte 97: the first two UTF-8 lines occupy 57 and 40 bytes.",
+    "map arrives as 10, 13, 11, 14: jumps on lines 3 and 6, a backstep on line 4, no repeats. Its only missing inclusive interval is [12,12].",
+    "map has one open, two exit and one tile event. fx has two starts: line 5 repeats sequence 1 first seen on line 2, with no internal gap.",
+    "Five map counter positions minus four distinct observations leaves one hole, not the sum of the two jumps."
+  ],
+  "limits": [
+    "Do not infer event loss, a retry mechanism or a global time ordering between streams.",
+    "The observed interval gives no prefix or suffix boundary outside the captured counters."
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Our offline match export is one JSON object per line. Can you list missing seq ranges for each stream without treating interleaved writers as one counter?",
+    "should_trigger": true
+  },
+  {
+    "query": "В run.jsonl счётчик карты прыгает с 40 на 43, потом приходит 41. Какие номера так и не появились?",
+    "should_trigger": true
+  },
+  {
+    "query": "Show the first and repeated line numbers for each reused sequence in my NDJSON capture. Keep the original file order.",
+    "should_trigger": true
+  },
+  {
+    "query": "Выгрузка событий в JSONL обрывается без перевода строки. Последний объект целый или это ошибка разбора?",
+    "should_trigger": true
+  },
+  {
+    "query": "The editor reports a malformed JSONL record near the end. Give me the physical line and byte offset, including CRLF and non-ASCII labels.",
+    "should_trigger": true
+  },
+  {
+    "query": "В журнале по одному JSON на строку, поля stream, event и seq. Посчитай события отдельно для звука и интерфейса, не выбрасывай повторы.",
+    "should_trigger": true
+  },
+  {
+    "query": "Is my event writer producing valid JSON Lines? A payload contains an escaped newline and another row seems completely blank.",
+    "should_trigger": true
+  },
+  {
+    "query": "После склейки двух выгрузок NDJSON номер 13 встретился повторно после 15. Покажи откат и первую строку с этим номером.",
+    "should_trigger": true
+  },
+  {
+    "query": "Separate out-of-order arrivals from gaps that never close in this saved JSONL of level transitions. The streams start at different numbers.",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь, не повторяется ли имя поля внутри JSON-объекта в events.ndjson. Обычный импорт оставил только последнее значение.",
+    "should_trigger": true
+  },
+  {
+    "query": "Does the jump to seq 9000000 in this line-delimited JSON leave one contiguous gap? Don't print a row for every absent event.",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть лог JSONL из тестового заезда. Сопоставь номер строки со смещением в байтах и проверь счётчики каждого источника.",
+    "should_trigger": true
+  },
+  {
+    "query": "My mod loader printed 400 warnings before the crash. Which line in this plain text log is the earliest actionable failure?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни две записи повтора в CSV и найди первый тик, где разошлись хеши состояний.",
+    "should_trigger": false
+  },
+  {
+    "query": "This save is one pretty-printed JSON document. Which inventory fields changed between the two snapshots?",
+    "should_trigger": false
+  },
+  {
+    "query": "В Chrome Trace события B и E вложены друг в друга. Посчитай собственное время каждого участка потока.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you turn my per-tick state and action table into a transition diagram for the tutorial door?",
+    "should_trigger": false
+  },
+  {
+    "query": "Как настроить запись новых событий из работающего редактора в удалённый сборщик логов?",
+    "should_trigger": false
+  },
+  {
+    "query": "Read the NDJSON summary I already prepared and recommend a graph for frame-time percentiles, no event validation needed.",
+    "should_trigger": false
+  },
+  {
+    "query": "В бинарном файле длина каждой записи перед данными. Где начинается следующий блок и не выходит ли он за конец файла?",
+    "should_trigger": false
+  }
+]

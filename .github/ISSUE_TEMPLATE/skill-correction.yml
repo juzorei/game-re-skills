@@ -105,6 +105,7 @@ body:
         - frame-pacing-analysis
         - async-load-waterfall
         - crash-bucket-comparison
+        - json-lines-events
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
