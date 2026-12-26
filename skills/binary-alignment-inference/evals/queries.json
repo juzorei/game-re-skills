@@ -1,0 +1,82 @@
+[
+  {
+    "query": "These payload ends and next-header starts fit both 4 and 8 bytes. Which extra export would separate the rules?",
+    "should_trigger": true
+  },
+  {
+    "query": "В WAV нечётный размер JUNK. Пройди стандартные RIFF чанки и покажи байт заполнения.",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь по моим парам границ, идёт ли выравнивание от начала файла или от секции на смещении 6.",
+    "should_trigger": true
+  },
+  {
+    "query": "My exporter sometimes inserts zero bytes of padding. Test the minimum round-up rule against a held-out header.",
+    "should_trigger": true
+  },
+  {
+    "query": "Take this raw tag-length stream and find every chunk boundary. I don't have any independently measured header offsets.",
+    "should_trigger": false
+  },
+  {
+    "query": "All next headers are multiples of four, but one gap is seven bytes. Does that contradict minimal four-byte padding?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни гипотезы 2, 4, 8 и 16 байтов по трассе редактора и покажи первую ошибку для каждой.",
+    "should_trigger": true
+  },
+  {
+    "query": "The GPU manual mandates a 256-byte row pitch. Calculate the size of a 1024-row texture with that known rule.",
+    "should_trigger": false
+  },
+  {
+    "query": "Восстанови поля структуры C++ и расположение базовых классов по готовому отчёту компилятора.",
+    "should_trigger": false
+  },
+  {
+    "query": "Конец блока на 19, следующий заголовок на 24. Какие степени двойки проходят вместе с контрольными парами?",
+    "should_trigger": true
+  },
+  {
+    "query": "The same section moves between exports. Can offsets relative to its start explain these measured gaps better than file alignment?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни два сохранения побайтно и перечисли участки, изменившиеся после покупки предмета.",
+    "should_trigger": false
+  },
+  {
+    "query": "В двух выгрузках одинаково подходят базы 0 и 8 при границе 4. Можно ли их различить по длине промежутков?",
+    "should_trigger": true
+  },
+  {
+    "query": "Reserve the last boundary as a check and predict where the next header should fall for each surviving power of two.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a table of relative starts with a terminal offset. Recover record spans and preserve aliases.",
+    "should_trigger": false
+  },
+  {
+    "query": "Я увеличил полезную часть на байт, а заголовок сдвинулся на восемь. Проверь это по наблюдаемым концам и началам.",
+    "should_trigger": true
+  },
+  {
+    "query": "The file has thousands of fixed-size rows. Infer their common stride from total lengths and record counts.",
+    "should_trigger": false
+  },
+  {
+    "query": "I suspect there is no padding at all. Include alignment one when testing these byte transitions from my asset exporter.",
+    "should_trigger": true
+  },
+  {
+    "query": "Время кадра кратно 16 мс. Проверь, стала ли новая сборка чаще пропускать кадры.",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь, объясняются ли все зазоры минимальным округлением вверх. Уже выровненный конец не должен сдвигаться.",
+    "should_trigger": true
+  }
+]

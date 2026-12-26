@@ -16,6 +16,7 @@ SKILLS = sorted(p.parent for p in (ROOT / "skills").glob("*/SKILL.md"))
 
 # One distinguishing result per documented command. Full checks live with each skill.
 EXAMPLES = {
+    "alignment_candidates": ("survivors.0.alignment", 8),
     "apk_comparison": ("raw_bytes.after", 13400),
     "behavior_state_machine": ("gaps.0.first_missing", 2),
     "binary_bitfield_layout": ("fields.bias.value", -6),

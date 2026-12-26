@@ -1,0 +1,41 @@
+{
+  "request": "Compare file and section alignment using minimum padding. Fit only on the first two pairs, then give each survivor’s held-out prediction and the final verdict.",
+  "inputs": {
+    "source": "Measured exclusive ends and next headers in bytes from an editor trace. No extra fields between them.",
+    "origins": [
+      0,
+      2
+    ],
+    "alignments": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "fit": [
+      [
+        13,
+        16
+      ],
+      [
+        23,
+        24
+      ]
+    ],
+    "check": [
+      [
+        19,
+        24
+      ]
+    ]
+  },
+  "expected": [
+    "Use next = end + (origin - end) mod alignment with a nonnegative remainder. Origin 0 with 4 or 8 fits both pairs. Origin 0 with 16 predicts 32 for the second fit row.",
+    "At origin 2, four predicts 14 and eight predicts 18 on the first fit row. No tested section rule survives fitting.",
+    "File-relative 4 predicts 20 and 8 predicts 24 on the control. Only origin 0 and alignment 8 match. Its five-byte gap is smaller than eight."
+  ],
+  "limits": [
+    "The result is unique only within the tested origins and powers of two. Matching gaps do not identify the bytes or prove writer intent."
+  ]
+}

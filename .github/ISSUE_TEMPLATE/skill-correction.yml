@@ -80,6 +80,7 @@ body:
         - ogg-opus-timing
         - zip-entry-inventory
         - binary-offset-tables
+        - binary-alignment-inference
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

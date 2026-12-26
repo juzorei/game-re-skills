@@ -1,0 +1,38 @@
+{
+  "request": "Which hypotheses remain after this control? Explain whether a further end position could distinguish the origins and design a check for the alignment width.",
+  "inputs": {
+    "source": "Same boundary class across exports. Minimum padding, byte coordinates, pairs are exclusive end and next start.",
+    "origins": [
+      0,
+      8
+    ],
+    "alignments": [
+      4,
+      8
+    ],
+    "fit": [
+      [
+        16,
+        16
+      ],
+      [
+        22,
+        24
+      ]
+    ],
+    "check": [
+      [
+        31,
+        32
+      ]
+    ]
+  },
+  "expected": [
+    "Already aligned 16 advances by zero. Both widths round 22 to 24 and 31 to 32 from either origin.",
+    "All four candidate pairs survive, so the result is ambiguous. Origins 0 and 8 differ by a multiple of both tested alignments and are indistinguishable under these rules.",
+    "For an end at 25 the width-four rules predict 28 and width-eight rules predict 32. That observation can separate widths but not the origins."
+  ],
+  "limits": [
+    "Do not choose eight merely because it is the larger surviving width. Separating congruent origins requires different evidence, such as a shifted section base."
+  ]
+}
