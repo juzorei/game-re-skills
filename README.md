@@ -190,7 +190,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 
 ## Try it without a game
 
-Skills with Python helpers include synthetic inputs and tests. The read-only helpers use Python 3.11+ and the standard library. No packages or game installation required. From a checkout or a [skills release ZIP](https://github.com/juzorei/game-re-skills/releases), try the replay and runtime examples:
+The catalog includes **32 standalone Python helpers** with synthetic inputs and tests. They read local files using Python 3.11+ and the standard library. No packages or game installation required. From a checkout or an unpacked [skills release ZIP](https://github.com/juzorei/game-re-skills/releases), try the replay and runtime examples:
 
 ```bash
 python -I skills/replay-desync/scripts/replay_desync.py skills/replay-desync/assets/left.csv skills/replay-desync/assets/right.csv
@@ -246,13 +246,27 @@ As a Claude Code plugin:
 /plugin install game-re-skills@game-re-skills
 ```
 
-Manually: copy the folders from `skills/` into your agent's skills directory (`~/.claude/skills/`, `~/.agents/skills/`, `.codex/skills/` and so on).
+Manually: copy the **whole folder** of each skill you want from `skills/` into your agent's skills directory (`~/.claude/skills/`, `~/.agents/skills/`, `.codex/skills/` and so on). Keep its assets, scripts and references alongside `SKILL.md`. You don't need the other skill folders.
 
 Install the separate CLI only for skills that call `sigtool`:
 
 ```bash
 pip install game-re-sigtool
 ```
+
+## Check skill selection and answers
+
+Each of the 74 skills has three prompts in `evals/queries.json`: one target in English, one in Russian and a related request that should **not** select that skill. From a repository checkout, generate all 222 prompts without labels:
+
+```bash
+python -I scripts/evaluate_routing.py > prompts.json
+```
+
+Record each choice in a copy called `decisions.json`. Set `choice` to a skill name or `null` for an explicit abstention. Remove untested rows rather than leaving `""`. Run `python -I scripts/evaluate_routing.py decisions.json` to score the choices. The tool does not call a model. Choosing from descriptions is different from observing automatic selection in your client. The top-level `scripts/` directory is not part of the skills ZIP.
+
+`targets.correct` counts exact target selections. `near_misses.avoided` counts cases where the agent avoided one specific wrong skill, including abstentions. It does not prove the alternative was right. `unscored` counts omitted prompts.
+
+To check the **answer**, use one of ten tasks such as [map calibration](skills/coordinate-system-calibration/evals/example.json). Give the agent only `request` and `inputs`, then compare its reply against `expected` and `limits`. See [how to interpret the scores](CONTRIBUTING.md#evaluating-skills).
 
 ## More from this portfolio
 

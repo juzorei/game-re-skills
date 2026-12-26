@@ -10,6 +10,9 @@ skills/<name>/
 ├── references/         optional detail the agent reads on demand
 ├── scripts/            optional standalone helpers
 ├── assets/             small synthetic example inputs
+├── evals/
+│   ├── queries.json    routing prompts and labels
+│   └── example.json    optional task and answer key
 └── tests/              test_<unique_name>.py collected by pytest
 ```
 
@@ -19,7 +22,7 @@ skills/<name>/
 - End with evidence someone can reproduce. For example, predict a field in a held-out export, explain a dependency cycle by manifest line, or check a signature with `sigtool`. Include at least one case where the agent should say it cannot tell. Use `sigtool` only for data it understands.
 - If you ship a helper, keep it read-only and standalone (Python 3.11+, standard library). Show a command relative to the installed skill folder, give its expected result, and test the example and an invalid input. Use invented data, not game files or actual player logs.
 - Keep each folder independently installable. Name related skills in backticks rather than linking to sibling folders. Link only to resources inside the skill or to public documentation. Do not bundle real user data, binaries from a game or proprietary assets.
-- Include `evals/queries.json` in new skills: a list of `{ "query": "…", "should_trigger": true }` entries with two distinct target requests (one English and one Russian) and one plausible near miss marked `false`. Don't name the target in the query. The validator checks the fixture, **not** whether a particular client or model chose the skill. Exercise the prompts in fresh contexts with and without the skill, recording the chosen skill, evidence, any unsupported claims and the expected result.
+- Include `evals/queries.json`: a list of `{ "query": "…", "should_trigger": true }` entries with at least two distinct target requests (one English and one Russian) and one plausible near miss marked `false`. Don't name the target in the query. See [Evaluating skills](#evaluating-skills) for how to run a comparison.
 - Give tool versions and UI names only when you're confident they're current. Otherwise describe the concept and tell the agent to check the tool's README.
 
 ## Register a skill
@@ -31,6 +34,27 @@ Adding a folder is not enough. Include it exactly once in each of these places:
 - `README.md` and `README.ru.md` → first cell of a catalog row, as `[<name>](skills/<name>)`. Put examples and extra links outside the first column.
 
 `python scripts/validate_skills.py` checks each list against the actual folders. Try two realistic requests for the new skill and one near miss that belongs to a neighboring skill; adjust the description if they are hard to distinguish.
+
+## Evaluating skills
+
+Run these checks from a checkout, not the catalog ZIP. The top-level `scripts/` directory contains development tools, separate from the helpers inside each skill.
+
+### Files and standalone commands
+
+`python scripts/validate_skills.py` checks registrations, required query files and the shape of any `evals/example.json`. It cannot tell whether a label is right. Review the languages and intent by hand; the tests check character sets and accidental use of the skill name.
+
+For each Python helper, include a one-line `python -I scripts/<name>.py assets/...` example in `SKILL.md`. Add a distinguishing result to `EXAMPLES` in [test_installed_skills.py](scripts/test_installed_skills.py), keyed by the unique script stem. For example, `("first_observed_difference.tick", 42)` checks both a field and its value. The test copies just that skill, runs the first documented command without site packages and checks that the files are unchanged. Keep full output and error tests in the skill itself.
+
+### Skill selection
+
+1. Run `python -I scripts/evaluate_routing.py > prompts.json` in Bash. Keep the source revision and client/model version with your results. The script prints prompts, not labels, and never calls a model.
+2. For a description-only check, show a fresh agent just the names, descriptions and one prompt at a time. For an automatic selection check, install the skills and record what the client actually loads without naming a skill. Report these experiments separately. Don't expose `evals/` or the answer key to the agent.
+3. Copy tested rows to `decisions.json`, preserving `id` and `query`. Replace `choice: ""` with one catalog name or JSON `null` for an explicit abstention. Omit untested rows. Don't reduce an unobserved decision to `null`.
+4. Run `python -I scripts/evaluate_routing.py decisions.json` at the same revision. `targets.correct` counts exact selections on target prompts. `near_misses.avoided` counts cases where the particular wrong skill was **not** selected, including abstentions. It does not certify the alternative. Report both denominators and `unscored` separately. Inspect `errors` before changing a description; keep fresh prompts for a follow-up test.
+
+### Answer quality
+
+For a worked evaluation, supply a nonblank `request`, a nonempty `inputs` object, and two nonempty lists of statements: `expected` for checkable results and `limits` for conclusions the evidence does not justify. See the [calibration task](skills/coordinate-system-calibration/evals/example.json). Run the same task in separate contexts with and without the instructions. Share only `request` and `inputs`, then compare calculations, citations and unsupported claims against the withheld key. A correct selection alone earns no credit for the answer.
 
 ## Scope
 
