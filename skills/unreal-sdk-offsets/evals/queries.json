@@ -10,5 +10,74 @@
   {
     "query": "Why did cooking omit a referenced package from this UE staging manifest?",
     "should_trigger": false
+  },
+  {
+    "query": "Our classroom UE SDK summary gives inclusive class sizes. Should I add the parent size again?",
+    "should_trigger": true
+  },
+  {
+    "query": "В экспортированной таблице нашего Unreal SDK одно поле указано и в базовом классе, и в списке наследника. Это два поля?",
+    "should_trigger": true
+  },
+  {
+    "query": "How can I tell whether the two saved Unreal layout reports document the same build configuration?",
+    "should_trigger": true
+  },
+  {
+    "query": "В учебной сводке UE единицы измерения у двух колонок разные. Как избежать сравнения битов с байтами?",
+    "should_trigger": true
+  },
+  {
+    "query": "The generated SDK documentation for our editor build includes editor-only entries. Can I cite it for the shipping target?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни только подписи полей в двух отчётах SDK моего UE-проекта: одинаковые имена, разные владельцы.",
+    "should_trigger": true
+  },
+  {
+    "query": "What metadata would make a generated UE class-size report reproducible for our team?",
+    "should_trigger": true
+  },
+  {
+    "query": "Из списка членов класса в отчёте Unreal убрали базовый раздел. Значит ли это, что изменился размер экземпляра?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can the declared class size in my own UE SDK report be used as the length of a serialized save object?",
+    "should_trigger": true
+  },
+  {
+    "query": "В учебном отчёте Unreal SDK у поля нет отметки о происхождении. Можно ли включать его в сумму новых членов?",
+    "should_trigger": true
+  },
+  {
+    "query": "Which packages were staged but not installed for chunk 7?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сколько памяти осталось в категории Textures по двум выгрузкам Unreal Insights?",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare a Data Table CSV with the renamed row properties.",
+    "should_trigger": false
+  },
+  {
+    "query": "Почему в моей C++ структуре для обычной утилиты появился промежуток перед последним полем?",
+    "should_trigger": false
+  },
+  {
+    "query": "Summarize changed cook output paths between two runs.",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь ссылки на сцены в текстовом файле Godot.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a fictional studio name for my Unreal tutorial series.",
+    "should_trigger": false,
+    "expected": "abstain"
   }
 ]

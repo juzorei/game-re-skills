@@ -1,0 +1,17 @@
+{
+  "request": "Explain the inclusive size figures in our classroom Unreal SDK document. How much larger is the derived instance?",
+  "inputs": {
+    "units": "bytes",
+    "same_target": true,
+    "base_size": 40,
+    "derived_size": 56,
+    "derived_includes_base": true
+  },
+  "expected": [
+    "The reported derived size is 56 bytes including the base, not 96.",
+    "The difference is 16 bytes."
+  ],
+  "limits": [
+    "The delta may include padding and is not a serialized record length."
+  ]
+}

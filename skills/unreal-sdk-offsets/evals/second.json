@@ -1,0 +1,28 @@
+{
+  "request": "How many newly declared members are evidenced by this generated Unreal class report?",
+  "inputs": {
+    "class": "Tile",
+    "base": "GridItem",
+    "members": [
+      {
+        "owner": "GridItem",
+        "name": "id"
+      },
+      {
+        "owner": "Tile",
+        "name": "color"
+      },
+      {
+        "owner": null,
+        "name": "label"
+      }
+    ]
+  },
+  "expected": [
+    "Only color is established as newly declared by Tile.",
+    "id is inherited and label has unknown ownership."
+  ],
+  "limits": [
+    "Do not count the unknown as a new declaration or infer byte sizes."
+  ]
+}
