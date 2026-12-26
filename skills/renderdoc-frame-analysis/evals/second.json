@@ -1,0 +1,18 @@
+{
+  "request": "The QA note calls draw 210 the last writer because its fragments passed. With these multisample observations, which stored changes and test outcomes are actually established? Check whether the state rows justify identifying a writer.",
+  "inputs": {
+    "context": "My D3D12 debug renderer, synthetic local RenderDoc report Deck-2, capture deck57 at frame 57. Review only slot 0 RGBA8_UNORM, sample 3 of a four-sample target at texture pixel (6,14) through EID 210. Expected green 00ff00ff. The resolve is not in this table. Pre/post are stored RRGGBBAA.",
+    "history.csv": "capture,target,mip,slice,sample,x,y,event,pre,post,status\ndeck57,Lit,0,0,3,6,14,120,404040ff,404040ff,failed\ndeck57,Lit,0,0,3,6,14,170,404040ff,404040ff,passed\ndeck57,Lit,0,0,3,6,14,210,404040ff,404040ff,passed\n",
+    "pipeline.csv": "capture,target,mip,slice,event,depth_compare,blend,write_mask\ndeck57,Lit,0,0,120,LESS,off,RGBA\ndeck57,Lit,0,0,170,disabled,off,none\ndeck57,Lit,0,0,210,disabled,on,RGBA\n",
+    "fragment_note": "EID 210 combines two fragments in the history row. Individual fragment values and blend factors are not transcribed."
+  },
+  "expected": [
+    "For deck57 Lit mip 0 slice 0 sample 3 at (6,14), all three pre/post pairs are 404040ff. All changed and gap_before flags are false. last_change_event is null through 210; green was not observed.",
+    "120 failed with LESS configured. 170 passed with depth disabled, blending off and no enabled color channels. 210 passed with depth disabled, blending enabled and RGBA writable. All three state rows match.",
+    "210 is the last observed passing event, not an established last writer. Request its per-fragment pre/post values, outputs and blend factors for sample 3 to distinguish same-value blending from cancelling changes."
+  ],
+  "limits": [
+    "A net zero difference does not prove that no fragment wrote. No specific test failure at 120 is identified.",
+    "The other three samples and resolved or presented color cannot be recovered from this single-sample history."
+  ]
+}

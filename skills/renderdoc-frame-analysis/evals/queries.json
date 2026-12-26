@@ -10,5 +10,73 @@
   {
     "query": "Есть CSV с временем каждого кадра до и после патча. Проверь, стали ли чаще задержки длиннее 16 мс.",
     "should_trigger": false
+  },
+  {
+    "query": "The final row of this pixel log says unknown under tests. Does that invalidate the observed byte change or only the claim about the writer?",
+    "should_trigger": true
+  },
+  {
+    "query": "В отчёте захвата прошли два фрагмента одного события, итоговый цвет прежний. Различимы ли запись того же значения и взаимная компенсация?",
+    "should_trigger": true
+  },
+  {
+    "query": "В выгрузке отражения Vulkan выход vert и вход frag называются uv. Совпадают ли их компоненты по Location?",
+    "should_trigger": false
+  },
+  {
+    "query": "RenderDoc's mesh export shows an index of 120. Does it fit our sliced u16 triangle list and vertex stride?",
+    "should_trigger": false
+  },
+  {
+    "query": "Для цвета в точке (17, 41) сравни состояние смешивания у двух прошедших отрисовок и скажи, какая из них изменила результат к EID 90.",
+    "should_trigger": true
+  },
+  {
+    "query": "For our offscreen pass I expected cyan, but only alpha moved. Does the attachment mask at the matching draw explain that pre/post pair?",
+    "should_trigger": true
+  },
+  {
+    "query": "Both exports mention EID 8 but the state row is for slice 1. Can it explain the Pixel History entry on slice 0 of the same image?",
+    "should_trigger": true
+  },
+  {
+    "query": "I've got byte offsets for the color attachment dump sections, not per-pixel events. Which intervals overlap the row padding?",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь, есть ли в манифесте сборки Unreal текстура, упомянутая в графе зависимостей материала проблемного кадра.",
+    "should_trigger": false
+  },
+  {
+    "query": "На мультисэмплированной цели мой отчёт относится к sample 2, а скриншот — к resolve. Какой вывод о последней записи можно сделать по строкам истории?",
+    "should_trigger": true
+  },
+  {
+    "query": "Состояние есть у соседних вызовов, а у EID 106 строка отсутствует. Можно ли по экспорту назвать последний переход цвета без догадок о маске?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our renderer log lists GPU pass durations for 200 frames. Did the new fog pass increase the p95 frame time?",
+    "should_trigger": false
+  },
+  {
+    "query": "EID 61 ends blue and EID 64 starts green in our saved Pixel History. Is that just the event numbering, or are we missing a transition?",
+    "should_trigger": true
+  },
+  {
+    "query": "В моей таблице RenderDoc до выбранного события есть clear и три отрисовки. Отдели изменения сохранённого RGBA8 от значений на выходе шейдера.",
+    "should_trigger": true
+  },
+  {
+    "query": "The recorded frame marker is tick 71. Where do the two deterministic simulation logs first diverge in camera state?",
+    "should_trigger": false
+  },
+  {
+    "query": "My RenderDoc table says all fragments failed but the RGBA bytes changed. Which row do I need to check against the original frame notes?",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух отладочных сборках после загрузки этой текстуры выросло число живых Texture2D. Сравни серии Memory Profiler на возвратах.",
+    "should_trigger": false
   }
 ]

@@ -1,0 +1,18 @@
+{
+  "request": "I expected a fully opaque blue marker by EID 95. Reconstruct what happened to the observed pixel, including any discontinuity. Identify the last observed change, separate missing state from failed tests and tell me which evidence would distinguish the remaining explanations.",
+  "inputs": {
+    "context": "Synthetic local RenderDoc transcription of my Vulkan debug build Jet-3, frame 18 (capture jet18), color slot 1, R8G8B8A8_UNORM. Stored bytes are RRGGBBAA, not shader outputs. Texture coordinates. History stops at EID 95. Expected 0000ffff.",
+    "history.csv": "capture,target,mip,slice,sample,x,y,event,pre,post,status\njet18,Paint,0,2,0,31,8,40,000000ff,0000ff40,passed\njet18,Paint,0,2,0,31,8,48,0000ff40,0000ff40,failed\njet18,Paint,0,2,0,31,8,72,0000ff60,0000ff80,unknown\njet18,Paint,0,2,0,31,8,95,0000ff80,0000ff80,passed\n",
+    "pipeline.csv": "capture,target,mip,slice,event,depth_compare,blend,write_mask\njet18,Paint,0,2,40,LESS,off,RGBA\njet18,Paint,0,2,48,EQUAL,off,RGBA\njet18,Paint,0,2,71,disabled,on,RGBA\njet18,Paint,0,2,95,disabled,off,RGB\n"
+  },
+  "expected": [
+    "jet18 Paint mip 0 slice 2 sample 0 at (31,8): EID 40 passed and changed black to 0000ff40 (LESS, blending off, RGBA). EID 48 failed without a net change; EQUAL was configured.",
+    "The only gap is before 72: the previous post alpha was 40 hex but the next pre alpha is 60 hex. EID spacing alone is not a gap. Check for omitted observations or a transcription error.",
+    "72 changes alpha from 60 to 80 hex; tests are unknown, pipeline state is null and 71 is not a substitute. last_change_event is 72. Changed flags: true,false,true,false.",
+    "95 passed with depth disabled, blending off and RGB only. Alpha remains 80 hex, not ff. Confirm the slot mask and compare the fragment alpha with stored alpha in the matching event export."
+  ],
+  "limits": [
+    "The mask is consistent with preserving alpha but does not establish that the shader produced ff. Equal RGB does not rule out a same-value write.",
+    "EQUAL alone does not identify the failing test at 48. The gap and the endpoint limit claims about other changes or presentation."
+  ]
+}
