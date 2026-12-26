@@ -1,0 +1,19 @@
+{
+  "request": "Our release notes name a specific source method for the cause. Decide whether that attribution survives the archive check and retain the useful raw evidence.",
+  "inputs": {
+    "crash_record": "Synthetic edu.pond demoRelease versionCode 18, CI pond-18.2, mapping ID f82, thread RenderUI. Raw unprocessed managed stack.",
+    "stack": "java.lang.RuntimeException\n    at k.d.m(SourceFile:5)\n    Suppressed: java.io.IOException\n        at k.c.t(SourceFile:3)\nCaused by: java.lang.NumberFormatException\n    at k.a.n(Unknown Source)\n    at k.d.m(SourceFile:4)",
+    "archive": "Only map for edu.pond demoRelease versionCode 18 is CI pond-18.1, ID f81, same source tag as 18.2.",
+    "old_verbose_retrace": "Using f81 on the text: k.a.n(Unknown Source) -> Level.read(int) OR Level.read(String). No diagnostic.",
+    "note": "Level.read(int) created a bad level file."
+  },
+  "expected": [
+    "The artifact and mapping IDs conflict: pond-18.2/f82 versus pond-18.1/f81. Reject original-name attribution despite the shared version code and source tag.",
+    "RenderUI: RuntimeException at k.d.m:5 is outer; IOException at k.c.t:3 is suppressed, not the cause. NumberFormatException starts at k.a.n(Unknown Source), then k.d.m:4.",
+    "Request the archived f82 mapping tied to pond-18.2 and compatible offline verbose output; if alternatives remain, request a line-bearing same-build trace or independent discriminating source evidence."
+  ],
+  "limits": [
+    "Neither older candidate is verified, and alternatives are not consecutive stack frames.",
+    "The trace cannot establish an input value, file creation or a root cause."
+  ]
+}

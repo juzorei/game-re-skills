@@ -10,5 +10,73 @@
   {
     "query": "Our Android crash is a native tombstone with a libtrail.so backtrace and matching unstripped symbols. Which C++ frame is shown first?",
     "should_trigger": false
+  },
+  {
+    "query": "Our R8 archive has two mappings with versionCode 52. The attached crash mentions a CI artifact ID. Which mapping is usable for this Java exception?",
+    "should_trigger": true
+  },
+  {
+    "query": "В логе моего учебного Android-релиза есть Caused by, Suppressed и хвост «... 2 more». Разложи сохранённый результат Retrace по блокам и не потеряй вызывающие кадры.",
+    "should_trigger": true
+  },
+  {
+    "query": "Retrace expanded one line of our Kotlin exception into two inline entries. Is that a chain or two possible translations? I included the original SDK output and map header.",
+    "should_trigger": true
+  },
+  {
+    "query": "У нас p.c.d(Unknown Source) после R8 соответствует двум перегрузкам. Подскажи по выгрузке, чего не хватает для выбора между ними.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you reconcile our minified Android stack with the same-build source index? Retrace points at a line outside the recorded method range.",
+    "should_trigger": true
+  },
+  {
+    "query": "Трекер нашей Android-демки уже расшифровал часть кадров. По сырому стеку и пометкам сервиса отдели готовые строки от тех, что ещё требуют mapping.txt.",
+    "should_trigger": true
+  },
+  {
+    "query": "An unsupported mapping version warning accompanies our saved Retrace output. Which parts of the original Java cause chain can we still report?",
+    "should_trigger": true
+  },
+  {
+    "query": "По стеку и картам R8 учебной сборки определи, где загрузчик уровня перехватил исключение, а где его выбросил парсер.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Android lab trace has a log prefix on just one unmapped frame. Compare the archived raw and cleaned Retrace transcripts before attributing that frame.",
+    "should_trigger": true
+  },
+  {
+    "query": "В отчёте об исключении Android идентификатор mapping не совпадает с архивом этого же versionCode. Есть ли основания подписать кадры исходными именами?",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух сохранённых списках APK нашего приложения найди новые classesN.dex и оцени изменение группы DEX в байтах по таблицам.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our Android ANR export only shows thread wait times and monitor owners. Which thread was the UI waiting for in this snapshot?",
+    "should_trigger": false
+  },
+  {
+    "query": "Разбери кадры нашего Linux-редактора по ELF build ID и журналу addr2line, в том числе две встроенные функции.",
+    "should_trigger": false
+  },
+  {
+    "query": "The test app runs on a desktop JVM. From the saved classfile headers and JAR manifest, which class does Java 17 pick?",
+    "should_trigger": false
+  },
+  {
+    "query": "По журналу нашей Android-игры без исключений найди первую долгую паузу при переключении сцены.",
+    "should_trigger": false
+  },
+  {
+    "query": "Use our Android library's direct DT_NEEDED report and the release inventory to check which shared objects are packaged.",
+    "should_trigger": false
+  },
+  {
+    "query": "Вот два среза памяти нашей демосцены Unity под Android. Какие типы удерживаются после выгрузки уровня?",
+    "should_trigger": false
   }
 ]

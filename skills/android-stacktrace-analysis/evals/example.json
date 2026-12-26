@@ -1,0 +1,37 @@
+{
+  "request": "Using the saved Android evidence for our classroom reader, map the wrapper and its cause in order, expand the common tail and check the disputed overload.",
+  "inputs": {
+    "release": "edu.reader labRelease versionCode 66, artifact reader-66b, source rev R9. Crash and archived mapping ID m66b both attached to reader-66b. Compatible offline verbose Retrace, no warnings, no prior translation.",
+    "raw": "main: java.lang.IllegalStateException\n    at q.b.a(SourceFile:7)\n    at q.c.a(SourceFile:2)\nCaused by: java.lang.IllegalArgumentException\n    at q.a.a(SourceFile:12)\n    at q.b.a(SourceFile:6)\n    ... 1 more",
+    "mapping_excerpt": [
+      "Index -> q.a:",
+      "    11:13:int parse(java.lang.String):40:42 -> a",
+      "    15:16:int parse(int):50:51 -> a",
+      "Shelf -> q.b:",
+      "    6:7:void open():70:71 -> a",
+      "Page -> q.c:",
+      "    2:2:void tap():20:20 -> a"
+    ],
+    "verbose_frames_by_block": {
+      "outer": [
+        "Shelf.open():71",
+        "Page.tap():20"
+      ],
+      "cause": [
+        "Index.parse(java.lang.String):41",
+        "Shelf.open():70",
+        "... 1 more"
+      ]
+    },
+    "R9_index": "parse(String) rejects at 41; parse(int) covers 50-51. Shelf.open calls parse at 70 and wraps at 71. Page.tap calls open at 20."
+  },
+  "expected": [
+    "Use reader-66b / m66b at R9. Outer IllegalStateException: q.b.a:7 is Shelf.open():71, then q.c.a:2 is Page.tap():20.",
+    "The IllegalArgumentException lead is q.a.a:12, Index.parse(String):41 because 40 + (12 - 11) = 41; the int overload has positions 15-16.",
+    "q.b.a:6 is Shelf.open():70, not the wrapper line. The one shared tail frame is Page.tap():20. The ordered blocks agree with R9."
+  ],
+  "limits": [
+    "The throw site does not reveal the rejected value or its producer.",
+    "The two Shelf lines are separate call and wrap sites; the shared tail is not another exception."
+  ]
+}
