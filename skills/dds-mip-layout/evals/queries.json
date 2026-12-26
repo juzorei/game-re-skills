@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Can you map every mip of this local DXT1 DDS? The 3 by 2 level seems to have disappeared.",
+    "should_trigger": true
+  },
+  {
+    "query": "В файле пола DDS размер 12 на 8 и четыре уровня. С какого байта читать третий?",
+    "should_trigger": true
+  },
+  {
+    "query": "The DDS header says DX10. Does my BC7 array start at 128 or 148 and where is slice two?",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня выгрузка BC3 в DDS. Проверь, поместится ли последний мип до конца файла.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our packer claims 24 bytes per row but writes 48 for dwPitchOrLinearSize in a DXT1 surface. Can both be right?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сопоставь границы уровней двух слоёв DDS с таблицей упаковщика, у меня между слоями сдвиг на 16 байт.",
+    "should_trigger": true
+  },
+  {
+    "query": "I get leftover bytes after a partial mip chain in a BC5 DDS. Which exact range is unassigned?",
+    "should_trigger": true
+  },
+  {
+    "query": "У старого DDS FourCC ATI1, а размеры нечётные. Как округлять блоки на каждом уровне?",
+    "should_trigger": true
+  },
+  {
+    "query": "Please explain why the 2x2 and 1x1 levels of my DXT5 export use the same number of bytes.",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь заголовок локальной DDS: mipMapCount равен 9 при ширине 64 и высоте 32. Это вообще возможно?",
+    "should_trigger": true
+  },
+  {
+    "query": "Use the attached DX10 DDS copy to check my predicted start for mip 1 of array element 3, without decoding it.",
+    "should_trigger": true
+  },
+  {
+    "query": "В DDS с альфой стоит DXT3. Разметь байтовые интервалы мипов и укажи первое обрезанное место.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you render this BC1 DDS to a transparent PNG so I can inspect the colors?",
+    "should_trigger": false
+  },
+  {
+    "query": "В KTX2 у текстуры последний уровень лежит первым. Проверь таблицу смещений в контейнере.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our glTF normal texture looks washed out. Is the sampled SRGB view decoding data channels?",
+    "should_trigger": false
+  },
+  {
+    "query": "Найди, какой из двух модов перекрывает файл UI/icons.dds в виртуальной файловой системе.",
+    "should_trigger": false
+  },
+  {
+    "query": "Estimate actual driver allocation size including tiled residency and upload footprints, not the on-disk DDS bytes.",
+    "should_trigger": false
+  },
+  {
+    "query": "Подбери фильтр уменьшения и сгенерируй новые мипы для исходного изображения.",
+    "should_trigger": false
+  },
+  {
+    "query": "The uncompressed BMP rows have padding. Can you infer their stride from the file size?",
+    "should_trigger": false
+  },
+  {
+    "query": "В атласе кнопка упирается в соседнюю рамку. Проверь координаты после поворота спрайта.",
+    "should_trigger": false
+  }
+]

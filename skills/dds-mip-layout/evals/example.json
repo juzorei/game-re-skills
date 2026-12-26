@@ -1,0 +1,32 @@
+{
+  "request": "Where does each level of the exported floor texture start? Verify the reported top size and show whether the last two levels really fit.",
+  "inputs": {
+    "copy": "assets/planks.dds",
+    "file_bytes": 208,
+    "header": "legacy DDS, 124-byte DDS_HEADER with 32-byte DDS_PIXELFORMAT",
+    "shape": "single 2D surface, tight blocks",
+    "fields": {
+      "dwWidth": 12,
+      "dwHeight": 8,
+      "dwMipMapCount": 4,
+      "dwPitchOrLinearSize": 48,
+      "dwFourCC": "DXT1",
+      "size_flag": "DDSD_LINEARSIZE"
+    },
+    "independent_marker_changes": [
+      176,
+      192,
+      200
+    ]
+  },
+  "expected": [
+    "Start data at 128; DXT1 uses eight bytes per 4 by 4 block.",
+    "The top level has three block columns and two rows, so its 24-byte row and 48-byte declared size agree.",
+    "Report [128,176), [176,192), [192,200), [200,208) for 12x8, 6x4, 3x2 and 1x1 respectively.",
+    "All three marker changes agree with the calculated boundaries and EOF leaves zero trailing bytes."
+  ],
+  "limits": [
+    "A full block is still required for each sub-block mip.",
+    "Exact file fit does not validate pixels or a runtime allocation stride."
+  ]
+}

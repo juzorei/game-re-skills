@@ -91,6 +91,7 @@ body:
         - godot-export-remaps
         - godot-signal-connections
         - tiled-gid-mapping
+        - dds-mip-layout
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

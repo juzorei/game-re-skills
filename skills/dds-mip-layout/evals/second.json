@@ -1,0 +1,33 @@
+{
+  "request": "The array importer seeks to 164 for the start of slice 1. Check that claim independently against the marker sequence.",
+  "inputs": {
+    "copy": "assets/badges.dds",
+    "file_bytes": 212,
+    "header": "DDS with DX10 extension, tight packing",
+    "fields": {
+      "dwFourCC": "DX10",
+      "dxgiFormat": 77,
+      "resourceDimension": 3,
+      "arraySize": 2,
+      "miscFlag": 0,
+      "dwWidth": 4,
+      "dwHeight": 4,
+      "dwMipMapCount": 2
+    },
+    "marker_at_offset": {
+      "148": "01",
+      "164": "02",
+      "180": "03",
+      "196": "04"
+    }
+  },
+  "expected": [
+    "DXGI 77 is BC3_UNORM, with one 16-byte block for each of the 4x4 and 2x2 levels.",
+    "The extended header ends at 148; each slice takes 32 bytes.",
+    "Offset 164 is slice 0 mip 1. Slice 1 begins at marker 03 at 180, then mip 1 starts at 196 and ends at EOF 212."
+  ],
+  "limits": [
+    "The two declared levels do not imply that a third 1x1 level is present.",
+    "Do not infer whether the importer actually reads the proposed address."
+  ]
+}

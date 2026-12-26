@@ -31,6 +31,7 @@ EXAMPLES = {
     "compare_player_files": ("changes.0.delta", 200),
     "compression_format_analysis": ("output_bytes", 5),
     "data_relationship_mapping": ("child.distinct_keys", 3),
+    "dds_mip_layout": ("levels.2.offset", 192),
     "diff_texture_imports": ("textures.0.changes.maxTextureSize.1", 1024),
     "dotnet_api_diff": ("removed", ["method instance System.Int32 Trail.Grid.Tile::Cost(System.Int32)"]),
     "fixed_word_scale": ("survivors.0.fraction_bits", 8),
