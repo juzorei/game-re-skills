@@ -57,6 +57,7 @@ EXAMPLES = {
     "savegame_migration_validation": ("status", "consistent"),
     "sensor_data_calibration": ("max_abs_error", 0.5),
     "shader_interface_analysis": ("compatible", False),
+    "sprite_atlas_bounds": ("overlaps.0.area", 4),
     "sqlite_save_inspector": ("foreign_key_check.violations", 1),
     "trace_prefab_layers": ("properties.0.status", 'restored'),
     "unity_addressables_analysis": ("duplicate_implicit_assets.0.total_serialized_bytes", 8448),

@@ -93,6 +93,7 @@ body:
         - tiled-gid-mapping
         - dds-mip-layout
         - ktx2-level-index
+        - sprite-atlas-bounds
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

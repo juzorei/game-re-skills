@@ -1,0 +1,82 @@
+[
+  {
+    "query": "My atlas JSON gives the needle a 6x12 frame and a 12x6 spriteSourceSize. Is rotation enough to explain it?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь, какой спрайт на листе 32 на 16 выходит за правый край и на сколько пикселей.",
+    "should_trigger": true
+  },
+  {
+    "query": "Do these two packed icon rectangles actually overlap or just share a border at x=64?",
+    "should_trigger": true
+  },
+  {
+    "query": "В исходном холсте обрезка начинается с y=2. Поместится ли туда кадр высотой 5 при sourceSize.h=6?",
+    "should_trigger": true
+  },
+  {
+    "query": "The exporter says trimmed is false but the reported source rectangle starts inside the original. Can you audit the sheet?",
+    "should_trigger": true
+  },
+  {
+    "query": "По JSON атласа найди пары кадров с полностью одинаковой областью и отдельно частичные пересечения.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you check my projected JSON hash export for a double swap of width and height on rotated sprites?",
+    "should_trigger": true
+  },
+  {
+    "query": "В списке кадров Aseprite один прямоугольник начинается с отрицательного x. Какие границы он нарушает?",
+    "should_trigger": true
+  },
+  {
+    "query": "I have an exported HUD sheet and trim metadata. Show packed versus untrimmed right and bottom edges for each sprite.",
+    "should_trigger": true
+  },
+  {
+    "query": "После упаковки рамка и блик накладываются. По координатам кадров посчитай площадь пересечения, не открывая картинку.",
+    "should_trigger": true
+  },
+  {
+    "query": "The packer reuses one rectangle for idle and hold. Can you distinguish exact reuse from a one-pixel collision?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь размеры кадра после поворота на четверть оборота и его crop в исходном холсте, есть только JSON.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you optimize the bin packing and write a new smaller atlas PNG with updated coordinates?",
+    "should_trigger": false
+  },
+  {
+    "query": "Как настроить анизотропную фильтрацию, чтобы соседние спрайты не просачивались на дальних mip-уровнях?",
+    "should_trigger": false
+  },
+  {
+    "query": "Using the animation tags and duration fields, how long does the idle loop last?",
+    "should_trigger": false
+  },
+  {
+    "query": "Подбери цвет прозрачности и удали ореол вокруг каждого значка на PNG.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which flip and diagonal bits are set on these tile IDs in a Tiled map?",
+    "should_trigger": false
+  },
+  {
+    "query": "Выясни, почему Addressables дважды упаковал одну картинку в разные бандлы.",
+    "should_trigger": false
+  },
+  {
+    "query": "Calculate the polygon mesh UV coverage for this skeletal animation attachment, not its bounding rectangle.",
+    "should_trigger": false
+  },
+  {
+    "query": "В метаданных Unity сменился режим импорта спрайта. Сравни два файла настроек.",
+    "should_trigger": false
+  }
+]

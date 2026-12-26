@@ -1,0 +1,104 @@
+{
+  "request": "Which HUD frames actually collide or run outside their canvases? Distinguish a rotated crop from a packing error.",
+  "inputs": {
+    "ui.json": {
+      "meta": {
+        "size": {
+          "w": 32,
+          "h": 16
+        }
+      },
+      "frames": {
+        "needle": {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 12
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 1,
+            "w": 12,
+            "h": 6
+          },
+          "sourceSize": {
+            "w": 16,
+            "h": 8
+          }
+        },
+        "dial": {
+          "frame": {
+            "x": 6,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        "glow": {
+          "frame": {
+            "x": 14,
+            "y": 8,
+            "w": 10,
+            "h": 8
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 1,
+            "w": 10,
+            "h": 8
+          },
+          "sourceSize": {
+            "w": 12,
+            "h": 10
+          }
+        },
+        "tab": {
+          "frame": {
+            "x": 24,
+            "y": 0,
+            "w": 9,
+            "h": 5
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 2,
+            "w": 9,
+            "h": 5
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 6
+          }
+        }
+      }
+    }
+  },
+  "expected": [
+    "On the 32 by 16 sheet, needle occupies [0,6) by [0,12); undoing rotation gives the expected 12 by 6 crop.",
+    "Dial touches needle at x=6 without overlap; dial and glow share x=14,15 and y=8,9 for area 4.",
+    "Tab reaches x=33 on the sheet and y=7 in a height-6 source. Report outside_atlas and outside_source, each by one pixel."
+  ],
+  "limits": [
+    "Use packed dimensions for the sheet test, not the swapped source dimensions.",
+    "These extents cannot establish the sampled colors or filtering behavior."
+  ]
+}

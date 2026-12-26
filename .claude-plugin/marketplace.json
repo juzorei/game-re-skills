@@ -100,6 +100,7 @@
         "./skills/tiled-gid-mapping",
         "./skills/dds-mip-layout",
         "./skills/ktx2-level-index",
+        "./skills/sprite-atlas-bounds",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

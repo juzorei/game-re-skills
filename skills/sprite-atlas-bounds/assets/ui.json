@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "size": {
+      "w": 32,
+      "h": 16
+    }
+  },
+  "frames": {
+    "needle": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 12
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 1,
+        "w": 12,
+        "h": 6
+      },
+      "sourceSize": {
+        "w": 16,
+        "h": 8
+      }
+    },
+    "dial": {
+      "frame": {
+        "x": 6,
+        "y": 0,
+        "w": 10,
+        "h": 10
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 10,
+        "h": 10
+      },
+      "sourceSize": {
+        "w": 10,
+        "h": 10
+      }
+    },
+    "glow": {
+      "frame": {
+        "x": 14,
+        "y": 8,
+        "w": 10,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 1,
+        "y": 1,
+        "w": 10,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 12,
+        "h": 10
+      }
+    },
+    "tab": {
+      "frame": {
+        "x": 24,
+        "y": 0,
+        "w": 9,
+        "h": 5
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 2,
+        "w": 9,
+        "h": 5
+      },
+      "sourceSize": {
+        "w": 9,
+        "h": 6
+      }
+    }
+  }
+}

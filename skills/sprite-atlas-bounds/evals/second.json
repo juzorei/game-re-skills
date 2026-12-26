@@ -1,0 +1,63 @@
+{
+  "request": "The packer says it merged two identical poses. Can the supplied metadata distinguish exact reuse from a partial collision?",
+  "inputs": {
+    "aliases.json": {
+      "meta": {
+        "size": {
+          "w": 8,
+          "h": 8
+        }
+      },
+      "frames": {
+        "idle": {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 8,
+            "h": 8
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 8,
+            "h": 8
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 8
+          }
+        },
+        "hold": {
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 8,
+            "h": 8
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 8,
+            "h": 8
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 8
+          }
+        }
+      }
+    }
+  },
+  "expected": [
+    "Both hold and idle occupy exactly [0,8) by [0,8) and fit their 8 by 8 source canvases.",
+    "There is one overlap of area 64 with identical true and no per-frame bounds findings."
+  ],
+  "limits": [
+    "Equal rectangles are compatible with deduplication but do not prove intent or source-pixel equality.",
+    "Request the packer alias table before treating this as a defect."
+  ]
+}
