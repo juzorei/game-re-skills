@@ -59,6 +59,21 @@ def test_invalid_json_or_schema(tmp_path, raw):
     run(path, error=True)
 
 
+@pytest.mark.parametrize('label', ['source', 'finding', 'skill'])
+def test_evidence_rejects_nonprintable_labels(tmp_path, label):
+    doc = json.loads((EXAMPLES / 'evidence.json').read_bytes())
+    if label == 'source':
+        doc['sources']['bad\u0000id'] = 'A readable source.'
+        doc['findings'][0]['evidence'] = ['bad\u0000id']
+    elif label == 'finding':
+        doc['findings'][0]['id'] = 'hidden\nid'
+    else:
+        doc['skill'] = 'broken\tlabel'
+    path = tmp_path / 'invalid-evidence.json'
+    path.write_text(json.dumps(doc), encoding='utf-8')
+    run(path, error=True)
+
+
 @pytest.mark.parametrize('kind,consumer,key,want', [
     ('ranges', 'binary-structure-visualizer/scripts/binary_structure_visualizer.py', 'gap_bytes', 4),
     ('inventory', 'reproducible-build-diff/scripts/reproducible_build_diff.py', 'unchanged', ['data/map.bin']),

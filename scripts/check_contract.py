@@ -128,6 +128,11 @@ def check(path):
         case 're-evidence/v1':
             tool = SKILLS / 're-evidence-report/scripts/check_evidence.py'
             runpy.run_path(str(tool))['audit'](data)
+            text(data['skill'])
+            for source in data['sources']:
+                text(source)
+            for finding in data['findings']:
+                text(finding['id'])
         case 're-inventory/v1':
             tool = SKILLS / 'reproducible-build-diff/scripts/reproducible_build_diff.py'
             runpy.run_path(str(tool))['validate_inventory'](data, {})
