@@ -1,0 +1,60 @@
+{
+  "request": "The category called Content jumped in our follow-up export. How much did the listed files themselves grow, and where does the summary difference appear?",
+  "inputs": {
+    "p41.json": {
+      "unity": "2022.3.21f1",
+      "platform": "StandaloneWindows64",
+      "profile": "release-clean",
+      "build": "p41",
+      "totalSize": 1100,
+      "files": [
+        {
+          "path": "Harbor_Data/data.unity3d",
+          "role": "PackedAssets",
+          "size": 700
+        },
+        {
+          "path": "Harbor.exe",
+          "role": "Executable",
+          "size": 250
+        },
+        {
+          "path": "Harbor_Data/old.bin",
+          "role": "StreamingAsset",
+          "size": 50
+        }
+      ]
+    },
+    "p43.json": {
+      "unity": "2022.3.21f1",
+      "platform": "StandaloneWindows64",
+      "profile": "release-clean",
+      "build": "p43",
+      "totalSize": 950,
+      "files": [
+        {
+          "path": "Harbor_Data/data.unity3d",
+          "role": "Content",
+          "size": 700
+        },
+        {
+          "path": "Harbor.exe",
+          "role": "Executable",
+          "size": 250
+        },
+        {
+          "path": "Harbor_Data/old.bin",
+          "role": "StreamingAsset",
+          "size": 50
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Harbor_Data/data.unity3d transfers 700 bytes from PackedAssets to Content with a zero file delta. Two paths are unchanged.",
+    "Both listed totals are 1000. The summary changes by -150, entirely accounted for arithmetically by the gap moving from +100 to -50."
+  ],
+  "limits": [
+    "The negative residual needs a coverage check; it is not evidence of compression savings or a missing negative-size file."
+  ]
+}

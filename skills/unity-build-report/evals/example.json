@@ -1,0 +1,61 @@
+{
+  "request": "Reconcile our two synthetic Windows player reports. Rank changed paths, explain role totals and test whether listed bytes account for the summary increase.",
+  "inputs": {
+    "p41.json": {
+      "unity": "2022.3.21f1",
+      "platform": "StandaloneWindows64",
+      "profile": "release-clean",
+      "build": "p41",
+      "totalSize": 1100,
+      "files": [
+        {
+          "path": "Harbor_Data/data.unity3d",
+          "role": "PackedAssets",
+          "size": 700
+        },
+        {
+          "path": "Harbor.exe",
+          "role": "Executable",
+          "size": 250
+        },
+        {
+          "path": "Harbor_Data/old.bin",
+          "role": "StreamingAsset",
+          "size": 50
+        }
+      ]
+    },
+    "p42.json": {
+      "unity": "2022.3.21f1",
+      "platform": "StandaloneWindows64",
+      "profile": "release-clean",
+      "build": "p42",
+      "totalSize": 1400,
+      "files": [
+        {
+          "path": "Harbor.exe",
+          "role": "Executable",
+          "size": 250
+        },
+        {
+          "path": "Harbor_Data/data.unity3d",
+          "role": "PackedAssets",
+          "size": 900
+        },
+        {
+          "path": "Harbor_Data/intro.webm",
+          "role": "StreamingAsset",
+          "size": 150
+        }
+      ]
+    }
+  },
+  "expected": [
+    "The listed files total 1000 and 1300 bytes, while summaries total 1100 and 1400. Each residual is +100 bytes.",
+    "Harbor_Data/data.unity3d grows by 200, Harbor_Data/intro.webm adds 150, and Harbor_Data/old.bin removes 50. Harbor.exe is unchanged.",
+    "PackedAssets contributes +200, StreamingAsset +100, Executable 0. Listed and summary deltas are both +300 bytes."
+  ],
+  "limits": [
+    "The constant residual does not identify another file. No source asset cause, installation cost or download size follows."
+  ]
+}

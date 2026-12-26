@@ -1,0 +1,24 @@
+{
+  "unity": "2022.3.21f1",
+  "platform": "StandaloneWindows64",
+  "profile": "release-clean",
+  "build": "p42",
+  "totalSize": 1400,
+  "files": [
+    {
+      "path": "Harbor.exe",
+      "role": "Executable",
+      "size": 250
+    },
+    {
+      "path": "Harbor_Data/data.unity3d",
+      "role": "PackedAssets",
+      "size": 900
+    },
+    {
+      "path": "Harbor_Data/intro.webm",
+      "role": "StreamingAsset",
+      "size": 150
+    }
+  ]
+}

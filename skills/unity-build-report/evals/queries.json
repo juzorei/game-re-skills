@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Our Windows player grew by 36 MB between builds 404 and 405. Rank the paths in the two Unity BuildReport file exports by contribution.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have GetFiles output and summary.totalSize for both Android builds. Why do the two byte deltas disagree by 4096?",
+    "should_trigger": true
+  },
+  {
+    "query": "Did the StreamingAsset role actually gain bytes, or did Unity just relabel an existing file? The two player reports are attached.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the last two clean builds of our Unity game; separate removed videos from growth in data.unity3d and keep the totals signed.",
+    "should_trigger": true
+  },
+  {
+    "query": "CI wrote one Unity player under another output root. Can you reconcile the old and new BuildFile paths without merging the two splash.png files?",
+    "should_trigger": true
+  },
+  {
+    "query": "The executable stayed the same size, but the Unity build summary fell. Check the file-list residual and tell me what remains unaccounted for.",
+    "should_trigger": true
+  },
+  {
+    "query": "После замены заставки вырос размер Windows-сборки Unity. По двум выгрузкам BuildReport покажи вклад новых и удалённых файлов.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни размеры по ролям из BuildFile до и после обновления, не прибавляй содержимое архива второй раз.",
+    "should_trigger": true
+  },
+  {
+    "query": "В отчёте сборки Unity выросла категория PackedAssets, а общий размер не изменился. Найди компенсирующее изменение по путям.",
+    "should_trigger": true
+  },
+  {
+    "query": "У нас два отчёта Unity с одним профилем. Посчитай разницу между totalSize и суммой списка файлов для каждого билда.",
+    "should_trigger": true
+  },
+  {
+    "query": "Можно ли сравнивать размеры по этим двум выгрузкам Unity, если одна сборка Development, а вторая Release? Проверь сопоставимость.",
+    "should_trigger": true
+  },
+  {
+    "query": "Из отчётов сборки Unity исчез старый ролик, но появился другой под тем же именем в соседней папке. Разнеси их в балансе байтов.",
+    "should_trigger": true
+  },
+  {
+    "query": "Unity Addressables Analyze flagged duplicate implicit dependencies in three bundles. Which assets were packed twice in this Build Layout?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our Unity player keeps more Texture2D objects after every scene reload. Compare Memory Profiler checkpoints against the idle run.",
+    "should_trigger": false
+  },
+  {
+    "query": "The Unity build duration doubled. Which nested BuildStep took longest in this timing trace? I do not need sizes.",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare these two APK central directories by compressed size and Android ABI; there is no editor report.",
+    "should_trigger": false
+  },
+  {
+    "query": "По GUID из сцены Unity найди, какой файл .meta раньше принадлежал пропавшему материалу.",
+    "should_trigger": false
+  },
+  {
+    "query": "У текстуры в Unity изменился максимальный размер для Android. Сравни выгрузки TextureImporter, а не файлы сборки.",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть два одинаковых по размеру билда Unity. По спискам SHA-256 найди невоспроизводимые файлы, без разбивки по ролям.",
+    "should_trigger": false
+  },
+  {
+    "query": "В Editor.log первая ошибка компиляции появилась до создания BuildReport. Найди её и отдели последующие сообщения.",
+    "should_trigger": false
+  }
+]

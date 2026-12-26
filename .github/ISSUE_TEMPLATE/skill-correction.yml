@@ -83,6 +83,7 @@ body:
         - binary-alignment-inference
         - fixed-point-calibration
         - binary-string-pools
+        - unity-build-report
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
