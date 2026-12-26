@@ -1,0 +1,79 @@
+{
+  "source": [
+    {
+      "id": 0,
+      "name": "Root",
+      "parent": null
+    },
+    {
+      "id": 1,
+      "name": "L.arm",
+      "parent": 0
+    },
+    {
+      "id": 2,
+      "name": "L.hand",
+      "parent": 1
+    },
+    {
+      "id": 3,
+      "name": "R.arm",
+      "parent": 0
+    },
+    {
+      "id": 4,
+      "name": "socket",
+      "parent": 2
+    }
+  ],
+  "target": [
+    {
+      "id": 10,
+      "name": "Base",
+      "parent": null
+    },
+    {
+      "id": 11,
+      "name": "upper_l",
+      "parent": 10
+    },
+    {
+      "id": 12,
+      "name": "twist",
+      "parent": 11
+    },
+    {
+      "id": 13,
+      "name": "hand_l",
+      "parent": 12
+    },
+    {
+      "id": 14,
+      "name": "upper_r",
+      "parent": 10
+    },
+    {
+      "id": 15,
+      "name": "hand_r",
+      "parent": 14
+    }
+  ],
+  "pairs": [
+    [
+      0,
+      10
+    ],
+    [
+      1,
+      11
+    ],
+    [
+      2,
+      13
+    ],
+    [
+      3,
+      14
+    ]
+  ]
+}

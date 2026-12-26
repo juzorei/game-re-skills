@@ -103,6 +103,7 @@
         "./skills/sprite-atlas-bounds",
         "./skills/texture-color-space",
         "./skills/skin-weight-validation",
+        "./skills/skeleton-retarget-map",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Our left hand is paired to a descendant of the right arm. Check the proposed bone pairs against both parent trees.",
+    "should_trigger": true
+  },
+  {
+    "query": "После добавления промежуточной twist-кости глубина кисти изменилась. Нарушает ли это соответствие скелетов?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you report source bones with no target and target helpers unused by our one-to-one rig mapping?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь, не ссылаются ли две исходные кости на один и тот же узел целевого рига.",
+    "should_trigger": true
+  },
+  {
+    "query": "The rigs both have several bones called socket. Validate my numeric correspondence without guessing from names.",
+    "should_trigger": true
+  },
+  {
+    "query": "Для каждой пары из выгрузки ретаргета сравни ближайших сопоставленных предков, а не непосредственных родителей.",
+    "should_trigger": true
+  },
+  {
+    "query": "We left accessory bones out of the mapping. Which helper IDs lie between corresponding upper arms and hands?",
+    "should_trigger": true
+  },
+  {
+    "query": "В дереве костей есть ссылка на отсутствующего родителя. Можно ли доверять такой таблице переноса позы?",
+    "should_trigger": true
+  },
+  {
+    "query": "Is this retarget pair anchored below a mapped root on just one side? I have both hierarchy exports.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни две версии карты переноса кисти: одна ведёт к 15, другая к 13 через 12. Какая согласуется с родителями?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can a complete left/right subtree swap pass this hierarchy check? Review the attached pairs and tell me what remains unknown.",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь предложенную карту костей на циклы в исходном и целевом дереве, включая неиспользуемые узлы.",
+    "should_trigger": true
+  },
+  {
+    "query": "Generate retargeted animation curves for this walk cycle and bake the new clip.",
+    "should_trigger": false
+  },
+  {
+    "query": "У вершины после экспорта два одинаковых индекса в JOINTS_0. Проверь суммы весов кожи.",
+    "should_trigger": false
+  },
+  {
+    "query": "Use these rest-pose quaternions to solve the rotation offset between two wrist axes.",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь времена ключей и количество касательных в канале вращения glTF.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which Godot scene instances form a cycle through inherited scene references?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сконвертируй мировые координаты маркеров из правой системы осей в левую по контрольным точкам.",
+    "should_trigger": false
+  },
+  {
+    "query": "Build a many-to-one twist distribution solver for the forearm chain from scratch.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни списки анимационных клипов в двух пакетах и найди пропавшие файлы по именам.",
+    "should_trigger": false
+  }
+]

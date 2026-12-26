@@ -96,6 +96,7 @@ body:
         - sprite-atlas-bounds
         - texture-color-space
         - skin-weight-validation
+        - skeleton-retarget-map
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**95 agent skills for offline reverse engineering of games, software, file formats and device measurements.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
+**96 agent skills for offline reverse engineering of games, software, file formats and device measurements.** Read object state and memory counters in a development build, compare saves and replays, follow broken asset references, or diagnose mod conflicts. Each skill asks for evidence: a file range, a log line, a reproducible comparison or a verified result.
 
 ```bash
 npx skills add juzorei/game-re-skills
@@ -212,6 +212,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 | [sprite-atlas-bounds](skills/sprite-atlas-bounds) | Distinguish sheet overflow, source trim errors and positive-area overlaps in exported sprite rectangles. |
 | [texture-color-space](skills/texture-color-space) | Compare glTF texture roles with sampled RGBA8 view formats and recorded manual sRGB conversions. |
 | [skin-weight-validation](skills/skin-weight-validation) | Check paired glTF joint and weight sets for palette errors, repeated influences and incorrect vertex totals. |
+| [skeleton-retarget-map](skills/skeleton-retarget-map) | Check proposed bone pairs against both rigs’ mapped ancestors, including skipped helpers and unused joints. |
 
 ### Memory and patch recovery
 
@@ -226,7 +227,7 @@ Works with Claude Code, Codex, Cursor, ZCode and other agents that support skill
 
 ## Try it without a game
 
-The catalog includes **53 standalone Python helpers** with synthetic inputs and tests. They read local files using Python 3.11+ and the standard library. No packages or game installation required. From a checkout or an unpacked [skills release ZIP](https://github.com/juzorei/game-re-skills/releases), try the replay and runtime examples:
+The catalog includes **54 standalone Python helpers** with synthetic inputs and tests. They read local files using Python 3.11+ and the standard library. No packages or game installation required. From a checkout or an unpacked [skills release ZIP](https://github.com/juzorei/game-re-skills/releases), try the replay and runtime examples:
 
 ```bash
 python -I skills/replay-desync/scripts/replay_desync.py skills/replay-desync/assets/left.csv skills/replay-desync/assets/right.csv
