@@ -10,5 +10,73 @@
   {
     "query": "I have three binary tables with no layout notes. Can you infer the row stride and locate the start of each record from repeating values?",
     "should_trigger": false
+  },
+  {
+    "query": "В макете тайла 9-битная высота начинается с бита 6 слова u16le. Для c0 41 покажи сдвиг, маску и значение высоты при lsb0.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our terrain tool labels bit 0 on the left of a 24-bit integer. How much of 34 c5 a9 falls outside the two ranges [4,13) and [16,24) in big endian?",
+    "should_trigger": true
+  },
+  {
+    "query": "У двухбайтового поля освещения младшая тетрада — дельта в дополнительном коде. Почему редактор показывает −1, а при чтении по маске у меня получается 15?",
+    "should_trigger": true
+  },
+  {
+    "query": "Read the orientation at bits 8–10 and the low five bits of this little-endian joint word. The gap in between matters to my importer too.",
+    "should_trigger": true
+  },
+  {
+    "query": "Схема спрайта отводит биты 2–6 под вариант и 6–9 под палитру, обе границы включены. Можно ли так разобрать слово без двойного учёта?",
+    "should_trigger": true
+  },
+  {
+    "query": "The manual numbers bits from the top but stores bytes low first. For this four-byte sample, show how to extract the first six bits without reversing the value.",
+    "should_trigger": true
+  },
+  {
+    "query": "По журналу редактора слой равен 5. Проверь обе нумерации битов у байта a3 для поля с началом 0 и шириной 3, затем проверь на втором примере.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can a zero word decide which end the bit labels start at? Suggest a second packed counter value that would resolve it.",
+    "should_trigger": true
+  },
+  {
+    "query": "Читаю маску переходов из восьми байт. Посчитай старшие 11 разрядов как знаковое число и проверь оставшиеся 53 бита без округления.",
+    "should_trigger": true
+  },
+  {
+    "query": "A three-byte brush preset has unsigned fields at lsb0 positions 0:4 and 19:5. Is the supposedly unused region actually clear across both exports?",
+    "should_trigger": true
+  },
+  {
+    "query": "Счётчик занимает отдельные четыре байта. Подбери порядок байтов по известному числу точек и независимой длине.",
+    "should_trigger": false
+  },
+  {
+    "query": "На каждом уровне число строк разное. По размерам выгрузок установи, сколько байт приходится на одну строку.",
+    "should_trigger": false
+  },
+  {
+    "query": "The bit masks are documented already. Did the writer preserve the original reserved bytes through a no-edit save?",
+    "should_trigger": false
+  },
+  {
+    "query": "Из двух файлов палитры выпиши непрерывные области, которые отличаются на одних и тех же позициях.",
+    "should_trigger": false
+  },
+  {
+    "query": "Map the field tags and length-delimited spans of a single Protobuf teaching message, leaving all values opaque.",
+    "should_trigger": false
+  },
+  {
+    "query": "В начале блока есть тип и размер в байтах. Где будет следующий заголовок с учётом выравнивания на 4?",
+    "should_trigger": false
+  },
+  {
+    "query": "Draw a text diagram of these named byte intervals in our 32-byte preset. Which sections overlap?",
+    "should_trigger": false
   }
 ]

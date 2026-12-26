@@ -1,0 +1,26 @@
+{
+  "request": "Which numbering convention fits the atlas log? Apply it to the withheld tile, include the gap, and evaluate the proposed extra field separately.",
+  "inputs": {
+    "layout": "Synthetic atlas v3. Two consecutive unsigned 24-bit big-endian words starting at file offset 0. Number bits from zero across the entire word, either MSB first or LSB first. All fields unsigned. Half-open intervals: group [0,4), slot [4,13), index [16,24).",
+    "hex": "34 c5 a9 12 34 56",
+    "first_log": {
+      "group": 3,
+      "slot": 152
+    },
+    "withheld_log": {
+      "slot": 70,
+      "index": 86
+    },
+    "proposed_extra": "shade starts at bit 12, width 4; the reader requires disjoint fields."
+  },
+  "expected": [
+    "For 0x34c5a9 at [0,3), MSB-first shifts 20, 11 and 0 yield group 3, slot 152 and index 169. The [13,16) gap is 5 (shift 8).",
+    "LSB-first predicts group 9, slot 90, index 52 and gap 6, contradicting the first log.",
+    "For [3,6) = 0x123456, MSB-first predicts group 1, slot 70, index 86 and gap 4. The withheld log agrees.",
+    "Reject shade [12,16): it overlaps slot on [12,13). Only three consecutive bits here are unassigned."
+  ],
+  "limits": [
+    "The controls distinguish these two conventions, not an arbitrary bit stream format.",
+    "A gap does not by itself document another field."
+  ]
+}

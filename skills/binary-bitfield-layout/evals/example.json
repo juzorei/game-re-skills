@@ -1,0 +1,21 @@
+{
+  "request": "Check our proposed brush fields against the editor, predict the second word and audit every unassigned bit. Show the shifts and signed conversion. Would a shortened copy still support the second reading?",
+  "inputs": {
+    "fixture": "Synthetic offline brush export B1. The complete file is in hex. Byte zero is a marker. Read two 16-bit little-endian words at file offsets 1 and 3, numbering the assembled integer from its least significant bit. Ranges are half-open.",
+    "hex": "fe b3 bd 6e 42",
+    "fields": "kind [0,3) unsigned; correction [5,11) signed two’s complement; layer [11,14) unsigned.",
+    "editor_control": "First kind 3, correction -19, layer 7.",
+    "independent_check": "Second correction +19 and layer 0, from the brush log.",
+    "short_hex": "fe b3 bd 6e"
+  },
+  "expected": [
+    "[1,3) is b3 bd = 0xbdb3. Right shifts 0, 5 and 11 with masks 7, 63 and 7 give 3, 45 and 7. The six-bit correction is 45 - 64 = -19, matching the control.",
+    "The uncovered intervals [3,5) and [14,16) have unsigned values 2 and 2 in the first word.",
+    "[3,5) is 6e 42 = 0x426e: kind 6, correction 19, layer 0. Both logged values agree. Gap values in the same order are 1 and 1.",
+    "The short file ends at 4, so the word at 3 lacks a byte and must be rejected."
+  ],
+  "limits": [
+    "Nonzero gaps rule out always-zero fill here but do not establish their purpose.",
+    "Do not extend the incomplete word or apply bit numbering separately to each byte."
+  ]
+}
