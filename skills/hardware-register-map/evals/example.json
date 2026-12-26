@@ -1,0 +1,24 @@
+{
+  "request": "Audit the field map, then give the assembled hex words, all status failures and only the valid signed displacements. Check the negative endpoint by reversing the field conversion.",
+  "inputs": {
+    "handout": "Fictional Slide S2 revision C. Local synthetic snapshots, each coherent. Exactly two hex digits per byte, HI first then LO. One 16-bit word, bit 0 least significant. Bits 15:14 reserved and required zero, 13:4 displacement in 10-bit two's complement at 0.25 mm/count, 3 VALID must be one, 2:1 range tag allowed at any value with unchanged scale, 0 overrun must be zero. Only C is documented.",
+    "published_masks_hex": {
+      "reserved": "C000",
+      "displacement": "3FF0",
+      "valid": "0008",
+      "tag": "0006",
+      "overrun": "0001"
+    },
+    "rows_csv": "id,rev,HI,LO\nnear,C,3F,DE\nlow,C,20,08\nhigh,C,1F,F8\nbad,C,80,11\nother,D,20,08"
+  },
+  "expected": [
+    "The five widths are 2,10,1,2,1. Masks C000, 3FF0, 0008, 0006, 0001 agree with the handout, are pairwise disjoint and cover FFFF. Assemble 256*HI+LO; isolate the field before subtracting 1024 if its unsigned value is at least 512.",
+    "near: 3FDE has tag 3, VALID set, reserved and overrun clear. Field 3FD = 1021 gives -3 counts or -0.75 mm.",
+    "low: 2008 is valid, 200 hex -> -512 counts -> -128 mm; -512 modulo 1024 is 512 = 200 hex. high: 1FF8 is valid, 1FF hex -> 511 counts -> 127.75 mm.",
+    "bad: 8011 violates three rules (reserved bit 15 set, VALID clear, overrun set); no displacement. other: revision D has no supplied map; withhold the displacement despite the byte match to low."
+  ],
+  "limits": [
+    "Do not treat nonzero range tags as faults, apply the C status rules to D, or include status bits in the magnitude.",
+    "Agreement with the documented arithmetic does not establish physical accuracy or freshness."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "request": "Check whether the student's masks can be used as printed. Show the overlap and missing coverage, derive the corrected masks from the authoritative ranges, and classify each saved row under those ranges. What additional information is needed for the incomplete rows?",
+  "inputs": {
+    "sheet": "Invented Beam B7 rev 2 classroom export, one 8-bit word per observation, bit zero is the least significant. Bits 7:5 are an unsigned level worth 2 lux/count. Bits 4:3 are an independent category code, all four codes allowed. Bit 2 is fresh and must be 1. Bit 1 is fault and must be 0. Bit 0 is unspecified, ignored for validity. Ranges here override student masks. The map applies only to rev 2 and a complete single observation; '?' means unknown.",
+    "student_masks_hex": {
+      "level": "F0",
+      "category": "18",
+      "fresh": "04",
+      "fault": "02"
+    },
+    "local_rows_csv": "id,revision,byte_hex\nA,2,B5\nB,2,03\nC,2,04\nD,?,B5\nE,2,?"
+  },
+  "expected": [
+    "F0 incorrectly includes bit 4: F0 AND 18 = 10 hex. The correct widths are 3,2,1,1 with masks E0,18,04,02. Their intersections vanish. Both unions are FE, so coverage alone misses the overlap. Bit 0 (01) is unassigned.",
+    "A: B5, fresh set and fault clear. Level (B5 & E0) >> 5 = 5, or 10 lux, category 2. The low bit does not invalidate A. C: 04 is fresh without fault, level 0 or 0 lux, category 0.",
+    "B: 03 has fresh clear and fault set, so withhold the value. D needs revision confirmation or its own map. E lacks the full byte from that observation. Neither gets a lux value."
+  ],
+  "limits": [
+    "The incorrect mask is on the student sheet, not evidence of an alternate mode. Do not assign meaning to bit 0 or fill E from a neighboring row.",
+    "The given factor is a documented conversion, not a fitted calibration or an accuracy estimate."
+  ]
+}

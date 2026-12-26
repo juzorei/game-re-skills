@@ -10,5 +10,73 @@
   {
     "query": "Есть уже декодированные измерения и показания эталона. Рассчитай коэффициент калибровки и ошибку на отложенных данных.",
     "should_trigger": false
+  },
+  {
+    "query": "In our mock pressure module worksheet, does bits 13:4 really give mask 0x1FF0? Audit the gaps against the other documented fields.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our simulator exported decoded I2C rows. Tell me who sent the last NACK and whether the read finished normally.",
+    "should_trigger": false
+  },
+  {
+    "query": "По паспорту учебного модуля старший байт в колонке B, но программа склеила A:B. Проверь, что получится для показаний и признака готовности из сохранённых пар.",
+    "should_trigger": true
+  },
+  {
+    "query": "В файле стенда оба байта выглядят правдоподобно, но помечены разными номерами замера. Можно ли приводить давление по этой карте полей?",
+    "should_trigger": true
+  },
+  {
+    "query": "На графике цифровых уровней моего симулятора посчитай интервал между фронтами сигнала READY.",
+    "should_trigger": false
+  },
+  {
+    "query": "The datasheet calls two bits reserved but says nothing about their reset value. Should I reject this saved sample just because one is set?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare my bit table to the fictional D2 revision sheet. It looks like both gain and overflow claim bit 7 in the same mode.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you fit a straight line from the already extracted load counts to our reference weights and score the spare rows?",
+    "should_trigger": false
+  },
+  {
+    "query": "Составь разбор учебного снимка, где одновременно снят VALID и выставлен OVERFLOW. Какие причины отбросить строку указать в отчёте?",
+    "should_trigger": true
+  },
+  {
+    "query": "У учебного джойстика есть таблица размеров HID-полей. Посчитай длину отчёта с учётом ID и добивки.",
+    "should_trigger": false
+  },
+  {
+    "query": "We store 9-bit two's-complement samples above three flags. Verify both extremes in this local export using the scale printed in the handout.",
+    "should_trigger": true
+  },
+  {
+    "query": "Для слова из паспорта тренажёра вычисли ширины и маски всех полей, а неназванные разряды оставь без трактовки.",
+    "should_trigger": true
+  },
+  {
+    "query": "These SPI transaction logs include dummy bytes. Identify the two response bytes per valid chip-select window before any bit interpretation.",
+    "should_trigger": false
+  },
+  {
+    "query": "Строки выгрузки относятся к ревизиям A и B, а разметка дана только для A. Какие отсчёты можно перевести в вольты по этой таблице?",
+    "should_trigger": true
+  },
+  {
+    "query": "В учебном эмуляторе процессора покажи, какие регистры общего назначения меняются после каждой инструкции из листинга.",
+    "should_trigger": false
+  },
+  {
+    "query": "My light sensor mockup exports hex words. Recheck the documented offset and scale after stripping the status nibble; the spreadsheet scales the entire word.",
+    "should_trigger": true
+  },
+  {
+    "query": "Plot this synthetic series of temperatures in Celsius and mark the three largest changes between adjacent rows.",
+    "should_trigger": false
   }
 ]
