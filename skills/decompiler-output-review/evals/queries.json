@@ -10,5 +10,73 @@
   {
     "query": "Review a supplied match table for two versions of my editor and decide which historical annotation suggestions should stay on hold.",
     "should_trigger": false
+  },
+  {
+    "query": "The supplied classroom pseudocode for our grade label returns blue at exactly 20. Can you trace the boundary cases against my original worksheet and identify the first mismatch?",
+    "should_trigger": true
+  },
+  {
+    "query": "В моей учебной распечатке шкалы освещения байт 255 читается как −1. Сравни прогноз с исходными тестами и проверь, объясняет ли это все ошибки.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our pseudocode and independent test data agree on every even score. What is the smallest odd score that would distinguish truncation from rounding up?",
+    "should_trigger": true
+  },
+  {
+    "query": "Подготовь таблицу ветвей для моей распечатки классификатора жетонов: срабатывает ли запасной вариант для нуля и какой результат даёт отложенный тест?",
+    "should_trigger": true
+  },
+  {
+    "query": "I found two different expected labels for the same input in our source-test export. Can the displayed decision listing be judged against this oracle as it stands?",
+    "should_trigger": true
+  },
+  {
+    "query": "В листинге из моего практикума сначала идёт проверка лимита, затем редкого случая. Какие строки старых тестов различают два порядка ветвления?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our teaching listing reads an unspecified season flag on just one path. Which of the recorded examples can you still evaluate from the supplied inputs alone?",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть псевдокод и эталонные ответы моей игры на числах 7, 8 и 9. Проверь отдельно строгость сравнения и преобразование входа, не переписывая функцию.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can the cast in this printed lab example really be inferred from tests limited to 0 through 50? Propose a separating in-range test using the owner's allowed byte domain.",
+    "should_trigger": true
+  },
+  {
+    "query": "Для урока я сохранил псевдокод и прогнозы, вычисленные прямо по нему. Достаточно ли этого для проверки совпадения с поведением исходника?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сопоставь две версии моей утилиты по готовой таблице Version Tracking: у каких предлагаемых названий нет независимого подтверждения?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our workshop has no pseudocode, just two compile-only logs for the same scoring function. Has the size of its object file changed beyond the baseline spread?",
+    "should_trigger": false
+  },
+  {
+    "query": "По распечатке javap нашей Java-библиотеки определи, что вычисляет irem для отрицательного входа в выбранном варианте класса.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our offline puzzle has no listing, only observed button events and outputs. Can you infer a small state-transition table and predict the held-out event?",
+    "should_trigger": false
+  },
+  {
+    "query": "Для одного экспортированного файла нашего редактора проверь, правильно ли разобраны флаги знака и два поля внутри байта по описанной битовой маске.",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare the public method sets of our two SDK snapshots, keeping return type changes separate from unchanged overloads.",
+    "should_trigger": false
+  },
+  {
+    "query": "Мне дали отчёты клиента и библиотеки по вызову нашей функции. Проверь по ABI Windows x64, какой ширины должен быть четвёртый аргумент.",
+    "should_trigger": false
   }
 ]

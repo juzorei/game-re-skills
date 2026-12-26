@@ -1,0 +1,59 @@
+{
+  "request": "How far do our original classroom tests support this listing of delivery times? Distinguish two meanings of HALF, note any missing state and propose the smallest decisive new input.",
+  "inputs": {
+    "revision": "Own workshop r8 listing and separate r8 source tests. Input n is an integer count 0..12. Compare integer minutes exactly. rush, when known, is Boolean.",
+    "listing": [
+      "1 if n == 0 return 0",
+      "2 if n >= 10 and rush return 1",
+      "3 return HALF(n)"
+    ],
+    "candidate_meanings": "HALF is either floor(n/2) or ceil(n/2). The second condition is false whenever n < 10.",
+    "oracle": [
+      [
+        "T0",
+        0,
+        "unknown",
+        0
+      ],
+      [
+        "T1",
+        2,
+        "unknown",
+        1
+      ],
+      [
+        "T2",
+        8,
+        false,
+        4
+      ],
+      [
+        "T3",
+        10,
+        true,
+        1
+      ],
+      [
+        "T4",
+        12,
+        "unknown",
+        6
+      ]
+    ],
+    "held_out": [
+      "H",
+      6,
+      true,
+      3
+    ]
+  },
+  "expected": [
+    "T0 takes line 1 and yields 0; T1 and T2 take line 3 and yield 1 and 4 under both readings. T3 takes line 2 and yields 1. No definite discrepancy is present.",
+    "T4 depends on an unrecorded flag: true predicts 1 on line 2, false predicts 6 on line 3. The observed 6 fits the false branch but is not independent evidence of the flag setting.",
+    "H reaches line 3 and both readings predict 3. Request an independent n=1 test: floor gives 0, ceiling gives 1, and rush is irrelevant. Also request the T4 rush record."
+  ],
+  "limits": [
+    "Do not choose a rounding rule from even inputs, or mark T4 a verified pass or failure without its state.",
+    "Agreement on determined cases does not prove the listing is identical to the source."
+  ]
+}

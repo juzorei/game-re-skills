@@ -1,0 +1,57 @@
+{
+  "request": "For our classroom rank listing, trace the displayed branches, then test the two proposed interpretations separately and together. Predict H before checking its recorded result.",
+  "inputs": {
+    "scope": "Owner listing and independent source tests for rank r2; exact labels. Inputs are whole points from 0 to 255 inclusive.",
+    "listing": [
+      "1 v = input if input < 128 else input - 256",
+      "2 if v > 60 return peak",
+      "3 if v >= 20 return middle",
+      "4 return low"
+    ],
+    "interpretations": [
+      "Use >= rather than > on line 2 only.",
+      "Use the original nonnegative input on line 1 only."
+    ],
+    "source_tests_in_order": [
+      [
+        "A",
+        19,
+        "low"
+      ],
+      [
+        "B",
+        20,
+        "middle"
+      ],
+      [
+        "C",
+        60,
+        "peak"
+      ],
+      [
+        "D",
+        61,
+        "peak"
+      ],
+      [
+        "E",
+        128,
+        "peak"
+      ]
+    ],
+    "holdout": [
+      "H",
+      250,
+      "peak"
+    ]
+  },
+  "expected": [
+    "A gives 19 / line 4 / low; B 20 / line 3 / middle. C is the first mismatch: 60 / line 3 / middle versus peak. D gives 61 / line 2 / peak. E gives -128 / line 4 / low versus peak.",
+    "Inclusive comparison alone leaves E wrong. Nonnegative input alone leaves C wrong. Together they match A through E and preserve the 19/20 boundary.",
+    "H as displayed gives 250 - 256 = -6, line 4 low. Together the alternatives give 250, line 2 peak, agreeing with H."
+  ],
+  "limits": [
+    "The examples distinguish these two readings, not the original source type or every untested input.",
+    "Do not attribute the discrepancies to a particular tool fault."
+  ]
+}
