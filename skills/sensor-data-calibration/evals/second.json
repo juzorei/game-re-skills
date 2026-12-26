@@ -1,0 +1,20 @@
+{
+  "request": "Our spreadsheet prints both the maximum absolute error and its limit as 0.10 mm. Recover the exact verdict from the saved decimals, including the sign of the slope. Also score the second predeclared threshold without changing the fitted model.",
+  "inputs": {
+    "context": "Local synthetic displacement rig D9, stable paired observations on one range, unchanged units, independent check run. Direct unweighted least squares: estimate in mm from raw counts, signed error = estimate minus reference. Compare absolute errors inclusively before display rounding. Reference uncertainty is 0.02 mm. The two limits were specified before viewing the run.",
+    "tolerances_mm": [
+      "0.10",
+      "0.1001"
+    ],
+    "csv": "id,split,raw,raw_unit,reference,reference_unit\nF1,fit,100,count,8,mm\nF2,fit,140,count,6,mm\nF3,fit,200,count,3,mm\nT1,check,120,count,6.9,mm\nT2,check,180,count,4.1001,mm\nT3,check,200,count,3.03,mm"
+  },
+  "expected": [
+    "Gain (3-8)/(200-100) = -0.05 mm/count and offset 13 mm give 6 mm at 140. Fit range is [100,200] counts, inclusive. No controls are extrapolated.",
+    "T1 predicts 7 mm, error +0.10 mm. T2 predicts 4 mm, error -0.1001 mm. T3 at the upper endpoint predicts 3 mm, error -0.03 mm.",
+    "The worst absolute error is 0.1001 mm at T2. Limit 0.10 fails by 0.0001 mm even though the displayed values coincide. Limit 0.1001 passes by equality. Neither coefficients nor predictions change."
+  ],
+  "limits": [
+    "The negative gain is consistent with the supplied pairs; do not invert the fit or change the error sign.",
+    "The 0.02 mm reference uncertainty exceeds the 0.0001 mm margin. These exact arithmetic decisions do not certify practical accuracy or justify extrapolation."
+  ]
+}

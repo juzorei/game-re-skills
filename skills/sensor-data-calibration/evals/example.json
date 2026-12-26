@@ -1,0 +1,16 @@
+{
+  "request": "Fit an unweighted line from raw counts to pressure, showing why it is not just the line through the endpoints. Score every control with signed errors and range flags. Does the worst error meet the predeclared tolerance?",
+  "inputs": {
+    "setup": "Synthetic local pressure worksheet P4, stabilized matched pairs, same revision, range and conditions. Fit and check are separate simulated runs. The split and inclusive 0.5 kPa tolerance were frozen before inspection. Error = estimate minus reference. Reference uncertainty not specified.",
+    "csv": "id,split,raw,raw_unit,reference,reference_unit\nA,fit,0,count,4,kPa\nB,fit,10,count,7,kPa\nC,fit,20,count,12,kPa\nD,fit,30,count,19,kPa\nE,check,5,count,5.9,kPa\nF,check,20,count,12.5,kPa\nG,check,34,count,20.75,kPa"
+  },
+  "expected": [
+    "Fit raw mean 15 and reference mean 10.5. Centered cross-product sum 250, raw squared-deviation sum 500. Gain 0.5 kPa/count, offset 3 kPa. The endpoint line would have offset 4, not the least-squares result. Fit range [0,30] counts.",
+    "E: 5.5 kPa, error -0.4, in range. F: 13 kPa, error +0.5, in range at the inclusive tolerance. Matching C's raw count does not make F a copy given the stated separate run.",
+    "G: 20 kPa, error -0.75, extrapolated. All-control maximum absolute error is 0.75 kPa, so within_tolerance is false. The in-range controls alone have maximum 0.5 kPa."
+  ],
+  "limits": [
+    "Do not discard G or use any control to adjust the coefficients. A pattern in four fit residuals is not proof of a specific physical cause.",
+    "The numerical threshold cannot establish accuracy across an untested range or account for unknown reference uncertainty."
+  ]
+}

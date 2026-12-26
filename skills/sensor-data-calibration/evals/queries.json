@@ -10,5 +10,73 @@
   {
     "query": "В сохранённых байтах учебного датчика младшие четыре бита заняты флагами. Проверь знак и маску поля по документации.",
     "should_trigger": false
+  },
+  {
+    "query": "Here are paired count and kPa readings from my pressure simulator. Please predict pressure directly, not counts, and give the largest independent error.",
+    "should_trigger": true
+  },
+  {
+    "query": "У нас три разные точки для подгонки и четвёртая из другого опыта. Проходит ли линейная шкала освещённости допуск ровно на границе?",
+    "should_trigger": true
+  },
+  {
+    "query": "The register guide specifies a fixed scale and a signed 11-bit field. Decode the saved words and reject readings with a fault flag.",
+    "should_trigger": false
+  },
+  {
+    "query": "In this saved load-cell worksheet all training rows have the same raw value. Can I still estimate gain and offset using the planned split?",
+    "should_trigger": true
+  },
+  {
+    "query": "На экспортированном плане здания совмести координаты из редактора с пикселями и оцени ошибку по двум контрольным точкам.",
+    "should_trigger": false
+  },
+  {
+    "query": "Похоже, при переносе данных перепутали милливольты и вольты. Можно ли оценивать коэффициенты на этой таблице, пока единицы не приведены к одной шкале?",
+    "should_trigger": true
+  },
+  {
+    "query": "The held-out flow estimate is low by a fraction of a litre per minute. Check the sign convention and whether rounding changed our pass/fail decision.",
+    "should_trigger": true
+  },
+  {
+    "query": "Plot the saved humidity series against time and highlight gaps longer than five seconds. There are no reference measurements.",
+    "should_trigger": false
+  },
+  {
+    "query": "Два контрольных идентификатора на самом деле копии строк fit. Что остаётся от независимой проверки точности датчика веса?",
+    "should_trigger": true
+  },
+  {
+    "query": "My reference readings have stated uncertainty close to the tolerance. Report the numerical calibration result separately from what that uncertainty allows us to claim.",
+    "should_trigger": true
+  },
+  {
+    "query": "Укажи, какие строки учебной I2C-выгрузки содержат полную пару байтов с корректным завершением чтения.",
+    "should_trigger": false
+  },
+  {
+    "query": "После линейной подгонки для манометра контрольные ошибки меняют знак к середине диапазона. Покажи остатки без повторной настройки по ним.",
+    "should_trigger": true
+  },
+  {
+    "query": "Use the fixed conversion 1 inch = 25.4 mm to rewrite the values in our simulated displacement log.",
+    "should_trigger": false
+  },
+  {
+    "query": "Does this second run actually test the upper end of the sensor fit, or are all the spare counts outside the trained interval?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь порядок следования меток времени и найди дубли строк в журнале измерений, значения датчика не пересчитывай.",
+    "should_trigger": false
+  },
+  {
+    "query": "Можно ли по сохранённым парам «отсчёт — угол» получить наклон в градусах на деление и смещение нуля, если контрольных строк ещё нет?",
+    "should_trigger": true
+  },
+  {
+    "query": "Use the exported digital comparator transitions to measure high pulse widths at the stated sampling rate.",
+    "should_trigger": false
   }
 ]
