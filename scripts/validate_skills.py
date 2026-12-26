@@ -46,9 +46,39 @@ def frontmatter(text: str) -> dict | None:
     return data if isinstance(data, dict) else None
 
 
+def read_eval(path: Path) -> object:
+    def unique_fields(pairs):
+        fields = dict(pairs)
+        if len(fields) != len(pairs):
+            raise ValueError("duplicate JSON field")
+        return fields
+
+    def reject_constant(token):
+        raise ValueError(f"invalid JSON number: {token}")
+
+    return json.loads(
+        path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields, parse_constant=reject_constant
+    )
+
+
+def check_example(path: Path) -> None:
+    """Keep the task and inputs separate from the answer key and its limits."""
+    task = read_eval(path)
+    if not isinstance(task, dict) or set(task) != {"request", "inputs", "expected", "limits"}:
+        raise ValueError("expected request, inputs, expected and limits")
+    if not isinstance(task["request"], str) or not task["request"].strip():
+        raise ValueError("expected a nonblank request")
+    if not isinstance(task["inputs"], dict) or not task["inputs"]:
+        raise ValueError("expected a nonempty inputs object")
+    for key in ("expected", "limits"):
+        items = task[key]
+        if not isinstance(items, list) or not items or not all(isinstance(s, str) and s.strip() for s in items):
+            raise ValueError(f"{key} needs a nonempty list of statements")
+
+
 def check_queries(path: Path) -> None:
     """Validate the labels, not a model's ability to select the skill."""
-    cases = json.loads(path.read_text(encoding="utf-8"))
+    cases = read_eval(path)
     if not isinstance(cases, list):
         raise ValueError("expected a list of queries")
     seen = set()
@@ -89,12 +119,14 @@ def check(skill_dir: Path) -> list[str]:
     body = HIDDEN_RE.sub("", text.split("\n---\n", 1)[1])
     if not re.search(r"^## Scope\n\s*" + re.escape(SCOPE_LINE) + r"$", body, re.MULTILINE):
         errors.append(f"{skill_dir.name}: scope section is missing or incomplete")
-    queries = skill_dir / "evals" / "queries.json"
-    if queries.exists():
+    for filename, validate in (("queries.json", check_queries), ("example.json", check_example)):
+        fixture = skill_dir / "evals" / filename
+        if filename == "example.json" and not fixture.exists():
+            continue
         try:
-            check_queries(queries)
-        except (OSError, ValueError) as exc:
-            errors.append(f"{skill_dir.name}: invalid evals/queries.json: {exc}")
+            validate(fixture)
+        except (OSError, ValueError, RecursionError) as exc:
+            errors.append(f"{skill_dir.name}: invalid evals/{filename}: {exc}")
     if any((skill_dir / "scripts").glob("*.py")):
         if not any(p.is_file() for p in (skill_dir / "assets").rglob("*")):
             errors.append(f"{skill_dir.name}: helper needs a sample in assets/")

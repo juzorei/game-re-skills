@@ -14,6 +14,13 @@ def skill(tmp_path):
         f"# Check evidence\n\n## Scope\n{validator.SCOPE_LINE}\n",
         encoding="utf-8",
     )
+    (directory / "evals").mkdir()
+    cases = [
+        {"query": "Compare these two exports", "should_trigger": True},
+        {"query": "Сравни две выгрузки", "should_trigger": True},
+        {"query": "Which exports should I collect?", "should_trigger": False},
+    ]
+    (directory / "evals/queries.json").write_text(json.dumps(cases), encoding="utf-8")
     assert validator.check(directory) == []
     return directory
 
@@ -58,18 +65,40 @@ def test_local_links_cannot_depend_on_other_skills(skill):
     assert any("elsewhere" in error for error in validator.check(skill))
 
 
+def test_queries_are_required_for_every_skill(skill):
+    path = skill / "evals/queries.json"
+    path.rename(path.with_suffix(".bak"))
+    assert any("queries.json" in error for error in validator.check(skill))
+
+
+def test_duplicate_labels_cannot_reverse_an_answer(skill):
+    path = skill / "evals/queries.json"
+    data = path.read_text(encoding="utf-8")
+    path.write_text(data.replace('"should_trigger": true', '"should_trigger": false, "should_trigger": true', 1))
+    assert any("queries.json" in error for error in validator.check(skill))
+
+
+@pytest.mark.parametrize("key, value", [
+    ("request", " "), ("inputs", {}), ("inputs", {"a": float("nan")}),
+    ("expected", []), ("expected", "answer"), ("limits", [" "]), ("limits", [None]),
+])
+def test_example_needs_a_task_and_a_separate_answer_key(skill, key, value):
+    path = skill / "evals/example.json"
+    task = {
+        "request": "Compare the two exports.", "inputs": {"before": 3, "after": 4},
+        "expected": ["The count grew by one."], "limits": ["The cause is unknown."],
+    }
+    path.write_text(json.dumps(task))
+    assert not validator.check(skill)
+    task[key] = value
+    path.write_text(json.dumps(task))
+    assert any("example.json" in error for error in validator.check(skill))
+
+
 @pytest.mark.parametrize("problem", ["only_positives", "duplicate", "blank", "string_flag", "bad_shape"])
 def test_trigger_cases_need_distinct_queries_and_both_outcomes(skill, problem):
-    folder = skill / "evals"
-    folder.mkdir()
-    path = folder / "queries.json"
-    cases = [
-        {"query": "Compare these two exports", "should_trigger": True},
-        {"query": "Сравни две выгрузки", "should_trigger": True},
-        {"query": "Which exports should I collect?", "should_trigger": False},
-    ]
-    path.write_text(json.dumps(cases))
-    assert not validator.check(skill)
+    path = skill / "evals/queries.json"
+    cases = json.loads(path.read_bytes())
     if problem == "only_positives":
         cases[2]["should_trigger"] = True
     elif problem == "duplicate":

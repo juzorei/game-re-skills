@@ -18,6 +18,13 @@ def write_skill(root: Path, name: str, description: str = "Compare two saves") -
         f"# Example\n\n## Scope\n{validator.SCOPE_LINE}\n",
         encoding="utf-8",
     )
+    (directory / "evals").mkdir(exist_ok=True)
+    (directory / "evals/queries.json").write_text(
+        '[{"query":"Compare two saves","should_trigger":true},'
+        '{"query":"Сравни сохранения","should_trigger":true},'
+        '{"query":"Compare two replays","should_trigger":false}]',
+        encoding="utf-8",
+    )
 
 
 @pytest.fixture
