@@ -36,6 +36,7 @@ EXAMPLES = {
     "dotnet_api_diff": ("removed", ["method instance System.Int32 Trail.Grid.Tile::Cost(System.Int32)"]),
     "fixed_word_scale": ("survivors.0.fraction_bits", 8),
     "frame_time_regression": ("baseline.p99_ms", 20),
+    "gc_pause_slots": ("peak.ticks", 90000),
     "gltf_animation_analysis": ("elements_per_key", 6),
     "gpu_timestamp_intervals": ("intervals.0.residue_ticks", 16),
     "indexed_offset_spans": ("slot_to_span.0", 2),

@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Our .NET build saved GCMemoryInfo.PauseDurations as TimeSpan ticks. Which individual pauses went over 4 ms, and at which GC index?",
+    "should_trigger": true
+  },
+  {
+    "query": "В выгрузке .NET GC две паузы для фоновой сборки. Проверь, превышала ли хотя бы одна бюджет, если сумма больше него.",
+    "should_trigger": true
+  },
+  {
+    "query": "The managed game exported one row per GC index with generation, concurrent and two pause slots. Can you total the positive ticks by generation?",
+    "should_trigger": true
+  },
+  {
+    "query": "Есть сохранённые пары pause_ticks для нашего рантайма. Переведи пик в миллисекунды и назови его номер сборки и позицию в паре.",
+    "should_trigger": true
+  },
+  {
+    "query": "My GCMemoryInfo spreadsheet counts zero placeholders as pauses. How many positive durations are actually present in this offline JSON?",
+    "should_trigger": true
+  },
+  {
+    "query": "В файле из .NET дважды встречается один Index с разными значениями PauseDurations. Можно ли суммировать эти записи без двойного счёта?",
+    "should_trigger": true
+  },
+  {
+    "query": "We recorded 50000 TimeSpan ticks in one GC slot with a 5 ms budget. Is that a violation? Check the other saved collections too.",
+    "should_trigger": true
+  },
+  {
+    "query": "У нас сохранены записи сборщика .NET с пропуском между индексами 8 и 10. Подсчитай время только для наблюдаемых пауз и объясни ограничение.",
+    "should_trigger": true
+  },
+  {
+    "query": "In our .NET 9 QA export the concurrent Gen 2 row has two nonzero pauses. Show its peak separately from the total stopped time we recorded.",
+    "should_trigger": true
+  },
+  {
+    "query": "По выгрузке GCMemoryInfo нашей игры сравни вклады поколений 0, 1 и 2 в сумму слотов, не считая это длительностью всего GC.",
+    "should_trigger": true
+  },
+  {
+    "query": "All the saved pause slots for this runtime are zero. Can the report identify any positive GC peak or just say none was recorded?",
+    "should_trigger": true
+  },
+  {
+    "query": "У нескольких сборок мусора .NET одинаковый максимальный слот. Какой индекс попадёт в отчёт и сколько пауз строго выше порога в тиках?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you parse my raw .nettrace and reconstruct suspension intervals directly from EventPipe event IDs?",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть ряд GC.GetTotalMemory после возврата в меню Unity. Проверь рост удерживаемой памяти, длительности пауз не собирали.",
+    "should_trigger": false
+  },
+  {
+    "query": "I only have GCStart and GCEnd wall-clock timestamps. Calculate the entire collection lifetime, not pause slots.",
+    "should_trigger": false
+  },
+  {
+    "query": "В двух сборках .NET поменялся публичный интерфейс библиотеки. Какие старые сигнатуры пропали из метаданных?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our export contains a single PauseTimePercentage counter per minute. Plot its moving average rather than individual collections.",
+    "should_trigger": false
+  },
+  {
+    "query": "Подключись к запущенной игре и включи сбор событий сборщика мусора через диагностический порт.",
+    "should_trigger": false
+  },
+  {
+    "query": "Here is an Unreal allocation table. Which live blocks grew across the two unload cycles, grouped by allocation tag?",
+    "should_trigger": false
+  },
+  {
+    "query": "У меня кадры с метками показа через 10 и 20 мс, без данных GC. Найди чередование длинных и коротких интервалов.",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "request": "Which individual GC pause in our .NET export breached the five millisecond budget? Give the generation totals, zero-slot count and exact peak location.",
+  "inputs": {
+    "source": "assets/collections.json",
+    "context": "Single synthetic .NET 9 runtime, one row per observed collection. Each pair holds TimeSpan ticks in original order. Use a strict greater-than test and one-based slots.",
+    "document": {
+      "profile": "gc-pause-slots/v1",
+      "runtime": "9.0.1",
+      "budget_ticks": 50000,
+      "collections": [
+        {
+          "index": 14,
+          "generation": 0,
+          "concurrent": false,
+          "pause_ticks": [
+            40000,
+            0
+          ]
+        },
+        {
+          "index": 16,
+          "generation": 2,
+          "concurrent": true,
+          "pause_ticks": [
+            30000,
+            90000
+          ]
+        },
+        {
+          "index": 15,
+          "generation": 1,
+          "concurrent": false,
+          "pause_ticks": [
+            50000,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Collections 14, 15 and 16 have generation totals of 40000, 50000 and 120000 ticks for generations 0, 1 and 2 respectively.",
+    "There are four positive slots and two zero slots totaling 210000 ticks or 21 ms.",
+    "Only collection 16 slot 2 exceeds 50000 ticks: 90000 ticks or 9 ms. The 5 ms slot equals the budget."
+  ],
+  "limits": [
+    "Collection 16 totals 12 ms across two slots, not one stop.",
+    "No timestamp associates these records with a specific missed display."
+  ]
+}

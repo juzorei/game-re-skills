@@ -1,0 +1,41 @@
+{
+  "request": "Our spreadsheet flags collection 8 for a 4 ms pause violation. Check the saved slots independently and explain what the zeros in the other row establish.",
+  "inputs": {
+    "source": "assets/split.json",
+    "context": "A filtered projection from one owned runtime. Durations use 100 ns TimeSpan ticks. Only an individual slot strictly above budget is a violation.",
+    "document": {
+      "profile": "gc-pause-slots/v1",
+      "runtime": "9.0.1",
+      "budget_ticks": 40000,
+      "collections": [
+        {
+          "index": 8,
+          "generation": 2,
+          "concurrent": true,
+          "pause_ticks": [
+            20000,
+            30000
+          ]
+        },
+        {
+          "index": 10,
+          "generation": 0,
+          "concurrent": false,
+          "pause_ticks": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Collection 8 reports 20000 and 30000 ticks (2 and 3 ms). Peak is slot 2 at 3 ms.",
+    "Total 50000 ticks is 5 ms, but no slot exceeds 40000 ticks. Two slots are positive and two are zero.",
+    "Collection 10 has no positive recorded pause. Index 9 is not present in this selection."
+  ],
+  "limits": [
+    "Zero slots do not certify two real pauses or disclose why they are zero.",
+    "Do not infer what happened in the unreported collection or calculate a wall-time share."
+  ]
+}

@@ -101,6 +101,7 @@ body:
         - gpu-timestamp-intervals
         - speedscope-profile-analysis
         - chrome-trace-spans
+        - dotnet-gc-pauses
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

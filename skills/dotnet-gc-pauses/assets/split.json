@@ -1,0 +1,25 @@
+{
+  "profile": "gc-pause-slots/v1",
+  "runtime": "9.0.1",
+  "budget_ticks": 40000,
+  "collections": [
+    {
+      "index": 8,
+      "generation": 2,
+      "concurrent": true,
+      "pause_ticks": [
+        20000,
+        30000
+      ]
+    },
+    {
+      "index": 10,
+      "generation": 0,
+      "concurrent": false,
+      "pause_ticks": [
+        0,
+        0
+      ]
+    }
+  ]
+}

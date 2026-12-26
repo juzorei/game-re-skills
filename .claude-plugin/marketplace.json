@@ -108,6 +108,7 @@
         "./skills/gpu-timestamp-intervals",
         "./skills/speedscope-profile-analysis",
         "./skills/chrome-trace-spans",
+        "./skills/dotnet-gc-pauses",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",
