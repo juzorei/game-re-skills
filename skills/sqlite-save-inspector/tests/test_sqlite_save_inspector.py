@@ -19,10 +19,10 @@ def run_cli(cwd: Path, path: Path) -> subprocess.CompletedProcess[str]:
     assert SCRIPT.is_file(), f"Missing standalone CLI: {SCRIPT}"
     before = {p.name: (p.read_bytes(), p.stat().st_mtime_ns) for p in cwd.iterdir()}
     result = subprocess.run(
-        [sys.executable, "-I", "-B", SCRIPT, path],
+        [sys.executable, "-I", "-B", "-X", "utf8", SCRIPT, path],
         cwd=cwd,
         capture_output=True,
-        text=True,
+        encoding="utf-8",
         check=False,
         timeout=10,
     )
@@ -61,6 +61,27 @@ def test_closed_wal_database_stays_standalone_and_hides_rows(tmp_path: Path) -> 
     assert list(tmp_path.iterdir()) == [path]
     assert report_for(path) == {
         "tables": ["my slot"],
+        "integrity_check": "ok",
+        "foreign_key_check": {"violations": 0},
+    }
+
+
+def test_deleted_records_can_leave_a_large_but_consistent_snapshot(tmp_path: Path) -> None:
+    path = tmp_path / "slot.db"
+    with closing(sqlite3.connect(path)) as db:
+        db.execute("PRAGMA auto_vacuum=NONE")
+        db.execute("PRAGMA page_size=4096")
+        db.execute("CREATE TABLE saves(data BLOB)")
+        db.executemany("INSERT INTO saves VALUES(zeroblob(3500))", [()] * 101)
+        db.commit()
+        size = path.stat().st_size
+        db.execute("DELETE FROM saves WHERE rowid > 1")
+        db.commit()
+        assert db.execute("SELECT count(*) FROM saves").fetchone() == (1,)
+        assert db.execute("PRAGMA freelist_count").fetchone()[0] >= 99
+    assert path.stat().st_size == size
+    assert report_for(path) == {
+        "tables": ["saves"],
         "integrity_check": "ok",
         "foreign_key_check": {"violations": 0},
     }
