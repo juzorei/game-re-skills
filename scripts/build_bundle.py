@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -15,7 +16,8 @@ INCLUDE = ('skills', MANIFEST, 'LICENSE', 'SCOPE.md', 'INSTALL')
 
 
 def git(root, *args):
-    return subprocess.check_output(['git', '-C', root, *args])
+    # Git writes local time into ZIP headers, so the same commit needs a fixed zone.
+    return subprocess.check_output(['git', '-C', root, *args], env={**os.environ, 'TZ': 'UTC0'})
 
 
 def revision(root):

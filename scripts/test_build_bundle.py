@@ -53,6 +53,15 @@ def test_package_contains_only_committed_installation_files(checkout, tmp_path):
         bundle.build(checkout, dest)
 
 
+def test_same_commit_produces_identical_zip_across_time_zones(checkout, tmp_path, monkeypatch):
+    monkeypatch.setenv('TZ', 'UTC0')
+    utc = bundle.build(checkout, tmp_path / 'utc')
+    monkeypatch.setenv('TZ', 'JST-9')
+    local = bundle.build(checkout, tmp_path / 'local')
+    assert local.read_bytes() == utc.read_bytes()
+    assert (local.parent / 'SHA256SUMS').read_bytes() == (utc.parent / 'SHA256SUMS').read_bytes()
+
+
 @pytest.mark.parametrize('problem', ['content', 'extra', 'missing', 'revision', 'directory'])
 def test_archive_verifier_checks_every_blob_and_commit(checkout, tmp_path, problem):
     good = bundle.build(checkout, tmp_path / 'build')
