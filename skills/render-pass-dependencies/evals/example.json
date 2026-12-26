@@ -1,0 +1,63 @@
+{
+  "request": "Which hazards in the lighting graph are ordered by explicit predecessor paths? Distinguish an imported value from a missing producer.",
+  "inputs": {
+    "lighting.json": {
+      "imports": [
+        "sky"
+      ],
+      "passes": [
+        {
+          "name": "Geometry",
+          "reads": [],
+          "writes": [
+            "depth"
+          ],
+          "after": []
+        },
+        {
+          "name": "Light",
+          "reads": [
+            "depth",
+            "sky"
+          ],
+          "writes": [
+            "hdr"
+          ],
+          "after": [
+            "Geometry"
+          ]
+        },
+        {
+          "name": "Tone",
+          "reads": [
+            "hdr",
+            "lut"
+          ],
+          "writes": [
+            "output"
+          ],
+          "after": []
+        },
+        {
+          "name": "Clear",
+          "reads": [],
+          "writes": [
+            "depth"
+          ],
+          "after": [
+            "Light"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Geometry to Light on depth is ordered RAW. Light to Tone on hdr is unordered RAW.",
+    "Geometry to Clear on depth is ordered WAW through Light. Light to Clear on depth is ordered WAR.",
+    "There are four resource edges. Only Tone reading lut is unresolved; sky is imported."
+  ],
+  "limits": [
+    "Do not infer a declared graph edge just from adjacency in the supplied list.",
+    "No stage masks, visibility scopes or alias evidence were supplied."
+  ]
+}

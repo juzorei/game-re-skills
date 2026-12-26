@@ -1,0 +1,82 @@
+[
+  {
+    "query": "In my exported render graph, which reads happen without an earlier writer or an imported resource?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь, есть ли путь зависимостей от записи hdr в Light до чтения в Tone, вот список проходов.",
+    "should_trigger": true
+  },
+  {
+    "query": "Do we need to account for both readers of depth before Clear overwrites it? List WAR edges from the table.",
+    "should_trigger": true
+  },
+  {
+    "query": "В графе рендера два прохода пишут в одну цель. Покажи WAW и проверь транзитивное упорядочение.",
+    "should_trigger": true
+  },
+  {
+    "query": "A pass declares Reset as its predecessor but the exported access list reads color before Reset. Is the dependency reversed?",
+    "should_trigger": true
+  },
+  {
+    "query": "Собери RAW, WAR и WAW по сохранённому порядку render passes и сравни с полями after.",
+    "should_trigger": true
+  },
+  {
+    "query": "Please trace the last writer for each post-process input; sky is imported but the LUT isn't listed.",
+    "should_trigger": true
+  },
+  {
+    "query": "В выгрузке frame graph цикл явных зависимостей. Проверь имена предшественников, не переставляя проходы.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our composite pass reads and rewrites the same target. Can you check external resource edges without adding a self-edge?",
+    "should_trigger": true
+  },
+  {
+    "query": "Для depth уже есть цепочка Geometry → Light → Clear. Считается ли запись в Clear упорядоченной без прямого ребра?",
+    "should_trigger": true
+  },
+  {
+    "query": "Which dependencies in this single-queue pass export have no corresponding path in the explicit graph?",
+    "should_trigger": true
+  },
+  {
+    "query": "После разбиения слоёв текстуры на метки сравни чтения и записи проходов и найди неинициализированный вход.",
+    "should_trigger": true
+  },
+  {
+    "query": "Which RenderDoc draw changed this pixel last, given the pixel history and per-event write masks?",
+    "should_trigger": false
+  },
+  {
+    "query": "Переведи пару меток начала и конца прохода в наносекунды по timestampPeriod.",
+    "should_trigger": false
+  },
+  {
+    "query": "Validate the exact Vulkan stage masks, access masks and image layout transitions for these barriers.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни расположение входов фрагментного шейдера с выходами вершинного по таблице reflection.",
+    "should_trigger": false
+  },
+  {
+    "query": "How should I reorder game mods to resolve a cycle in their dependency manifests?",
+    "should_trigger": false
+  },
+  {
+    "query": "Рассчитай пиковый расход памяти по времени жизни временных render targets, не анализируя порядок чтений.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you prove cross-queue semaphore visibility using this multi-device synchronization trace?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни время кадра до и после изменения постобработки по p95 и доле пропусков бюджета.",
+    "should_trigger": false
+  }
+]

@@ -97,6 +97,7 @@ body:
         - texture-color-space
         - skin-weight-validation
         - skeleton-retarget-map
+        - render-pass-dependencies
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

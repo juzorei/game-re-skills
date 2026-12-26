@@ -1,0 +1,37 @@
+{
+  "imports": [
+    "color"
+  ],
+  "passes": [
+    {
+      "name": "Read",
+      "reads": [
+        "color"
+      ],
+      "writes": [],
+      "after": [
+        "Reset"
+      ]
+    },
+    {
+      "name": "Reset",
+      "reads": [],
+      "writes": [
+        "color"
+      ],
+      "after": []
+    },
+    {
+      "name": "Copy",
+      "reads": [
+        "color"
+      ],
+      "writes": [
+        "out"
+      ],
+      "after": [
+        "Reset"
+      ]
+    }
+  ]
+}

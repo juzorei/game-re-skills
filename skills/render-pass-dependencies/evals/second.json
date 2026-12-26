@@ -1,0 +1,51 @@
+{
+  "request": "Compare observed color accesses to the declared Reset dependency. Does the import remove the ordering conflict?",
+  "inputs": {
+    "post.json": {
+      "imports": [
+        "color"
+      ],
+      "passes": [
+        {
+          "name": "Read",
+          "reads": [
+            "color"
+          ],
+          "writes": [],
+          "after": [
+            "Reset"
+          ]
+        },
+        {
+          "name": "Reset",
+          "reads": [],
+          "writes": [
+            "color"
+          ],
+          "after": []
+        },
+        {
+          "name": "Copy",
+          "reads": [
+            "color"
+          ],
+          "writes": [
+            "out"
+          ],
+          "after": [
+            "Reset"
+          ]
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Imported color satisfies the initial Read, leaving no unresolved reads.",
+    "The observed Read to Reset WAR on color is reversed because Read explicitly depends on Reset.",
+    "Reset to Copy on color is ordered RAW. Preserve the observed list order when reporting the inconsistency."
+  ],
+  "limits": [
+    "An import supplies initial contents, not an ordering constraint.",
+    "This is not proof that a GPU race occurred."
+  ]
+}

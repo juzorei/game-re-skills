@@ -48,6 +48,7 @@ EXAMPLES = {
     "png_chunk_ledger": ("chunks.3.header", 67),
     "pool_sharing": ("equal_targets.0.2", 24),
     "protobuf_wire_analysis": ("fields.1.offset", 3),
+    "render_pass_dependencies": ("edges.1.order", 'unordered'),
     "renderdoc_frame_analysis": ("last_change_event", 20),
     "replay_desync": ("first_observed_difference.tick", 42),
     "reproducible_build_diff": ("added", ["notes/new.txt"]),

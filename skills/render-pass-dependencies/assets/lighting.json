@@ -1,0 +1,49 @@
+{
+  "imports": [
+    "sky"
+  ],
+  "passes": [
+    {
+      "name": "Geometry",
+      "reads": [],
+      "writes": [
+        "depth"
+      ],
+      "after": []
+    },
+    {
+      "name": "Light",
+      "reads": [
+        "depth",
+        "sky"
+      ],
+      "writes": [
+        "hdr"
+      ],
+      "after": [
+        "Geometry"
+      ]
+    },
+    {
+      "name": "Tone",
+      "reads": [
+        "hdr",
+        "lut"
+      ],
+      "writes": [
+        "output"
+      ],
+      "after": []
+    },
+    {
+      "name": "Clear",
+      "reads": [],
+      "writes": [
+        "depth"
+      ],
+      "after": [
+        "Light"
+      ]
+    }
+  ]
+}
