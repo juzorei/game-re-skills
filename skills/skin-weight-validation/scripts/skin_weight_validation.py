@@ -1,9 +1,9 @@
 """Check paired glTF joint and weight lanes in a decoded primitive export."""
 
 import json
-import math
 import sys
 from collections import Counter
+from decimal import Decimal
 from pathlib import Path
 
 
@@ -15,8 +15,8 @@ def unique(pairs):
 
 
 def number(token):
-    value = float(token)
-    if not math.isfinite(value):
+    value = Decimal(token)
+    if not value.is_finite():
         raise ValueError('expected finite numbers')
     return value
 
@@ -62,7 +62,7 @@ def inspect(row, sets, encoding, palette_size, index):
         for lane, (joint, weight) in enumerate(zip(joints, values)):
             uint(joint, joint_field, 65535)
             if encoding == 'FLOAT':
-                if type(weight) not in (float, int) or abs(weight) > 3.40282347e38:
+                if type(weight) not in (Decimal, int) or abs(weight) > Decimal('3.40282347e38'):
                     raise ValueError(f'vertex {index}: expected finite float32-range weights')
             else:
                 uint(weight, weight_field, target)
@@ -73,7 +73,7 @@ def inspect(row, sets, encoding, palette_size, index):
             weights.append(weight)
 
     repeated = sorted(j for j, amount in Counter(active).items() if amount > 1)
-    total = math.fsum(weights) if encoding == 'FLOAT' else sum(weights)
+    total = sum(weights)
     issues = []
     if invalid:
         issues.append('joint_range')
@@ -83,7 +83,12 @@ def inspect(row, sets, encoding, palette_size, index):
         issues.append('weight_range')
     if not any(weights):
         issues.append('zero_total')
-    if abs(total - target) > (1e-5 if encoding == 'FLOAT' else 0):
+    if encoding == 'FLOAT':
+        # Compare the exported decimal weights before rounding the display value.
+        if abs(total - 1) > Decimal('1e-5'):
+            issues.append('sum')
+        total = float(total)
+    elif total != target:
         issues.append('sum')
     return {'vertex': index, 'total': total, 'active': len(active), 'issues': issues,
             'duplicate_joints': repeated, 'invalid_slots': invalid}

@@ -62,6 +62,18 @@ def test_floating_point_tolerance_and_range():
     assert c['issues'] == ['weight_range']
 
 
+def test_float_tolerance_includes_both_endpoints(tmp_path):
+    path = tmp_path / 'boundary.json'
+    path.write_text(json.dumps({
+        'weightEncoding': 'FLOAT', 'joints': [10, 20],
+        'vertices': [{'JOINTS_0': [0, 1, 0, 0], 'WEIGHTS_0': [0.1, w, 0, 0]}
+                     for w in [0.89999, 0.90001, 0.899989, 0.900011]],
+    }))
+    report = invoke(path)
+    assert report['affected_vertices'] == [2, 3]
+    assert [row['issues'] for row in report['vertices']] == [[], [], ['sum'], ['sum']]
+
+
 def test_unsigned_short_uses_raw_integer_total(tmp_path):
     def edit(d):
         d['weightEncoding'] = 'UNORM16'
