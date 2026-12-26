@@ -1,0 +1,85 @@
+{
+  "request": "For these same-profile Win64 cooks, explain the net bytes, distinguish pure assignment changes and avoid counting memberships as physical copies.",
+  "inputs": {
+    "cl80.json": {
+      "engine": "5.4.4",
+      "target": "Win64",
+      "profile": "shipping-en-clean",
+      "coverage": "all-cooked-packages",
+      "revision": "cl80",
+      "packages": [
+        {
+          "package": "/Game/World/Hill",
+          "cookedBytes": 1000,
+          "chunks": [
+            0,
+            2
+          ]
+        },
+        {
+          "package": "/Game/Audio/Rain",
+          "cookedBytes": 250,
+          "chunks": [
+            2
+          ]
+        },
+        {
+          "package": "/Game/Props/Rock",
+          "cookedBytes": 100,
+          "chunks": [
+            0
+          ]
+        },
+        {
+          "package": "/Fog/FX/Mist",
+          "cookedBytes": 50,
+          "chunks": []
+        }
+      ]
+    },
+    "cl81.json": {
+      "engine": "5.4.4",
+      "target": "Win64",
+      "profile": "shipping-en-clean",
+      "coverage": "all-cooked-packages",
+      "revision": "cl81",
+      "packages": [
+        {
+          "package": "/Game/World/Hill",
+          "cookedBytes": 1150,
+          "chunks": [
+            2,
+            3
+          ]
+        },
+        {
+          "package": "/Game/Props/Rock",
+          "cookedBytes": 100,
+          "chunks": [
+            1
+          ]
+        },
+        {
+          "package": "/Fog/FX/Mist",
+          "cookedBytes": 50,
+          "chunks": []
+        },
+        {
+          "package": "/Game/UI/Sign",
+          "cookedBytes": 180,
+          "chunks": [
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Cooked package bytes rise from 1400 to 1480. Sign adds 180 once, Rain removes 250 and Hill grows by 150, giving +80.",
+    "Hill loses 0 and gains 3 while retaining 2. Rock moves from 0 to 1 without resizing. Mist is unchanged."
+  ],
+  "limits": [
+    "Logical assignments do not establish physical copies or compressed patch size. Absence is not proof of deletion."
+  ]
+}

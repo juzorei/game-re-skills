@@ -1,0 +1,36 @@
+{
+  "engine": "5.4.4",
+  "target": "Win64",
+  "profile": "shipping-en-clean",
+  "coverage": "all-cooked-packages",
+  "revision": "cl80",
+  "packages": [
+    {
+      "package": "/Game/World/Hill",
+      "cookedBytes": 1000,
+      "chunks": [
+        0,
+        2
+      ]
+    },
+    {
+      "package": "/Game/Audio/Rain",
+      "cookedBytes": 250,
+      "chunks": [
+        2
+      ]
+    },
+    {
+      "package": "/Game/Props/Rock",
+      "cookedBytes": 100,
+      "chunks": [
+        0
+      ]
+    },
+    {
+      "package": "/Fog/FX/Mist",
+      "cookedBytes": 50,
+      "chunks": []
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "engine": "5.4.4",
+  "target": "Win64",
+  "profile": "shipping-en-clean",
+  "coverage": "all-cooked-packages",
+  "revision": "cl81",
+  "packages": [
+    {
+      "package": "/Game/World/Hill",
+      "cookedBytes": 1150,
+      "chunks": [
+        2,
+        3
+      ]
+    },
+    {
+      "package": "/Game/Props/Rock",
+      "cookedBytes": 100,
+      "chunks": [
+        1
+      ]
+    },
+    {
+      "package": "/Fog/FX/Mist",
+      "cookedBytes": 50,
+      "chunks": []
+    },
+    {
+      "package": "/Game/UI/Sign",
+      "cookedBytes": 180,
+      "chunks": [
+        0,
+        1
+      ]
+    }
+  ]
+}

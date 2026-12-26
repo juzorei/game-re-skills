@@ -1,0 +1,82 @@
+[
+  {
+    "query": "I have two complete UE5 Win64 cook snapshots. Which long package names were added, removed or resized, and what is the net byte change?",
+    "should_trigger": true
+  },
+  {
+    "query": "A package appears in chunks 0 and 3 in both Unreal reports. Can you explain cook growth without counting it twice?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare our clean Linux cooks by package and list assets that switched chunk IDs without changing cookedBytes.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Unreal cook total is almost flat despite a huge new map. Which removed packages offset the increase in these two inventories?",
+    "should_trigger": true
+  },
+  {
+    "query": "The UE cook diff shows Hill in chunks [3,2] instead of [2,3]. Check whether the assignments actually changed across revisions.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can I compare yesterday's full Unreal package inventory to today's iterative cook log of rewritten packages? Flag coverage gaps before reporting removals.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни два полных списка пакетов после cook в Unreal для одной платформы. Отдельно посчитай вклад новых и изменённых пакетов.",
+    "should_trigger": true
+  },
+  {
+    "query": "В релизе UE5 вырос размер контента после cook. По двум выгрузкам найди самые большие изменения в байтах, считая каждый пакет один раз.",
+    "should_trigger": true
+  },
+  {
+    "query": "Карта Unreal сменила чанк с 2 на 4, но её размер остался прежним. Покажи все такие переносы между двумя сборками.",
+    "should_trigger": true
+  },
+  {
+    "query": "У нас пакеты с одинаковым именем в /Game и в плагине. Сопоставь две выгрузки cook по полному имени и проверь итоговый баланс.",
+    "should_trigger": true
+  },
+  {
+    "query": "Из второго отчёта Unreal пропали несколько пакетов, а остальные уменьшились. Раздели эти два источника экономии по байтам.",
+    "should_trigger": true
+  },
+  {
+    "query": "В выгрузках cook UE отличаются целевые платформы. Стоит ли считать разницу размеров регрессией одной ревизии?",
+    "should_trigger": true
+  },
+  {
+    "query": "Which hard dependency path from /Game/Maps/Port pulled a texture into this Unreal build? I have an Asset Registry edge export.",
+    "should_trigger": false
+  },
+  {
+    "query": "The package is listed in the cook but missing from staging. Trace this one build across the cook and staging manifests.",
+    "should_trigger": false
+  },
+  {
+    "query": "Find the most expensive cooker task in this Unreal Insights timing trace and explain why CI was slow.",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare two staged container file hashes to find nondeterministic outputs. There are no package-level byte records.",
+    "should_trigger": false
+  },
+  {
+    "query": "В Unreal один Data Asset ссылается на удалённый материал. Найди обратные ссылки через выгрузку Reference Viewer.",
+    "should_trigger": false
+  },
+  {
+    "query": "По двум таблицам CSV из Unreal проверь переименование ключей строк после изменения структуры предметов.",
+    "should_trigger": false
+  },
+  {
+    "query": "В трассе Memory Insights после выгрузки уровня остались аллокации. Сравни время жизни с контрольным запуском.",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть единственная сборка UE и правила Asset Manager. Объясни, по какой цепочке мягких ссылок объект попал в чанк 7.",
+    "should_trigger": false
+  }
+]

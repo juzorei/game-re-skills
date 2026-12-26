@@ -25,6 +25,7 @@ EXAMPLES = {
     "binary_format_identification": ("candidate", "PNG"),
     "binary_structure_visualizer": ("diagram", "AAAA..BBBB!!CC.."),
     "check_evidence": ("unresolved", ["layout"]),
+    "compare_cooked_packages": ("reassigned.1.gained.0", 3),
     "compare_player_files": ("changes.0.delta", 200),
     "compression_format_analysis": ("output_bytes", 5),
     "data_relationship_mapping": ("child.distinct_keys", 3),

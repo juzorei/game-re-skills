@@ -1,0 +1,86 @@
+{
+  "request": "A second export reverses Hill’s chunk order and assigns Mist to streaming content. Quantify real assignment and size changes separately.",
+  "inputs": {
+    "cl80.json": {
+      "engine": "5.4.4",
+      "target": "Win64",
+      "profile": "shipping-en-clean",
+      "coverage": "all-cooked-packages",
+      "revision": "cl80",
+      "packages": [
+        {
+          "package": "/Game/World/Hill",
+          "cookedBytes": 1000,
+          "chunks": [
+            0,
+            2
+          ]
+        },
+        {
+          "package": "/Game/Audio/Rain",
+          "cookedBytes": 250,
+          "chunks": [
+            2
+          ]
+        },
+        {
+          "package": "/Game/Props/Rock",
+          "cookedBytes": 100,
+          "chunks": [
+            0
+          ]
+        },
+        {
+          "package": "/Fog/FX/Mist",
+          "cookedBytes": 50,
+          "chunks": []
+        }
+      ]
+    },
+    "cl82.json": {
+      "engine": "5.4.4",
+      "target": "Win64",
+      "profile": "shipping-en-clean",
+      "coverage": "all-cooked-packages",
+      "revision": "cl82",
+      "packages": [
+        {
+          "package": "/Game/World/Hill",
+          "cookedBytes": 950,
+          "chunks": [
+            2,
+            0
+          ]
+        },
+        {
+          "package": "/Game/Audio/Rain",
+          "cookedBytes": 250,
+          "chunks": [
+            2
+          ]
+        },
+        {
+          "package": "/Game/Props/Rock",
+          "cookedBytes": 100,
+          "chunks": [
+            0
+          ]
+        },
+        {
+          "package": "/Fog/FX/Mist",
+          "cookedBytes": 50,
+          "chunks": [
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Bytes fall from 1400 to 1350 entirely due to Hill shrinking by 50. No package is added or removed.",
+    "Hill keeps chunks 0 and 2. Only /Fog/FX/Mist gains chunk 4, losing none. Rain and Rock are unchanged."
+  ],
+  "limits": [
+    "The new assignment does not show actual installation or runtime streaming behavior."
+  ]
+}

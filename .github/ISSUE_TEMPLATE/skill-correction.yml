@@ -86,6 +86,7 @@ body:
         - unity-build-report
         - unity-prefab-overrides
         - unity-asset-import-settings
+        - unreal-cook-comparison
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets
