@@ -1,0 +1,119 @@
+{
+  "request": "Our build report collapses repeated host requirements by name. Recompute the import multiset diff and the exact named export changes. Include alias and re-export evidence and distinguish a change in binding target from a change in signature.",
+  "inputs": {
+    "context": "Synthetic local debug builds Ink-A and Ink-B, core wasm32 numeric functions only, unchanged features. Type, import, local function and export projections are complete and in original order, decimal indices start at 0. Host keys are ordered pairs of strings. No independent host declaration is available.",
+    "before": {
+      "types": [
+        {
+          "params": [
+            "i32"
+          ],
+          "results": []
+        },
+        {
+          "params": [],
+          "results": [
+            "i32"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "module": "ui",
+          "name": "mark",
+          "type": 0
+        },
+        {
+          "module": "ui",
+          "name": "mark",
+          "type": 0
+        },
+        {
+          "module": "clock",
+          "name": "read",
+          "type": 1
+        }
+      ],
+      "functions": [
+        1,
+        0
+      ],
+      "exports": [
+        {
+          "name": "sample",
+          "func": 3
+        },
+        {
+          "name": "peek",
+          "func": 3
+        },
+        {
+          "name": "tag",
+          "func": 4
+        }
+      ]
+    },
+    "after": {
+      "types": [
+        {
+          "params": [],
+          "results": [
+            "i32"
+          ]
+        },
+        {
+          "params": [
+            "i32"
+          ],
+          "results": []
+        },
+        {
+          "params": [
+            "i32"
+          ],
+          "results": []
+        }
+      ],
+      "imports": [
+        {
+          "module": "clock",
+          "name": "read",
+          "type": 0
+        },
+        {
+          "module": "ui",
+          "name": "mark",
+          "type": 2
+        }
+      ],
+      "functions": [
+        1,
+        0
+      ],
+      "exports": [
+        {
+          "name": "sample",
+          "func": 0
+        },
+        {
+          "name": "Peek",
+          "func": 3
+        },
+        {
+          "name": "tag",
+          "func": 2
+        }
+      ]
+    }
+  },
+  "expected": [
+    "The ui.mark multiset changes from two copies of (i32)->() to one. clock.read remains one ()->(i32). Reordering and duplicate type rows do not add a separate change.",
+    "Ink-A has three function imports. sample and peek alias func 3, local 0, type 1, ()->(i32). tag is func 4, local 1, type 0, (i32)->().",
+    "Ink-B has two imports. sample is now func 0, imported clock.read, type 0, ()->(i32). Peek is func 3, local 1, type 0, ()->(i32). They no longer share a function index. tag is func 2, local 0, type 1, (i32)->().",
+    "Exact export diff: remove peek and add Peek, each ()->(i32). No signature change for sample or tag. Type rows 1 and 2 in Ink-B have equal signatures despite different indices."
+  ],
+  "limits": [
+    "Do not deduplicate import requirements, case-fold export names, or assert an intentional rename.",
+    "Same signatures do not prove the same behavior. Without host declarations the diff cannot establish actual host compatibility or linkage."
+  ]
+}

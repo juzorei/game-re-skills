@@ -1,0 +1,106 @@
+{
+  "request": "Compare the named function interfaces and resolve every export through its indices. Check the consumer declaration separately and identify which calls must change even though the arity is stable. Explain the effect of the private function and omitted memory.",
+  "inputs": {
+    "context": "Our synthetic local wasm32 core debug builds Atlas-1 and Atlas-2, same multi-value feature set. Function-only projections, zero-based decimal indices; functions contains local definitions only, in order. One memory import is omitted in both projections. Host binds by module and field name. A private local function was added at local position 0 in Atlas-2.",
+    "before": {
+      "types": [
+        {
+          "params": [],
+          "results": [
+            "i64"
+          ]
+        },
+        {
+          "params": [
+            "i32"
+          ],
+          "results": [
+            "f32",
+            "i32"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "module": "sim",
+          "name": "clock",
+          "type": 0
+        }
+      ],
+      "functions": [
+        1
+      ],
+      "exports": [
+        {
+          "name": "point",
+          "func": 1
+        },
+        {
+          "name": "time",
+          "func": 0
+        }
+      ]
+    },
+    "after": {
+      "types": [
+        {
+          "params": [
+            "i32"
+          ],
+          "results": [
+            "i32",
+            "f32"
+          ]
+        },
+        {
+          "params": [
+            "f64"
+          ],
+          "results": []
+        },
+        {
+          "params": [],
+          "results": [
+            "i64"
+          ]
+        }
+      ],
+      "imports": [
+        {
+          "module": "view",
+          "name": "scale",
+          "type": 1
+        },
+        {
+          "module": "sim",
+          "name": "clock",
+          "type": 2
+        }
+      ],
+      "functions": [
+        1,
+        0
+      ],
+      "exports": [
+        {
+          "name": "point",
+          "func": 3
+        },
+        {
+          "name": "time",
+          "func": 1
+        }
+      ]
+    },
+    "independent_old_consumer": "Calls point(i32) expecting first f32 then i32, and time() expecting i64. Host currently supplies sim.clock ()->(i64) only among functions."
+  },
+  "expected": [
+    "The function import counts are 1 and 2; memory consumes no function index. Before: point -> func 1 -> local 0 -> type 1 -> (i32)->(f32,i32). After: point -> func 3 -> local 1 -> type 0 -> (i32)->(i32,f32). Local 0 at func 2 is the new private helper.",
+    "time re-exports sim.clock: func 0/type 0 before, func 1/type 2 after. Both signatures are ()->(i64). No named change for time or sim.clock.",
+    "The only added function import is view.scale (f64)->(), absent in the listed old host. The only changed export signature is point: the old consumer expects the opposite order of the two results. Argument count and result count alone would miss this."
+  ],
+  "limits": [
+    "An updated consumer must handle the changed point results, but a table comparison is not an observed execution or link failure.",
+    "No conclusions about memory compatibility, call behavior, the private function body or runtime features beyond the supplied tables."
+  ]
+}

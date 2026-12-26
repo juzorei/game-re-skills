@@ -10,5 +10,73 @@
   {
     "query": "I have two WIT interface files for our Component Model world. Which records and variant cases changed in the generated bindings?",
     "should_trigger": false
+  },
+  {
+    "query": "Our core Wasm linker now imports the same env.tick name twice. Compare signature multiplicities in these saved build tables, not just unique names.",
+    "should_trigger": true
+  },
+  {
+    "query": "В выгрузке компоновщика между импортами функций идёт память. Меняет ли она индекс первой локальной функции, на которую указывает экспорт render?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни размеры линейной памяти и лимиты роста по двум текстовым описаниям сборок WebAssembly. Функции не интересуют.",
+    "should_trigger": false
+  },
+  {
+    "query": "The old bindings expect two results in a particular order. Check the new core module's exported pair against the type and function rows from our debug build.",
+    "should_trigger": true
+  },
+  {
+    "query": "Here are CPU profiles from two offline Wasm demos. Which function accounts for the biggest increase in frame time?",
+    "should_trigger": false
+  },
+  {
+    "query": "По таблицам нашего модуля выясни, ведут ли имена draw и preview на одну функцию или только на одинаковые типы.",
+    "should_trigger": true
+  },
+  {
+    "query": "A private helper appeared before our published Wasm function. Trace the new function index back to its type and tell me whether consumers need a different call signature.",
+    "should_trigger": true
+  },
+  {
+    "query": "В листинге инструкций учебной функции WebAssembly покажи изменение глубины стека после каждого i32.add.",
+    "should_trigger": false
+  },
+  {
+    "query": "В двух JSON-выгрузках типы в другом порядке, а у импорта clock поменялось имя модуля. Что изменилось именно для хоста?",
+    "should_trigger": true
+  },
+  {
+    "query": "My local compiler generated different TypeScript declarations for two WIT records. Compare the optional fields and enum variants.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our normalized Wasm export points beyond the listed functions. Which original table should I ask for before trusting this interface diff?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сверь роли функций в текстовой выгрузке Wasm: новая версия экспортирует одну из импортированных функций вместо своей. Сохранён ли тип для вызывающей стороны?",
+    "should_trigger": true
+  },
+  {
+    "query": "По отладочной карте исходников сопоставь смещения в журнале WebAssembly с номерами строк нашего проекта.",
+    "should_trigger": false
+  },
+  {
+    "query": "У нас есть две таблицы экспортов ядра WebAssembly и полные списки типов и функций. Отдели исчезнувшие имена от смены сигнатуры под прежним именем.",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь по журналу локальной сборки, какой флаг оптимизации увеличил размер секции кода Wasm.",
+    "should_trigger": false
+  },
+  {
+    "query": "The generated Type section contains a recursive group between ordinary function types. Is it safe to drop it when comparing our two exported function tables?",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the lists of text resources bundled into the data sections of these two synthetic WebAssembly builds.",
+    "should_trigger": false
   }
 ]
