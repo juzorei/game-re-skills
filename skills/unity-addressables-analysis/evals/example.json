@@ -1,0 +1,19 @@
+{
+  "request": "Our build review counted every owner line as an extra copy. Audit the normalized Unity placements, reconcile them with Analyze and report the byte basis. Which packing experiment would actually test the proposed saving?",
+  "inputs": {
+    "context": "Synthetic, completed local content build Loom-7 from my Unity 2022.3 Win64 debug project, Addressables 1.21.20, clean packed-mode build, local profile, Pack Separately, LZ4. CSV lists inclusive serialized bytes per project asset per physical bundle. Duplicate owner lines can repeat a placement. No built-ins or generated items. The dependency note is not a containment row.",
+    "layout.csv": "build,bundle,guid,asset_path,inclusion,serialized_bytes\nLoom-7,coat.bundle,aa11aa11aa11aa11aa11aa11aa11aa11,Assets/Dye/Blue.mat,implicit,768\nLoom-7,coat.bundle,AA11AA11AA11AA11AA11AA11AA11AA11,Assets/Dye/Blue.mat,implicit,768\nLoom-7,hat.bundle,aa11aa11aa11aa11aa11aa11aa11aa11,Assets/Dye/Blue.mat,implicit,640\nLoom-7,glove.bundle,aa11aa11aa11aa11aa11aa11aa11aa11,Assets/Dye/Blue.mat,implicit,512\nLoom-7,menu.bundle,bb22bb22bb22bb22bb22bb22bb22bb22,Assets/Menu/Blue.mat,implicit,768\nLoom-7,core.bundle,cc33cc33cc33cc33cc33cc33cc33cc33,Assets/UI/Title.asset,explicit,384\nLoom-7,menu.bundle,dd44dd44dd44dd44dd44dd44dd44dd44,Assets/UI/Menu.prefab,explicit,128\n",
+    "dependency_note": "menu.bundle has an outbound reference to the Title asset stored in core.bundle.",
+    "analyze": "Check Duplicate Bundle Dependencies lists Assets/Dye/Blue.mat in coat.bundle, glove.bundle and hat.bundle."
+  },
+  "expected": [
+    "Seven data rows collapse to six unique bundle/GUID placements after GUID case normalization and deduplication of coat.bundle. The dependency note does not place Title in menu.bundle.",
+    "Only aa11aa11aa11aa11aa11aa11aa11aa11, Assets/Dye/Blue.mat, occurs implicitly in multiple bundles: coat.bundle 768, glove.bundle 512, hat.bundle 640. This agrees with Analyze.",
+    "There are 3 - 1 = 2 extra placements and 768 + 512 + 640 = 1920 serialized bytes across all three. Assets/Menu/Blue.mat has a different GUID; the two explicit entries do not qualify.",
+    "Compare a separate clean build changing just the shared dye placement. Recheck actual containment, compressed download and update sizes and dependency fan-out."
+  ],
+  "limits": [
+    "1920 is neither the removable byte count nor a compressed size. GUID identity does not establish identical serialized subobjects.",
+    "These placements do not demonstrate simultaneous residency, retained handles or a runtime leak."
+  ]
+}

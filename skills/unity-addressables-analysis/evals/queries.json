@@ -10,5 +10,73 @@
   {
     "query": "После Release у меня в Unity остаются живые текстуры. Сравни контрольную серию и шесть возвратов по числу объектов в экспортах Memory Profiler.",
     "should_trigger": false
+  },
+  {
+    "query": "Check which localized Addressables labels lost a substitution token in the exported translation tables.",
+    "should_trigger": false
+  },
+  {
+    "query": "After releasing each Addressables handle our managed wrapper count stays high. Compare the warmed object series with the idle Memory Profiler rows.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our normalized bundle CSV has a repeated line with a different serialized size. Can I trust the total for that GUID?",
+    "should_trigger": true
+  },
+  {
+    "query": "The Unity Build Layout lists a font under ExternalReferences in three files but OtherAssets in just one. How many physical implicit placements does that establish?",
+    "should_trigger": true
+  },
+  {
+    "query": "Какой .meta владеет GUID в поле m_Material у префаба? Есть YAML и инвентарь Assets, но не отчёт сборки.",
+    "should_trigger": false
+  },
+  {
+    "query": "My placement sheet accidentally mixes Android and Windows content IDs. Which apparent duplicates need checking again within a single build?",
+    "should_trigger": true
+  },
+  {
+    "query": "В выгрузке Addressables 1.21.20 у File указано поле Bundle с другим rid, чем в списке Files. Можно ли засчитать вложенный ассет?",
+    "should_trigger": true
+  },
+  {
+    "query": "I only need to know which Unreal map has a hard dependency on this texture, based on the package edges and cook report.",
+    "should_trigger": false
+  },
+  {
+    "query": "Материал посчитан дважды в сводке владельцев Unity. Сверь LocalIdentifierInFile и SerializedSize из выгрузки, чтобы не сложить размер объекта с размером родителя.",
+    "should_trigger": true
+  },
+  {
+    "query": "Разные бандлы Addressables содержат Badge.png из разных папок. Проверь по GUID, действительно ли это одна и та же зависимость.",
+    "should_trigger": true
+  },
+  {
+    "query": "В отладочном снимке после загрузки бандла GameObject активен, а резерв аллокатора вырос. Посчитай разницу двух контрольных точек.",
+    "should_trigger": false
+  },
+  {
+    "query": "Analyze still warns about the atlas. In these two separate clean Unity build reports, did the shared group actually remove the repeated implicit placements?",
+    "should_trigger": true
+  },
+  {
+    "query": "One prefab GUID is explicit in the core bundle and implicit in the arena. Does it meet the duplicate dependency threshold in this build report?",
+    "should_trigger": true
+  },
+  {
+    "query": "Для одного GUID в Build Layout есть три неявных вхождения разного размера. Подсчитай лишние размещения и объясни, почему сумма не равна экономии скачивания.",
+    "should_trigger": true
+  },
+  {
+    "query": "В реестре сборки Unity рядом с проектными текстурами идёт unity_builtin_extra. Отдели встроенную запись от дублей из Assets по данным отчёта.",
+    "should_trigger": true
+  },
+  {
+    "query": "В журнале Unity ошибки загрузки локального каталога появляются после первой ошибки пути. Выстрой сообщения по времени и выдели первичное.",
+    "should_trigger": false
+  },
+  {
+    "query": "Are the two build artifacts identical apart from mtimes? Compare the supplied file inventory entries, including mode and size.",
+    "should_trigger": false
   }
 ]

@@ -1,0 +1,274 @@
+{
+  "request": "A reviewer thinks the shell bundle duplicates Caption because Shell references AssetId 3. Resolve the native Build Layout links and object indices, inventory the actual project placements and exclusions, and check that the implicit asset size is counted correctly.",
+  "inputs": {
+    "context": "My local synthetic Unity 2022.3 debug content report, Linux, local clean build, packed mode, Pack Separately, LZ4. This reduced managed-reference export includes every containment link, object and recorded dependency for the two bundles. AssetId indexes the file lists OtherAssets, Assets, ExternalReferences concatenated in that order. ObjectIds are zero-based array indices, not local identifiers.",
+    "buildlayout.json": {
+      "PackageVersion": "com.unity.addressables: 1.21.20",
+      "BuildType": 0,
+      "BuildError": "",
+      "BuildResultHash": "abc12345abc12345abc12345abc12345",
+      "Groups": [
+        {
+          "rid": 8
+        }
+      ],
+      "DefaultGroup": {
+        "rid": 8
+      },
+      "BuiltInBundles": [],
+      "references": {
+        "version": 2,
+        "RefIds": [
+          {
+            "rid": 8,
+            "type": {
+              "class": "BuildLayout/Group",
+              "asm": "Unity.Addressables.Editor",
+              "ns": "UnityEditor.AddressableAssets.Build.Layout"
+            },
+            "data": {
+              "Bundles": [
+                {
+                  "rid": 22
+                },
+                {
+                  "rid": 31
+                }
+              ]
+            }
+          },
+          {
+            "rid": 22,
+            "type": {
+              "class": "BuildLayout/Bundle",
+              "asm": "Unity.Addressables.Editor",
+              "ns": "UnityEditor.AddressableAssets.Build.Layout"
+            },
+            "data": {
+              "Name": "shell.bundle",
+              "Group": {
+                "rid": 8
+              },
+              "AssetCount": 1,
+              "Files": [
+                {
+                  "rid": 44
+                }
+              ],
+              "Dependencies": [
+                {
+                  "rid": 31
+                }
+              ]
+            }
+          },
+          {
+            "rid": 31,
+            "type": {
+              "class": "BuildLayout/Bundle",
+              "asm": "Unity.Addressables.Editor",
+              "ns": "UnityEditor.AddressableAssets.Build.Layout"
+            },
+            "data": {
+              "Name": "type.bundle",
+              "Group": {
+                "rid": 8
+              },
+              "AssetCount": 1,
+              "Files": [
+                {
+                  "rid": 56
+                }
+              ]
+            }
+          },
+          {
+            "rid": 44,
+            "type": {
+              "class": "BuildLayout/File",
+              "asm": "Unity.Addressables.Editor",
+              "ns": "UnityEditor.AddressableAssets.Build.Layout"
+            },
+            "data": {
+              "Bundle": {
+                "rid": 22
+              },
+              "Assets": [
+                {
+                  "rid": 60
+                }
+              ],
+              "OtherAssets": [
+                {
+                  "rid": 72
+                },
+                {
+                  "rid": 83
+                }
+              ],
+              "ExternalReferences": [
+                {
+                  "rid": 91
+                }
+              ]
+            }
+          },
+          {
+            "rid": 56,
+            "type": {
+              "class": "BuildLayout/File",
+              "asm": "Unity.Addressables.Editor",
+              "ns": "UnityEditor.AddressableAssets.Build.Layout"
+            },
+            "data": {
+              "Bundle": {
+                "rid": 31
+              },
+              "Assets": [
+                {
+                  "rid": 91
+                }
+              ],
+              "OtherAssets": [],
+              "ExternalReferences": []
+            }
+          },
+          {
+            "rid": 60,
+            "type": {
+              "class": "BuildLayout/ExplicitAsset",
+              "asm": "Unity.Addressables.Editor",
+              "ns": "UnityEditor.AddressableAssets.Build.Layout"
+            },
+            "data": {
+              "Bundle": {
+                "rid": 22
+              },
+              "File": {
+                "rid": 44
+              },
+              "Guid": "10000000100000001000000010000000",
+              "AssetPath": "Assets/UI/Shell.prefab",
+              "SerializedSize": 96,
+              "Objects": [
+                {
+                  "LocalIdentifierInFile": 38,
+                  "SerializedSize": 96,
+                  "References": [
+                    {
+                      "AssetId": 0,
+                      "ObjectIds": [
+                        1
+                      ]
+                    },
+                    {
+                      "AssetId": 1,
+                      "ObjectIds": [
+                        0
+                      ]
+                    },
+                    {
+                      "AssetId": 3,
+                      "ObjectIds": [
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "rid": 72,
+            "type": {
+              "class": "BuildLayout/DataFromOtherAsset",
+              "asm": "Unity.Addressables.Editor",
+              "ns": "UnityEditor.AddressableAssets.Build.Layout"
+            },
+            "data": {
+              "File": {
+                "rid": 44
+              },
+              "AssetGuid": "20000000200000002000000020000000",
+              "AssetPath": "Assets/UI/Trim.asset",
+              "ObjectCount": 2,
+              "SerializedSize": 224,
+              "Objects": [
+                {
+                  "LocalIdentifierInFile": 11,
+                  "SerializedSize": 160,
+                  "References": []
+                },
+                {
+                  "LocalIdentifierInFile": -3,
+                  "SerializedSize": 64,
+                  "References": []
+                }
+              ]
+            }
+          },
+          {
+            "rid": 83,
+            "type": {
+              "class": "BuildLayout/DataFromOtherAsset",
+              "asm": "Unity.Addressables.Editor",
+              "ns": "UnityEditor.AddressableAssets.Build.Layout"
+            },
+            "data": {
+              "File": {
+                "rid": 44
+              },
+              "AssetGuid": "0000000000000000f000000000000000",
+              "AssetPath": "Resources/unity_builtin_extra",
+              "ObjectCount": 1,
+              "SerializedSize": 32,
+              "Objects": [
+                {
+                  "LocalIdentifierInFile": 7,
+                  "SerializedSize": 32,
+                  "References": []
+                }
+              ]
+            }
+          },
+          {
+            "rid": 91,
+            "type": {
+              "class": "BuildLayout/ExplicitAsset",
+              "asm": "Unity.Addressables.Editor",
+              "ns": "UnityEditor.AddressableAssets.Build.Layout"
+            },
+            "data": {
+              "Bundle": {
+                "rid": 31
+              },
+              "File": {
+                "rid": 56
+              },
+              "Guid": "30000000300000003000000030000000",
+              "AssetPath": "Assets/Type/Caption.asset",
+              "SerializedSize": 512,
+              "Objects": [
+                {
+                  "LocalIdentifierInFile": 4,
+                  "SerializedSize": 512,
+                  "References": []
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "expected": [
+    "Build abc12345abc12345abc12345abc12345: group 8 owns bundles 22 and 31. shell.bundle contains file 44; type.bundle contains file 56. The reverse links agree and each bundle contains one explicit asset.",
+    "File 44 lookup order is [72,83,60,91]. Shell (60) references 72 object index 1 (local ID -3), 83 index 0 (7) and 91 index 0 (4). AssetId 3 is an external link, not a containment edge.",
+    "The three project placements are shell.bundle: Shell.prefab explicit 96 and Trim.asset implicit 224; type.bundle: Caption.asset explicit 512. Trim has two objects totaling 160+64=224, not 448.",
+    "Exclude one implicit Resources/unity_builtin_extra record (83). No GUID has two implicit bundles, so duplicate_implicit_assets is empty. File 56 is the only containment witness for Caption."
+  ],
+  "limits": [
+    "No duplicate under this rule does not rule out similar content with different GUIDs. External dependency edges do not measure downloads, runtime loads or memory usage.",
+    "The answer is restricted to this pinned successful build report, not an arbitrary package version or catalog."
+  ]
+}
