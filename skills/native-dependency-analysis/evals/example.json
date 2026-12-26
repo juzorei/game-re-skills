@@ -1,0 +1,50 @@
+{
+  "request": "Reconcile the direct required DLL names of our classroom sketch plugin against the shipped manifest. Check the effect of adding one verified name and keep optional dependencies out of the totals.",
+  "inputs": {
+    "scope": "Owned workshop release R4, complete direct imports and package advertisement for win-x64. Compare exact text including case. An exact shipped name takes priority over its policy. Unmatched package/system/unknown names are respectively missing, system-unverified or provider-unknown.",
+    "imports": {
+      "module": "Sketch.dll",
+      "target": "win-x64",
+      "imports": [
+        {
+          "name": "Atlas.dll",
+          "source": "package"
+        },
+        {
+          "name": "Ink2.dll",
+          "source": "package"
+        },
+        {
+          "name": "HostUI.dll",
+          "source": "system"
+        },
+        {
+          "name": "Clock.dll",
+          "source": "system"
+        },
+        {
+          "name": "Fog.dll",
+          "source": "unknown"
+        }
+      ]
+    },
+    "package": {
+      "target": "win-x64",
+      "provides": [
+        "Atlas.dll",
+        "ink2.dll",
+        "Clock.dll"
+      ]
+    },
+    "other": "Cloud.dll is optional and delay-loaded. A proposed corrected manifest also advertises the verified alias Ink2.dll."
+  },
+  "expected": [
+    "Sketch.dll, win-x64: matched Atlas.dll and Clock.dll, including the system-policy name actually present. Check its bundling policy separately.",
+    "missing_from_package: Ink2.dll (ink2.dll differs in case); system_unverified: HostUI.dll; unknown_provider: Fog.dll. The four disjoint counts are 2 + 1 + 1 + 1 = 5. Cloud.dll is outside the required set.",
+    "Adding Ink2.dll moves only that name into matched, leaving 3 matched, 0 package gaps, 1 system-unverified and 1 unknown. Request the approved platform inventory for HostUI.dll and the deployment contract for Fog.dll."
+  ],
+  "limits": [
+    "This is a literal inventory check, not the Windows loader’s case policy. Presence does not establish selected paths or runtime viability.",
+    "Do not count optional or transitive names as proven missing startup requirements."
+  ]
+}

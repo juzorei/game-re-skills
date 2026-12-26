@@ -1,0 +1,24 @@
+{
+  "request": "Use our archived single-module LLVM text and package list to report name coverage. The team has not assigned providers. Would a different target label be a second valid comparison?",
+  "inputs": {
+    "context": "Synthetic local release E5. Independently confirmed target linux-arm64. Use exact names; this text format has no deployment-policy labels. A mismatched manifest target invalidates the comparison.",
+    "report": "File: libboard.so\nFormat: elf64-littleaarch64\nArch: aarch64\nAddressSize: 64bit\nNeededLibraries [\n  libbox.so.3\n  libm.so.6\n  libnote.so.1\n]\n",
+    "manifest": {
+      "target": "linux-arm64",
+      "provides": [
+        "libbox.so.2",
+        "libnote.so.1"
+      ]
+    },
+    "alternate_target": "linux-x64"
+  },
+  "expected": [
+    "For libboard.so in llvm-readobj mode with target linux-arm64, libnote.so.1 is matched. libbox.so.2 does not satisfy the literal request for libbox.so.3.",
+    "unknown_provider contains libbox.so.3 and libm.so.6. Both missing_from_package and system_unverified are empty. The partition accounts for all three names.",
+    "Request deployment roles for both unmatched names; a familiar basename is not a policy. Reject linux-x64 against this manifest as a target mismatch, not a list of gaps."
+  ],
+  "limits": [
+    "The platform inventory is missing, so even libm.so.6 cannot be confirmed available on the device.",
+    "Direct names alone do not establish transitive coverage, ABI compatibility or which library would load."
+  ]
+}

@@ -10,5 +10,73 @@
   {
     "query": "По манифестам модов построй порядок их загрузки и покажи, где возникает цикл зависимостей.",
     "should_trigger": false
+  },
+  {
+    "query": "Our local teaching build's llvm-readobj text lists libc.so.6 but there is no provider policy in the package export. Is it a system requirement or still unclassified?",
+    "should_trigger": true
+  },
+  {
+    "query": "В отчёте моего macOS-модуля записано @rpath/libPaint.dylib, а в описи только libPaint.dylib. Что можно утверждать о совпадении без таблицы псевдонимов?",
+    "should_trigger": true
+  },
+  {
+    "query": "We bundled a DLL our deployment note calls system-provided. Should it count as present in the direct-name reconciliation or as unverified?",
+    "should_trigger": true
+  },
+  {
+    "query": "По учебной сборке у нас две JSON-выгрузки: импорты модуля Linux x64 и поставка Linux ARM64. Корректно ли по ним считать недостающие библиотеки?",
+    "should_trigger": true
+  },
+  {
+    "query": "The import export from our lab contains required and delay-loaded names. Which belong in the direct package gap report and which need separate notes?",
+    "should_trigger": true
+  },
+  {
+    "query": "В описи нашей Windows-сборки имя DLL отличается от импорта только регистром. Сравни имена буквально и объясни, какой вывод о загрузке делать рано.",
+    "should_trigger": true
+  },
+  {
+    "query": "Here are two manifests for the same target, one with a verified alias for libplot.so.5. How does that alias change coverage of our module's direct needs?",
+    "should_trigger": true
+  },
+  {
+    "query": "Выгрузка needed-libs из моего проекта включает два блока File. Подходит ли она для сверки одного модуля с комплектом релиза, и что попросить у сборщика?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you split our plugin's import list into shipped, missing by policy, expected from the OS and unknown? The release inventory is complete but doesn't list indirect dependencies.",
+    "should_trigger": true
+  },
+  {
+    "query": "Мы приложили дерево локальной сборки и конечный список файлов поставки. При проверке прямого импорта libpath.so.2 какой из этих отчётов считать подтверждением наличия?",
+    "should_trigger": true
+  },
+  {
+    "query": "Use our .NET AssemblyRef export to check the exact version, culture and token for each managed dependency of the editor.",
+    "should_trigger": false
+  },
+  {
+    "query": "Для наших библиотек под три платформы собери таблицу классов и архитектур по заголовкам PE, ELF и Mach-O.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our API exports have identical native symbol names but a changed struct. Do the type comparison and known controls support old clients?",
+    "should_trigger": false
+  },
+  {
+    "query": "Покажи различия по контрольным суммам и датам у всех файлов двух поставок нашей игры, включая неизменившиеся DLL.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which entry in our multi-release JAR does Java 11 select for the logging class? I supplied its manifest and javap headers.",
+    "should_trigger": false
+  },
+  {
+    "query": "В нашем экспорте Unreal есть жёсткие и мягкие ссылки между пакетами ресурсов. Проверь, какие объекты требуются корневой карте.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our two APK inventories show different native library paths. How many raw bytes were added to each ABI group?",
+    "should_trigger": false
   }
 ]
