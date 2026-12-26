@@ -10,5 +10,73 @@
   {
     "query": "How do I add a sampling component to my own Unity scene?",
     "should_trigger": false
+  },
+  {
+    "query": "У моего Godot-проекта выгружены два JSON в одном запуске. Какие узлы пропали из выборки, а у каких просто изменился флаг visible?",
+    "should_trigger": true
+  },
+  {
+    "query": "In two JSON saves made before and after resting, did the character's stamina increase beyond the no-action control?",
+    "should_trigger": false
+  },
+  {
+    "query": "I sorted the objects array differently in the second debug export from my own Unity game. Match IDs and show only field changes on objects present in both samples.",
+    "should_trigger": true
+  },
+  {
+    "query": "В моём проекте Godot после каждой выгрузки сцены остаются ресурсы. По серии экспортов зависимостей найди удерживающие их ссылки и владельцев.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни счётчики allocated и reserved между двумя готовыми снимками моей игры на Unreal. У одного значения null, не засчитывай его как ноль байт.",
+    "should_trigger": true
+  },
+  {
+    "query": "A lamp's target field was null in sample 5 but is missing in sample 9 of my local debug JSON. List that change separately from object removals.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare the two frame-time traces around the scene transition. How many consecutive frames missed budget in each run?",
+    "should_trigger": false
+  },
+  {
+    "query": "В паре отладочных выгрузок моего прототипа Unity одинаковое число объектов. Проверь по ID, не исчезли ли одни и не появились ли другие.",
+    "should_trigger": true
+  },
+  {
+    "query": "Как добавить в собственный проект Unreal сохранение снимка с полями объектов и счётчиками памяти по кнопке? Выгрузок ещё нет.",
+    "should_trigger": false
+  },
+  {
+    "query": "The two debug samples from my Godot build have different session labels after a restart. Is a per-object comparison valid if some IDs look the same?",
+    "should_trigger": true
+  },
+  {
+    "query": "В одной сессии моего симулятора в JSON у датчика сначала было active: true, потом active: 1. Отметь изменения типа и разницу в памяти по счётчикам.",
+    "should_trigger": true
+  },
+  {
+    "query": "My Unity memory profiler exports include root paths for every retained texture after three unloads. Which references keep them alive?",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare sample 12 with 19 of my Unreal test map. I need signed byte differences per available counter, not a sum of overlapping pools, plus the changed actor IDs.",
+    "should_trigger": true
+  },
+  {
+    "query": "После закрытия карты в моём проекте остались выделенные блоки памяти. По трассе Unreal Memory Insights сгруппируй их по стеку выделения.",
+    "should_trigger": false
+  },
+  {
+    "query": "Один ID дважды попал во второй JSON отладчика моего проекта. Можно ли надёжно перечислить изменения объектов между этими двумя снимками?",
+    "should_trigger": true
+  },
+  {
+    "query": "In my own game's exported object snapshots, did the door's position really change, or is one sample just printing 2 as 2.0? Check the other fields too.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сравни по тактам два реплея одного заезда. Когда в первый раз отличаются записанные значения режима двигателя?",
+    "should_trigger": false
   }
 ]

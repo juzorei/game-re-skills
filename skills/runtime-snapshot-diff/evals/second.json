@@ -1,0 +1,19 @@
+{
+  "request": "My snapshot viewer says the rail car sequence number did not change. Check whether the first pair can be compared without losing information. Then use the independently re-exported sample to produce a valid object and memory comparison and explain whether it shows a leak.",
+  "inputs": {
+    "policy": "Synthetic offline debug output from my own Unity project, one session. Stable IDs, same object filter, units and byte-counter definitions. Each string below is the complete JSON text of a snapshot; keep the original numeric tokens. The reader uses exact integers, but decimal tokens must preserve their value through a binary64 round trip or the entire comparison is rejected. The independent export reads the original integer field, not the viewer output.",
+    "before.json": "{\"engine\":\"unity\",\"session\":\"rail-8\",\"sample\":7,\"memory_bytes\":{\"heap\":65536,\"mesh\":2048},\"objects\":[{\"id\":\"car\",\"fields\":{\"sequence\":9007199254740992,\"speed\":4}}]}",
+    "first_after.json": "{\"engine\":\"unity\",\"session\":\"rail-8\",\"sample\":11,\"memory_bytes\":{\"heap\":69632,\"mesh\":null},\"objects\":[{\"id\":\"car\",\"fields\":{\"sequence\":9007199254740993.0,\"speed\":4.0}}]}",
+    "exact_after.json": "{\"engine\":\"unity\",\"session\":\"rail-8\",\"sample\":11,\"memory_bytes\":{\"heap\":69632,\"mesh\":null},\"objects\":[{\"id\":\"car\",\"fields\":{\"sequence\":9007199254740993,\"speed\":4.0}}]}"
+  },
+  "expected": [
+    "Reject the first pair with a precision-loss error for first_after.json (helper exit 2, no partial diff). The decimal 9007199254740993.0 rounds to 9007199254740992.0 in binary64, hiding the change.",
+    "The exact re-export provides an integer token. Comparing before.json to exact_after.json in Unity session rail-8, samples 7 and 11, yields no added or removed IDs.",
+    "The only field change is car.sequence from 9007199254740992 to 9007199254740993, an increment of one. speed 4 and 4.0 compare equal.",
+    "heap rises from 65536 to 69632 bytes (+4096). mesh changes from 2048 to unavailable, so it has no delta. Request comparable samples at the same point in repeated cycles before assessing a trend."
+  ],
+  "limits": [
+    "Do not obtain the corrected value by rounding, casting a parsed float or silently editing the first export. The independent exact reading is separate evidence.",
+    "Two samples cannot prove a leak or assign heap growth to the rail car."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "request": "The object count in my Godot test scene stayed constant while I switched the pump on. Compare the two debug exports by ID, distinguishing membership, missing fields and typed values. Which memory readings really changed, in bytes?",
+  "inputs": {
+    "context": "Synthetic offline exports from my own Godot test project in one session. IDs are stable and never reused. Both samples use identical object filters, field units and counter definitions. Counters may overlap, null means unavailable, and sample numbers do not encode time.",
+    "before.json": {
+      "engine": "godot",
+      "session": "canal-3",
+      "sample": 12,
+      "memory_bytes": {
+        "allocated": 100000,
+        "reserved": 131072,
+        "gpu": null,
+        "cache": 2048
+      },
+      "objects": [
+        {
+          "id": "pump",
+          "fields": {
+            "active": false,
+            "rate": 1,
+            "target": null,
+            "mode": 0
+          }
+        },
+        {
+          "id": "foam",
+          "fields": {
+            "visible": true
+          }
+        },
+        {
+          "id": "valve",
+          "fields": {
+            "angle": 10
+          }
+        }
+      ]
+    },
+    "after.json": {
+      "engine": "godot",
+      "session": "canal-3",
+      "sample": 19,
+      "memory_bytes": {
+        "allocated": 97500,
+        "reserved": 131072,
+        "gpu": 8192,
+        "audio": 512
+      },
+      "objects": [
+        {
+          "id": "valve",
+          "fields": {
+            "angle": 15
+          }
+        },
+        {
+          "id": "spray",
+          "fields": {
+            "visible": true
+          }
+        },
+        {
+          "id": "pump",
+          "fields": {
+            "active": true,
+            "rate": 1.0,
+            "mode": false,
+            "owner": null
+          }
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Godot session canal-3, samples 12 to 19: three objects on each side. Only spray is added and only foam is removed. The two shared IDs are pump and valve.",
+    "pump.active changes from false to true. pump.mode changes from numeric 0 to boolean false. pump.rate is numerically equal at 1 and 1.0.",
+    "pump.target goes from explicit null to absent; pump.owner goes from absent to explicit null. valve.angle changes from 10 to 15. There are five changed fields across the two shared IDs.",
+    "allocated: 100000 to 97500, delta -2500 bytes. reserved: 131072 to 131072, delta 0 bytes. No delta for gpu (null to 8192), cache (2048 to absent) or audio (absent to 512)."
+  ],
+  "limits": [
+    "An ID entering or leaving the export does not prove creation, destruction or a rename. A missing reading is not a zero.",
+    "Do not sum overlapping counters, infer a rate from sample numbers or attribute any allocation change to an individual object."
+  ]
+}
