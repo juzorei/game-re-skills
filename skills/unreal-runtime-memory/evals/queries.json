@@ -10,5 +10,73 @@
   {
     "query": "I already exported allocation lifetimes from Memory Insights. Which blocks survived?",
     "should_trigger": false
+  },
+  {
+    "query": "Посчитай по журналу Memory Insights, сколько выделений от Widget::Rebuild дожило до конца второй загрузки карты.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our standalone Development report lists process bytes, system available bytes and an actor's Z in centimetres. Which values should I compare with the HUD height check?",
+    "should_trigger": true
+  },
+  {
+    "query": "The same Unreal actor stayed hidden through stream-out. Which root location and process changes remain once I compare only the settled snapshots?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our UE observer returned no payload when the actor lost its root component. Can the previous height be compared to zero in this report?",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a Unity GameObject pair with active and world_y. How much allocated memory did the Unity allocator release on return?",
+    "should_trigger": false
+  },
+  {
+    "query": "По выгрузке UE с временами alloc и free отдели старые блоки от новых живых на закладках выгрузки уровня.",
+    "should_trigger": false
+  },
+  {
+    "query": "У меня два снимка Godot 4 с координатой Node3D и счётчиками @tree. Изменилось ли количество сирот после удаления сцены?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сопоставь JSON наблюдателя UE с реестром пула: имя Pawn повторилось, а идентификатор поколения другой. Это перемещение одного объекта?",
+    "should_trigger": true
+  },
+  {
+    "query": "В готовой сводке single-process PIE открыты два мира. Почему разницу памяти между снимками нельзя отнести одному Actor активного уровня?",
+    "should_trigger": true
+  },
+  {
+    "query": "The frame timings jump during UE map streaming. Compare the slowest contiguous stretches in these two exported runs.",
+    "should_trigger": false
+  },
+  {
+    "query": "В двух снимках уровня разный origin. Пересчитай world_z персонажа в общей системе по таблице смещений и отдельно сравни UsedPhysical.",
+    "should_trigger": true
+  },
+  {
+    "query": "В журнале реплея UE разошлись позиции Actor на одном тике. Найди первую разницу между двумя потоками команд ввода.",
+    "should_trigger": false
+  },
+  {
+    "query": "My UE debug export omits used_physical at the second checkpoint but includes PeakUsedPhysical in a side report. Can the peak fill the gap?",
+    "should_trigger": true
+  },
+  {
+    "query": "The level's package exists in the editor but is absent on the test installation. Follow the supplied cook, staging and chunk lists.",
+    "should_trigger": false
+  },
+  {
+    "query": "В отладочном отчёте UE5 у лифта hidden изменился на true, хотя компонент помечен видимым. Отдели флаг Actor от фактической видимости и посчитай сдвиг по Z.",
+    "should_trigger": true
+  },
+  {
+    "query": "В логе UE слабая ссылка на Actor не разрешилась при возврате в хаб. Доказывает ли неудачная запись JSON, что все объекты пула уничтожены?",
+    "should_trigger": true
+  },
+  {
+    "query": "UsedPhysical rose by the same amount in both our stationary and moving platform sessions. What does that say about attributing the change to the UE actor?",
+    "should_trigger": true
   }
 ]

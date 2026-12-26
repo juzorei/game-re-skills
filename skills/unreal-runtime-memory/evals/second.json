@@ -1,0 +1,77 @@
+{
+  "request": "Can I fill a missing actor checkpoint and process total using the diagnostics alongside this PIE report? Identify which two payloads can actually be compared, any supported actor changes, and the exact measurement gaps.",
+  "inputs": {
+    "context": "Synthetic local UE 5.4 Win64 Debug Editor report from my own Rain-11 single-process PIE test. The editor and two PIE worlds share a process. Game-thread observer in world A tracks beacon:4 via a weak reference. No origin changes. Root height is in cm. Successful payloads require a valid actor and root. Unavailable UsedPhysical is omitted; peak and available values are separate counters.",
+    "payloads": [
+      {
+        "engine": "unreal",
+        "session": "pieA",
+        "sample": 70,
+        "memory_bytes": {
+          "used_physical": 805306368
+        },
+        "objects": [
+          {
+            "id": "beacon:4",
+            "fields": {
+              "world_z": 175,
+              "hidden": true
+            }
+          }
+        ]
+      },
+      {
+        "engine": "unreal",
+        "session": "pieA",
+        "sample": 72,
+        "memory_bytes": {},
+        "objects": [
+          {
+            "id": "beacon:4",
+            "fields": {
+              "world_z": 125,
+              "hidden": false
+            }
+          }
+        ]
+      },
+      {
+        "engine": "unreal",
+        "session": "pieB",
+        "sample": 73,
+        "memory_bytes": {
+          "used_physical": 817889280
+        },
+        "objects": [
+          {
+            "id": "beacon:4",
+            "fields": {
+              "world_z": 220,
+              "hidden": true
+            }
+          }
+        ]
+      }
+    ],
+    "observer_notes": [
+      "A:70 settled.",
+      "A:71 during streaming, actor resolved but root missing; capture failed and emitted no JSON.",
+      "A:72 settled, same lifetime, HUD Z 125, actor hidden flag false. UsedPhysical unavailable.",
+      "B:73 is a separate world and lifetime despite the identical local label."
+    ],
+    "side_counters_at_A72": {
+      "PeakUsedPhysical": 901775360,
+      "AvailablePhysical": 4294967296
+    }
+  },
+  "expected": [
+    "Compare pieA samples 70 and 72 only. beacon:4 remains the same observed lifetime, world_z 175 -> 125 cm (-50 cm) and hidden true -> false. The A:72 HUD agrees.",
+    "A:71 is an unsuccessful capture with no valid root, not Z=0 or an empty roster. There is no intermediate height or hidden reading to interpolate.",
+    "A:70 has UsedPhysical 805306368 bytes (768 MiB); A:72 omits it. There is no signed process delta. Neither peak, available system memory nor pieB:73 can supply A:72.",
+    "Ask for a comparable settled process metric at the missing endpoint and a separate standalone matched control if gameplay attribution matters. B is not another observation of A’s actor."
+  ],
+  "limits": [
+    "A failed observation is not a destruction event, and the endpoint flag change does not time the transition or show actual rendering.",
+    "Single-process PIE includes editor and other worlds. No amount of process memory can be assigned to this actor on these records."
+  ]
+}

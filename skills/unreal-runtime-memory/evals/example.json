@@ -1,0 +1,102 @@
+{
+  "request": "The lift HUD says the platform rose, but the raw UE checkpoint height decreased. Reconcile both coordinate readings and the actor flag, then compare the process-memory movement with the parked run. Does this isolate a cost for moving the lift?",
+  "inputs": {
+    "context": "My UE 5.5 Win64 standalone Debug build Span-5, synthetic local game-thread observations. Same Bridge map and streaming schedule in two independent warmed worlds. Samples 30 and 31 bracket the transition and are both settled, with a valid root and fixed actor identity per session. One platform moves, the other stays parked. Coordinates are in cm. For this report common height = recorded world_z + origin_z at that sample. hidden is the actor flag. used_physical is process UsedPhysical in bytes.",
+    "moving": [
+      {
+        "engine": "unreal",
+        "session": "rise",
+        "sample": 30,
+        "memory_bytes": {
+          "used_physical": 402653184
+        },
+        "objects": [
+          {
+            "id": "lift:1",
+            "fields": {
+              "world_z": 850,
+              "hidden": false
+            }
+          }
+        ]
+      },
+      {
+        "engine": "unreal",
+        "session": "rise",
+        "sample": 31,
+        "memory_bytes": {
+          "used_physical": 408944640
+        },
+        "objects": [
+          {
+            "id": "lift:1",
+            "fields": {
+              "world_z": 100,
+              "hidden": true
+            }
+          }
+        ]
+      }
+    ],
+    "parked": [
+      {
+        "engine": "unreal",
+        "session": "park",
+        "sample": 30,
+        "memory_bytes": {
+          "used_physical": 419430400
+        },
+        "objects": [
+          {
+            "id": "lift:2",
+            "fields": {
+              "world_z": 850,
+              "hidden": false
+            }
+          }
+        ]
+      },
+      {
+        "engine": "unreal",
+        "session": "park",
+        "sample": 31,
+        "memory_bytes": {
+          "used_physical": 425721856
+        },
+        "objects": [
+          {
+            "id": "lift:2",
+            "fields": {
+              "world_z": -150,
+              "hidden": false
+            }
+          }
+        ]
+      }
+    ],
+    "origin_z_cm_for_both": {
+      "30": 0,
+      "31": 1000
+    },
+    "hud_common_cm": {
+      "rise": [
+        850,
+        1100
+      ],
+      "park": [
+        850,
+        850
+      ]
+    }
+  },
+  "expected": [
+    "rise lift:1, 30 -> 31: raw Z 850 -> 100 (-750 cm), origin shift +1000 cm, common Z 850 -> 1100 (+250 cm). hidden changes false -> true. The HUD agrees after conversion.",
+    "park lift:2: raw Z 850 -> -150 (-1000 cm), common Z remains 850 cm, hidden remains false. The shift alone accounts for the raw parked change.",
+    "Process UsedPhysical changes by 408944640 - 402653184 = +6291456 bytes in rise and 425721856 - 419430400 = +6291456 bytes in park. Each is +6 MiB; the difference of changes is zero.",
+    "The equal rise with the parked control weakens a movement-specific explanation. Matched allocation-site evidence or further settled returns would help separate common streaming costs."
+  ],
+  "limits": [
+    "A zero difference of changes does not establish that movement allocated nothing. UsedPhysical is neither an actor size nor a proof of retention.",
+    "hidden is not a measure of occlusion, component visibility, collision or tick state. The coordinate result uses the stated origin convention only."
+  ]
+}
