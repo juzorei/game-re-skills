@@ -1,0 +1,82 @@
+[
+  {
+    "query": "Why is mip zero at the very end of my RGBA8 KTX 2 file? Please verify the level records.",
+    "should_trigger": true
+  },
+  {
+    "query": "Разбери три 64-битных поля каждой записи KTX2 и проверь конец полезных данных.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Zstd KTX2 export stores 116 bytes but advertises 2048 uncompressed. Which length advances the cursor?",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня KTX второй версии с levelCount=0. Где тогда искать базовое изображение?",
+    "should_trigger": true
+  },
+  {
+    "query": "Does the first stored mip in this KTX2 copy overlap the end of its data format descriptor?",
+    "should_trigger": true
+  },
+  {
+    "query": "В таблице уровней KTX2 перепутали абсолютное смещение и смещение от конца заголовка. Можешь проверить?",
+    "should_trigger": true
+  },
+  {
+    "query": "Check the KTX 2 index against the length of this truncated local texture, no decompression please.",
+    "should_trigger": true
+  },
+  {
+    "query": "У выгрузки RGBA8 KTX2 после key/value блока идут странные адреса уровней. Есть незаявленный зазор?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you confirm that the ZLIB level in this KTX 2 file occupies only the last twelve bytes?",
+    "should_trigger": true
+  },
+  {
+    "query": "Сверь размеры мипов 4×2, 2×1 и 1×1 с uncompressedByteLength из KTX2.",
+    "should_trigger": true
+  },
+  {
+    "query": "The importer treats my KTX2 array of level entries as 32-bit triples. Can you show the physical spans using the real widths?",
+    "should_trigger": true
+  },
+  {
+    "query": "Проверь, сколько уровней допускают размеры этой KTX2 и какой mip физически идёт первым.",
+    "should_trigger": true
+  },
+  {
+    "query": "Please transcode this Basis Universal texture to ASTC and compare the output colors.",
+    "should_trigger": false
+  },
+  {
+    "query": "У меня DDS с заголовком DX10. Нужны смещения слоёв BC7 без чтения пикселей.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you recover the orientation metadata string from my KTX 1 key/value pairs?",
+    "should_trigger": false
+  },
+  {
+    "query": "Надо проверить, что zstd-поток действительно распаковывается и даёт эталонные пиксели.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which texture view should sample the glTF roughness channel, UNORM or SRGB?",
+    "should_trigger": false
+  },
+  {
+    "query": "Проверь CRC и порядок блоков в PNG, из которого собирали текстуру.",
+    "should_trigger": false
+  },
+  {
+    "query": "Generate a new KTX2 mip chain with alpha coverage preservation and export it to disk.",
+    "should_trigger": false
+  },
+  {
+    "query": "Почему после импорта изменились цвета HDR? Сравни цветовые координаты примариев в DFD двух файлов.",
+    "should_trigger": false
+  }
+]

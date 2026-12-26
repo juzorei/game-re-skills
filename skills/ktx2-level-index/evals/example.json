@@ -1,0 +1,47 @@
+{
+  "request": "The offsets in the KTX 2 level table go backwards. Is that an overlap, and where does the data begin?",
+  "inputs": {
+    "copy": "assets/tiles.ktx2",
+    "file_bytes": 288,
+    "vkFormat": 37,
+    "pixelWidth": 4,
+    "pixelHeight": 2,
+    "levelCount": 3,
+    "supercompressionScheme": 0,
+    "dfdByteOffset": 152,
+    "dfdByteLength": 92,
+    "kvdByteLength": 0,
+    "sgdByteLength": 0,
+    "level_index_u64": [
+      [
+        256,
+        32,
+        32
+      ],
+      [
+        248,
+        8,
+        8
+      ],
+      [
+        244,
+        4,
+        4
+      ]
+    ],
+    "hex_markers": {
+      "244": "99",
+      "248": "88",
+      "256": "00 01 02"
+    }
+  },
+  "expected": [
+    "Three 24-byte entries starting at 80 end at 152; the descriptor ends at 244.",
+    "Logical levels 0, 1, 2 have RGBA8 lengths 32, 8, 4 for 4x2, 2x1, 1x1.",
+    "Physical order is 2, 1, 0 with adjacent [244,248), [248,256), [256,288); markers agree and no overlap is implied."
+  ],
+  "limits": [
+    "Do not require ascending byteOffset in logical order.",
+    "The structural check does not establish descriptor semantics or texel correctness."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "request": "Does the ZLIB level extend past the supplied copy? Explain which size belongs to disk and what remains unknown.",
+  "inputs": {
+    "copy": "assets/packed.ktx2",
+    "file_bytes": 208,
+    "shape": "2D non-array, one face",
+    "vkFormat": 37,
+    "pixelWidth": 2,
+    "pixelHeight": 2,
+    "levelCount": 1,
+    "supercompressionScheme": 3,
+    "dfdByteOffset": 104,
+    "dfdByteLength": 92,
+    "kvdByteLength": 0,
+    "sgdByteLength": 0,
+    "level_index_u64": [
+      [
+        196,
+        12,
+        16
+      ]
+    ]
+  },
+  "expected": [
+    "One 24-byte entry follows the 80-byte header; the descriptor covers [104,196).",
+    "Scheme 3 is ZLIB. The stored interval [196,208) fits exactly; 16 is the declared raw 2x2 RGBA8 byte count.",
+    "Using 16 for the stored length would incorrectly predict four missing bytes."
+  ],
+  "limits": [
+    "Do not inflate the supplied data.",
+    "An in-bounds compressed range is not evidence that its stream is decodable."
+  ]
+}

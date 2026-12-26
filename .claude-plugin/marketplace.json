@@ -99,6 +99,7 @@
         "./skills/godot-signal-connections",
         "./skills/tiled-gid-mapping",
         "./skills/dds-mip-layout",
+        "./skills/ktx2-level-index",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",
