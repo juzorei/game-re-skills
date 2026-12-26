@@ -1,0 +1,20 @@
+{
+  "request": "A dashboard treats every open row as a survivor through the final gallery return. Check trace coverage before using those rows. Give the last defensible paired comparison and explain whether the final control reading is still usable on its own.",
+  "inputs": {
+    "context": "Local synthetic Memory Insights worksheets for my UE 5.4 Linux standalone Debug build Gallery-4, Binned2. Same warmed gallery, matched idle intervals or two exhibit visits with identical cleanup. One complete leaf filter: Art. The symbol report gives no stack names for this bucket. All allocations recorded from startup. Times are exact session-relative microseconds, live if alloc <= T < free. An open row means no free was recorded; treat it as verified only over continuous free-event coverage.",
+    "coverage": "wait: both event streams complete to 7000000 us. tour: both complete to 4500000 us; free events dropped from 4500001 through 7000000 us. The last recorded allocation is at 5100000 us. No independent active view exists for the last tour marker.",
+    "checkpoints.csv": "session,series,cycle,checkpoint,at_us\nwait,control,0,gallery,2000000\nwait,control,1,gallery,4000000\nwait,control,2,gallery,6000000\ntour,exercise,0,gallery,2000000\ntour,exercise,1,gallery,4000000\ntour,exercise,2,gallery,6000000\n",
+    "allocations.csv": "session,lifetime,alloc_us,free_us,size_bytes,tag,callsite\nwait,w0,100000,open,900,Art,unresolved\nwait,w1,3000000,5000000,100,Art,unresolved\ntour,t0,500000,3500000,800,Art,unresolved\ntour,t1,2500000,open,1200,Art,unresolved\ntour,t2,5100000,open,700,Art,unresolved\n",
+    "saved_active_view": "tour at 4000000 us: Art, one allocation t1, 1200 bytes."
+  },
+  "expected": [
+    "The full paired worksheet is not valid for an end-to-end survivor calculation. The last jointly covered marker is cycle 1 at 4000000 us, before the tour free-event gap.",
+    "For Art / unresolved, wait has {w0} then {w0,w1}, 900 then 1000 bytes and 0 then 100 new live bytes. Tour has {t0} then {t1}, 800 then 1200 bytes and 0 then 1200 new live bytes, matching the saved view.",
+    "Through cycle 1 the changes are +100 wait and +400 tour, adjusted +300 bytes. The exercise count stays one despite replacement. The control alone at cycle 2 has w0, 900 bytes, no new live bytes because w1 ended at 5000000.",
+    "At cycle 2 t0 is known gone, but t1 and t2 may each have an unrecorded free. Neither 1900 nor zero is a measured tour total. Request continuous free-event coverage or a matching final active-lifetime view."
+  ],
+  "limits": [
+    "No exact final tour count, new live total or control-adjusted endpoint change is supported. Do not run a full-window query treating missing frees as verified open intervals.",
+    "The unresolved bucket does not identify an allocating function or retaining owner. The prefix comparison is descriptive, not a leak finding."
+  ]
+}

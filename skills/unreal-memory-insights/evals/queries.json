@@ -10,5 +10,73 @@
   {
     "query": "Сравни два JSON-снимка нашего UE5 Actor из Development-сборки: как изменились world_z, hidden и UsedPhysical?",
     "should_trigger": false
+  },
+  {
+    "query": "В графе Asset Registry выясни, какая мягкая ссылка ведёт от уровня к отсутствующему в cook звуку.",
+    "should_trigger": false
+  },
+  {
+    "query": "В отчёте выделений UE есть строка open, но время окончания записи раньше последней закладки. Какие выводы о сроке жизни надо снять?",
+    "should_trigger": true
+  },
+  {
+    "query": "Во время перехода между картами Unreal был пик временных выделений. Отдели по таблице alloc_us и free_us оборот памяти от блоков на двух закладках.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you match the remaining WeakRef tokens to the Godot resource creation journal after the undo stack cleared?",
+    "should_trigger": false
+  },
+  {
+    "query": "In my UE5 lifetime worksheet one block ends exactly at the return marker and another starts there. Which IDs count toward live bytes?",
+    "should_trigger": true
+  },
+  {
+    "query": "Which module and source line correspond to the crash frames in our symbolized Unreal build report? No allocator events are involved.",
+    "should_trigger": false
+  },
+  {
+    "query": "В журнале UE у части выделений нет символов. Сгруппируй живые байты по листовому тегу и отдельно покажи неизвестные места вызова.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Unity profiler sheet has one live count and size per managed type after each scene return. Is the inventory pool levelling off?",
+    "should_trigger": false
+  },
+  {
+    "query": "У двух сеансов Memory Insights разные исходные объёмы в теге Audio. Посчитай изменение от прогрева с поправкой на контрольную серию.",
+    "should_trigger": true
+  },
+  {
+    "query": "An Unreal cache site has constant live bytes but new IDs at every return. Is that stable occupancy or the same allocations persisting?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you break out the two allocation sites under the Streaming tag and check the reported active block list at the third hub marker?",
+    "should_trigger": true
+  },
+  {
+    "query": "The same address is reused three times in our Memory Insights export. Can you reconcile the count by allocation lifetime instead of address?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our trace coverage note says free events were dropped after the second unload. How far can the existing report support a survivor count?",
+    "should_trigger": true
+  },
+  {
+    "query": "В двух отчётах из PIE и standalone есть только UsedPhysical и положение лифта. Можно ли считать их одной парой снимков одного Actor?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сводка UE содержит одновременно родительский тег и его дочерние категории. По журналу отдельных блоков проверь объём на возврате без двойного счёта.",
+    "should_trigger": true
+  },
+  {
+    "query": "Does our pooled UE Actor still have hidden set in the last JSON observation? Compare root height and process memory too.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни время рендера двух версий UE по кадрам с одинаковыми закладками загрузки карты, найди выбросы по длительности.",
+    "should_trigger": false
   }
 ]

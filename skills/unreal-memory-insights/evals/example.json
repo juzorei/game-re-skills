@@ -1,0 +1,19 @@
+{
+  "request": "The level summary reports more new live UI bytes than net growth, plus a large scratch spike. Reconcile the lifetimes by allocation site at each settled marker. Show the survivor IDs, new live bytes since warm-up, and final change relative to idle.",
+  "inputs": {
+    "context": "Synthetic local Memory Insights export from my UE 5.5 Win64 standalone Debug build Port-22, matching symbols, Binned2, complete UI leaf-tag filter. Sessions warm the same port first. One idles while the other visits and streams out the deck twice; delays, collection and streaming barriers match. Allocation and free events are complete from process start through 3500000 us per session. Integer microseconds; exact markers use alloc <= T < free. open means no free observed through the covered end. IDs are session-local lifetimes.",
+    "checkpoints.csv": "session,series,cycle,checkpoint,at_us\nrest,control,0,port,1000000\nrest,control,1,port,2000000\nrest,control,2,port,3000000\nsail,exercise,0,port,1000000\nsail,exercise,1,port,2000000\nsail,exercise,2,port,3000000\n",
+    "allocations.csv": "session,lifetime,alloc_us,free_us,size_bytes,tag,callsite\nrest,a,100000,open,2048,UI,Deck::Cards\nrest,b,1400000,open,512,UI,Deck::Cards\nrest,f,150000,open,256,UI,Deck::Font\nsail,a,110000,2000000,2048,UI,Deck::Cards\nsail,b,1200000,open,3072,UI,Deck::Cards\nsail,c,2000000,3000000,512,UI,Deck::Cards\nsail,d,3000000,open,1024,UI,Deck::Cards\nsail,e,2100000,2900000,65536,UI,Deck::Cards\nsail,f,150000,open,256,UI,Deck::Font\n",
+    "active_view": "sail at 3000000 us, UI leaf filter: b (3072), d (1024), f (256)."
+  },
+  "expected": [
+    "UI / Deck::Cards in rest: {a}, {a,b}, {a,b}, counts [1,2,2], bytes [2048,2560,2560], new live bytes [0,512,512].",
+    "Cards in sail: {a}, {b,c}, {b,d}, counts [1,2,2], bytes [2048,3584,4096], new live [0,3584,4096]. At 2000000 a ends and c starts; at 3000000 c ends and d starts. The 65536-byte e is between markers only.",
+    "UI / Deck::Font has just f at each marker in each session, 256 bytes and no new live bytes. Final sail total 4352 matches the independent b,d,f view.",
+    "Of the 4096 new live bytes at the last sail marker, 2048 replace departed baseline bytes. Sail net is +2048; rest net is +512. The adjusted change is +1536 bytes, entirely in Cards. Check later normal eviction markers for b and d."
+  ],
+  "limits": [
+    "Allocation sites are not proof of current ownership. No interval establishes a leak, a process-memory delta or survival beyond the recorded end.",
+    "The scratch allocation contributes to churn, not the sampled occupancy. The selected UI filter cannot describe other tags or the entire process."
+  ]
+}
