@@ -10,5 +10,76 @@
   {
     "query": "Did the simulation checksums first disagree before or after tick 200?",
     "should_trigger": false
+  },
+  {
+    "query": "My 60 FPS benchmark looks smoother on average, yet the camera catches on turns. Compare median, p95 and p99 from the two frame_ms exports for the same lap.",
+    "should_trigger": true
+  },
+  {
+    "query": "В журнале игры после заставки появился длинный перерыв между сообщениями. Найди по строкам, на каком этапе остановилась загрузка.",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть две хронологические выгрузки кадров одной катсцены. Сколько миллисекунд суммарно потеряно сверх бюджета 20 мс и где самая длинная серия промахов?",
+    "should_trigger": true
+  },
+  {
+    "query": "Both PresentMon dumps include a map window. Use only the supplied game PID and swap chain for each run and compare DisplayedTime, not the time between Present calls.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a single graphics frame capture. Which draw first writes the wrong color to the water target?",
+    "should_trigger": false
+  },
+  {
+    "query": "У старой сборки 900 кадров, у новой 940. По двум CSV покажи разницу долей кадров дольше 8 мс в процентных пунктах.",
+    "should_trigger": true
+  },
+  {
+    "query": "Из профиля памяти Unreal выясни, какие группы аллокаций растут при каждом возвращении в ангар. Время кадров не записано.",
+    "should_trigger": false
+  },
+  {
+    "query": "Do the worst frames in my two runs come in clumps? Report the inclusive frame numbers and excess time for each burst; the rows are in capture order.",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you line up the replay ticks in these two exports and tell me when the vehicle positions agree again?",
+    "should_trigger": false
+  },
+  {
+    "query": "В каждом из двух CSV время кадра несколько раз достигает максимума. Найди первое появление пика в каждом прогоне. Считаются ли кадры ровно по 16 мс опоздавшими при бюджете 16?",
+    "should_trigger": true
+  },
+  {
+    "query": "The reference CSV is tagged cave/high but the new one says cave/medium. Can we call this a performance improvement, or do we need a different pair?",
+    "should_trigger": true,
+    "alternatives": [
+      "re-experiment-design"
+    ]
+  },
+  {
+    "query": "У меня только средний FPS за вечер. Пересчитай его в среднюю длительность кадра за тот же промежуток.",
+    "should_trigger": false
+  },
+  {
+    "query": "В двух отчётах PresentMon встречаются Dropped=1 и NA. Сравни именно показанные кадры и объясни, сколько строк выпало в каждом прогоне.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design an offline benchmark route and warm-up protocol for my next patch. I haven't collected frame timings yet.",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare the same track before and after enabling foliage. Use the exact 120 Hz budget on the raw milliseconds; my sheet rounds borderline frames to 8.33.",
+    "should_trigger": true
+  },
+  {
+    "query": "По выгрузке анимации glTF рассчитай интервал между ключами поворота. Почему у двух каналов разное число отсчётов?",
+    "should_trigger": false
+  },
+  {
+    "query": "У обоих замеров арены медиана почти одинаковая. Проверь по CSV, насколько изменился хвост распределения и не оказался ли p99 просто максимумом короткой записи.",
+    "should_trigger": true
   }
 ]

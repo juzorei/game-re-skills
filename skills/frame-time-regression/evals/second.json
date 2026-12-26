@@ -1,0 +1,27 @@
+{
+  "request": "Compare actual displayed durations of the two orchard passes in my PresentMon exports. Give stream selection and exclusions, summary deltas at 16 ms, and the worst stretch in retained sample order. Do the CPU timings belong in that comparison?",
+  "inputs": {
+    "context": "Synthetic offline PresentMon CSVs before and after a lighting change. Same hardware, route, camera, graphics profile, resolution, cap, sync, warm-up and load exclusions. Capture order is chronological, one nonreused game stream per selected tuple. Use DisplayedTime in milliseconds, exclude undisplayed frames, number retained samples from 1, use nearest-rank tails and candidate minus baseline. A miss is strictly over budget.",
+    "application": "Grove.exe",
+    "baseline_stream": {
+      "pid": 21,
+      "swap_chain": "0xA"
+    },
+    "candidate_stream": {
+      "pid": 32,
+      "swap_chain": "0xB"
+    },
+    "baseline.csv": "Application,ProcessID,SwapChainAddress,FrameType,Dropped,DisplayedTime,FrameTime\nGrove.exe,21,0x0a,Application,0,10,8\nGrove.exe,21,0xff,Application,0,88,10\nGrove.exe,21,10,Application,0,14,7\nGrove.exe,21,0xA,Application,1,NA,9\nGrove.exe,21,0xA,Application,0,16,9\nGrove.exe,21,0xA,Application,0,16,8\n",
+    "candidate.csv": "Application,ProcessID,SwapChainAddress,FrameType,Dropped,DisplayedTime,FrameTime\nGrove.exe,32,0xB,Application,0,12,8\nPanel.exe,90,0xb,Application,0,99,7\nGrove.exe,32,0xB,Application,0,18,7\nGrove.exe,32,11,Application,1,0.000,8\nGrove.exe,32,0x0b,Application,0,22,8\nGrove.exe,33,0xB,Application,0,77,7\nGrove.exe,32,11,Application,0,16,8\n"
+  },
+  "expected": [
+    "Use the displayed basis, DisplayedTime, frame type Application, for Grove.exe PID 21 chain 10 (0xA) and PID 32 chain 11 (0xB). There is one unselected row in baseline and two in candidate, plus one dropped frame excluded in each selected stream.",
+    "Four retained samples per run: baseline [10, 14, 16, 16] and candidate [12, 18, 22, 16] ms. Median 15 to 17 (+2 ms); p95 and p99 both 16 to 22 (+6 ms).",
+    "Baseline 0/4 (0%) over 16 ms, candidate 2/4 (50%), up 50 percentage points. Peaks are 16 ms at retained sample 3 and 22 ms at retained sample 3, using the first maximum.",
+    "Baseline has no bursts and zero excess. Candidate samples 2-3 form one retained burst lasting 40 ms, with 8 ms excess in total. The undisplayed row is excluded, not treated as a zero-duration sample."
+  ],
+  "limits": [
+    "FrameTime measures CPU frame intervals and must not replace or augment DisplayedTime. Consecutive retained samples need not be consecutive Present calls.",
+    "Both tail ranks are maxima with four samples. The observed worsening does not identify its cause or prove it will recur."
+  ]
+}

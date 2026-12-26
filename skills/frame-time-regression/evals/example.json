@@ -1,0 +1,19 @@
+{
+  "request": "The canal run feels choppy after enabling the new water effect. Compare the two captures at a 16 ms budget. Report median, nearest-rank p95 and p99, strict miss shares, their deltas, first peaks, and each burst with full duration and excess. What changed despite the headline numbers?",
+  "inputs": {
+    "conditions": "Synthetic offline benchmark. Only the water effect changes. Identical route, camera, machine, resolution, high profile, cap, sync and timing source. Both files start after the same warm-up, exclude loading and list individual frames in capture order. Number retained data rows from 1. Deltas are candidate minus baseline.",
+    "baseline.csv": "scene,profile,frame_ms\ncanal,high,12\ncanal,high,12\ncanal,high,18\ncanal,high,12\ncanal,high,16\ncanal,high,12\ncanal,high,12\ncanal,high,12\ncanal,high,22\ncanal,high,12\ncanal,high,12\ncanal,high,12\ncanal,high,16\ncanal,high,12\ncanal,high,12\ncanal,high,12\ncanal,high,12\ncanal,high,22\ncanal,high,12\ncanal,high,12\n",
+    "candidate.csv": "scene,profile,frame_ms\ncanal,high,12\ncanal,high,12\ncanal,high,16\ncanal,high,12\ncanal,high,12\ncanal,high,18\ncanal,high,22\ncanal,high,22\ncanal,high,16\ncanal,high,12\ncanal,high,12\ncanal,high,12\ncanal,high,12\ncanal,high,12\ncanal,high,12\ncanal,high,12\ncanal,high,12\ncanal,high,12\ncanal,high,12\ncanal,high,12\n"
+  },
+  "expected": [
+    "Canal/high: both runs contain 20 frames, with median 12 ms, p95 (rank 19) 22 ms and p99 (rank 20) 22 ms. All three timing deltas are 0 ms.",
+    "Three of 20 frames (15%) exceed 16 ms in each capture, a change of 0 percentage points. The two 16 ms readings per run are on budget. Excess totals 14 ms in each run.",
+    "Baseline: first maximum 22 ms at frame 9. Three singleton misses at 3, 9 and 18, with duration/excess in ms of 18/2, 22/6 and 22/6 respectively.",
+    "Candidate: first maximum 22 ms at frame 7. One consecutive run at frames 6 through 8, lasting 62 ms with 14 ms of excess. Frame 9 at exactly 16 ms ends the burst.",
+    "The distribution is unchanged but all three misses now occur consecutively. Compare more matched runs to see if this clustering repeats."
+  ],
+  "limits": [
+    "A 20-frame p99 is the maximum, not a stable estimate of rare events.",
+    "One pair cannot establish a recurring regression, a GPU bottleneck or that the water effect caused the perceived hitch."
+  ]
+}
