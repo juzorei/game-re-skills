@@ -1,0 +1,76 @@
+{
+  "request": "I crafted one buckle and the inventory auto-sorted. Match the pack by stable typed IDs, not row positions. Show projected change paths, which differences the idle save makes ambiguous, and the relative order of shared items in each branch.",
+  "inputs": {
+    "setup": "Synthetic offline workshop saves. Identical build, schema, profile, settings and mods. after.json and idle.json branch independently from before.json after equal waits; only after includes crafting. The array at /pack has unique, stable, nonreused IDs in field uid. Integer and string IDs are distinct. In projected JSON Pointer paths prefix strings with s: and integers with i:, escape ~ as ~0 and / as ~1. Compare order using only IDs shared with each respective branch.",
+    "before.json": {
+      "pack": [
+        {
+          "uid": 7,
+          "count": 3
+        },
+        {
+          "uid": "7",
+          "count": 8
+        },
+        {
+          "uid": "ore/a~",
+          "count": 6
+        },
+        {
+          "uid": "mold",
+          "count": 1
+        }
+      ]
+    },
+    "after.json": {
+      "pack": [
+        {
+          "uid": "ore/a~",
+          "count": 4
+        },
+        {
+          "uid": "buckle",
+          "count": 1
+        },
+        {
+          "uid": 7,
+          "count": 3
+        },
+        {
+          "uid": "7",
+          "count": 6
+        }
+      ]
+    },
+    "idle.json": {
+      "pack": [
+        {
+          "uid": "7",
+          "count": 7
+        },
+        {
+          "uid": 7,
+          "count": 3
+        },
+        {
+          "uid": "ore/a~",
+          "count": 6
+        },
+        {
+          "uid": "mold",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Match /pack by uid. Three candidates: /pack/s:ore~1a~0/count decreases 6 to 4, /pack/s:mold removes {\"uid\":\"mold\",\"count\":1}, and /pack/s:buckle adds {\"uid\":\"buckle\",\"count\":1}.",
+    "The only ambiguous action change is /pack/s:7/count from 8 to 6. The only control change is this same path from 8 to 7. Integer 7, projected as i:7, stays at count 3.",
+    "Action branch shared order: [7,\"7\",\"ore/a~\"] becomes [\"ore/a~\",7,\"7\"]. Exclude removed mold and added buckle from that order comparison.",
+    "Control branch shared order: [7,\"7\",\"ore/a~\",\"mold\"] becomes [\"7\",7,\"ore/a~\",\"mold\"]. Reordering by itself does not make any item field ambiguous."
+  ],
+  "limits": [
+    "The projected paths are not array indices in the original saves. Do not merge the two typed IDs or read an absent item as a stack with count zero.",
+    "Do not infer a recipe or subtract the idle decrement to claim a specific crafting cost. The differences do not demonstrate causation."
+  ]
+}

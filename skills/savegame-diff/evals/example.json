@@ -1,0 +1,55 @@
+{
+  "request": "I turned in a parcel. Which differences in these JSON saves are candidates for the hand-in, which overlap normal background changes, and which are exclusive to the idle branch? Show before and after values by JSON Pointer, including whole-object replacements. What changes if I omit the idle save?",
+  "inputs": {
+    "experiment": "Synthetic offline delivery game, identical build, schema, profile, mods and export settings. Both branches begin at before.json. The only action in after.json is handing in one parcel. idle.json is a second save from the original baseline after a similar wait without acting. Report a replaced subtree once at its own path. Any change at the same path, an ancestor or a descendant in the idle branch makes an action difference ambiguous.",
+    "before.json": {
+      "jobs": {
+        "parcel": "active",
+        "marker": "dock"
+      },
+      "route": {
+        "timer": 4,
+        "zone": "bay"
+      },
+      "coins": 10,
+      "elapsed": 90,
+      "weather": "clear"
+    },
+    "after.json": {
+      "jobs": {
+        "parcel": "complete",
+        "marker": null
+      },
+      "route": null,
+      "coins": 14,
+      "elapsed": 96,
+      "weather": "clear",
+      "receipt": {
+        "batch": 2
+      }
+    },
+    "idle.json": {
+      "jobs": {
+        "parcel": "active",
+        "marker": "dock"
+      },
+      "route": {
+        "timer": 9,
+        "zone": "bay"
+      },
+      "coins": 10,
+      "elapsed": 95,
+      "weather": "mist"
+    }
+  },
+  "expected": [
+    "With a control, four candidates remain: /jobs/parcel active to complete, /jobs/marker dock to explicit null, /coins 10 to 14, and /receipt absent to the whole object {\"batch\":2}.",
+    "Two action changes are ambiguous: /elapsed 90 to 96 overlaps an idle change to 95; /route changes from {\"timer\":4,\"zone\":\"bay\"} to explicit null, overlapping the idle descendant /route/timer.",
+    "All three baseline-to-idle changes are /elapsed 90 to 95, /route/timer 4 to 9 and /weather clear to mist. Only /weather is entirely outside the action changes and their subtrees.",
+    "Omitting the control makes all six baseline-to-action changes provisional candidates; ambiguous and control_changes become empty. No subtraction of idle time is justified."
+  ],
+  "limits": [
+    "Null values are present, not removed keys. Do not split the added receipt into leaf changes or assert that a timer still exists inside the replaced route.",
+    "The evidence does not prove the parcel always pays four coins or that overlapping paths have no action effect. Test an independent hand-in and matched idle branch."
+  ]
+}

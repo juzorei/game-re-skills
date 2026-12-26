@@ -10,5 +10,73 @@
   {
     "query": "The files are opaque byte arrays. Which offsets changed in both samples?",
     "should_trigger": false
+  },
+  {
+    "query": "Взял один кристалл и сохранился, а из той же исходной точки ещё раз сохранился без подбора. Какие поля JSON отличают эти два сценария от исходного?",
+    "should_trigger": true
+  },
+  {
+    "query": "После обновления схемы инвентаря каждой старой стопке выдали новый ID. Проверь слоты по заранее согласованной карте миграции, а не по позиции в массиве.",
+    "should_trigger": false
+  },
+  {
+    "query": "I sorted my backpack when I equipped a charm. Can you line up the two saves by stack ID and report the reorder separately from the equipment changes?",
+    "should_trigger": true
+  },
+  {
+    "query": "Открыл сундук в одиночной игре. В двух сохранениях список заданий сдвинулся на одну позицию, стабильных ID нет. Покажи только доказуемые различия по индексам.",
+    "should_trigger": true
+  },
+  {
+    "query": "My own game's debug snapshots have objects, memory_bytes and session fields. Which actor IDs vanished between the two samples?",
+    "should_trigger": false
+  },
+  {
+    "query": "The autosave writes a whole new stats object while my no-action save updates only stats.time. Which differences overlap the control even though the paths aren't identical?",
+    "should_trigger": true
+  },
+  {
+    "query": "В экспортированной SQLite-копии слота покажи таблицы и число нарушений объявленных внешних ключей, не выводя записи.",
+    "should_trigger": false
+  },
+  {
+    "query": "У предмета в сохранении идентификатор содержит косую черту и тильду. Сравни количество по ID и покажи, как прочитать путь к изменению в отчёте.",
+    "should_trigger": true
+  },
+  {
+    "query": "Buying a ticket seems to clear the destination. Tell me whether the field disappeared or became null in the second JSON save, and flag any other changed paths.",
+    "should_trigger": true
+  },
+  {
+    "query": "What is the first shared tick where the replay state differs after I pick up the key? I exported a CSV for each playback.",
+    "should_trigger": false
+  },
+  {
+    "query": "Можно ли считать счётчик открытых дверей кандидатом по паре сохранений без контроля? Перечисли все пути, которые поменялись после поворота ключа.",
+    "should_trigger": true
+  },
+  {
+    "query": "У двух версий описания сохранения изменились тип и обязательность поля stamina. Оцени совместимость схем, самих слотов нет.",
+    "should_trigger": false
+  },
+  {
+    "query": "I saved the same profile immediately before and after crafting. The inventory contains both numeric ID 7 and string ID '7'. Which stack changed and which was removed?",
+    "should_trigger": true
+  },
+  {
+    "query": "In these CSV exports, does each value in equipment.item reference exactly one row of items.id? I need orphan and duplicate counts.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни JSON до и после выбора реплики. Какие изменения встречаются только в сохранении без действия, а какие есть и после выбора, но с другим значением?",
+    "should_trigger": true
+  },
+  {
+    "query": "My inventory exporter duplicated one item ID in the idle save. Can this three-way comparison still separate item changes from array shuffling by ID?",
+    "should_trigger": true
+  },
+  {
+    "query": "В журнале редактора найди первую причину отказа экспорта сохранения, остальные ошибки разбей на группы повторов.",
+    "should_trigger": false
   }
 ]
