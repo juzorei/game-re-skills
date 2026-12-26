@@ -1,0 +1,82 @@
+[
+  {
+    "query": "I have five little-endian start words and a sixth end word. Map logical sprite slots to physical ranges even though the starts run backwards.",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня пары тег и длина идут вперемежку с данными. Где находится начало следующего чанка?",
+    "should_trigger": false
+  },
+  {
+    "query": "В таблице относительных начал два индекса равны нулю. По спецификации это общая запись. Восстанови диапазоны и список ссылок.",
+    "should_trigger": true
+  },
+  {
+    "query": "Use base 0x200 and the trailing offset to bound my last tile; there are no per-tile sizes in the index.",
+    "should_trigger": true
+  },
+  {
+    "query": "The table has no pointer words. Infer a fixed record stride from three exports and a known item count.",
+    "should_trigger": false
+  },
+  {
+    "query": "My exporter writes repeated offsets for aliases. How many distinct spans are in this u32 table, and which slots use each one?",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня N смещений от начала блока плюс конечное слово. Не считай его ещё одной строкой, выведи обратную карту индексов.",
+    "should_trigger": true
+  },
+  {
+    "query": "The strings are already resolved. Which pointers share NUL-terminated UTF-8 suffixes rather than complete records?",
+    "should_trigger": false
+  },
+  {
+    "query": "Определи порядок байтов одного числа по известным значениям в трёх файлах.",
+    "should_trigger": false
+  },
+  {
+    "query": "В каталоге записаны начала в произвольном порядке и последний указатель за концом данных. Проверь его по границе секции.",
+    "should_trigger": true
+  },
+  {
+    "query": "Check this big-endian index against the section end. Is slot 7 itself pointing to the exclusive terminal?",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня только готовые диапазоны байтов. Нарисуй схему перекрытий и пустых участков в файле.",
+    "should_trigger": false
+  },
+  {
+    "query": "Покажи незанятый префикс между базой полезных данных и минимальным относительным смещением в таблице с терминалом.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our logical order is 8,0,4,0,10 with a terminal 12. Derive upper bounds without making a negative length.",
+    "should_trigger": true
+  },
+  {
+    "query": "Walk length-prefixed names to test whether each length includes the two-byte header.",
+    "should_trigger": false
+  },
+  {
+    "query": "Таблица начинается на байте 12, ширина 2, записей 36 плюс терминал. Помещается ли она до базы и куда попадает каждый слот?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you explain whether my table of strictly cumulative end positions allows zero-length records? There are no start offsets.",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you recover each indexed record's maximum extent by sorting unique starts, then restore the editor's original slot numbering?",
+    "should_trigger": true
+  },
+  {
+    "query": "В CSV таблице предметов ссылки на числовые ID рецептов. Найди пропущенные ключи и неоднозначные связи.",
+    "should_trigger": false
+  },
+  {
+    "query": "Последний элемент таблицы должен указывать на конец секции, а не файла. Сверь с манифестом и покажи совпадающие ссылки.",
+    "should_trigger": true
+  }
+]

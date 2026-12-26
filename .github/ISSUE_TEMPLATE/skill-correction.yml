@@ -79,6 +79,7 @@ body:
         - png-chunk-layout
         - ogg-opus-timing
         - zip-entry-inventory
+        - binary-offset-tables
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

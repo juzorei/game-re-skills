@@ -1,0 +1,20 @@
+{
+  "request": "Resolve the index into physical spans and an inverse map. Show any skipped payload prefix, check the last tile against the manifest and preserve aliases.",
+  "inputs": {
+    "profile": "Four unsigned big-endian 16-bit starts then one exclusive terminal, all relative to the payload base. Equal starts alias nonempty records.",
+    "table_offset": 2,
+    "hex_words": "00 0a 00 02 00 06 00 02 00 0d",
+    "base": 32,
+    "end": 45,
+    "file_size": 53,
+    "control": "An independent editor listing puts slot zero at byte 42 with extent three."
+  },
+  "expected": [
+    "The index occupies [2,12); starts are 10,2,6,2 and terminal 13. Base 32 plus 13 gives exclusive end 45, not EOF 53.",
+    "The first two payload bytes [32,34) are unclaimed. Physical spans are [34,38) for slots 1 and 3, [38,42) for slot 2 and [42,45) for slot 0.",
+    "The inverse map in slot order is [2,0,1,0]. Slot zero agrees with the editor; 2 + 4 + 4 + 3 = 13 bytes accounts for the region once."
+  ],
+  "limits": [
+    "The table does not state whether the two prefix bytes are padding. Adjacent starts bound maximum extents, not necessarily decoded content sizes."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "request": "Can the last logical slot be accepted as an empty record under this index contract? Check the terminal separately and identify the first invalid slot.",
+  "inputs": {
+    "profile": "Three nonempty starts then one exclusive terminal; unsigned little-endian u16 relative to 64. No empty records or sentinels.",
+    "table_offset": 4,
+    "hex_words": "00 00 04 00 0c 00 0c 00",
+    "section_end": 76,
+    "file_size": 80
+  },
+  "expected": [
+    "The four words occupy [4,12). The terminal resolves to 64 + 12 = 76, agreeing with the section end.",
+    "Slots 0 and 1 start at 64 and 68. Slot 2 resolves to 76, which is outside [64,76) even though it is inside the file.",
+    "Reject the slot; do not invent an empty span or continue it through byte 80."
+  ],
+  "limits": [
+    "The failure is conditional on the nonempty-start contract. Only separate format evidence could authorize a sentinel or empty row."
+  ]
+}
