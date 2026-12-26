@@ -1,0 +1,24 @@
+{
+  "request": "Summarize which local mod checks regressed, persisted or lost coverage after our update.",
+  "inputs": {
+    "same_mod": "v3",
+    "same_fixture": "town",
+    "A": {
+      "menu": "pass",
+      "sound": "fail",
+      "map": "pass"
+    },
+    "B": {
+      "menu": "fail",
+      "sound": "fail",
+      "map": "skipped"
+    }
+  },
+  "expected": [
+    "Menu regressed; sound already failed on A.",
+    "Map has no B result; a skip is not a pass or a failure."
+  ],
+  "limits": [
+    "A failing assertion does not isolate the responsible code change."
+  ]
+}

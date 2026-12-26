@@ -10,5 +10,74 @@
   {
     "query": "Compare the frame-time distribution before and after a patch.",
     "should_trigger": false
+  },
+  {
+    "query": "Our offline mod checks stopped passing after a patch and a settings change. Can we attribute that to the patch alone?",
+    "should_trigger": true
+  },
+  {
+    "query": "Разложи журнал регрессии мода по версиям: одинаковые названия, но разные идентификаторы сборок.",
+    "should_trigger": true
+  },
+  {
+    "query": "I have a passing old mod fixture and a failed new one on a different platform. Is this a matched patch comparison?",
+    "should_trigger": true
+  },
+  {
+    "query": "В учебном проекте после обновления прошли только две из пяти прежних проверок. Какие выводы надо пересмотреть?",
+    "should_trigger": true
+  },
+  {
+    "query": "Which parts of my old compatibility checklist still have evidence after this local patch?",
+    "should_trigger": true
+  },
+  {
+    "query": "Мод ломается и на контрольной старой версии. Достаточно ли этого для диагноза «новый патч»?",
+    "should_trigger": true
+  },
+  {
+    "query": "Help me distinguish a skipped compatibility check from a failed one in our offline update report.",
+    "should_trigger": true
+  },
+  {
+    "query": "После обновления изменились и мод, и базовая сборка. Каких сравнений не хватает, чтобы разделить причины?",
+    "should_trigger": true
+  },
+  {
+    "query": "The patch changed only our reported version label. Do my saved mod checks really cover a new build?",
+    "should_trigger": true
+  },
+  {
+    "query": "По журналам собственного проекта определи, где впервые виден сбой совместимости мода после обновления.",
+    "should_trigger": true
+  },
+  {
+    "query": "Calculate changed paths from two sha256sum manifests.",
+    "should_trigger": false
+  },
+  {
+    "query": "Определи цикл в списке зависимостей модов без обновления игры.",
+    "should_trigger": false
+  },
+  {
+    "query": "Which two mods currently supply the same file?",
+    "should_trigger": false
+  },
+  {
+    "query": "Почему у обновлённой таблицы данных UE не загружается переименованный столбец?",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare PublicAPI declarations for the .NET library only.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сопоставь поля двух версий схемы сохранения и проверь значения по умолчанию.",
+    "should_trigger": false
+  },
+  {
+    "query": "Compose marketing copy for this patch announcement without analyzing any data.",
+    "should_trigger": false,
+    "expected": "abstain"
   }
 ]

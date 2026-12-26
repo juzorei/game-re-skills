@@ -1,0 +1,25 @@
+{
+  "request": "Does the patch alone explain this offline mod regression? Identify the two missing control cells.",
+  "inputs": {
+    "results": [
+      {
+        "build": "A",
+        "mod": "1",
+        "outcome": "pass"
+      },
+      {
+        "build": "B",
+        "mod": "2",
+        "outcome": "fail"
+      }
+    ],
+    "same_settings": true
+  },
+  "expected": [
+    "The build and mod changed together; the cause is confounded.",
+    "A with mod 2 and B with mod 1 are missing."
+  ],
+  "limits": [
+    "Do not present the newer build as the established cause."
+  ]
+}
