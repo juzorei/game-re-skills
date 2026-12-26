@@ -1,0 +1,9 @@
+{
+  "key": "---",
+  "rename_rows": {
+    "RedTea": "RubyTea"
+  },
+  "rename_columns": {
+    "Gold": "Price"
+  }
+}

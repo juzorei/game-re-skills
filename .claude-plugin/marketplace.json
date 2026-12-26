@@ -94,6 +94,7 @@
         "./skills/unity-prefab-overrides",
         "./skills/unity-asset-import-settings",
         "./skills/unreal-cook-comparison",
+        "./skills/unreal-data-table-migration",
         "./skills/cheat-engine-pointer-chains",
         "./skills/aob-signatures",
         "./skills/unreal-sdk-offsets",

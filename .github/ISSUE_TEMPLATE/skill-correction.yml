@@ -87,6 +87,7 @@ body:
         - unity-prefab-overrides
         - unity-asset-import-settings
         - unreal-cook-comparison
+        - unreal-data-table-migration
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

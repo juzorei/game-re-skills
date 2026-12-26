@@ -18,6 +18,7 @@ SKILLS = sorted(p.parent for p in (ROOT / "skills").glob("*/SKILL.md"))
 EXAMPLES = {
     "alignment_candidates": ("survivors.0.alignment", 8),
     "apk_comparison": ("raw_bytes.after", 13400),
+    "audit_table_rows": ("changed_cells.0.before", '07'),
     "behavior_state_machine": ("gaps.0.first_missing", 2),
     "binary_bitfield_layout": ("fields.bias.value", -6),
     "binary_change_map": ("ambiguous", [[2, 3]]),

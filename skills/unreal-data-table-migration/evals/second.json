@@ -1,0 +1,19 @@
+{
+  "request": "Did the lowercase spelling of Mint lose a row? Compare our two CSVs, including the line break in the label and an unchanged zero-padded amount.",
+  "inputs": {
+    "plan.json": {
+      "key": "Name",
+      "rename_rows": {},
+      "rename_columns": {}
+    },
+    "old.csv": "Name,Price,Label\nMint,03,Mint\nTea,09,\"Tea, cold\"\n",
+    "new.csv": "Name,Label,Price\nTea,\"Tea, cold\",09\nmint,\"Fresh\nmint\",03\n"
+  },
+  "expected": [
+    "Both rows and both property columns match. Mint to mint is a case-only spelling change in the agreed ASCII policy; there are no additions or removals.",
+    "The only change is mint.Label from Mint to Fresh followed by a newline and mint. Prices 03 and 09 remain exact strings."
+  ],
+  "limits": [
+    "The ASCII comparison policy is not a general FName emulator. No reference repair or successful import is proven."
+  ]
+}

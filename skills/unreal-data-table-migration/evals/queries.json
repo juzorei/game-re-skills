@@ -1,0 +1,82 @@
+[
+  {
+    "query": "After changing our Unreal row struct, did the new item DataTable CSV lose any row names? I have both exports and a rename sheet.",
+    "should_trigger": true
+  },
+  {
+    "query": "The UE designers renamed Gold to Price and RedTea to RubyTea. Compare the matched cells without treating these as deletions.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our Unreal CSV export starts with --- instead of Name. Check the key column and reconcile rows against yesterday's export after reordering.",
+    "should_trigger": true
+  },
+  {
+    "query": "The migrated DataTable changed 007 to 7 and one label contains a comma. Show literal cell changes before anyone decides the types.",
+    "should_trigger": true
+  },
+  {
+    "query": "Do these two old Unreal DataTable keys both land on the same new row after the aliases are applied? Stop if the join is ambiguous.",
+    "should_trigger": true
+  },
+  {
+    "query": "Review the CSV migration from Mint to mint in our Unreal table. Preserve the spelling change but do not count it twice.",
+    "should_trigger": true
+  },
+  {
+    "query": "После смены структуры строки Unreal DataTable сравни старую и новую CSV: какие свойства исчезли, а какие ячейки изменились?",
+    "should_trigger": true
+  },
+  {
+    "query": "Выгрузил две версии таблицы предметов UE. По списку переименований проверь, потерялась ли строка SmallPotion или стала PotionS.",
+    "should_trigger": true
+  },
+  {
+    "query": "В таблице баланса Unreal ключи Iron и IRON встречаются вместе. Можно ли однозначно проверить перенос данных в новую CSV?",
+    "should_trigger": true
+  },
+  {
+    "query": "Дизайнер переставил столбцы и добавил Stock в DataTable. Найди реальные изменения значений в общих полях, а не сдвиги позиций.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сверь выгрузки таблицы квестов Unreal после миграции. В поле описания есть перенос строки внутри кавычек, не разбей запись надвое.",
+    "should_trigger": true
+  },
+  {
+    "query": "Старый столбец Cost должен стать Price, но такой столбец уже был в CSV Unreal. Проверь конфликт назначений по схеме переноса.",
+    "should_trigger": true
+  },
+  {
+    "query": "Which Blueprints still reference our old DataTable asset by package name? Follow the exported Unreal dependency graph.",
+    "should_trigger": false
+  },
+  {
+    "query": "Generate a C++ FTableRowBase struct for our first inventory table; we have no earlier CSV or migration.",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare these two Protobuf schema files for field-number reuse and wire compatibility.",
+    "should_trigger": false
+  },
+  {
+    "query": "Check a single Unreal localization CSV for missing placeholders and duplicate translation keys across languages.",
+    "should_trigger": false
+  },
+  {
+    "query": "Выгрузил две версии игровых сохранений. Проверь, сохранились ли ссылки на предметы после обновления схемы сохранения.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни списки пакетов двух сборок Unreal и посчитай, на сколько байтов вырос пакет с DataTable.",
+    "should_trigger": false
+  },
+  {
+    "query": "По одной таблице предметов и таблице рецептов найди внешние ключи без владельцев. Миграции и второй версии нет.",
+    "should_trigger": false
+  },
+  {
+    "query": "Напиши командлет Unreal для массового импорта CSV и пересохранения всех DataTable в проекте.",
+    "should_trigger": false
+  }
+]

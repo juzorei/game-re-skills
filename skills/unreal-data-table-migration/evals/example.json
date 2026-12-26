@@ -1,0 +1,24 @@
+{
+  "request": "Check the tea table migration using the approved aliases, preserving quoted labels and leading zeroes. Separate schema changes from row and cell differences.",
+  "inputs": {
+    "aliases.json": {
+      "key": "---",
+      "rename_rows": {
+        "RedTea": "RubyTea"
+      },
+      "rename_columns": {
+        "Gold": "Price"
+      }
+    },
+    "tea.csv": "---,Gold,Label,Legacy\nRedTea,07,\"Tea, red\",yes\nMint,3,Mint,no\nOldBlend,6,Dark,no\n",
+    "drinks.csv": "---,Label,Price,Stock\nMint,Mint,3,2\nRubyTea,\"Tea, red\",7,5\nLime,Lime,4,8\n"
+  },
+  "expected": [
+    "RedTea maps to RubyTea and Gold to Price. Mint is matched despite reordering. Two rows and two property columns are comparable.",
+    "Lime and Stock are added; OldBlend and Legacy disappear from the new export.",
+    "Only RubyTea.Price changes as text, from 07 to 7. Tea, red is one unchanged label."
+  ],
+  "limits": [
+    "The numeric interpretation of 07 and 7, row handle compatibility and defaults for Stock cannot be inferred."
+  ]
+}
