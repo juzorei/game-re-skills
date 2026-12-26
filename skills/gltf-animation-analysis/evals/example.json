@@ -1,0 +1,97 @@
+{
+  "request": "The face inspector appears to show a tangent instead of a smile. Audit the selected glTF channel, derive its expected output count from the mesh, and locate all three value groups. Compare the middle one against the editor note.",
+  "inputs": {
+    "context": "Synthetic local glTF 2.0 decoder report from my debug build Mask-6. All indices are zero-based. The arrays are in accessor order, times in seconds, weights in primitive target order. No other channel is being reviewed.",
+    "selection": {
+      "animation": 1,
+      "channel": 2,
+      "sampler_in_animation": 0,
+      "node": 7,
+      "mesh": 4,
+      "primitive_target_names": [
+        [
+          "Smile",
+          "Blink",
+          "Frown"
+        ],
+        [
+          "Smile",
+          "Blink",
+          "Frown"
+        ]
+      ]
+    },
+    "input_accessor": {
+      "id": 10,
+      "type": "SCALAR",
+      "componentType": 5126,
+      "count": 3,
+      "min": [
+        0.5
+      ],
+      "max": [
+        2
+      ]
+    },
+    "output_accessor": {
+      "id": 11,
+      "type": "SCALAR",
+      "componentType": 5126,
+      "count": 27
+    },
+    "channel.json": {
+      "path": "weights",
+      "interpolation": "CUBICSPLINE",
+      "times": [
+        0.5,
+        1.25,
+        2
+      ],
+      "morph_target_count": 3,
+      "outputs": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.5,
+        0.5,
+        0,
+        -0.25,
+        0.25,
+        0,
+        0.25,
+        0.75,
+        0,
+        0,
+        -1,
+        1,
+        0,
+        -0.5,
+        0.5,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "editor_at_1.25_seconds": {
+      "Smile": 0.25,
+      "Blink": 0.75,
+      "Frown": 0
+    }
+  },
+  "expected": [
+    "Animation 1 channel 2 uses local sampler 0, accessors 10 and 11, node 7 mesh 4. Three strictly increasing float32 times span [0.5, 2] seconds (1.5 s apart at the endpoints); the input bounds agree.",
+    "Both primitives list three targets in the same order. With K=3 and M=3, cubic weights require 3M=9 scalars per key and 27 total, matching both the declared and decoded counts.",
+    "Incoming, value and outgoing groups each occupy three elements. Zero-based half-open value slices are [3,6)=[1,0,0], [12,15)=[0.25,0.75,0] and [21,24)=[0,0,1]. The unused end tangent groups are zero.",
+    "The middle value matches the editor; [9,12) is its incoming tangent [-0.25,0.25,0], not a pose. Check the inspector index against 12 rather than 9."
+  ],
+  "limits": [
+    "The agreement does not prove which index the inspector actually read, interpolation between keys, or the duration of the entire animation.",
+    "Only a decoded channel and mesh summary are supplied; this is not a validation of buffer layout, other tracks or rendered expressions."
+  ]
+}

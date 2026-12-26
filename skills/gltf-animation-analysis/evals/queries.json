@@ -10,5 +10,73 @@
   {
     "query": "Выгрузил из glTF вершинный и индексный буферы треугольной сетки. Проверь границы индексов и смещение POSITION.",
     "should_trigger": false
+  },
+  {
+    "query": "У персонажа пропал материал после импорта в Unity. В отчёте есть YAML префаба и метаданные модели, найди владельца ссылки.",
+    "should_trigger": false
+  },
+  {
+    "query": "В отчёте по glTF у поворота 4 ключа и 16 чисел. Сколько элементов должен объявить output, если interpolation не задан?",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you mark the value slices in this decoded cubic rotation track? Our test compares the editor pose against the first VEC4 of each triplet.",
+    "should_trigger": true
+  },
+  {
+    "query": "В выгрузке клипа Blink у узла нет weights по умолчанию. По спискам targets у двух примитивов проверь длину канала мимики.",
+    "should_trigger": true
+  },
+  {
+    "query": "Our GLB inventory only lists file sections. Plot gaps and overlaps in the JSON and BIN byte ranges.",
+    "should_trigger": false
+  },
+  {
+    "query": "Скачок виден при воспроизведении анимации. Найди самый длинный ряд кадров свыше 25 мс в двух таблицах времени рендера.",
+    "should_trigger": false
+  },
+  {
+    "query": "The animated prop has a bad silhouette. Check the u16 triangle indices against the exported bind-pose vertex stream, including the unused vertices.",
+    "should_trigger": false
+  },
+  {
+    "query": "The face shader consumes four weights at location 3. Does the Vulkan vertex stage provide the matching varying in our reflection CSV?",
+    "should_trigger": false
+  },
+  {
+    "query": "I only see one key in the cubic scale sampler of our debug GLB. Do the three VEC3 entries make that channel legal?",
+    "should_trigger": true
+  },
+  {
+    "query": "Для анимации весов есть только число вершин и девять скаляров на три момента. Достаточно ли нашей сводки glTF, чтобы подтвердить размер ключа?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our glTF exporter starts the lift translation at 0.75 s. Is the nonzero first key a problem, and do the listed time bounds agree with the decoded samples?",
+    "should_trigger": true
+  },
+  {
+    "query": "Did the playback state machine enter BlendOut before the jump marker? Reconstruct the transition from the recorded state labels and ticks.",
+    "should_trigger": false
+  },
+  {
+    "query": "На графике ключи разные, но валидатор ругается на порядок. Проверь соседние времена 1 и 1.00000001 из моего glTF после округления до float32.",
+    "should_trigger": true
+  },
+  {
+    "query": "The two animations in our glTF report both have sampler 0. Which accessor pair actually feeds channel 2 of the second animation?",
+    "should_trigger": true
+  },
+  {
+    "query": "У меня два отчёта по клипу в разных системах координат. Выведи масштаб и знаки осей по соответствующим точкам суставов.",
+    "should_trigger": false
+  },
+  {
+    "query": "My GLB audit lists a FLOAT time accessor ending two bytes into the BIN padding. Can those bytes belong to the selected animation sampler?",
+    "should_trigger": true
+  },
+  {
+    "query": "Экспортёр для CUBICSPLINE убрал первую входящую и последнюю исходящую касательные у translation. Сходится ли размер массива с числом времён?",
+    "should_trigger": true
   }
 ]

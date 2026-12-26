@@ -1,0 +1,51 @@
+{
+  "request": "Our exporter says all rotation timestamps are different. Would this decoded channel pass a glTF sampler check at storage precision? Identify the first offending element and distinguish a timeline error from a shape error.",
+  "inputs": {
+    "context": "Local synthetic pre-quantization report for my debug build Dial-21, glTF 2.0. The decimal seconds below are the exact exporter inputs before conversion to IEEE 754 binary32. Accessor min and max are recorded separately; no bytes need fetching.",
+    "route": "Animation 0, channel 3 -> sampler 1 -> node 12 rotation. Interpolation omitted. Input 6: FLOAT SCALAR count 4, min [0], max [2]. Output 8: FLOAT VEC4 count 4 in x,y,z,w order.",
+    "channel.json": {
+      "path": "rotation",
+      "times": [
+        0,
+        1,
+        1.00000001,
+        2
+      ],
+      "outputs": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "expected": [
+    "The missing mode defaults to LINEAR. Four keys would require four VEC4 elements, not sixteen elements; four vectors are supplied and the two declared time bounds agree with the endpoints.",
+    "At 1 second the next larger float32 is 1 + 2^-23. The increment 0.00000001 is below half that spacing, so the stored sequence is [0,1,1,2].",
+    "Reject at zero-based time 2, equal to time 1 after rounding. The adjacent poses differ. Request the intended time spacing and corrected float32 export; do not merge or reorder the keys."
+  ],
+  "limits": [
+    "The count check alone does not certify the sampler. There is no accepted channel report or unique intended replacement timestamp.",
+    "A collision in the reported export inputs does not identify a renderer defect or establish behavior on any playback system."
+  ]
+}
