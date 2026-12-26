@@ -17,7 +17,17 @@ def check_sidecars(path: Path) -> None:
         raise ValueError(f"{suffix} sidecar present; request a standalone backup")
 
 
-def inspect(path: Path) -> dict[str, object]:
+def allocation(db: sqlite3.Connection) -> dict:
+    """Use the built-in virtual table, never a same-named object in main."""
+    if ("dbstat",) not in db.execute("PRAGMA module_list"):
+        return {"status": "unavailable"}
+    rows = db.execute(
+        "SELECT name, sum(pgsize) FROM temp.dbstat('main') GROUP BY name ORDER BY name"
+    )
+    return {"status": "ok", "bytes_by_object": dict(rows)}
+
+
+def inspect(path: Path, *, storage: bool = False, dbstat: bool = False) -> dict:
     """Read a fixed inventory and two independent checks on a frozen snapshot."""
     if path.anchor.startswith(("\\\\", "//")):
         raise ValueError("use a local snapshot, not a network share")
@@ -49,11 +59,37 @@ def inspect(path: Path) -> dict[str, object]:
         ]
         integrity_ok = list(db.execute("PRAGMA main.integrity_check")) == [("ok",)]
         violations = sum(1 for _ in db.execute("PRAGMA main.foreign_key_check"))
+        report = {
+            "tables": tables,
+            "integrity_check": "ok" if integrity_ok else "failed",
+            "foreign_key_check": {"violations": violations},
+        }
+        if storage or dbstat:
+            page_size, = db.execute("PRAGMA main.page_size").fetchone()
+            page_count, = db.execute("PRAGMA main.page_count").fetchone()
+            free, = db.execute("PRAGMA main.freelist_count").fetchone()
+            report["storage"] = {
+                "file_bytes": snapshot.stat().st_size,
+                "page_size": page_size,
+                "page_count": page_count,
+                "freelist_count": free,
+                "free_bytes": free * page_size,
+            }
+        if dbstat:
+            report["dbstat"] = allocation(db)
     check_sidecars(snapshot)
+    return report
+
+
+def compare(before: dict, after: dict) -> dict:
+    """Subtract byte measures even if the snapshots have different page sizes."""
     return {
-        "tables": tables,
-        "integrity_check": "ok" if integrity_ok else "failed",
-        "foreign_key_check": {"violations": violations},
+        "before": before,
+        "after": after,
+        "added_tables": sorted(set(after["tables"]) - set(before["tables"])),
+        "removed_tables": sorted(set(before["tables"]) - set(after["tables"])),
+        "delta": {key: after["storage"][key] - before["storage"][key]
+                  for key in ("file_bytes", "free_bytes")},
     }
 
 
@@ -61,9 +97,14 @@ def main() -> None:
     """Print one complete report or fail without leaking SQLite diagnostics."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path, help="closed, consistent local backup")
+    parser.add_argument("--storage", action="store_true", help="report allocated and free pages")
+    parser.add_argument("--dbstat", action="store_true", help="include B-tree allocation if available")
+    parser.add_argument("--compare", type=Path, metavar="AFTER", help="inspect a second standalone backup")
     args = parser.parse_args()
     try:
-        report = inspect(args.snapshot)
+        report = inspect(args.snapshot, storage=args.storage or args.compare is not None, dbstat=args.dbstat)
+        if args.compare is not None:
+            report = compare(report, inspect(args.compare, storage=True, dbstat=args.dbstat))
     except sqlite3.Error:
         parser.error(
             "SQLite could not complete the checks; verify the standalone export and schema"

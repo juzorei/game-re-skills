@@ -34,6 +34,18 @@ Exit `0` returns a complete JSON report on stdout, **not** a clean bill of healt
 - Read `integrity_check` as the result of SQLite's structural check. `failed` means SQLite returned something other than its single `ok` result. Do not infer the affected row or the cause. A read-only check can skip `CHECK` expressions; `ok` does not validate every value, game rule or migration.
 - Read `foreign_key_check.violations` as the number of violations of **declared** references, not a count of distinct broken records. A single row can violate several references. Zero is also possible when no foreign keys are declared. This check is not part of `integrity_check`.
 
+## Compare space, not just the file length
+
+Use `--storage` for page counts and `--compare AFTER` to run both inspections and report added/removed table names and byte deltas (after minus before). For a control, compare the example with itself:
+
+```bash
+python -I scripts/sqlite_save_inspector.py assets/demo.sqlite3 --compare assets/demo.sqlite3 --dbstat
+```
+
+Expect empty table changes and zero deltas. `file_bytes` is the file length. `page_count * page_size` is the logical database length. `free_bytes` counts whole reusable pages (`freelist_count * page_size`), not slack inside used pages. Compare bytes, not page counts, across different page sizes. Deleting many rows can increase free space without shrinking the file. Do not infer record counts, data loss or a need for repair from file size.
+
+`--dbstat` adds B-tree bytes per table or index, including internal objects, when the linked SQLite provides [DBSTAT](https://www.sqlite.org/dbstat.html). It excludes free pages and some overhead, so totals need not match the file. `unavailable` is not a zero. Never load an extension to fill the gap. Treat counts from a failed integrity check as unverified.
+
 ## Example and verification
 
 For “Can integrity be OK while a slot reference is broken?”, run the command on the [synthetic backup](assets/demo.sqlite3). Expect:
