@@ -12,7 +12,7 @@ from pathlib import Path
 if __name__ == '__main__' and sys.flags.isolated:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from validate_skills import ROOT, check_example, check_queries, frontmatter, read_eval
+from validate_skills import ROOT, check_examples, check_queries, frontmatter, read_eval
 
 
 def identifier(text):
@@ -31,9 +31,10 @@ class Case:
 
 def load_cases(skills, split, runs):
     cases = {}
+    seen_queries = {}
     for name, folder in skills.items():
         groups = defaultdict(dict)
-        for example in check_queries(folder / 'evals/queries.json'):
+        for example in check_queries(folder / 'evals/queries.json', seen_queries):
             query = example['query']
             positive = example['should_trigger']
             alternatives = example.get('alternatives', [])
@@ -65,12 +66,15 @@ def record(tally, correct):
     tally['correct'] += int(correct)
 
 
+def routing_counts() -> dict[str, dict[str, int]]:
+    return {'targets': counts(), 'accepted': counts(), 'near_misses': {'avoided': 0, 'total': 0},
+            'clarifications': counts(), 'abstentions': counts()}
+
+
 def score(cases, answers, names, runs):
     if not isinstance(answers, list) or not answers:
         raise ValueError('expected a nonempty list of routing decisions')
-    targets, accepted, clarifications, abstentions = counts(), counts(), counts(), counts()
-    near_misses = {'avoided': 0, 'total': 0}
-    trials = [{'run': i + 1, 'targets': counts(), 'accepted': counts()} for i in range(runs)]
+    trials = [{'run': i + 1, **routing_counts(), 'unscored': 0} for i in range(runs)]
     seen = set()
     errors = []
     keys = {'id', 'query', 'choice'} | ({'run'} if runs > 1 else set())
@@ -87,40 +91,44 @@ def score(cases, answers, names, runs):
             raise ValueError(f'{key}: query or run changed')
         if choice is not None and (not isinstance(choice, str) or (choice not in names and choice != 'clarify')):
             raise ValueError(f'{key}: expected a catalog name, clarify or null')
+        trial = trials[case.run - 1]
         matched = choice == case.name
         if case.positive:
             correct = matched or choice in case.alternatives
-            record(targets, matched)
-            record(accepted, correct)
-            record(trials[case.run - 1]['targets'], matched)
-            record(trials[case.run - 1]['accepted'], correct)
+            record(trial['targets'], matched)
+            record(trial['accepted'], correct)
         else:
-            near_misses['total'] += 1
-            near_misses['avoided'] += not matched
+            trial['near_misses']['total'] += 1
+            trial['near_misses']['avoided'] += not matched
             correct = not matched
             if case.expected == 'clarify':
                 correct = choice == 'clarify'
-                record(clarifications, correct)
+                record(trial['clarifications'], correct)
             elif case.expected == 'abstain':
                 correct = choice is None
-                record(abstentions, correct)
+                record(trial['abstentions'], correct)
         if not correct:
-            errors.append({'id': key, 'skill': case.name, 'should_trigger': case.positive,
-                           'choice': choice, 'expected': case.expected})
-    return {'targets': targets, 'accepted': accepted, 'near_misses': near_misses,
-            'clarifications': clarifications, 'abstentions': abstentions, 'runs': trials,
-            'unscored': len(cases) - len(seen), 'errors': errors}
+            error = {'id': key, 'skill': case.name, 'should_trigger': case.positive,
+                     'choice': choice, 'expected': case.expected}
+            if runs > 1:
+                error['run'] = case.run
+            errors.append(error)
+    for key, case in cases.items():
+        if key not in seen:
+            trials[case.run - 1]['unscored'] += 1
+    totals = routing_counts()
+    for metric, tally in totals.items():
+        for field in tally:
+            tally[field] = sum(trial[metric][field] for trial in trials)
+    return {**totals, 'runs': trials, 'unscored': len(cases) - len(seen), 'errors': errors}
 
 
 def tasks(skills):
     result = {}
     for name, folder in skills.items():
-        for file in ('example.json', 'second.json'):
-            path = folder / 'evals' / file
-            if path.is_file():
-                item = check_example(path)
-                key = identifier(f'{name}\n{file}\n' + json.dumps(item, sort_keys=True))
-                result[key] = {'id': key, **{k: item[k] for k in ('request', 'inputs', 'expected', 'limits')}}
+        for file, item in check_examples(folder).items():
+            key = identifier(f'{name}\n{file}\n' + json.dumps(item, sort_keys=True))
+            result[key] = {'id': key, **{k: item[k] for k in ('request', 'inputs', 'expected', 'limits')}}
     return result
 
 
@@ -192,7 +200,7 @@ def main():
         parser.error('decisions, --split and --runs are for routing only')
     try:
         output = report(args)
-    except (OSError, KeyError, ValueError, RecursionError) as exc:
+    except (ImportError, OSError, KeyError, ValueError, RecursionError) as exc:
         parser.error(str(exc))
     sys.stdout.reconfigure(encoding='utf-8')
     print(json.dumps(output, indent=2, ensure_ascii=False))

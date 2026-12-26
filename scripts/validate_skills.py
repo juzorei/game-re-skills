@@ -9,8 +9,6 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-import yaml
-
 ROOT = Path(__file__).resolve().parent.parent
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\]\(((?:references|templates|assets|scripts|evals|schemas|\.\.?)/[^)#\s]+)")
@@ -33,6 +31,18 @@ HIDDEN_RE = re.compile(
 )
 
 
+def load_yaml(text: str) -> object:
+    """Keep JSON-only evaluation independent of PyYAML."""
+    try:
+        import yaml
+    except ImportError:
+        raise ImportError("PyYAML is required for skill validation and --catalog descriptions") from None
+    try:
+        return yaml.safe_load(text)
+    except yaml.YAMLError as exc:
+        raise ValueError(f"invalid YAML: {exc}") from None
+
+
 def frontmatter(text: str) -> dict | None:
     text = text.replace("\r\n", "\n")
     if not text.startswith("---\n"):
@@ -40,10 +50,7 @@ def frontmatter(text: str) -> dict | None:
     end = text.find("\n---\n", 4)
     if end < 0:
         return None
-    try:
-        data = yaml.safe_load(text[4:end])
-    except yaml.YAMLError as exc:
-        raise ValueError(f"frontmatter isn't valid YAML: {exc}") from None
+    data = load_yaml(text[4:end])
     return data if isinstance(data, dict) else None
 
 
@@ -64,7 +71,7 @@ def read_eval(path: Path) -> object:
         return value
 
     return json.loads(
-        path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields,
+        path.read_bytes(), object_pairs_hook=unique_fields,
         parse_constant=reject_constant, parse_float=finite,
     )
 
@@ -85,20 +92,43 @@ def check_example(path: Path) -> dict:
     return task
 
 
-def check_queries(path: Path) -> list[dict]:
+def check_examples(skill_dir: Path) -> dict[str, dict]:
+    """Allow optional worked tasks, but require a distinct first task for second.json."""
+    tasks = {}
+    for filename in ("example.json", "second.json"):
+        path = skill_dir / "evals" / filename
+        if not path.exists():
+            continue
+        try:
+            task = check_example(path)
+            if filename == "second.json":
+                first = tasks.get("example.json")
+                if first is None or (first["request"], first["inputs"]) == (task["request"], task["inputs"]):
+                    raise ValueError("expected a distinct follow-up to example.json")
+            tasks[filename] = task
+        except (OSError, ValueError, RecursionError) as exc:
+            raise ValueError(f"{skill_dir.name}: invalid evals/{filename}: {exc}") from None
+    return tasks
+
+
+def check_queries(path: Path, seen: dict[str, str] | None = None) -> list[dict]:
     """Validate the labels, not a model's ability to select the skill."""
     cases = read_eval(path)
     if not isinstance(cases, list):
         raise ValueError("expected a list of queries")
     folder = path.parents[1]
-    seen = set()
+    if seen is None:
+        seen = {}
     positives = 0
     for i, case in enumerate(cases):
         if not isinstance(case, dict) or not isinstance(case.get("should_trigger"), bool):
             raise ValueError(f"query {i} needs a boolean should_trigger")
         query = case.get("query")
-        if not isinstance(query, str) or not query.strip() or query.strip() in seen:
-            raise ValueError(f"query {i} must be nonblank and unique")
+        if not isinstance(query, str) or not query.strip():
+            raise ValueError(f"query {i} must be nonblank")
+        normalized = " ".join(query.casefold().split())
+        if normalized in seen:
+            raise ValueError(f"duplicate query {i} in {folder.name} (already in {seen[normalized]})")
         if case.keys() - {"query", "should_trigger", "alternatives", "expected"}:
             raise ValueError(f"query {i} contains unknown fields")
         if "alternatives" in case:
@@ -110,14 +140,14 @@ def check_queries(path: Path) -> list[dict]:
                 raise ValueError(f"query {i} needs distinct alternative skill names for a positive")
         if "expected" in case and (case["should_trigger"] or case["expected"] not in ("abstain", "clarify")):
             raise ValueError(f"query {i} needs abstain or clarify on a negative")
-        seen.add(query.strip())
+        seen[normalized] = folder.name
         positives += case["should_trigger"]
     if positives < 2 or positives == len(cases):
         raise ValueError("include at least two positives and one near miss")
     return cases
 
 
-def check(skill_dir: Path) -> list[str]:
+def check(skill_dir: Path, seen_queries: dict[str, str] | None = None) -> list[str]:
     errors = []
     path = skill_dir / "SKILL.md"
     if not path.is_file():
@@ -141,22 +171,14 @@ def check(skill_dir: Path) -> list[str]:
     body = HIDDEN_RE.sub("", text.split("\n---\n", 1)[1])
     if not re.search(r"^## Scope\n\s*" + re.escape(SCOPE_LINE) + r"$", body, re.MULTILINE):
         errors.append(f"{skill_dir.name}: scope section is missing or incomplete")
-    first = None
-    for filename in ("queries.json", "example.json", "second.json"):
-        fixture = skill_dir / "evals" / filename
-        if filename != "queries.json" and not fixture.exists():
-            continue
-        try:
-            if filename == "queries.json":
-                check_queries(fixture)
-            elif filename == "example.json":
-                first = check_example(fixture)
-            else:
-                second = check_example(fixture)
-                if first is None or (first["request"], first["inputs"]) == (second["request"], second["inputs"]):
-                    raise ValueError("expected a distinct follow-up to example.json")
-        except (OSError, ValueError, RecursionError) as exc:
-            errors.append(f"{skill_dir.name}: invalid evals/{filename}: {exc}")
+    try:
+        check_queries(skill_dir / "evals/queries.json", seen_queries)
+    except (OSError, ValueError, RecursionError) as exc:
+        errors.append(f"{skill_dir.name}: invalid evals/queries.json: {exc}")
+    try:
+        check_examples(skill_dir)
+    except ValueError as exc:
+        errors.append(str(exc))
     if any((skill_dir / "scripts").glob("*.py")):
         if not any(p.is_file() for p in (skill_dir / "assets").rglob("*")):
             errors.append(f"{skill_dir.name}: helper needs a sample in assets/")
@@ -181,7 +203,10 @@ def catalog_entries(source: str) -> list[str]:
         plugin, = [p for p in plugins if p["name"] == "game-re-skills"]
         entries = plugin["skills"]
     elif source == CORRECTION_FORM:
-        fields = yaml.safe_load(text)["body"]
+        form = load_yaml(text)
+        if not isinstance(form, dict):
+            raise TypeError("expected a YAML mapping")
+        fields = form["body"]
         field, = [f for f in fields if isinstance(f, dict) and f.get("id") == "skill"]
         entries = field["attributes"]["options"]
     else:
@@ -202,7 +227,7 @@ def check_catalogs(names: set[str]) -> list[str]:
         expected = {f"./skills/{name}" for name in names} if source == MARKETPLACE else names
         try:
             counts = Counter(catalog_entries(source))
-        except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
+        except (OSError, ValueError, KeyError, TypeError) as exc:
             errors.append(f"{source}: invalid catalog: {exc}")
             continue
         for name in sorted(expected - counts.keys()):
@@ -220,8 +245,13 @@ def main() -> int:
     if not skill_dirs:
         print("no skills found")
         return 1
-    errors = [e for d in skill_dirs for e in check(d)]
-    errors.extend(check_catalogs({d.name for d in skill_dirs}))
+    seen_queries: dict[str, str] = {}
+    try:
+        errors = [e for d in skill_dirs for e in check(d, seen_queries)]
+        errors.extend(check_catalogs({d.name for d in skill_dirs}))
+    except ImportError as exc:
+        print(f"error: {exc}")
+        return 1
     for error in errors:
         print(f"error: {error}")
     print(f"{len(skill_dirs)} skills checked, {len(errors)} problems")
