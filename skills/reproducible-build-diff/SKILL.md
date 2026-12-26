@@ -1,6 +1,6 @@
 ---
 name: reproducible-build-diff
-description: Compare two supplied JSON inventories from your own offline builds by artifact path, size, SHA-256, mode and modification time. Use for “which packaged files actually changed?”, “did my rebuild only touch timestamps?” or “what was added or dropped?” Not for attributing a difference to a specific compiler pass or reading executable internals.
+description: Compare two supplied inventories from your own offline builds by artifact path and SHA-256, plus size, mode and modification time for JSON inputs. Use for “which packaged files actually changed?”, “did my rebuild only touch timestamps?” or “what was added or dropped?” Accept GNU sha256sum text for digest-only comparisons. Not for attributing a difference to a specific compiler pass or reading executable internals.
 ---
 
 # Compare the evidence from two builds
@@ -8,7 +8,7 @@ description: Compare two supplied JSON inventories from your own offline builds 
 ## Scope
 Use this for single-player or offline games, modding, interoperability, and private servers the user runs. Don't help bypass or hide from anti-cheat (EAC, BattlEye, Vanguard, VAC) or cheat in online multiplayer; say so plainly and offer the offline part if there is one.
 
-Use only inventories of the user's own builds or the invented examples below. Document compatibility and reproducibility, not program internals. The helper reads only the two supplied JSON files. It does not walk a directory, open the listed paths, recompute digests, run build products or modify either input.
+Use only inventories of the user's own builds or the invented examples below. Document compatibility and reproducibility, not program internals. The helper reads only the two supplied text reports. It does not walk a directory, open the listed paths, recompute digests, run build products or modify either input.
 
 ## Establish what was measured
 
@@ -45,7 +45,19 @@ Exit `0` prints one JSON report, **even for differences**. Invalid arguments, in
 - `metadata_only`: same reported digest and size, different `mode` or `mtime`. A permission change can still affect usability.
 - `unchanged`: all recorded fields agree. This says nothing about omissions, archive order, ownership or unrecorded attributes.
 
-## Worked comparison and independent checks
+## Optional: compare two GNU `sha256sum` reports
+
+Use saved [GNU SHA-2 utility output](https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html) in the [untagged line format](https://man7.org/linux/man-pages/man1/sha256sum.1.html). Do not run a checksum utility or open paths in the lists. JSON is the default; opt in for **both** inputs:
+
+```bash
+python -I -B scripts/reproducible_build_diff.py --format sha256sum assets/build_a.sha256.txt assets/build_b.sha256.txt
+```
+
+Require nonempty UTF-8 reports (optional BOM), one row per file: 64 hex digits, one space, a space (text) or `*` (binary), then a relative filename. For example, the separators are `  ` or ` *`, not a tab. Strip at most one leading `./` from names; otherwise preserve spaces and case, applying the JSON path rules above. Reject duplicate normalized paths, `-`, blank lines, escaped names, tagged output and NUL-delimited lists. Use comparable hashing conventions: the marker is not a permission mode, and text processing on some systems can change the bytes hashed.
+
+For [list A](assets/build_a.sha256.txt) and [list B](assets/build_b.sha256.txt), expect the note replacement, `data/map.txt` in `content_changed` with the two digests, and `ui/hud.txt` and `data/wind.txt` in `matching_sha256`. Unlike JSON, there are **no** build labels, `unchanged` or `metadata_only` conclusions. `unavailable` lists `size`, `mode` and `mtime` for every path. A digest match cannot show whether the timestamp changed; use full JSON for that question. The same exit and stream rules apply.
+
+## Worked JSON comparison and independent checks
 
 [Build A](assets/build_a.json) and [build B](assets/build_b.json) each list four files. Expect one path per category. `notes/old.txt` disappears and `notes/new.txt` appears. `ui/hud.txt` agrees. `data/wind.txt` changes only its timestamp by 60 seconds. `data/map.txt` also shifts by 60 seconds, but its seven-byte payload changes, so a timestamp-only explanation fails.
 

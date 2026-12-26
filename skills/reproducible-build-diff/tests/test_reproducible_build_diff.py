@@ -12,7 +12,7 @@ SCRIPT = ROOT / "scripts" / "reproducible_build_diff.py"
 ASSETS = ROOT / "assets"
 
 
-def invoke(cwd: Path, *args: Path) -> subprocess.CompletedProcess[str]:
+def invoke(cwd: Path, *args: Path | str) -> subprocess.CompletedProcess[str]:
     assert SCRIPT.is_file(), f"Missing inventory CLI: {SCRIPT}"
     return subprocess.run(
         [sys.executable, "-I", "-B", SCRIPT, *args], cwd=cwd,
@@ -110,3 +110,52 @@ def test_incomplete_or_inconsistent_inventory_never_yields_a_diff(
     result = invoke(tmp_path, left, right)
     assert result.returncode == 2 and not result.stdout
     assert "bad.json" in result.stderr and "Traceback" not in result.stderr
+
+
+def test_sha256sum_never_claims_sizes_or_metadata_agree(tmp_path: Path) -> None:
+    left, right = ASSETS / "build_a.sha256.txt", ASSETS / "build_b.sha256.txt"
+    result = invoke(tmp_path, "--format", "sha256sum", left, right)
+    assert result.returncode == 0 and not result.stderr, result.stderr
+    assert json.loads(result.stdout) == {
+        "format": "sha256sum",
+        "unavailable": ["size", "mode", "mtime"],
+        "added": ["notes/new.txt"],
+        "removed": ["notes/old.txt"],
+        "matching_sha256": ["data/wind.txt", "ui/hud.txt"],
+        "content_changed": [{
+            "path": "data/map.txt",
+            "changes": {"sha256": [
+                "ac43de5d2c41af85a0e5cb2f8e8272cc5967746bc24ee1a70cbebbe1fddfa0be",
+                "177f243f728915493372ec2599864a243335239a8dbf179cde67a1df7ef2e815",
+            ]},
+        }],
+    }
+    assert invoke(tmp_path, left, right).returncode == 2
+
+
+def test_sha256sum_markers_are_not_permissions_and_spaces_are_literal(tmp_path: Path) -> None:
+    left, right = tmp_path / "a", tmp_path / "b"
+    left.write_bytes(b"\xef\xbb\xbf" + b"A" * 64 + b" *./pkg/a  b.txt\r\n")
+    right.write_bytes(b"a" * 64 + b"  pkg/a  b.txt")
+    result = invoke(tmp_path, "--format", "sha256sum", left, right)
+    assert result.returncode == 0 and not result.stderr, result.stderr
+    assert json.loads(result.stdout)["matching_sha256"] == ["pkg/a  b.txt"]
+    assert set(tmp_path.iterdir()) == {left, right}
+
+
+DIGEST = b"a" * 64
+
+
+@pytest.mark.parametrize("data", [
+    b"", b"\xff", b"g" * 64 + b"  a", b"a" * 63 + b"  a", DIGEST + b" a",
+    DIGEST + b" ?a", DIGEST + b"  ", DIGEST + b"  -", DIGEST + b"  /a",
+    DIGEST + b"  ../a", DIGEST + b"  C:/x", DIGEST + b"  a\\b", DIGEST + b"  a\x00",
+    b"\\" + DIGEST + b"  a\\nb", b"SHA256 (a) = " + DIGEST,
+    DIGEST + b"  x\n" + DIGEST + b" *./x", DIGEST + b"  x\nmalformed",
+])
+def test_sha256sum_rejects_incomplete_or_noncanonical_lists(tmp_path: Path, data: bytes) -> None:
+    bad = tmp_path / "bad.txt"
+    bad.write_bytes(data)
+    result = invoke(tmp_path, "--format", "sha256sum", ASSETS / "build_a.sha256.txt", bad)
+    assert result.returncode == 2 and not result.stdout
+    assert "bad.txt" in result.stderr and "Traceback" not in result.stderr
