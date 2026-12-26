@@ -1,0 +1,90 @@
+{
+  "request": "This hexagonal map came from a loader that interprets every high bit as a flip. Decode the rotations and diagnose empty and gap entries without rendering.",
+  "inputs": {
+    "hex.tmj": {
+      "type": "map",
+      "version": "1.10",
+      "tiledversion": "1.10.2",
+      "orientation": "hexagonal",
+      "infinite": false,
+      "width": 3,
+      "height": 2,
+      "tilewidth": 16,
+      "tileheight": 16,
+      "renderorder": "right-down",
+      "nextlayerid": 2,
+      "nextobjectid": 1,
+      "tilesets": [
+        {
+          "firstgid": 1,
+          "name": "Grass",
+          "image": "grass.png",
+          "imagewidth": 48,
+          "imageheight": 16,
+          "tilewidth": 16,
+          "tileheight": 16,
+          "columns": 3,
+          "tilecount": 3,
+          "spacing": 0,
+          "margin": 0
+        },
+        {
+          "firstgid": 8,
+          "name": "Signs",
+          "columns": 0,
+          "tilecount": 2,
+          "tilewidth": 16,
+          "tileheight": 16,
+          "spacing": 0,
+          "margin": 0,
+          "tiles": [
+            {
+              "id": 0,
+              "image": "gate.png",
+              "imagewidth": 16,
+              "imageheight": 16
+            },
+            {
+              "id": 4,
+              "image": "dock.png",
+              "imagewidth": 16,
+              "imageheight": 16
+            }
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "id": 1,
+          "type": "tilelayer",
+          "name": "Shore",
+          "width": 3,
+          "height": 2,
+          "visible": true,
+          "x": 0,
+          "y": 0,
+          "opacity": 1,
+          "data": [
+            4026531841,
+            2147483648,
+            4,
+            7,
+            1,
+            4294967295
+          ]
+        }
+      ],
+      "staggeraxis": "x",
+      "staggerindex": "odd",
+      "hexsidelength": 8
+    }
+  },
+  "expected": [
+    "Raw 4026531841 masks to 1, Grass local 0, with horizontal and vertical flags plus 60 and 120 degree rotation bits. It is not a diagonal flip.",
+    "2147483648 is flagged empty. GIDs 4 and 7 are missing Grass locals 3 and 6; raw 1 is plain Grass local 0.",
+    "4294967295 masks to 268435455. Candidate Signs local 268435447 is absent."
+  ],
+  "limits": [
+    "Decoded flags do not predict how a particular renderer composes the operations or how gap cells should be repaired."
+  ]
+}

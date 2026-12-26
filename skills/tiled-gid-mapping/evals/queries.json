@@ -1,0 +1,82 @@
+[
+  {
+    "query": "My Tiled JSON map has 2147483650 in a tile layer. Which tileset, local tile and flip flag does that represent?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our TMJ uses two embedded tilesets. Does the cell equal to the second firstgid mean local tile zero or an empty cell?",
+    "should_trigger": true
+  },
+  {
+    "query": "A Tiled image collection says tilecount 2 but contains ids 0 and 4. Validate the GIDs in the exported layer without assuming dense IDs.",
+    "should_trigger": true
+  },
+  {
+    "query": "On a hexagonal Tiled map, are bits 29 and 30 rotations or diagonal flips? Decode these raw cell values with their coordinates.",
+    "should_trigger": true
+  },
+  {
+    "query": "The map was changed from hexagonal to orthogonal and a huge bit remains on some GIDs. Strip all transform bits before looking up the tile.",
+    "should_trigger": true
+  },
+  {
+    "query": "Find cells in shore.tmj whose decoded GID falls between the end of the atlas and the next firstgid. Do not silently snap them to another tile.",
+    "should_trigger": true
+  },
+  {
+    "query": "В JSON-карте Tiled тайл с номером 0 пустой, но у набора тоже есть локальный ID 0. Разбери границу по firstgid.",
+    "should_trigger": true
+  },
+  {
+    "query": "Из слоя TMJ пришло число 268435459. Определи флаги и локальный номер тайла на ортогональной карте Tiled.",
+    "should_trigger": true
+  },
+  {
+    "query": "Для гексагональной карты Tiled покажи биты поворота на 60 и 120 градусов отдельно от отражений по осям.",
+    "should_trigger": true
+  },
+  {
+    "query": "У коллекции картинок Tiled после удаления тайлов остались номера с пропусками. Найди ссылки на отсутствующие ID в массиве data.",
+    "should_trigger": true
+  },
+  {
+    "query": "Сопоставь GID из двух числовых слоёв Tiled с их наборами и координатами внутри каждого слоя, не с пикселями карты.",
+    "should_trigger": true
+  },
+  {
+    "query": "На переходе между двумя тайлсетами в TMJ всё сдвигается на единицу. Проверь вычитание firstgid после снятия флагов.",
+    "should_trigger": true
+  },
+  {
+    "query": "Find dangling object references in the Tiled objectgroup properties by object ID, not tile GID.",
+    "should_trigger": false
+  },
+  {
+    "query": "Our Tiled map uses isometric coordinates. Derive the world-to-screen matrix from these three marked landmarks.",
+    "should_trigger": false
+  },
+  {
+    "query": "Check the pixel rectangles of sprites in this atlas JSON for overlaps and padding errors; there is no map layer.",
+    "should_trigger": false
+  },
+  {
+    "query": "Given an external TSJ animation, calculate the loop duration from its frame durations and local tileid sequence.",
+    "should_trigger": false
+  },
+  {
+    "query": "По экспорту Tiled построй граф проходимости из полигонов коллизий и найди кратчайший путь между точками.",
+    "should_trigger": false
+  },
+  {
+    "query": "В файле карты Tiled нужно проверить, не повторяются ли идентификаторы объектов и слоёв. Массивы тайлов не трогай.",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть PNG тайлсета и размеры ячеек. Посчитай количество колонок с учётом полей, без глобальных ID карты.",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни две палитры Terrain в Tiled и найди изменённые правила автоподбора соседних плиток Wang Set.",
+    "should_trigger": false
+  }
+]

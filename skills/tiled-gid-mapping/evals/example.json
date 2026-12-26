@@ -1,0 +1,87 @@
+{
+  "request": "Our orthogonal map shows a huge GID and a two-image collection that appears to use tile four. Decode all six cells with layer-local coordinates and identify invalid candidates.",
+  "inputs": {
+    "shore.tmj": {
+      "type": "map",
+      "version": "1.10",
+      "tiledversion": "1.10.2",
+      "orientation": "orthogonal",
+      "infinite": false,
+      "width": 3,
+      "height": 2,
+      "tilewidth": 16,
+      "tileheight": 16,
+      "renderorder": "right-down",
+      "nextlayerid": 2,
+      "nextobjectid": 1,
+      "tilesets": [
+        {
+          "firstgid": 1,
+          "name": "Grass",
+          "image": "grass.png",
+          "imagewidth": 48,
+          "imageheight": 16,
+          "tilewidth": 16,
+          "tileheight": 16,
+          "columns": 3,
+          "tilecount": 3,
+          "spacing": 0,
+          "margin": 0
+        },
+        {
+          "firstgid": 8,
+          "name": "Signs",
+          "columns": 0,
+          "tilecount": 2,
+          "tilewidth": 16,
+          "tileheight": 16,
+          "spacing": 0,
+          "margin": 0,
+          "tiles": [
+            {
+              "id": 0,
+              "image": "gate.png",
+              "imagewidth": 16,
+              "imageheight": 16
+            },
+            {
+              "id": 4,
+              "image": "dock.png",
+              "imagewidth": 16,
+              "imageheight": 16
+            }
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "id": 1,
+          "type": "tilelayer",
+          "name": "Shore",
+          "width": 3,
+          "height": 2,
+          "visible": true,
+          "x": 0,
+          "y": 0,
+          "opacity": 1,
+          "data": [
+            0,
+            2147483650,
+            8,
+            12,
+            9,
+            268435459
+          ]
+        }
+      ]
+    }
+  },
+  "expected": [
+    "Layer 1 row 0: (0,0) is empty. (1,0) is horizontally flipped Grass local 1, masked GID 2. (2,0) is Signs local 0 with GID 8.",
+    "Row 1: (0,1) is GID 12, Signs local 4, a listed image. (1,1) is GID 9, missing Signs local 1. (2,1) has unused bit 29 set; clear it to GID 3, Grass local 2.",
+    "The sparse ID check is 8 + 4 = 12; tilecount 2 counts images rather than bounding their IDs."
+  ],
+  "limits": [
+    "The missing candidate does not identify a replacement tile. Rendering, image existence and object identity are not established."
+  ]
+}

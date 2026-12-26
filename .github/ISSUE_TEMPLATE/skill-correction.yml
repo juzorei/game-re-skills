@@ -90,6 +90,7 @@ body:
         - unreal-data-table-migration
         - godot-export-remaps
         - godot-signal-connections
+        - tiled-gid-mapping
         - cheat-engine-pointer-chains
         - aob-signatures
         - unreal-sdk-offsets

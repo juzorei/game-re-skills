@@ -49,6 +49,7 @@ EXAMPLES = {
     "renderdoc_frame_analysis": ("last_change_event", 20),
     "replay_desync": ("first_observed_difference.tick", 42),
     "reproducible_build_diff": ("added", ["notes/new.txt"]),
+    "resolve_tile_gids": ("cells.3.local_id", 4),
     "runtime_snapshot_diff": ("field_changes.crate-1.world_y.after", 2.5),
     "savegame_diff": ("candidates./player/coins.after", 8),
     "savegame_migration_validation": ("status", "consistent"),

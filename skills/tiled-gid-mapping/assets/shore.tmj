@@ -1,0 +1,74 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "tiledversion": "1.10.2",
+  "orientation": "orthogonal",
+  "infinite": false,
+  "width": 3,
+  "height": 2,
+  "tilewidth": 16,
+  "tileheight": 16,
+  "renderorder": "right-down",
+  "nextlayerid": 2,
+  "nextobjectid": 1,
+  "tilesets": [
+    {
+      "firstgid": 1,
+      "name": "Grass",
+      "image": "grass.png",
+      "imagewidth": 48,
+      "imageheight": 16,
+      "tilewidth": 16,
+      "tileheight": 16,
+      "columns": 3,
+      "tilecount": 3,
+      "spacing": 0,
+      "margin": 0
+    },
+    {
+      "firstgid": 8,
+      "name": "Signs",
+      "columns": 0,
+      "tilecount": 2,
+      "tilewidth": 16,
+      "tileheight": 16,
+      "spacing": 0,
+      "margin": 0,
+      "tiles": [
+        {
+          "id": 0,
+          "image": "gate.png",
+          "imagewidth": 16,
+          "imageheight": 16
+        },
+        {
+          "id": 4,
+          "image": "dock.png",
+          "imagewidth": 16,
+          "imageheight": 16
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": 1,
+      "type": "tilelayer",
+      "name": "Shore",
+      "width": 3,
+      "height": 2,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "opacity": 1,
+      "data": [
+        0,
+        2147483650,
+        8,
+        12,
+        9,
+        268435459
+      ]
+    }
+  ]
+}
