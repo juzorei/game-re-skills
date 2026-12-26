@@ -10,5 +10,73 @@
   {
     "query": "У меня есть два полных JSON-инвентаря готовых пакетов. Сгруппируй отличия по путям, SHA-256, правам и времени файлов, без отдельных экспериментов с флагами.",
     "should_trigger": false
+  },
+  {
+    "query": "В протоколе нашей учебной компиляции одна команда завершилась с ошибкой, но размер obj записан. Можно ли использовать этот блок при сравнении /Od и /O1?",
+    "should_trigger": true
+  },
+  {
+    "query": "From this ABBA log for my single translation unit, calculate the median shift in object bytes and explain whether overlapping measurements make the result inconclusive.",
+    "should_trigger": true
+  },
+  {
+    "query": "Для одного и того же исходника я одновременно поменял версию MSVC и оптимизацию. Какие строки из наших отчётов годятся для чистого сравнения пресетов?",
+    "should_trigger": true
+  },
+  {
+    "query": "Our lab changed only the compile preset in each workspace. Does the four-byte baseline drift between folders change the matched effect in this table?",
+    "should_trigger": true
+  },
+  {
+    "query": "У нас есть восемь замеров размера одного объектного файла. Проверь отдельно разброс для каждого флага, не смешивая два рабочих каталога.",
+    "should_trigger": true
+  },
+  {
+    "query": "My two builds of a tiny C++ score function report different line endings. Help me design a controlled repeat before crediting the smaller object to optimization.",
+    "should_trigger": true
+  },
+  {
+    "query": "Объектник в нашей демке стал меньше, но одна проверка constexpr не прошла. По протоколу реши, какие серии надо отбросить и почему.",
+    "should_trigger": true
+  },
+  {
+    "query": "The final executable got bigger while the compile-only output shrank in our experiment. What do the logged object lengths establish about the flag change alone?",
+    "should_trigger": true
+  },
+  {
+    "query": "В отчётах по моему файлу terrain.cpp часть запусков взята из кэша. Как расставить свежие контрольные компиляции, чтобы заметить дрейф базового размера?",
+    "should_trigger": true
+  },
+  {
+    "query": "In our one-file compiler lab, /O2 produced a larger .obj on both repeat runs. Can the attached measurements support a claim about speed or just size?",
+    "should_trigger": true
+  },
+  {
+    "query": "Did the raw contributions of resources and native libraries in our two APK Analyzer inventories move in the same direction?",
+    "should_trigger": false
+  },
+  {
+    "query": "Наш редактор стал медленнее после пересборки. Сравни распределения времени кадра по двум готовым трассам, без выводов о флагах компилятора.",
+    "should_trigger": false
+  },
+  {
+    "query": "I have our compiler's record-layout export and a fixed disk format. Why does sizeof exceed the stored width?",
+    "should_trigger": false
+  },
+  {
+    "query": "Есть два выгруженных списка ELF-символов нашей библиотеки и отчёт о типах. Пострадают ли клиенты, собранные со старой версией?",
+    "should_trigger": false
+  },
+  {
+    "query": "The object sizes aren't relevant here. Which library names in our saved linker dependency report are absent from the package manifest?",
+    "should_trigger": false
+  },
+  {
+    "query": "Сравни данную учебную распечатку псевдокода с исходными контрольными ответами: на каком числе впервые расходятся знаки?",
+    "should_trigger": false
+  },
+  {
+    "query": "Our distribution rebuild has two GNU checksum lists. Show which paths appeared and which retained the same recorded digest.",
+    "should_trigger": false
   }
 ]

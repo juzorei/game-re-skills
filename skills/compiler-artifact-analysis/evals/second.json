@@ -1,0 +1,39 @@
+{
+  "request": "Which trials can inform our lab note about object growth? Retain rejected observations in your explanation and recommend a discriminating repeat.",
+  "inputs": {
+    "setup": "Synthetic matching runs of river.cpp r4, Clang 18, x86_64 Linux, C++17 compile only, output river.o. Same source bytes and includes, no cache or environment changes, one directory per block. A is -O0; B is -O1. Rows ordered A B B A. All exits zero with passing checks except as noted.",
+    "runs_in_bytes": {
+      "X": [
+        1000,
+        1004,
+        1008,
+        1010
+      ],
+      "Y": [
+        1010,
+        900,
+        900,
+        1010
+      ],
+      "Z": [
+        1000,
+        830,
+        831,
+        1001
+      ]
+    },
+    "exceptions": [
+      "Y trial 3 exited 1. The report reused the previous file length.",
+      "Z trial 2 used a different generated include revision despite the intended setup."
+    ]
+  },
+  "expected": [
+    "X is the only matched block. A spans 1000-1010 (range 10, median 1005); B spans 1004-1008 (range 4, median 1006). Delta is +1 byte, but the intervals overlap.",
+    "Reject all of Y for comparison: trial 3 failed and the reported 900 bytes are stale. Reject Z because trial 2 changed an include.",
+    "Request fresh successful repeats with pinned includes, identical output handling, controls and diagnostics, including a reversed B A A B block to check drift."
+  ],
+  "limits": [
+    "A positive median in X does not isolate growth beyond the observed variation.",
+    "Do not combine the surviving rows of rejected blocks or treat the apparently smaller lengths as demonstrated savings."
+  ]
+}

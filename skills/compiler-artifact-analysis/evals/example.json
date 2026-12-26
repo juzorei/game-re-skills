@@ -1,0 +1,29 @@
+{
+  "request": "Quantify the effect of changing the optimization preset on our classroom object size. Check the second workspace against the first and explain why the proposed cross-workspace comparison differs.",
+  "inputs": {
+    "fixed": "One owned leaf.cpp revision L2, LF, identical includes, MSVC 19.40 x64 C++17, /c /W4 /Foleaf.obj, no overrides or cache, fresh output each time. No linking. Every exit 0, no diagnostics, identical compile-time checks passed.",
+    "variable": "A = /Od, B = /O2; working directory constant within each block but different across blocks. Values in bytes, ordered A B B A.",
+    "short": [
+      1800,
+      1410,
+      1414,
+      1804
+    ],
+    "long": [
+      1820,
+      1430,
+      1434,
+      1824
+    ],
+    "proposed": "Compare long trial 2 against short trial 1."
+  },
+  "expected": [
+    "Short: A 1800/1804 median 1802, B 1410/1414 median 1412. Both ranges 4, B minus A = -390 bytes.",
+    "Long: A 1820/1824 median 1822, B 1430/1434 median 1432. Both ranges 4 and matched shift -390. The paired differences in the second block are both -390.",
+    "The proposed 1430 - 1800 = -370 mixes workspaces; both presets shift up 20 bytes in the second block. Within each block the ranges are disjoint."
+  ],
+  "limits": [
+    "The repeat supports a smaller compile-only artifact under B here; it neither identifies a pass nor measures speed, linked size or byte equality.",
+    "Do not attribute the 20-byte difference to a particular property of the directory."
+  ]
+}
