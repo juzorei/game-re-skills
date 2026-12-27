@@ -1,0 +1,123 @@
+/* The workspace owns the section's gutters and scrolling. */
+.kit-content {
+  --kit-gap: clamp(16px, 2.4vw, 36px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kit-content :is(button, input, select, form, div, span, h2, h3) { min-width: 0; }
+.kit-content :is(button, input, select) { max-width: 100%; min-height: 42px; }
+.kit-content :is(button, input, select):focus-visible { outline: 2px solid var(--bright); outline-offset: 2px; }
+.kit-heading, .kit-line, .kit-bar, .kit-actions, .kit-editor, .kit-form, .kit-preview {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kit-heading { gap: 10px; }
+.kit-heading .icon { width: 22px; height: 22px; color: var(--accent); }
+.kit-bar {
+  gap: 12px 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.kit-select, .kit-input {
+  flex: 1 1 14rem;
+  width: 100%;
+  padding: 8px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+}
+.kit-select { cursor: pointer; text-overflow: ellipsis; }
+.kit-select:disabled { opacity: .65; cursor: default; }
+.kit-select:enabled:hover, .kit-input:hover { border-color: var(--accent); }
+.kit-input { background: var(--well); caret-color: var(--accent); }
+.kit-input::placeholder { color: var(--muted); }
+.kit-editor { flex-basis: 100%; }
+.kit-form { width: 100%; }
+.kit-form .kit-danger { flex-basis: 100%; }
+.kit-form .kit-danger:empty { display: none; }
+.kit-danger, .kit-warning, .kit-content .kit-danger:hover { color: var(--noise); font-size: var(--label); }
+.kit-warning { padding: 12px 0; }
+.kit-preview {
+  justify-content: space-between;
+  gap: 16px;
+  padding: var(--inset);
+  background: var(--chosen);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+.kit-preview > div:first-child { flex: 1 1 24rem; }
+.kit-preview p { margin-top: 6px; color: var(--body); max-width: 72ch; }
+
+.kit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--kit-gap);
+  align-items: start;
+}
+.kit-layout, .kit-readonly { margin-top: var(--kit-gap); }
+.kit-line { justify-content: space-between; padding-bottom: 12px; }
+.kit-rows { margin: 0; padding: 0; list-style: none; }
+.kit-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 8px 16px;
+  border-top: 1px solid var(--line);
+}
+.kit-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  color: var(--accent);
+  font: 600 1rem/1.45 var(--mono);
+}
+.kit-open .icon { width: 15px; height: 15px; }
+.kit-open:hover { color: var(--bright); text-decoration: underline; text-underline-offset: 4px; }
+.kit-summary { max-width: 72ch; color: var(--body); font-size: .9375rem; }
+.kit-remove { color: var(--muted); }
+.kit-remove:hover { color: var(--noise); }
+.kit-output {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 12px;
+  padding: var(--inset);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--panel);
+}
+.kit-output .terminal { width: 100%; }
+.kit-output code { overflow-wrap: anywhere; white-space: pre-wrap; }
+.kit-hint { font-size: var(--label); color: var(--muted); max-width: 68ch; }
+.kit-export { width: 100%; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+.kit-empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  padding-block: clamp(40px, 8vh, 88px);
+}
+.kit-empty > .icon { width: 40px; height: 40px; color: var(--accent); }
+.kit-empty p { color: var(--body); max-width: 48ch; }
+.kit-empty button { margin-top: 6px; }
+
+@media (max-width: 840px) {
+  .kit-layout { grid-template-columns: minmax(0, 1fr); }
+  .kit-content :is(button, input, select) { min-height: 44px; }
+  .kit-remove { width: 44px; }
+}
+@media (max-width: 560px) {
+  .kit-bar > *, .kit-input { flex-basis: 100%; }
+  .kit-bar .kit-actions button, .kit-form button { flex: 1 1 auto; }
+  .kit-output .kit-actions, .kit-preview .kit-actions { width: 100%; }
+  .kit-output button, .kit-preview button { width: 100%; }
+  .kit-row { gap: 4px; }
+  .kit-output, .kit-preview { padding: 14px; }
+  .kit-output .terminal { padding: 10px; gap: 6px; }
+}
