@@ -1,0 +1,19 @@
+{
+  "search": {
+    "total": 64,
+    "before": {
+      "top1": 15,
+      "top3": 15,
+      "empty": 48
+    },
+    "after": {
+      "top1": 62,
+      "top3": 62,
+      "empty": 2
+    }
+  },
+  "reports": {
+    "total": 5,
+    "passed": 5
+  }
+}

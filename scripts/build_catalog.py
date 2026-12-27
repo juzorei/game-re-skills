@@ -176,6 +176,30 @@ def page_data(base):
     return data, messages
 
 
+def workspace_messages(messages):
+    for name in ('workspace', 'toolkit', 'workbench'):
+        labels = validator.read_eval(WEB / 'locales' / f'{name}.json')
+        check_keys(labels, DISPLAY, name)
+        for lang, values in labels.items():
+            translations(values, labels['en'], f'{name}.{lang}')
+            if messages[lang].keys() & values.keys():
+                raise ValueError(f'{name}.{lang}: duplicate interface labels')
+            messages[lang].update(values)
+
+
+def examples():
+    def sample(skill, filename):
+        return (ROOT / 'skills' / skill / 'assets' / filename).read_text(encoding='utf-8')
+
+    return {
+        'saves': {key: sample('savegame-diff', f'{name}.json') for key, name in
+                  [('before', 'before'), ('after', 'after'), ('control', 'idle')]},
+        'frames': {'baseline': sample('frame-time-regression', 'baseline.csv'),
+                   'candidate': sample('frame-time-regression', 'candidate.csv'), 'budget': '16'},
+        'strings': {'pairs': sample('localization-placeholders', 'offers.json')},
+    }
+
+
 def inline_json(data):
     # A literal </script> ends even a non-executable JSON element in the HTML parser.
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
@@ -184,10 +208,17 @@ def inline_json(data):
 def render(data):
     page = (WEB / 'template.html').read_text(encoding='utf-8')
     localized, messages = page_data(data)
+    workspace_messages(messages)
     options = ''.join(f'<option value="{code}" lang="{code}">{name}</option>' for code, name in DISPLAY.items())
-    js = '\n'.join((WEB / script).read_text(encoding='utf-8') for script in ('language.js', 'app.js'))
-    slots = {'CSS': (WEB / 'style.css').read_text(encoding='utf-8'), 'JS': js, 'OPTIONS': options,
-             'MESSAGES': inline_json(messages), 'DATA': inline_json(localized)}
+    scripts = ('language.js', 'search.js', 'analyzers.js', 'workbench.js', 'toolkit.js', 'app.js')
+    styles = ('style.css', 'workbench.css', 'toolkit.css')
+    slots = {
+        'CSS': '\n'.join((WEB / path).read_text(encoding='utf-8') for path in styles),
+        'JS': '\n;\n'.join((WEB / path).read_text(encoding='utf-8') for path in scripts),
+        'OPTIONS': options, 'MESSAGES': inline_json(messages), 'DATA': inline_json(localized),
+        'EXAMPLES': inline_json(examples()),
+        'BENCHMARKS': inline_json(validator.read_eval(WEB / 'benchmarks.json')),
+    }
     for key in slots:
         token = '{{' + key + '}}'
         if page.count(token) != 1:

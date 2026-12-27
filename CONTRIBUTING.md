@@ -37,7 +37,22 @@ Edit `catalog/packs.json` only when a skill belongs in a task path. A pack has a
 
 For the other display languages (`es`, `pt-BR`, `de`, `fr`, `zh-CN`, `ja`), update `catalog/locales/<locale>.json`. Translate the five card fields under `skills` by ID, using the selected public English training example for `query`. Keep identifiers, code literals and placeholders intact. Translate new category headings and any changed pack titles or step explanations by ID. Interface labels are in `ui` for these languages and `catalog/locales/messages.json` for English and Russian. Use `{n}` in count and offset messages.
 
-Run `python scripts/build_catalog.py docs` from the checkout root and `node --test scripts/test_catalog_languages.js`. Commit the generated `docs/index.html` and any changes to `docs/catalog.json`; don't edit them by hand. The HTML includes all eight languages. The JSON manifest retains its English/Russian schema and original training prompts. Check navigation, examples, limitations and the installation command offline.
+The separate `workspace.json`, `workbench.json` and `toolkit.json` dictionaries in `catalog/locales/` each cover all eight languages. Build with `python -I scripts/build_catalog.py docs` from the checkout root. Commit the generated `docs/index.html` and any changes to `docs/catalog.json`; don't edit them by hand. The HTML includes all eight languages. The JSON manifest retains its English/Russian schema and original training prompts. Check navigation, examples, limitations and the installation command offline.
+
+## Catalog benchmarks
+
+Run from a checkout with Python 3.11+, PyYAML and Node.js 22+ (Bash examples). No browser, model, network calls or user files are needed.
+
+```bash
+node --test scripts/test_catalog_*.js
+python -I scripts/measure_catalog.py --check
+```
+
+**Search.** [The public cases](scripts/search_cases.json) are regression examples, not held-out validation data or visitor logs. Many cover the same few tasks phrased in different languages. [The runner](scripts/benchmark_search.js) passes each query without filters to the original matcher from [6e75bd6](https://github.com/juzorei/game-re-skills/blob/6e75bd6/catalog/app.js) and to the [current browser code](catalog/search.js), using the same current cards in both runs. Each example has one expected skill. Top-1 counts first-place matches, top-3 includes first place, and empty counts searches returning no cards. All three use the full sample as denominator. These figures do not predict performance on new tasks or measure an agent's answers.
+
+**Workbench.** [The parity check](scripts/benchmark_analyzers.py) runs the Python CLIs and the [browser analyzers](catalog/analyzers.js) on the bundled examples: the coin with and without a control, two frame captures with a 16 ms budget, and the `offers` and `hints` translation files. It compares complete parsed JSON reports, including array order. A mismatch fails the run. Agreement on these examples does not establish support for every CLI option or input.
+
+To inspect a change, run `python -I scripts/measure_catalog.py` without `--check`. Review any regressions and changes to the sample separately. For an intentional update, replace [the snapshot](catalog/benchmarks.json) with the printed JSON, rebuild `docs` and rerun the checks. Only the aggregate counts go into the page. Keep validation prompts and answer keys out of it.
 
 ## Evaluating skills
 

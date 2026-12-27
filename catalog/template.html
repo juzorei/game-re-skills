@@ -28,6 +28,9 @@
     <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
     <symbol id="i-stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+    <symbol id="i-lab" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></symbol>
   </svg>
 
   <a class="skip" id="skip" href="#results" data-text="skip">Skip to skills</a>
@@ -40,8 +43,13 @@
         </svg>
         <h1>game-re-skills</h1>
         <span class="version" id="version"></span>
-        <span class="tagline" data-text="tagline">Game reverse engineering for AI agents</span>
       </div>
+      <nav class="views" id="views" aria-label="game-re-skills">
+        <a data-view="catalog" href="#lang=en" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span data-text="catalogView">Catalog</span></a>
+        <a data-view="workbench" href="#view=workbench"><svg class="icon" aria-hidden="true"><use href="#i-lab"/></svg><span data-text="workbench">Workbench</span></a>
+        <a data-view="toolkit" href="#view=toolkit"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span data-text="toolkit">My toolkit</span><span class="amount" id="kitCount" hidden></span></a>
+        <a data-view="benchmarks" href="#view=benchmarks"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span data-text="benchmarks">Benchmarks</span></a>
+      </nav>
       <div class="tools">
         <label class="languages">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -73,7 +81,7 @@
       </div>
     </div>
 
-    <div class="container desk">
+    <div class="container desk" id="desk">
       <div id="sidebar">
         <nav id="filters" aria-label="Filters">
           <button class="nav-row all" id="all" aria-pressed="true">
@@ -106,6 +114,7 @@
             </button>
           </div>
           <div id="applied" hidden></div>
+          <button id="addPath" class="filter-tag" hidden><svg class="icon" aria-hidden="true"><use href="#i-stack"/></svg><span data-text="addPath">Add full path</span></button>
           <p id="routeNote" role="status" hidden></p>
         </div>
         <ol id="skills" role="list"></ol>
@@ -122,6 +131,7 @@
         <div id="info">
           <div class="detail-meta">
             <span class="rubric"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span id="categoryName"></span></span>
+            <button id="addOne" class="save-one"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span data-text="addOne">Save</span></button>
             <a id="source" target="_blank" rel="noopener noreferrer">SKILL.md<svg class="icon outward" aria-hidden="true"><use href="#i-external"/></svg></a>
           </div>
           <h2 id="skillName" tabindex="-1"></h2>
@@ -132,6 +142,7 @@
             <div><dt data-text="result">Result</dt><dd id="result"></dd></div>
           </dl>
 
+          <button class="outline" id="tryTool" hidden><svg class="icon" aria-hidden="true"><use href="#i-lab"/></svg><span data-text="runHere">Try in Workbench</span></button>
           <figure id="map" hidden>
             <figcaption>
               <h3 data-text="map">Byte changes</h3>
@@ -166,6 +177,27 @@
         </div>
       </article>
     </div>
+    <section id="workbench" class="container workspace" aria-label="Workbench" hidden tabindex="-1"></section>
+    <section id="toolkit" class="container workspace" aria-label="My toolkit" hidden tabindex="-1"></section>
+    <section id="benchmarks" class="container workspace" aria-labelledby="metricsTitle" hidden tabindex="-1">
+      <div class="metrics-body">
+        <h2 id="metricsTitle" data-text="benchmarks">Benchmarks</h2>
+        <p data-text="scopeNote"></p>
+        <div class="metric-label">
+          <h3 data-text="searchChecks">Search results</h3>
+          <a href="https://github.com/juzorei/game-re-skills/blob/main/scripts/search_cases.json" target="_blank" rel="noopener noreferrer"><span data-text="cases">Test queries</span><svg class="icon outward" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </div>
+        <table class="scores">
+          <caption id="sampleSize"></caption>
+          <thead><tr><th scope="col" data-text="metric">Metric</th><th scope="col" data-text="previous">Original search</th><th scope="col" data-text="current">Current search</th></tr></thead>
+          <tbody id="scoreRows"></tbody>
+        </table>
+        <p data-text="howScored"></p>
+        <h3 data-text="reportChecks">Workbench vs. Python</h3>
+        <p><strong id="parity"></strong> <span data-text="parityNote"></span></p>
+        <a class="metrics-guide" href="https://github.com/juzorei/game-re-skills/blob/main/CONTRIBUTING.md#catalog-benchmarks" target="_blank" rel="noopener noreferrer"><span data-text="method">Reproduce the checks</span><svg class="icon outward" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
+    </section>
   </main>
 
   <dialog class="drawer" id="filterDialog" aria-labelledby="filterTitle">
@@ -182,6 +214,8 @@
   <noscript><p>Enable JavaScript to browse the catalog.</p></noscript>
   <script id="messages" type="application/json">{{MESSAGES}}</script>
   <script id="catalog" type="application/json">{{DATA}}</script>
+  <script id="examples" type="application/json">{{EXAMPLES}}</script>
+  <script id="benchmarksData" type="application/json">{{BENCHMARKS}}</script>
   <script>{{JS}}</script>
 </body>
 </html>

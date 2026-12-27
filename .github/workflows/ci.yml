@@ -35,10 +35,13 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install pytest pyyaml
+      - name: Test catalog modules and compare search and Workbench measurements
+        run: |
+          for file in catalog/*.js scripts/benchmark_search.js; do node --check "$file"; done
+          node --test scripts/test_catalog_*.js
+          python -I scripts/measure_catalog.py --check
       - name: Rebuild the offline catalog and compare it to the checked-in site
         run: |
-          node --check catalog/app.js
-          node --test scripts/test_catalog_languages.js
           python -I scripts/build_catalog.py dist/site
           diff -ru docs dist/site
       - name: Build and test the installable ZIP from this commit

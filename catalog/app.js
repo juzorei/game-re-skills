@@ -17,10 +17,12 @@
   const language = () => routeLanguage(location, supported);
   const translated = value => supported.every(lang => typeof value?.[lang] === 'string' && value[lang].trim());
   const fields = ['category', 'description', 'query', 'input', 'result', 'limit'];
-  let catalog, messages;
+  let catalog, messages, examples, scores;
   try {
     messages = JSON.parse($('messages').textContent);
-    catalog = JSON.parse(document.getElementById('catalog').textContent);
+    catalog = JSON.parse($('catalog').textContent);
+    examples = JSON.parse($('examples').textContent);
+    scores = JSON.parse($('benchmarksData').textContent);
     const ids = new Set();
     for (const skill of catalog.skills) {
       if (typeof skill.name !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(skill.name) || ids.has(skill.name)
@@ -40,7 +42,7 @@
     console.error('Catalog data:', error);
     const lang = language();
     document.documentElement.lang = lang;
-    $('content').hidden = $('skip').hidden = languages.parentElement.hidden = true;
+    $('content').hidden = $('skip').hidden = $('views').hidden = languages.parentElement.hidden = true;
     $('failure').textContent = messages?.[lang]?.failed || 'Could not open the catalog. Check that the file is complete.';
     $('failure').hidden = false;
     return;
@@ -49,44 +51,28 @@
   const byName = new Map(catalog.skills.map(skill => [skill.name, skill]));
   const categories = new Map();
   const packs = new Map(catalog.packs.map(pack => [pack.id, pack]));
-  const normalize = value => String(value).normalize('NFKC').toLowerCase().replace(/ё/g, 'е').replace(/[\s_\-‐‑–—]+/g, ' ').trim();
-  const index = new Map();
+  const { matching, reason } = createCatalogSearch(catalog, messages);
   for (const skill of catalog.skills) {
     const id = skill.category.en;
     if (!categories.has(id)) categories.set(id, { title: skill.category, count: 0 });
     categories.get(id).count++;
-    const words = fields.flatMap(key => Object.values(skill[key]));
-    for (const pack of catalog.packs) {
-      const step = pack.steps.find(item => item.name === skill.name);
-      if (step) words.push(pack.id, ...Object.values(pack.title), ...Object.values(step.why));
-    }
-    index.set(skill, {
-      name: normalize(skill.name),
-      summary: normalize(Object.values(skill.description).join(' ')),
-      all: normalize([skill.name, ...words, skill.cli ? 'cli' : ''].join(' '))
-    });
   }
 
   let routeWarning = '';
   function readRoute() {
     routeWarning = '';
-    const p = params();
+    const route = params();
+    const p = catalogParams(route, history.state);
     const pack = packs.has(p.get('pack')) ? p.get('pack') : '';
     const category = !pack && [...categories.keys()].find(key => Object.values(categories.get(key).title).includes(p.get('category')));
     return {
-      lang: language(),
+      lang: language(), ...workspaceRoute(route),
       q: p.get('q') || '', cli: p.get('cli') === '1',
       pack, category: category || '', skill: p.get('skill') || '', control: p.get('control') === '1'
     };
   }
 
-  function routeHash(route) {
-    const p = new URLSearchParams({ lang: route.lang });
-    for (const key of ['q', 'cli', 'category', 'pack', 'skill', 'control']) {
-      if (route[key]) p.set(key, route[key] === true ? '1' : route[key]);
-    }
-    return '#' + p.toString();
-  }
+  const routeHash = workspaceHash;
 
   // Only the fragment changes, so local file URLs work without a server or rewrites.
   function saveRoute(push = false, meta = push ? {} : history.state) {
@@ -104,24 +90,6 @@
       }
     }
     lastLocation = location.href;
-  }
-
-  function matching({ q, category, pack, cli }) {
-    const query = normalize(q);
-    const terms = query.split(' ').filter(Boolean);
-    const source = pack ? packs.get(pack).steps.map(step => byName.get(step.name)).filter(Boolean) : catalog.skills;
-    const rows = source.filter(skill => (!cli || skill.cli) && (!category || skill.category.en === category)
-      && terms.every(term => index.get(skill).all.includes(term)));
-    if (pack) return rows; // A pack is an ordered procedure, not a relevance ranking.
-    function rank(skill) {
-      if (!query) return skill.name === exampleSkill ? 0 : 1;
-      const { name, summary } = index.get(skill);
-      if (name === query) return 0;
-      if (name.startsWith(query)) return 1;
-      if (terms.every(term => name.includes(term))) return 2;
-      return terms.every(term => summary.includes(term)) ? 3 : 4;
-    }
-    return rows.sort((a, b) => rank(a) - rank(b));
   }
 
   function compareBytes({ before, after, idle }) {
@@ -210,7 +178,7 @@
     $('languageName').textContent = languages.selectedOptions[0].textContent;
     $('languageCode').textContent = state.lang.split('-')[0].toUpperCase();
     search.placeholder = t(phone.matches ? 'shortSearch' : 'search');
-    for (const id of ['clear', 'filters', 'modes', 'copyCommand', 'copyPrompt']) label($(id), t(id));
+    for (const id of ['clear', 'filters', 'modes', 'copyCommand', 'copyPrompt', 'toolkit', 'workbench']) label($(id), t(id));
     label($('languages'), t('language'));
     label($('closeFilters'), t('close'));
     label($('closeManual'), t('close'));
@@ -264,6 +232,7 @@
       applied.append(button);
     }
     applied.hidden = !applied.childElementCount;
+    $('addPath').hidden = !state.pack;
   }
 
   // When only a hidden field matches, show the evidence for the match in the list.
@@ -271,6 +240,11 @@
     const terms = normalize(state.q).split(' ').filter(Boolean);
     const node = el('span', 'summary');
     const primary = step ? local(step.why) : local(skill.description);
+    const via = state.q && reason(skill, state.q, state.lang);
+    if (via) {
+      node.append(primary, el('span', 'match-reason', `${t('matchVia')}: ${via}`));
+      return node;
+    }
     const visible = normalize(`${skill.name} ${primary}`);
     const missing = terms.find(term => !visible.includes(term));
     let value = primary;
@@ -412,12 +386,142 @@
 
   function resetCopy(button) {
     clearTimeout(copyTimers.get(button));
+    copyTimers.delete(button);
     button.querySelector('use').setAttribute('href', '#i-copy');
-    button.querySelector('span').textContent = t('copy');
-    label(button, t(button.id));
+    const text = button.querySelector('span');
+    text.textContent = button.dataset.caption || t('copy');
+    if (button.dataset.copy) label(button, t(button.id));
+    else button.removeAttribute('aria-label');
+  }
+
+  const tools = new Map([['savegame-diff', 'saves'], ['frame-time-regression', 'frames'],
+    ['localization-placeholders', 'strings']]);
+  const sections = [...document.querySelectorAll('.workspace')];
+  const nav = [...$('views').querySelectorAll('a')];
+  const toolkit = createToolkit({
+    root: $('toolkit'), catalog, byName, t, el, announce, download, openSkill, copyText,
+    goCatalog: () => navigate('catalog', { ...emptyFilters, skill: '', q: '', control: false }),
+    shareURL: names => `https://juzorei.github.io/game-re-skills/${workspaceHash({
+      lang: state.lang, view: 'toolkit', shared: names.join(',')
+    })}`,
+    onChange(accepted, memoryOnly) {
+      if (accepted && state.shared) {
+        state.shared = '';
+        saveRoute(Boolean(memoryOnly), history.state);
+      }
+      renderSaved();
+    }
+  });
+  const workbench = createWorkbench({
+    root: $('workbench'), t, el, examples, openSkill, download,
+    chooseTool: tool => navigate('workbench', { tool })
+  });
+
+  function download(filename, text, mime) {
+    const link = el('a');
+    const url = URL.createObjectURL(new Blob([text], { type: mime }));
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+
+  function renderSaved() {
+    const count = toolkit.count();
+    $('kitCount').textContent = count;
+    $('kitCount').hidden = !count;
+    if (selected) {
+      const active = toolkit.has(selected.name);
+      const text = t(active ? 'removeOne' : 'addOne');
+      $('addOne').querySelector('span').textContent = text;
+      $('addOne').title = `${text} · ${toolkit.title()}`;
+      pressed($('addOne'), active);
+      $('tryTool').hidden = !tools.has(selected.name);
+    }
+    const pack = packs.get(state.pack);
+    if (pack) {
+      const saved = pack.steps.every(step => toolkit.has(step.name));
+      $('addPath').disabled = saved;
+      $('addPath').querySelector('span').textContent = saved ? t('removeOne') : t('addPath');
+      $('addPath').title = `${local(pack.title)} · ${toolkit.title()}`;
+    }
+  }
+
+  function renderScores() {
+    const { search: test, reports } = scores;
+    $('sampleSize').textContent = `${t('sampleSize')}: ${test.total}`;
+    $('scoreRows').replaceChildren();
+    for (const [key, name] of [['top1', 'rankOne'], ['top3', 'rankThree'], ['empty', 'zeroHits']]) {
+      const row = el('tr');
+      const header = el('th', '', t(name));
+      header.scope = 'row';
+      row.append(header);
+      for (const run of [test.before, test.after]) {
+        const cell = el('td', '', `${run[key]} / ${test.total}`);
+        const meter = el('span', 'score-bar');
+        meter.style.setProperty('--part', `${100 * run[key] / test.total}%`);
+        cell.append(meter);
+        row.append(cell);
+      }
+      $('scoreRows').append(row);
+    }
+    $('parity').textContent = `${reports.passed} / ${reports.total}`;
+  }
+
+  function renderWorkspace() {
+    const browsing = state.view === 'catalog';
+    document.body.classList.toggle('workspace-open', !browsing);
+    $('finder').hidden = $('desk').hidden = !browsing;
+    for (const section of sections) section.hidden = state.view !== section.id;
+    for (const link of nav) {
+      const view = link.dataset.view;
+      link.href = workspaceHash({ ...state, view, shared: '' });
+      if (view === state.view) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    if (browsing) return;
+    renderSaved();
+    document.body.classList.remove('detail-open');
+    $('skip').hidden = true;
+    document.title = `${t(state.view)} · game-re-skills`;
+    if (state.view === 'workbench') workbench.render(state.tool);
+    if (state.view === 'toolkit') toolkit.render(state.shared);
+    if (state.view === 'benchmarks') renderScores();
+  }
+
+  function navigate(view, patch = {}) {
+    if (state.view === 'catalog') {
+      saveRoute(false, { ...history.state, listY: window.scrollY, panelY: results.scrollTop });
+    }
+    state = { ...state, view, shared: '', ...patch };
+    routeWarning = '';
+    returnTo = null;
+    mode = state.pack ? 'pack' : 'category';
+    render();
+    const destination = view === 'catalog' ? {} : { catalog: workspaceHash({ ...state, view: 'catalog' }) };
+    saveRoute(true, destination);
+    window.scrollTo(0, 0);
+    if (view === 'catalog') {
+      if (state.skill) {
+        details.scrollTop = 0;
+        if (!phone.matches) reveal(rowButtons.get(state.skill));
+        focus($('skillName'));
+      } else focus(search);
+    } else {
+      const section = $(view);
+      section.scrollTop = 0;
+      focus(section.querySelector('h2[tabindex]') || section);
+    }
+  }
+
+  function openSkill(name) {
+    if (byName.has(name)) navigate('catalog', { ...emptyFilters, q: '', skill: name, control: false });
   }
 
   function renderDetail() {
+    renderSaved();
     const full = phone.matches && Boolean(state.skill && selected);
     document.body.classList.toggle('detail-open', full);
     $('skip').hidden = full;
@@ -449,6 +553,8 @@
   }
 
   function render() {
+    renderWorkspace();
+    if (state.view !== 'catalog') return;
     rows = matching(state);
     if (state.skill && !rows.some(skill => skill.name === state.skill)) {
       if (byName.has(state.skill)) {
@@ -561,6 +667,13 @@
     if ($('manual').open) $('manual').close();
     draft = null;
     state = readRoute();
+    if (state.view !== 'catalog') {
+      translate();
+      renderWorkspace();
+      window.scrollTo(0, 0);
+      focus($(state.view));
+      return;
+    }
     if (wasOpen && !state.skill && (history.state?.row || returnTo?.hashEntry)) {
       state.lang = previous.lang;
       saveRoute();
@@ -595,6 +708,7 @@
     const host = drawer.matches ? $('drawerBody') : $('sidebar');
     if ($('filters').parentElement !== host) host.append($('filters'));
     search.placeholder = t(phone.matches ? 'shortSearch' : 'search');
+    if (state.view !== 'catalog') return;
     const wasOpen = document.body.classList.contains('detail-open');
     renderDetail();
     if (phone.matches && state.skill && !wasOpen) {
@@ -648,12 +762,12 @@
   }
 
   let lastCopy = 0;
-  async function copy(button) {
+  async function copyText(button, value) {
     const request = ++lastCopy;
-    const target = $(button.dataset.copy);
-    const value = target.textContent;
+    const view = state.view;
     const skill = selected;
-    const current = () => request === lastCopy && selected === skill && target.textContent === value;
+    const current = () => request === lastCopy && state.view === view && button.isConnected &&
+      (!button.dataset.copy || (selected === skill && $(button.dataset.copy).textContent === value));
     let ok = false;
     try {
       await navigator.clipboard.writeText(value);
@@ -672,6 +786,7 @@
       return;
     }
     clearTimeout(copyTimers.get(button));
+    if (!button.dataset.copy) button.dataset.caption ??= button.querySelector('span').textContent;
     button.querySelector('use').setAttribute('href', '#i-check');
     button.querySelector('span').textContent = t('copied');
     label(button, t('copied'));
@@ -679,8 +794,25 @@
     copyTimers.set(button, setTimeout(() => resetCopy(button), 1800));
   }
 
+  for (const link of nav) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      if (state.view !== link.dataset.view) navigate(link.dataset.view);
+    });
+  }
+  $('tryTool').addEventListener('click', () => navigate('workbench', { tool: tools.get(selected.name) }));
+  $('addOne').addEventListener('click', () => toolkit.toggle(selected.name));
+  $('addPath').addEventListener('click', () => toolkit.addMany(packs.get(state.pack).steps.map(step => step.name)));
   languages.addEventListener('change', () => {
     if (!supported.includes(languages.value) || state.lang === languages.value) return;
+    if (state.view !== 'catalog') {
+      state.lang = languages.value;
+      translate();
+      renderWorkspace();
+      saveRoute();
+      return;
+    }
     const heading = results.querySelector('.list-head');
     const edge = heading.getBoundingClientRect().bottom;
     const anchor = results.clientHeight && edge < innerHeight ? languageAnchor(rowButtons, edge) : null;
@@ -763,7 +895,9 @@
     saveRoute();
     announce([...$('legend').children].map(item => item.textContent).join(', ') + '. ' + $('mapNote').textContent);
   });
-  for (const button of document.querySelectorAll('[data-copy]')) button.addEventListener('click', () => copy(button));
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    button.addEventListener('click', () => copyText(button, $(button.dataset.copy).textContent));
+  }
   list.addEventListener('click', event => {
     const button = event.target.closest('.skill');
     if (button) select(button.dataset.name, event.detail === 0);
@@ -784,7 +918,7 @@
     } else select(next.name, true, true);
   });
   document.addEventListener('keydown', event => {
-    if (event.isComposing || event.target === languages || dialog.open || $('manual').open) return;
+    if (state.view !== 'catalog' || event.isComposing || event.target === languages || dialog.open || $('manual').open) return;
     const full = document.body.classList.contains('detail-open');
     if (event.key === 'Escape') {
       if (full) back();

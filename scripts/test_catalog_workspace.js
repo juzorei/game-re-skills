@@ -30,6 +30,18 @@ test('only explicit toolkit share links include selection, never search or other
   assert.equal(context.workspaceHash({ ...draft, view: 'benchmarks' }), '#lang=fr&view=benchmarks');
 });
 
+test('back between tools restores catalog filters without leaking them into the workspace URL', () => {
+  const previous = { catalog: '#lang=ru&pack=stutter&skill=frame-time-regression&cli=1' };
+  const view = params('lang=de&view=workbench&tool=frames');
+  const restored = context.catalogParams(view, previous);
+  assert.equal(restored.get('pack'), 'stutter');
+  assert.equal(restored.get('skill'), 'frame-time-regression');
+  assert.equal(restored.get('cli'), '1');
+  assert.equal(view.toString(), 'lang=de&view=workbench&tool=frames');
+  assert.equal(context.catalogParams(params('q=fresh'), previous).get('q'), 'fresh');
+  assert.equal(context.catalogParams(view, null).has('pack'), false);
+});
+
 test('catalog link round trips preserve selections, filters and literal special characters', () => {
   assert.equal(typeof context.workspaceHash, 'function');
   const hash = context.workspaceHash({lang: 'ru', view: 'catalog', tool: 'saves', q: 'a + b & c', cli: true,

@@ -78,7 +78,8 @@ def test_page_translates_cards_and_routes_without_changing_the_manifest():
     languages = {'en', 'ru', 'es', 'pt-BR', 'de', 'fr', 'zh-CN', 'ja'}
     ui = embedded(page, 'messages')
     assert set(ui) == languages
-    assert set(re.findall(r'<option value="([\w-]+)"', page)) == languages
+    picker = re.search(r'<select id="languages"[^>]*>(.*?)</select>', page, re.S)
+    assert picker and set(re.findall(r'<option value="([\w-]+)"', picker[1])) == languages
     for lang in languages:
         assert all(key in ui[lang] for key in re.findall(r'data-text="(\w+)"', page))
     data = embedded(page, 'catalog')
@@ -132,6 +133,51 @@ def test_the_bundled_data_cannot_break_out_of_its_script():
     assert embedded(html, 'catalog')['skills'][0]['description']['en'] == payload
     assert not re.search(r'<(?:script|link)\b[^>]+(?:src|href)="https?://', html)
     assert not re.search(r'\{\{(CSS|JS|DATA)\}\}', html)
+
+
+def test_offline_examples_are_the_files_shipped_with_the_tools():
+    data = site.collect()
+    page = site.render(data)
+    assert 'id="examples"' in page
+    examples = embedded(page, 'examples')
+    root = site.ROOT / 'skills'
+    for key, name in [('before', 'before'), ('after', 'after'), ('control', 'idle')]:
+        assert examples['saves'][key] == (root / f'savegame-diff/assets/{name}.json').read_text('utf-8')
+    for key in ('baseline', 'candidate'):
+        assert examples['frames'][key] == (root / f'frame-time-regression/assets/{key}.csv').read_text('utf-8')
+    assert examples['frames']['budget'] == '16'
+    assert examples['strings']['pairs'] == (root / 'localization-placeholders/assets/offers.json').read_text('utf-8')
+    assert 'examples' not in data and 'benchmarks' not in data
+
+
+def test_public_metrics_contain_only_aggregate_counts():
+    page = site.render(site.collect())
+    assert 'id="benchmarksData"' in page
+    scores = embedded(page, 'benchmarksData')
+    assert set(scores) == {'search', 'reports'}
+    assert set(scores['reports']) == {'total', 'passed'}
+    assert 0 < scores['reports']['passed'] == scores['reports']['total']
+    search = scores['search']
+    assert set(search) == {'total', 'before', 'after'}
+    assert search['total'] > 0
+    for kind in ('before', 'after'):
+        run = search[kind]
+        assert set(run) == {'top1', 'top3', 'empty'}
+        assert 0 <= run['top1'] <= run['top3'] <= search['total'] - run['empty']
+
+
+def test_workspace_rejects_missing_translation(monkeypatch):
+    read = site.validator.read_eval
+
+    def broken(path):
+        data = read(path)
+        if path.name == 'workspace.json':
+            data['de'].pop('benchmarks')
+        return data
+
+    monkeypatch.setattr(site.validator, 'read_eval', broken)
+    with pytest.raises(ValueError, match='de'):
+        site.render(site.collect())
 
 
 def test_build_is_repeatable(tmp_path):

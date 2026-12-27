@@ -10,6 +10,12 @@ function workspaceRoute(params) {
   return { view, tool, shared: view === 'toolkit' ? params.get('set') || '' : '' };
 }
 
+// Keep a return route on this history entry, not in a link copied from a tool.
+function catalogParams(params, entry) {
+  if (workspaceRoute(params).view === 'catalog' || typeof entry?.catalog !== 'string') return params;
+  return new URLSearchParams(entry.catalog.slice(1));
+}
+
 // Only public navigation state belongs in a URL, never input files or a stored list.
 function workspaceHash(route) {
   const p = new URLSearchParams({ lang: route.lang });
