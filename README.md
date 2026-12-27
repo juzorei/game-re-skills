@@ -4,23 +4,31 @@
 [![License: MIT](https://img.shields.io/github/license/juzorei/game-re-skills)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/juzorei/game-re-skills)](https://github.com/juzorei/game-re-skills/releases)
 
-**[Open the interactive catalog](https://juzorei.github.io/game-re-skills/)** · [Download for offline use](https://github.com/juzorei/game-re-skills/raw/refs/heads/main/docs/index.html) · [Install](#install) · [JSON data](docs/catalog.json)
+**[Open the catalog](https://juzorei.github.io/game-re-skills/)** · [Workbench](https://juzorei.github.io/game-re-skills/#view=workbench) · [My toolkit](https://juzorei.github.io/game-re-skills/#view=toolkit) · [Benchmarks](https://juzorei.github.io/game-re-skills/#view=benchmarks) · [Install](#install)
 
-Compare saves, investigate uneven frame times or check translations. Choose from **110 agent skills**, **68 standalone Python tools** and **16 task paths** for offline game data, file formats, software compatibility and measurements. Each card explains the inputs, the result and what the evidence cannot establish.
+Compare saves, investigate uneven frame times or check translations. Choose from **110 agent skills**, **68 standalone Python tools** and **16 task paths** for offline game data, file formats, software compatibility and measurements.
 
 ### Try one coin, no game required
 
-[Compare two JSON saves](https://juzorei.github.io/game-re-skills/#skill=savegame-diff) with an optional third save taken without picking up the coin. From a checkout or the extracted [skills ZIP](https://github.com/juzorei/game-re-skills/releases/latest), run this with Python 3.11+:
+[Open the save comparison](https://juzorei.github.io/game-re-skills/#view=workbench&tool=saves). The example runs in your browser without an agent or Python. `/player/coins` goes from **7 to 8** and stays at 7 in the control. `/elapsed` changes in both runs, so the pickup alone cannot explain it.
+
+[![Workbench compares two saves and a no-action control, separating the coin pickup from elapsed time](catalog/workbench-preview.png)](https://juzorei.github.io/game-re-skills/#view=workbench&tool=saves)
+
+To reproduce the same report with [savegame-diff](skills/savegame-diff), run this from a checkout or the extracted [skills ZIP](https://github.com/juzorei/game-re-skills/releases/latest) with Python 3.11+. Omit `--control` and its file to compare just two saves:
 
 ```bash
 python -I skills/savegame-diff/scripts/savegame_diff.py skills/savegame-diff/assets/before.json skills/savegame-diff/assets/after.json --control skills/savegame-diff/assets/idle.json
 ```
 
-`/player/coins` goes from **7 to 8** and stays at 7 in the control. `/elapsed` changes in both runs, so the pickup alone cannot explain it. Omit `--control` and its file to compare just two saves.
-
 To install only this skill, use `npx skills add juzorei/game-re-skills --skill savegame-diff`. For Claude Code, Codex, Cursor, ZCode and other compatible agents, see [installation methods](#install) and [scope](#scope).
 
-The catalog opens in English. Use the language menu for Russian, Spanish, Brazilian Portuguese, German, French, Simplified Chinese or Japanese. Search works across all eight languages. Filter to the 68 skills with a Python helper or follow one of 16 task paths. Each card shows the input, result, limitations, example prompt and a command to install just that skill. Try **Which bytes changed?** and switch on **Control** to see why four differences leave only three candidates. To work offline, save `index.html` and open it in a browser. No server is required.
+### Use it offline
+
+[Download the standalone HTML](https://github.com/juzorei/game-re-skills/raw/refs/heads/main/docs/index.html) and open it in a modern browser. No server is required. The catalog starts in English and also supports Russian, Spanish, Brazilian Portuguese, German, French, Simplified Chinese and Japanese. Search spans all eight languages. [Catalog JSON](docs/catalog.json) is available separately in English and Russian.
+
+- **Workbench:** compare JSON saves (safe integers, positional arrays), [compare frame times](https://juzorei.github.io/game-re-skills/#view=workbench&tool=frames) from normalized `scene,profile,frame_ms` CSVs or [check translation placeholders](https://juzorei.github.io/game-re-skills/#view=workbench&tool=strings) in `named` and `printf` pairs. For raw PresentMon captures, use the [Python tool](skills/frame-time-regression). Inputs stay in page memory, up to 1 MiB of UTF-8 per field. Download reports before closing the page. Reports can contain your data.
+- **[My toolkit](https://juzorei.github.io/game-re-skills/#view=toolkit):** save one card or a full path, copy an installation command or export JSON and Markdown. Named lists use local browser storage when available. Shared links include only skill IDs and language, not list names or files. Preview a selection before adding it. No command runs automatically.
+- **[Benchmarks](https://juzorei.github.io/game-re-skills/#view=benchmarks):** compare search rankings on public examples and check whether Workbench reports match Python. See [how to reproduce the checks](CONTRIBUTING.md#catalog-benchmarks).
 
 ## Where to start
 
