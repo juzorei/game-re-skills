@@ -129,7 +129,7 @@ body:
     attributes:
       label: Exact skills version or commit
       description: Give the skills release tag, the version from the marketplace manifest or the exact commit you tested. Do not enter “latest”.
-      placeholder: "skills-v1.3.0"
+      placeholder: "skills-v1.4.0"
     validations:
       required: true
   - type: textarea
